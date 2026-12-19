@@ -4,7 +4,7 @@ const { utils } = global;
 module.exports = {
 	config: {
 		name: "prefix",
-		version: "1.4",
+		version: "5.4",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
