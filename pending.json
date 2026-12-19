@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7455,
+  "nextId": 7512,
   "entries": [
     {
       "id": 1229,
@@ -28,13 +28,13 @@
       "author": "NTKhang",
       "version": "1.5",
       "category": "box chat",
-      "desc": "Add user to box chat of you",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "a0b9c003e82be366186170470eb4ebdce691dbb097e5214a7a40bb0257b275f7",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "fcd8a803696bc38bacacac91582a8d6b4f937e9064e5f2aa3e82af212040e07d",
       "createdAt": "2026-12-19T16:06:47.886Z",
-      "updatedAt": "2026-12-19T18:35:06.048Z"
+      "updatedAt": "2026-12-19T19:34:57.624Z"
     },
     {
       "id": 1301,
@@ -285,13 +285,13 @@
       "author": "NTKhang",
       "version": "1.4",
       "category": "rank",
-      "desc": "Turn on/off level up notification",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "e6a22662a84c45acb5a5b84de2ae40e23e9cff0835a20715b5a796ac0e99ec4e",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "21a231160a0c99b5ca6aa8baadaa667168dbf933dbbb4daf157444d9bca5aec1",
       "createdAt": "2026-12-19T16:10:16.675Z",
-      "updatedAt": "2026-12-19T18:34:17.152Z"
+      "updatedAt": "2026-12-19T19:34:35.555Z"
     },
     {
       "id": 1489,
@@ -938,13 +938,17 @@
       "author": "NTKhang",
       "version": "1.4",
       "category": "wiki",
-      "desc": "Find the meaning of emoji",
-      "aliases": [],
+      "desc": "No description",
+      "aliases": [
+        "em",
+        "emojimeaning",
+        "emojimean"
+      ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "3f849e445cc53e14e66b442eaaf7339c45b732862e914f35e9006fff260ce2b5",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "be30c1f810d12d8509207b7595a2b1b5dfe5f639469c28a74efa98c6f855f4b9",
       "createdAt": "2026-12-19T16:13:15.179Z",
-      "updatedAt": "2026-12-19T18:33:25.742Z"
+      "updatedAt": "2026-12-19T19:34:32.234Z"
     },
     {
       "id": 1648,
@@ -974,14 +978,14 @@
       "framework": "goat",
       "author": "NTKhang",
       "version": "1.9",
-      "category": "owner",
-      "desc": "Manage your event command files",
+      "category": "admin",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "80cee341e026f2e4318d0eb5c762c2cb3374adf2b43878395027baca1ca71be9",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "1c47ee8111c0881c2fa062c6e1f6cc8ef1a72ffef806dbf55494bbb505a1972f",
       "createdAt": "2026-12-19T16:13:17.132Z",
-      "updatedAt": "2026-12-19T18:33:27.636Z"
+      "updatedAt": "2026-12-19T19:34:56.021Z"
     },
     {
       "id": 1653,
@@ -8847,6 +8851,25 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T19:33:40.022Z",
       "updatedAt": "2026-12-19T19:33:40.022Z"
+    },
+    {
+      "id": 7483,
+      "targetId": 5588,
+      "name": "filecmd",
+      "kind": "command",
+      "framework": "goat",
+      "author": "nexo_here",
+      "version": "1.0",
+      "category": "tool",
+      "desc": "View code of a command",
+      "aliases": [
+        "file"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "75e924c13b41d130f0b7b5b6db49bcd6d4be2ddeecebbf7d971b3ae1a7908cf9",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:34:54.299Z",
+      "updatedAt": "2026-12-19T19:34:54.299Z"
     }
   ]
 }
