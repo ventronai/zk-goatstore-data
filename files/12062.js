@@ -1,84 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
-const axios = require('axios');
-const fs = require('fs');
-const path = require('path');
+
+const axios = require("axios");
 
 module.exports = {
   config: {
-    name: "weather",
-    version: "1.7",
-    author: "TAHA KHAN",
-    description: "Get current weather info with BD time, sunrise and sunset",
-    usage: ".weather [city]",
-    category: "utility",        // <-- category fixed
-    cooldowns: 5
+    name: "broly",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
+    role: 0,
+    shortDescription: "broly Video",
+    longDescription: "broly Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
   },
 
   onStart: async function ({ api, event, args }) {
-    const city = args.join(" ");
-    if (!city) return api.sendMessage("Please enter a city name.\nExample: .weather Karachi", event.threadID);
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
-    const apiKey = "a2ef576aedf483dbe1599216e3e146c0";
-    const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`;
+    const TEXT = {
+      title: `${EMOJI}Broly 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
+
+    let keyword = "broly";
+    if (args.length) keyword = `broly ${args.join(" ")}`;
 
     try {
-      const res = await axios.get(url);
-      const data = res.data;
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
-      const toBDTime = (unix) =>
-        new Date(unix * 1000).toLocaleTimeString("en-US", {
-          timeZone: "Asia/Karachi",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: true
-        });
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
 
-      const updateTime = new Date(data.dt * 1000).toLocaleString("en-US", {
-        timeZone: "Asia/Karachi"
-      });
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
 
-      const currentTime = new Date().toLocaleString("en-US", {
-        timeZone: "Asia/Karachi"
-      });
-
-      const sunriseTime = toBDTime(data.sys.sunrise);
-      const sunsetTime = toBDTime(data.sys.sunset);
-
-      const weatherText =
-        `☁️ Weather in ${data.name}, ${data.sys.country}:\n` +
-        `🌡️ Temperature: ${data.main.temp}°C\n` +
-        `🌤️ Condition: ${data.weather[0].description}\n` +
-        `💧 Humidity: ${data.main.humidity}%\n` +
-        `🌬️ Wind Speed: ${data.wind.speed} m/s\n` +
-        `🌅 Sunrise: ${sunriseTime}\n` +
-        `🌇 Sunset: ${sunsetTime}\n` +
-        `🕒 Data Updated: ${updateTime}\n` +
-        `⏰ Current Time: ${currentTime} (BD Time)`;
-
-      const imageUrl = "https://res.cloudinary.com/mahiexe/image/upload/v1748113926/mahi/1748113926085-913546189.png";
-      const imagePath = path.join(__dirname, "weather_image.png");
-      const image = await axios.get(imageUrl, { responseType: 'stream' });
-
-      const writer = fs.createWriteStream(imagePath);
-      image.data.pipe(writer);
-
-      writer.on('finish', () => {
-        api.sendMessage({
-          body: weatherText,
-          attachment: fs.createReadStream(imagePath)
-        }, event.threadID, () => {
-          fs.unlinkSync(imagePath);
-        });
-      });
-
-    } catch (err) {
-      console.log(err);
-      if (err.response && err.response.status === 404) {
-        api.sendMessage("❌ City not found. Please check the city name.", event.threadID);
-      } else {
-        api.sendMessage("❌ Error fetching weather data. Please try again later.", event.threadID);
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
+        );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
       }
+
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
     }
   }
 };
