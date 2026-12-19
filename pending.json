@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 1994,
+  "nextId": 2257,
   "entries": [
     {
       "id": 1229,
@@ -2166,15 +2166,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "2.4",
-      "category": "owner",
+      "version": "1.4",
+      "category": "info",
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "2f6010ba1d773792d2051d57856746d5136610070e8bf7cf8b5401a7a64ccad2",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "f58b63df1cce7ef25865f2350e3ddd18f03dbc9ca563d86e480c8ed4678b6578",
       "uploaderID": "",
       "createdAt": "2026-12-19T16:18:59.298Z",
-      "updatedAt": "2026-12-19T16:18:59.298Z"
+      "updatedAt": "2026-12-19T16:23:24.924Z"
     },
     {
       "id": 1942,
@@ -2183,15 +2183,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "2.0.4",
-      "category": "system",
+      "version": "1.0.4",
+      "category": "admin",
       "desc": "[object Object]",
       "aliases": [],
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "b4e17c38f33ad3c6d805fddcaedc32d5ab1739b1d5e97fc2ec3ff3640ffe9716",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "a2ba8aa13ab76425bb6e8fe11c0698962db6ce8f807a7bf1bb0206fc2b9f9dc2",
       "uploaderID": "",
       "createdAt": "2026-12-19T16:19:00.186Z",
-      "updatedAt": "2026-12-19T16:19:00.186Z"
+      "updatedAt": "2026-12-19T16:23:25.741Z"
     },
     {
       "id": 1967,
@@ -2234,15 +2234,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "3.1",
-      "category": "box chat",
+      "version": "2.1",
+      "category": "admin",
       "desc": "📊 Command usage statistics",
       "aliases": [],
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "74bca7c4a051526d7e34ef6374a104c34c5926c16873927cacf05a45bf466452",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "189c79f9f9d7a031ebe92a27ecc6626c788b797f489a4aa964e677ab2c225849",
       "uploaderID": "",
       "createdAt": "2026-12-19T16:19:44.354Z",
-      "updatedAt": "2026-12-19T16:19:44.354Z"
+      "updatedAt": "2026-12-19T16:24:00.917Z"
     },
     {
       "id": 1988,
@@ -2260,6 +2260,40 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T16:19:50.035Z",
       "updatedAt": "2026-12-19T16:19:50.035Z"
+    },
+    {
+      "id": 2129,
+      "targetId": 2128,
+      "name": "love",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Chitron Bhattacharjee",
+      "version": "1.0",
+      "category": "randomvideo",
+      "desc": "",
+      "aliases": [],
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "61fd89ddf2ea765633c154a40643a7c9a0ba4f4a163d37ad7f40247ae0bcbda5",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T16:22:13.668Z",
+      "updatedAt": "2026-12-19T16:22:13.668Z"
+    },
+    {
+      "id": 2241,
+      "targetId": 2240,
+      "name": "vip",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Chitron Bhattacharjee",
+      "version": "1.0",
+      "category": "admin",
+      "desc": "[object Object]",
+      "aliases": [],
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "0c94175094f4a6f5ce1435b3c22745f84fd380fff14922e1648060850a0e3000",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T16:24:06.079Z",
+      "updatedAt": "2026-12-19T16:24:06.079Z"
     }
   ]
 }
