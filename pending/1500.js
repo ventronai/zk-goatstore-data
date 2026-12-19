@@ -1,7 +1,7 @@
 module.exports = {
 	config: {
 		name: "setalias",
-		version: "5.8",
+		version: "1.8",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
