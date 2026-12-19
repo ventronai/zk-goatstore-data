@@ -1,3 +1,7 @@
+// code from goatstore
+// api: https://rx.agi.bd
+// code from goatstore
+// api: https://omega-store-owe7.onrender.com
 
 module.exports = {
   config: {
