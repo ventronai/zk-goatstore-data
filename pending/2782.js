@@ -47,7 +47,6 @@ if (!bankData[user]) {
 
     switch (command) {
 case "deposit":
-case    "-d":
   if (isNaN(amount) || amount <= 0) {
     return message.reply("╔════ஜ۩۞۩ஜ═══╗\n\n[🏦 Bank 🏦]\n\n❏Please enter a valid amount to deposit 🔁•\n\n╚════ஜ۩۞۩ஜ═══╝");
   }
@@ -72,7 +71,6 @@ break;
 
 
 case "withdraw":
- case     "-w":
   const balance = bankData[user].bank || 0;
 
   if (isNaN(amount) || amount <= 0) {
@@ -98,7 +96,6 @@ fs.writeFileSync(bankDataPath, JSON.stringify(bankData), "utf8");
 
 
 case "balance":
-case    "bal":
   const formattedBankBalance = parseFloat(bankBalance);
   if (!isNaN(formattedBankBalance)) {
     return message.reply(`╔════ஜ۩۞۩ஜ═══╗\n\n[🏦 Bank 🏦]\n\n❏Your bank balance is: $${formatNumberWithFullForm(formattedBankBalance)}\n\n╚════ஜ۩۞۩ஜ═══╝`);
@@ -110,7 +107,6 @@ case    "bal":
 
 
 case "interest":
-case "i":
   const interestRate = 0.001; // 0.1% daily interest rate
   const lastInterestClaimed = bankData[user].lastInterestClaimed || 0;
 
@@ -143,7 +139,6 @@ break;
 
 
 case "transfer":
-case "-t":
   if (isNaN(amount) || amount <= 0) {
     return message.reply("╔════ஜ۩۞۩ஜ═══╗\n\n[🏦 Bank 🏦]\n\n❏Please enter a valid amount to transfer 🔁•\n\n╚════ஜ۩۞۩ஜ═══╝");
   }
@@ -176,7 +171,7 @@ fs.writeFileSync(bankDataPath, JSON.stringify(bankData), "utf8");
 break;
 
 
-case "top":
+case "richest":
   const bankDataCp = JSON.parse(fs.readFileSync('scripts/cmds/bankData.json', 'utf8'));
 
   const topUsers = Object.entries(bankDataCp)
@@ -195,8 +190,7 @@ break;
 
 
 case "loan":
-case "l":
-  const maxLoanAmount = 1000; //increase of decrease this
+  const maxLoanAmount = 100000000; //increase of decrease this
   const userLoan = bankData[user].loan || 0;
   const loanPayed = bankData[user].loanPayed !== undefined ? bankData[user].loanPayed : true;
 
@@ -205,7 +199,7 @@ case "l":
   }
 
   if (amount > maxLoanAmount) {
-    return message.reply("╔════ஜ۩۞۩ஜ═══╗\n\n[🏦 Bank 🏦]\n\n❏The maximum loan amount is $1000 ❗•\n\n╚════ஜ۩۞۩ஜ═══╝");
+    return message.reply("╔════ஜ۩۞۩ஜ═══╗\n\n[🏦 Bank 🏦]\n\n❏The maximum loan amount is $100000000 ❗•\n\n╚════ஜ۩۞۩ஜ═══╝");
   }
 
   if (!loanPayed && userLoan > 0) {
@@ -267,13 +261,54 @@ default:
 
 // Function to format a number with full forms (e.g., 1 Thousand, 133 Million, 76.2 Billion)
 function formatNumberWithFullForm(number) {
-  const fullForms = ["", "𝐊", "𝐌", "𝐁", "𝐓", "𝐐"];
-  let index = 0;
+  const fullForms = [
+    "",
+    "Thousand",
+    "Million",
+    "Billion",
+    "Trillion",
+    "Quadrillion",
+    "Quintillion",
+    "Sextillion",
+    "Septillion",
+    "Octillion",
+    "Nonillion",
+    "Decillion",
+    "Undecillion",
+    "Duodecillion",
+    "Tredecillion",
+    "Quattuordecillion",
+    "Quindecillion",
+    "Sexdecillion",
+    "Septendecillion",
+    "Octodecillion",
+    "Novemdecillion",
+    "Vigintillion",
+    "Unvigintillion",
+    "Duovigintillion",
+    "Tresvigintillion",
+    "Quattuorvigintillion",
+    "Quinvigintillion",
+    "Sesvigintillion",
+    "Septemvigintillion",
+    "Octovigintillion",
+    "Novemvigintillion",
+    "Trigintillion",
+    "Untrigintillion",
+    "Duotrigintillion",
+    "Googol",
+  ];
 
-  while (number >= 1000 && index < fullForms.length - 1) {
+  // Calculate the full form of the number (e.g., Thousand, Million, Billion)
+  let fullFormIndex = 0;
+  while (number >= 1000 && fullFormIndex < fullForms.length - 1) {
     number /= 1000;
-    index++;
+    fullFormIndex++;
   }
 
-  return `${number.toFixed(1)}${fullForms[index]}`;
+  // Format the number with two digits after the decimal point
+  const formattedNumber = number.toFixed(2);
+
+  // Add the full form to the formatted number
+  return `${formattedNumber} ${fullForms[fullFormIndex]}`;
 }
