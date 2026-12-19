@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8833,
+  "nextId": 8850,
   "entries": [
     {
       "id": 1229,
@@ -9,15 +9,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "1.7",
       "category": "rank",
-      "desc": "[object Object]",
+      "desc": "View your level or the level of the tagged person. You can tag many people",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "9d0241228f469b0a1154c627c32a9ed29ab56fea81b19aa9294ca39be5c61330",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "71a5d056c87ebc41707eac741dd299908d7f424687bca209e251641cbfef81be",
       "createdAt": "2026-12-19T16:05:52.960Z",
-      "updatedAt": "2026-12-19T20:28:01.980Z"
+      "updatedAt": "2026-12-19T20:33:15.625Z"
     },
     {
       "id": 1280,
@@ -283,15 +283,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "1.4",
       "category": "rank",
-      "desc": "[object Object]",
+      "desc": "Turn on/off level up notification",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "d8e0b9415f1c192c7f24dd70b033e76299b3e4b9fe8b2c8dbc28f47ac99beabb",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "e6a22662a84c45acb5a5b84de2ae40e23e9cff0835a20715b5a796ac0e99ec4e",
       "createdAt": "2026-12-19T16:10:16.675Z",
-      "updatedAt": "2026-12-19T20:28:03.186Z"
+      "updatedAt": "2026-12-19T20:33:16.752Z"
     },
     {
       "id": 1489,
@@ -300,15 +300,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.0",
+      "version": "1.1",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "Restart bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "1202c46e540cf92fa0b2524a14d18fc924d467f181d3cb72d4852fddbf843713",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "6b2806d33ab6b767c7e13a7e1389bc1e77109a334283f213ed75ed57d4439d00",
       "createdAt": "2026-12-19T16:10:21.721Z",
-      "updatedAt": "2026-12-19T20:28:15.974Z"
+      "updatedAt": "2026-12-19T20:33:19.561Z"
     },
     {
       "id": 1500,
@@ -317,15 +317,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.7",
+      "version": "1.8",
       "category": "config",
-      "desc": "[object Object]",
+      "desc": "Add an alias for any command in your group",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "d69a8a2b5c49c7e5b9c1c8a59baced9fbe3a67002e9693528eae04281755e4ee",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "76a0d25c2b030f518d316e918dedcf893c8ba6f4df547d705ba40e7ca870d9e8",
       "createdAt": "2026-12-19T16:10:33.238Z",
-      "updatedAt": "2026-12-19T20:28:35.569Z"
+      "updatedAt": "2026-12-19T20:33:24.899Z"
     },
     {
       "id": 1502,
@@ -334,17 +334,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "1.7",
       "category": "custom",
-      "desc": "[object Object]",
+      "desc": "Edit content/turn on/off leave message when member leave your group chat",
       "aliases": [
         "setl"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "fcfc2d5ccd6ce34c9642970a1bc71eb69c566f4557d3ea65af65c5c3dbf5dc93",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "0796d301286b314aa02611df6818b28cbad7aca7ee1e778445fc42e09e60be0d",
       "createdAt": "2026-12-19T16:10:35.420Z",
-      "updatedAt": "2026-12-19T20:28:38.165Z"
+      "updatedAt": "2026-12-19T20:33:27.890Z"
     },
     {
       "id": 1503,
@@ -353,15 +353,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "1.5",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "Change nickname of all members in chat or members tagged by a format",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "2d88d2018aebd258c62ba1836444343ce4ea3dbbf95bd40d8553592e18857899",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "2e223f3c524e6bc767e9d64ad9cc5509613361534eea1317da1a9c6b1274e5f5",
       "createdAt": "2026-12-19T16:10:36.273Z",
-      "updatedAt": "2026-12-19T20:28:39.333Z"
+      "updatedAt": "2026-12-19T20:33:28.984Z"
     },
     {
       "id": 1507,
@@ -370,17 +370,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "1.7",
       "category": "custom",
-      "desc": "[object Object]",
+      "desc": "Edit welcome message content when new member join your group chat",
       "aliases": [
         "setwc"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "2aaf4645339211863f5dad01b7b42da5cf311656152d10a4473e51da2b7b483b",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "e8f15646d241c9c816f97c64ad1ac0c3d7ad45721ae017a80fb86bdc65b17195",
       "createdAt": "2026-12-19T16:10:40.201Z",
-      "updatedAt": "2026-12-19T20:28:45.133Z"
+      "updatedAt": "2026-12-19T20:33:32.083Z"
     },
     {
       "id": 1532,
@@ -1333,15 +1333,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "1.4",
       "category": "image",
-      "desc": "[object Object]",
+      "desc": "view moon image on the night you choose (dd/mm/yyyy)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "1317d7673101d96ad75274c52a65a605ca501a87be8b73d333fe3348cd089023",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "d7f2bf1050b7485936a286b48b4496ccf7a8e00b28c6fbce966d48c35c091f02",
       "createdAt": "2026-12-19T16:14:15.927Z",
-      "updatedAt": "2026-12-19T20:26:37.011Z"
+      "updatedAt": "2026-12-19T20:32:55.851Z"
     },
     {
       "id": 1707,
@@ -1439,15 +1439,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.0",
+      "version": "1.1",
       "category": "categoryname",
-      "desc": "[object Object]",
+      "desc": "this is long description of command",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "cf7b70e343b05eb2e9db245dcbf9a71745d87fc4f34b1e17c48d12bac8e313a5",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "e91c35764f9f655289c9178a3621b0291a98240a37d7d1d4c872bbd257e2b730",
       "createdAt": "2026-12-19T16:14:24.907Z",
-      "updatedAt": "2026-12-19T20:26:53.933Z"
+      "updatedAt": "2026-12-19T20:32:56.782Z"
     },
     {
       "id": 1715,
@@ -1456,18 +1456,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "1.7",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "Send notification from admin to all box",
       "aliases": [
         "notify",
         "noti"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "d8b70fc35f7e14a3bb5043f12f854d2ef62a9096bbce6d1a37b03a10de39569a",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "ca3133f8e86118e795d2e6153f59c6628268d22fd50751bccf65bd43da155dcc",
       "createdAt": "2026-12-19T16:14:26.741Z",
-      "updatedAt": "2026-12-19T20:27:03.752Z"
+      "updatedAt": "2026-12-19T20:32:58.853Z"
     },
     {
       "id": 1719,
@@ -1514,15 +1514,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.4",
+      "version": "1.4",
       "category": "config",
       "desc": "Thay đổi dấu lệnh của bot trong box chat của bạn hoặc cả hệ thống bot (chỉ admin bot)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "0eb8ecbb28d4e62f3031005e75d2aeac03f079b4aecaffa5930990e09ea09f20",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "861f113abf477a53ceabb3514f5600cd2eda401897539dc37f4443f5f1bdb78a",
       "createdAt": "2026-12-19T16:14:45.757Z",
-      "updatedAt": "2026-12-19T20:08:55.872Z"
+      "updatedAt": "2026-12-19T20:33:10.909Z"
     },
     {
       "id": 1735,
@@ -1572,15 +1572,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.1",
+      "version": "1.2",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "refresh information of group chat or user",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "20117d067e56aa94be547b05bcef63d48a92f2f55e12b7858c7f21ae1ca0824f",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "e4a07e245617781feef08b07d61b6f675973525b75634038bba692f5511f4722",
       "createdAt": "2026-12-19T16:14:54.726Z",
-      "updatedAt": "2026-12-19T20:28:04.159Z"
+      "updatedAt": "2026-12-19T20:33:17.615Z"
     },
     {
       "id": 1742,
@@ -1606,15 +1606,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "1.6",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "Create/view/add/edit/change position/delete group rules of you",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "0cb0a880f5acf3f4d9ffaac4a146cf477c4c6ca003d617c27841383494db64fa",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "caf8b4b385cd882436367e996911631cc824bb00849e3fefe238d8ac73450f82",
       "createdAt": "2026-12-19T16:14:58.988Z",
-      "updatedAt": "2026-12-19T20:28:24.261Z"
+      "updatedAt": "2026-12-19T20:33:20.661Z"
     },
     {
       "id": 1746,
@@ -1640,15 +1640,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "1.5",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "Create and send notification to groups that you manage",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "a423947ea3a452344936e73b3ab0d03dee8f08312432e7172fdc90f8e973c851",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "669cf6dc32c399a8b620f8ad31b5f3c9241615f95d59f5156da3e29cef854a62",
       "createdAt": "2026-12-19T16:15:01.737Z",
-      "updatedAt": "2026-12-19T20:28:32.067Z"
+      "updatedAt": "2026-12-19T20:33:22.559Z"
     },
     {
       "id": 1749,
@@ -1657,18 +1657,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "1.3",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "Change bot avatar",
       "aliases": [
         "changeavt",
         "setavatar"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "d8798078586aa68ee565e10d62dfca604f5ab27ab700f835310c14a40b91fa2a",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "33b2c4af9efe61e66efa8f2f3ec2426a488d314b285e8643f8413d0782050ba5",
       "createdAt": "2026-12-19T16:15:04.874Z",
-      "updatedAt": "2026-12-19T20:28:36.482Z"
+      "updatedAt": "2026-12-19T20:33:25.773Z"
     },
     {
       "id": 1750,
@@ -1677,15 +1677,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "1.5",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "Set default language of bot for current chat or all chats",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "db31bbc3ed5bd62e52b53593dab2dedd76d1f534640de48d149256f1fdec25c1",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "a0186c2d8c12af58b4168d975c1b1db9af3c7ed311a448dfd605fe47fe4755c2",
       "createdAt": "2026-12-19T16:15:05.909Z",
-      "updatedAt": "2026-12-19T20:28:37.322Z"
+      "updatedAt": "2026-12-19T20:33:26.772Z"
     },
     {
       "id": 1751,
@@ -1694,15 +1694,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.1",
+      "version": "1.2",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "Configure rankup",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "9a371ced7f364a8ccc0b1722e87c845e28920b450a03bceaa499885796e4d0be",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "13c616fc2be72fb5eaa3c64eea0e2ce89ba0373e0d8259c071cf037bbaf01e78",
       "createdAt": "2026-12-19T16:15:08.822Z",
-      "updatedAt": "2026-12-19T20:28:40.251Z"
+      "updatedAt": "2026-12-19T20:33:30.069Z"
     },
     {
       "id": 1752,
@@ -1711,15 +1711,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "1.4",
       "category": "info",
-      "desc": "[object Object]",
+      "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "028b3f22063d699b8295a9274e7762277e01bb6bf3c123d636b1484586e10e66",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "c81bd6c1df48f54ee235f0eb3774d6529ea28b5fe0b0af281922b4f4d4ff6b0f",
       "createdAt": "2026-12-19T16:15:09.927Z",
-      "updatedAt": "2026-12-19T20:28:44.154Z"
+      "updatedAt": "2026-12-19T20:33:31.085Z"
     },
     {
       "id": 1753,
@@ -1728,17 +1728,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.12",
+      "version": "1.14",
       "category": "custom",
-      "desc": "[object Object]",
+      "desc": "Add a shortcut for your message in group chat",
       "aliases": [
         "short"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "1006604ca6896adb548bf6077b92e8ed777f33eb230c612aba75308885826b38",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "36cfc97d4c0e38c25d19e37eff082ee0ec3eb2f93826cd759082f3f04ca72936",
       "createdAt": "2026-12-19T16:15:12.211Z",
-      "updatedAt": "2026-12-19T20:28:48.077Z"
+      "updatedAt": "2026-12-19T20:33:32.979Z"
     },
     {
       "id": 1759,
@@ -1747,15 +1747,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.1",
+      "version": "1.2",
       "category": "image",
-      "desc": "[object Object]",
+      "desc": "Sort help list",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "b1401d51340be3b9a780ede206db18e481389e37514a78c4e085c9430ea05390",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "c2f258f1bd36fc5ea166e4daac62f547636f9cda8c68185f54960b41be74bbf2",
       "createdAt": "2026-12-19T16:15:19.450Z",
-      "updatedAt": "2026-12-19T20:29:01.639Z"
+      "updatedAt": "2026-12-19T20:33:36.729Z"
     },
     {
       "id": 1767,
@@ -2444,10 +2444,10 @@
       "desc": " ",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "9c9a6ffe27037019e64dd166144f85865a983f9cc1f7f0215a8fb0d2f9fb7789",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "b8061f238cd18168a98fdbd8f68c138986f499ec13843969646620db99f623b4",
       "createdAt": "2026-12-19T16:30:28.645Z",
-      "updatedAt": "2026-12-19T20:27:13.049Z"
+      "updatedAt": "2026-12-19T20:33:03.082Z"
     },
     {
       "id": 2650,
@@ -2870,10 +2870,10 @@
         "nangai"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "fa9b5799820ba08c8154baf297c4596ddfd7ed041c9c3b536fc5de035ea8886f",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "5f1d768cde239263e4657dacd6174c9bab2c0f82ede6b8674ef922d7a6fd7d7c",
       "createdAt": "2026-12-19T16:34:56.197Z",
-      "updatedAt": "2026-12-19T20:27:06.094Z"
+      "updatedAt": "2026-12-19T20:33:00.886Z"
     },
     {
       "id": 2829,
@@ -2883,14 +2883,14 @@
       "framework": "goat",
       "author": "Unknown",
       "version": "1.0",
-      "category": "admin",
-      "desc": " ",
+      "category": "auto ✅",
+      "desc": "admin and info",
       "aliases": [],
       "uploaderID": "",
       "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "733df74ad20f12f7cd94b957b7290ed90cf9d10b0105456b8fcbccb9842ca460",
+      "codeHash": "f33020b69ea1dadd627c337956f7adc83deccda6a865eaae3b4f4480e6c3af10",
       "createdAt": "2026-12-19T16:34:57.180Z",
-      "updatedAt": "2026-12-19T20:32:31.140Z"
+      "updatedAt": "2026-12-19T20:33:01.947Z"
     },
     {
       "id": 2839,
@@ -2904,10 +2904,10 @@
       "desc": "Give admin and show respect",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "013160c3d238f05f2977680f42330f4672886fdf7abf7efe2026151696d59c3f",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "fe5b8a63d9cc05a5a39cf04b473f927c5ccf65667f74032bafe357f7bec4818b",
       "createdAt": "2026-12-19T16:35:08.819Z",
-      "updatedAt": "2026-12-19T20:28:14.672Z"
+      "updatedAt": "2026-12-19T20:33:18.622Z"
     },
     {
       "id": 2841,
@@ -2923,10 +2923,10 @@
         "ap"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "35356f46ab4b73650e88667f102190a83070d1274831eb8c3f56758457cfbc97",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "788083d44fe44dd3b8df00dd5537f4cf912ac2ced4ae85fb0f5d7039da8d30ee",
       "createdAt": "2026-12-19T16:35:11.045Z",
-      "updatedAt": "2026-12-19T20:28:34.131Z"
+      "updatedAt": "2026-12-19T20:33:23.757Z"
     },
     {
       "id": 2843,
@@ -2937,16 +2937,17 @@
       "author": "dipto",
       "version": "1.1.5",
       "category": "media",
-      "desc": "No description",
+      "desc": "Download audio from YouTube",
       "aliases": [
+        "song",
         "music",
         "play"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "9c23c8b325f63c7972b750cca75982a2b3c88ebe35ff3bb78f0677677688b3a1",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "c575a80fa490731f744cc334a9499983f8da0753bfdda73a8ddc05a7cb112d3c",
       "createdAt": "2026-12-19T16:35:13.412Z",
-      "updatedAt": "2026-12-19T19:11:17.184Z"
+      "updatedAt": "2026-12-19T20:33:35.806Z"
     },
     {
       "id": 2846,
@@ -2960,10 +2961,10 @@
       "desc": "Get user information and avatar",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "21ecd4d0c1987a408ea1be2aa7a8f3b21df2e41d7a50a110a4b69e3d4742ee38",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "1f15a943901bd810d72922bb24050594669425b4529fededa52b3cdbc96463e1",
       "createdAt": "2026-12-19T16:35:16.701Z",
-      "updatedAt": "2026-12-19T20:29:07.903Z"
+      "updatedAt": "2026-12-19T20:33:40.103Z"
     },
     {
       "id": 2851,
@@ -2977,10 +2978,10 @@
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "9b56d26359fe3ef318608d33d0a0ae81dc6b488c757e24aca9faeee668485a50",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "412385b93179239c81ef42b0bfd5e9b85ec4ce589ac80e3ec28221e8b2a2ff75",
       "createdAt": "2026-12-19T16:35:22.170Z",
-      "updatedAt": "2026-12-19T20:29:23.842Z"
+      "updatedAt": "2026-12-19T20:33:47.104Z"
     },
     {
       "id": 2855,
@@ -7696,14 +7697,14 @@
       "framework": "goat",
       "author": "dipto",
       "version": "6.9",
-      "category": "media",
+      "category": "tools",
       "desc": " image to prompt",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "8a2df9413eb531a184256c5ee32968e133eb48e74cb9ceff971d89fa2b8ae78b",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "55a4f169ac32bb8b186930cdf5037ae61c4cc1eb2729bbaf39f2db6f243c3061",
       "createdAt": "2026-12-19T19:11:25.741Z",
-      "updatedAt": "2026-12-19T19:11:25.741Z"
+      "updatedAt": "2026-12-19T20:33:11.943Z"
     },
     {
       "id": 6713,
@@ -7720,10 +7721,10 @@
         "pp"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "3126c6417aed4e1640e7b13b9fd9b1f0c577693362bd8cfac8a1159404167595",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "929a64569c66aee991c7d85a58d78f235ce61306985432def817a8b38b2cff38",
       "createdAt": "2026-12-19T19:11:27.564Z",
-      "updatedAt": "2026-12-19T19:11:27.564Z"
+      "updatedAt": "2026-12-19T20:33:08.551Z"
     },
     {
       "id": 6716,
@@ -7734,13 +7735,13 @@
       "author": "Dipto",
       "version": "1.7",
       "category": "media",
-      "desc": "No description",
+      "desc": "Get manga info and read",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "09f5bc3d186a794616b18868196f6092d147193021fdb76b5d7c7c428c19d320",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "161094cd85f20e6458c34ce0e49a0f8bca64aacf0fb3d1862aabe91fd3fc698f",
       "createdAt": "2026-12-19T19:11:34.004Z",
-      "updatedAt": "2026-12-19T19:11:34.004Z"
+      "updatedAt": "2026-12-19T20:32:53.102Z"
     },
     {
       "id": 6717,
@@ -8841,15 +8842,13 @@
       "author": "Nazrul",
       "version": "1.0",
       "category": "song lyrics",
-      "desc": "No description",
-      "aliases": [
-        "lr"
-      ],
+      "desc": "Get song lyrics with their Images",
+      "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "4a3e908d9872a5ad1501b3c2d68dc78f1ac6455a2f7ef670c9c9867f0c4d6f60",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "02a94f00fe973c0f201c222bd73a874a7e9702e9fb98fe5659df1bb415ee8737",
       "createdAt": "2026-12-19T19:33:40.022Z",
-      "updatedAt": "2026-12-19T19:33:40.022Z"
+      "updatedAt": "2026-12-19T20:32:51.541Z"
     },
     {
       "id": 7483,
