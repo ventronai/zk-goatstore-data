@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7557,
+  "nextId": 7644,
   "entries": [
     {
       "id": 1229,
@@ -8910,6 +8910,26 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T19:37:27.743Z",
       "updatedAt": "2026-12-19T19:37:27.743Z"
+    },
+    {
+      "id": 7562,
+      "targetId": 4204,
+      "name": "sing",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Arafat",
+      "version": "2.1.1",
+      "category": "media",
+      "desc": "No description",
+      "aliases": [
+        "music",
+        "play"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "cf7a45ea2fce62f13d55566004d187592bf0ec3fc8857bf5014b6b9ed58c14eb",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:37:59.856Z",
+      "updatedAt": "2026-12-19T19:37:59.856Z"
     }
   ]
 }
