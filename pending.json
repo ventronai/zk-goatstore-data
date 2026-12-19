@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 6052,
+  "nextId": 6147,
   "entries": [
     {
       "id": 1229,
@@ -5827,10 +5827,10 @@
         "boxinfo"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "238df1095e34757b651fa52f6a04e6e0000faaa56b1760a3b5c0c2972258eb23",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "abb67904cb499f74e2c9461f4710f33de7924265b7f0cb96b5362b0d556b3e68",
       "createdAt": "2026-12-19T16:56:02.124Z",
-      "updatedAt": "2026-12-19T18:05:53.340Z"
+      "updatedAt": "2026-12-19T18:52:17.414Z"
     },
     {
       "id": 3666,
@@ -5839,15 +5839,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Jas",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "admin",
-      "desc": "[object Object]",
+      "desc": "Turn on/off automatically seen when new messages are available",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "1d6372ffb402de194a58e235b9e8546a0c599eb4dcb85fff3591b379620ca235",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "b9526eaac87d2b1af7c55fbdae2c75de38db6f4ea51798698abc3b6864d63ac5",
       "createdAt": "2026-12-19T16:56:08.370Z",
-      "updatedAt": "2026-12-19T18:05:10.036Z"
+      "updatedAt": "2026-12-19T18:52:23.851Z"
     },
     {
       "id": 3693,
@@ -5858,13 +5858,13 @@
       "author": "Kshitiz",
       "version": "1.0",
       "category": "custom",
-      "desc": "[object Object]",
+      "desc": "Manage videos",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "4f1117334db36c534e0f66f4a132fb3f3a8521baf24c6f3367a334b4ed77051f",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "12218b0c381ecdeb4ccabb2794626ff11d7a81f9768fa0185cbfee8ab3efa76b",
       "createdAt": "2026-12-19T16:56:50.938Z",
-      "updatedAt": "2026-12-19T18:03:58.207Z"
+      "updatedAt": "2026-12-19T18:53:07.983Z"
     },
     {
       "id": 3756,
