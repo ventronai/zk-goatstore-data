@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 9906,
+  "nextId": 9908,
   "meta": {},
   "entries": [
     {
@@ -2871,6 +2871,44 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T22:08:05.350Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 9906,
+      "name": "zoro",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Arafat",
+      "version": "1.0",
+      "category": "anime",
+      "desc": "zoro Video",
+      "aliases": [],
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "ee01c3815a4f08fac5c38865bce747fbd601d4f1461d186c0c5285ef24543888",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:08:08.708Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 9907,
+      "name": "welcome",
+      "kind": "event",
+      "framework": "goat",
+      "author": "Arafat",
+      "version": "2.0",
+      "category": "events",
+      "desc": "",
+      "aliases": [],
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "fc69f766a3ab5c475a7a893a079eeb956f8c9f54cbbd3363d0528222b408a580",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:08:10.245Z",
       "featured": false,
       "likedBy": []
     }
