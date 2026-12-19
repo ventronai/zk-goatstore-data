@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 2862,
+  "nextId": 2968,
   "entries": [
     {
       "id": 1229,
@@ -300,15 +300,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.0",
+      "version": "1.1",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "Restart bot",
       "aliases": [],
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "1202c46e540cf92fa0b2524a14d18fc924d467f181d3cb72d4852fddbf843713",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "23cd4a7ce46e8a105194bbe94986aa347673c1793272b61aa546e61947ea98fd",
       "uploaderID": "",
       "createdAt": "2026-12-19T16:10:21.721Z",
-      "updatedAt": "2026-12-19T16:31:23.697Z"
+      "updatedAt": "2026-12-19T16:37:00.253Z"
     },
     {
       "id": 1500,
@@ -2335,15 +2335,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "1.6",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "Add, remove, edit admin role",
       "aliases": [],
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "3a2fc249089ffa5f73ab78d5920cf43df79209e42e78309a5e10a21a6f42d38d",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "33ecb3bed8c2fd08b825a78929def29f919d7e3618fcaf24f1c309167681f4a6",
       "uploaderID": "",
       "createdAt": "2026-12-19T16:25:26.216Z",
-      "updatedAt": "2026-12-19T16:25:26.216Z"
+      "updatedAt": "2026-12-19T16:35:48.084Z"
     },
     {
       "id": 2350,
@@ -3050,6 +3050,44 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T16:35:36.629Z",
       "updatedAt": "2026-12-19T16:35:36.629Z"
+    },
+    {
+      "id": 2899,
+      "targetId": 1674,
+      "name": "gpt",
+      "kind": "command",
+      "framework": "goat",
+      "author": "MahMUD",
+      "version": "1.7",
+      "category": "ai",
+      "desc": "Chat with GPT-4 AI",
+      "aliases": [
+        "gpt4"
+      ],
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "e44d3d0f476e179c91e92477878bfdf3dd4390ae69ce7dbfb7b796d9435e6e06",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T16:36:21.887Z",
+      "updatedAt": "2026-12-19T16:36:21.887Z"
+    },
+    {
+      "id": 2907,
+      "targetId": 2538,
+      "name": "leave",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Sandy",
+      "version": "1.0",
+      "category": "owner",
+      "desc": "bot will leave gc",
+      "aliases": [
+        "out"
+      ],
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "db05fc9817bdd0f60976b571316714508630593e82a979f15792737ee693ba34",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T16:36:30.236Z",
+      "updatedAt": "2026-12-19T16:36:30.236Z"
     }
   ]
 }
