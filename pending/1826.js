@@ -5,7 +5,7 @@ module.exports = {
 config: {
     name: "boxinfo",
     aliases: ['boxinfo'],
-    version: "1.0",
+    version: "2.0",
     author: "xemon",
     countDown: 5,
     role: 0,
