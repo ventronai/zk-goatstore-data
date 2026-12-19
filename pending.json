@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 5967,
+  "nextId": 6052,
   "entries": [
     {
       "id": 1229,
@@ -2424,13 +2424,13 @@
       "author": "XyryllPanget",
       "version": "1.0",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "kick 🦶 bot from gc by owner bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "3a579736e70db58f3af481206ac61e3ff8a3f9f77a324c8e26d6c75ac803f8b4",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "c55bc8be59f3c9b1726d7277567b28b40630f061f50db877c50af0bfd7ec9afa",
       "createdAt": "2026-12-19T16:30:27.553Z",
-      "updatedAt": "2026-12-19T18:31:52.608Z"
+      "updatedAt": "2026-12-19T18:50:25.677Z"
     },
     {
       "id": 2592,
@@ -2728,10 +2728,10 @@
       "desc": "find gay",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "556c6debd5859b2341466e7146a3afa4c8c587fcf321f96d40dac7f3c6075ffd",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "6b8a330162abd73f1774f83e2914804826d7ec082a70a587b3a17eb0ab3c0aaf",
       "createdAt": "2026-12-19T16:34:26.757Z",
-      "updatedAt": "2026-12-19T18:33:34.092Z"
+      "updatedAt": "2026-12-19T18:51:15.123Z"
     },
     {
       "id": 2805,
@@ -5695,17 +5695,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "9.1",
+      "version": "9.0",
       "category": "games",
       "desc": "Play a random quiz with elegant design and automatic clean-up",
       "aliases": [
         "qz"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "f2fc9318d88b8f14bc03e1929a5e88a4a7dfaacad1a9010ffe8ebbe1c30215ed",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "2efa25b4bd46c73371781c4e506780e207de3112601333fd107a7a2075a554c8",
       "createdAt": "2026-12-19T16:53:01.050Z",
-      "updatedAt": "2026-12-19T17:57:21.156Z"
+      "updatedAt": "2026-12-19T18:49:06.241Z"
     },
     {
       "id": 3553,
@@ -5714,17 +5714,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "3.1",
+      "version": "2.0",
       "category": "tools",
       "desc": "Get song lyrics",
       "aliases": [
         "songlyrics"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "4ded8cd47568af0d2078ff21429aaa2501d81ca592812bae8a79a08975d2f2c2",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f8f83a637830448a6957b368c249d90ea78f675d5e9847516f4fa7cfd3e0dfe1",
       "createdAt": "2026-12-19T16:53:04.539Z",
-      "updatedAt": "2026-12-19T17:56:31.118Z"
+      "updatedAt": "2026-12-19T18:49:09.692Z"
     },
     {
       "id": 3581,
@@ -5738,10 +5738,10 @@
       "desc": "Edit image",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "42ef6f925b0281e5c931700d591406e81c4d227dba7c1ace19b40aed7834d8e7",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "4db9a8bb249a043553ac66f3e957610337635e3f5c26d5f5a80af0345b9c3dee",
       "createdAt": "2026-12-19T16:53:50.755Z",
-      "updatedAt": "2026-12-19T18:16:28.152Z"
+      "updatedAt": "2026-12-19T18:49:57.674Z"
     },
     {
       "id": 3616,
@@ -5753,14 +5753,12 @@
       "version": "1.0",
       "category": "funny",
       "desc": "KISS",
-      "aliases": [
-        "kiss"
-      ],
+      "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "48c79b6f4f9987182859baf02c1eea99012d16f8dcb2c164a5cb1f24825f6629",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "033f358ebacfd63b8ac162ed4109769f46f02b2b401281dcd7c060805a58bc9a",
       "createdAt": "2026-12-19T16:54:46.699Z",
-      "updatedAt": "2026-12-19T18:08:45.596Z"
+      "updatedAt": "2026-12-19T18:50:55.301Z"
     },
     {
       "id": 3626,
@@ -5774,10 +5772,10 @@
       "desc": "Search for images using Google Images",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "ac61ee5e0924c863f07f4b0a7e6a3d636898ef97b81e709d44ec4400f0591890",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "2ce578185066191293fdef658d3db37cf160e45faefefc22895509e46eff1f9a",
       "createdAt": "2026-12-19T16:55:02.175Z",
-      "updatedAt": "2026-12-19T18:07:48.990Z"
+      "updatedAt": "2026-12-19T18:51:11.750Z"
     },
     {
       "id": 3629,
@@ -5788,15 +5786,15 @@
       "author": "kshitiz",
       "version": "2.0",
       "category": "𝗙𝗨𝗡",
-      "desc": "",
+      "desc": "No description",
       "aliases": [
         "fun2.0"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "b0fc82e3c96edb7f93060805c56284abdc4716e6551e4658305df830eb84f969",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f0e7fb8ab7400613106a0303715dc6d4ec3e7fe354c02ea5af674a7b3edc0fba",
       "createdAt": "2026-12-19T16:55:08.532Z",
-      "updatedAt": "2026-12-19T18:14:11.025Z"
+      "updatedAt": "2026-12-19T18:51:18.571Z"
     },
     {
       "id": 3630,
@@ -5806,14 +5804,14 @@
       "framework": "goat",
       "author": "kshitiz",
       "version": "1.0",
-      "category": "𝗙𝗨𝗡",
-      "desc": "",
+      "category": "entertain",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "13af6224fe958e3856858da2de0b55e2440584d21f04de4b2c7d7f52b2f8e2d7",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "94db12e3c533993792ffa25cc2d12e3c00e5b49f8a60e8cc75928a35243b81e8",
       "createdAt": "2026-12-19T16:55:10.365Z",
-      "updatedAt": "2026-12-19T18:07:26.062Z"
+      "updatedAt": "2026-12-19T18:51:20.671Z"
     },
     {
       "id": 3662,
