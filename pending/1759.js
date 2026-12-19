@@ -1,7 +1,7 @@
 module.exports = {
 	config: {
 		name: "sorthelp",
-		version: "1.2",
+		version: "5.2",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
