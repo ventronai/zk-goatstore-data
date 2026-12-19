@@ -1,4 +1,46 @@
 const axios = require("axios");
+
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+
+  return apiConfigRequest;
+}
 const { createCanvas, loadImage } = require("canvas");
 const fs = require("fs");
 const path = require("path");
@@ -7,13 +49,13 @@ module.exports = {
   config: {
     name: "googleimagesearch",
     aliases: ["ggimg", "googleimg"],
-    version: "4.0",
+    version: "5.1",
     author: "xalman",
     countDown: 15,
     role: 0,
     shortDescription: "Premium 21-Image Canvas Grid",
     longDescription: "Search images and get a high-quality 3x7 grid using Canvas.",
-    category: "tools",
+    category: "IMAGE",
     guide: { en: "{p}google <query>" }
   },
 
@@ -24,7 +66,7 @@ module.exports = {
     try {
       const waitMsg = await api.sendMessage(`Creating 21 image grid for "${query}"...`, event.threadID);
 
-      const res = await axios.get(`https://xalman-apis.vercel.app/api/google-image`, {
+      const res = await axios.get(`${await getApiBaseUrl()}/api/google-image`, {
         params: { q: query, count: 21, json: "true" }
       });
 
