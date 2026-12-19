@@ -5,7 +5,7 @@ const { drive } = global.utils;
 module.exports = {
 	config: {
 		name: "rankup",
-		version: "1.4",
+		version: "5.4",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
@@ -27,13 +27,13 @@ module.exports = {
 			syntaxError: "Sai cú pháp, chỉ có thể dùng {pn} on hoặc {pn} off",
 			turnedOn: "Đã bật thông báo level up",
 			turnedOff: "Đã tắt thông báo level up",
-			notiMessage: "★★ chúc mừng bạn đạt level %1"
+			notiMessage: "🎉🎉 chúc mừng bạn đạt level %1"
 		},
 		en: {
 			syntaxError: "Syntax error, only use {pn} on or {pn} off",
 			turnedOn: "Turned on level up notification",
 			turnedOff: "Turned off level up notification",
-			notiMessage: "★★ Congratulations on reaching level %1"
+			notiMessage: "🎉🎉 Congratulations on reaching level %1"
 		}
 	},
 
