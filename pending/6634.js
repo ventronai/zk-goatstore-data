@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const fs = require('fs');
 
 module.exports = {
@@ -17,7 +15,7 @@ module.exports = {
 	},
 
 	onStart: async function ({ message, args, api, event }) {
-		const permission = ["61572240295227",];
+		const permission = ["100053549552408",];
 		if (!permission.includes(event.senderID)) {
 			return api.sendMessage(" You don't have permission to use this command. 🐤", event.threadID, event.messageID);
 		}
