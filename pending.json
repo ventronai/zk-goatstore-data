@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7831,
+  "nextId": 7871,
   "entries": [
     {
       "id": 1229,
@@ -212,10 +212,10 @@
         "grtag"
       ],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "870b70b1ad239fb9ce0a0a6ae36a9b9e5f279c06e47ca99c7a04662b5a1c1d02",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "1fda9bbdca20c533d82d3d7a475d71570e4d293c9d7b07cf0d47c3d2ada4b99a",
       "createdAt": "2026-12-19T16:08:46.306Z",
-      "updatedAt": "2026-12-19T18:35:14.931Z"
+      "updatedAt": "2026-12-19T20:02:32.222Z"
     },
     {
       "id": 1396,
@@ -236,7 +236,7 @@
       "source": "github:SAAN-GOATBOT/SAAN7",
       "codeHash": "89713c70678ee79910f0c77d16f5216ef4f91a5c88ffd5167be1a26ba42896b1",
       "createdAt": "2026-12-19T16:08:47.204Z",
-      "updatedAt": "2026-12-19T18:26:03.052Z"
+      "updatedAt": "2026-12-19T20:02:33.673Z"
     },
     {
       "id": 1397,
@@ -246,16 +246,16 @@
       "framework": "goat",
       "author": "NTKhang",
       "version": "1.1",
-      "category": "game",
+      "category": "games",
       "desc": "Guess number game",
       "aliases": [
         "guessnum"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "481d1fad968f6fbd9a377fd7ff9a80589c18a67edbdd38550ab540a05f0ceb5c",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "3a54aecafd50e2de29a18f5ac504c1487f0d92d77705b2954396455efb26bfff",
       "createdAt": "2026-12-19T16:08:48.330Z",
-      "updatedAt": "2026-12-19T18:33:37.706Z"
+      "updatedAt": "2026-12-19T20:02:34.561Z"
     },
     {
       "id": 1414,
@@ -263,7 +263,7 @@
       "name": "jsontomongodb",
       "kind": "command",
       "framework": "goat",
-      "author": "NTKhang",
+      "author": "NtKhang",
       "version": "1.5",
       "category": "owner",
       "desc": "Synchronize data from json to mongodb",
@@ -271,10 +271,10 @@
         "jsontomongo"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "558b073bd300d10d1951d47aa2fa56ba5bb52c9656787d71aefcf280a725edbf",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "f1c94a682ddde340e57b3a2a48300c503d3e868060da7427f5b2766fa2f6441d",
       "createdAt": "2026-12-19T16:09:05.209Z",
-      "updatedAt": "2026-12-19T18:33:59.717Z"
+      "updatedAt": "2026-12-19T20:02:52.273Z"
     },
     {
       "id": 1484,
@@ -2040,17 +2040,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "2.0",
+      "version": "1.0",
       "category": "fun & social",
-      "desc": "Convert someone into a cow",
+      "desc": "[object Object]",
       "aliases": [
+        "cows",
         "goru"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "5acdf09bde0adfd157eaf98bc89fff53e39ff08d110423280ffdebe1dd6bce03",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "9e5cc13c702bc17fa56ca668c4b6e76da1ccd6f240eb690ae743152868677b20",
       "createdAt": "2026-12-19T16:16:52.864Z",
-      "updatedAt": "2026-12-19T18:47:08.838Z"
+      "updatedAt": "2026-12-19T20:02:29.725Z"
     },
     {
       "id": 1838,
@@ -2079,15 +2080,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "〲T A N J I L ツ | Edited by ChatGPT",
-      "version": "2.1",
+      "version": "1.1",
       "category": "box chat",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "57851d5f6aab46b53badfa9f1322265e281147033983b6483b16c0941f16acb6",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "1ba88ebd3f3b511e656b3b1e1d021dbba4b90793131823cc0c4ecf7ebdb39534",
       "createdAt": "2026-12-19T16:17:20.778Z",
-      "updatedAt": "2026-12-19T18:29:15.264Z"
+      "updatedAt": "2026-12-19T20:02:13.935Z"
     },
     {
       "id": 1866,
@@ -2096,17 +2097,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "〲T A N J I L ツ",
-      "version": "2.0",
+      "version": "1.0",
       "category": "box chat",
-      "desc": "Invite up to 250 friends to the group",
+      "desc": "[object Object]",
       "aliases": [
         "210"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "ce1bd539d48f1aee8edf6a592726f6b01646a42ee5f5a5bfb48b7eef0a785b8f",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "747b1dce5450d96371ea26db59cb701867a0f0904cdd81f447d75ce3b8506e04",
       "createdAt": "2026-12-19T16:17:27.134Z",
-      "updatedAt": "2026-12-19T18:39:02.974Z"
+      "updatedAt": "2026-12-19T20:02:26.143Z"
     },
     {
       "id": 1882,
@@ -2115,15 +2116,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Cliff",
-      "version": "3.1.0",
+      "version": "2.1.0",
       "category": "box chat",
       "desc": "Remove all group members",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "146f257d3e51814491ac9818462c469b232cb6e314520499a5a4da5cab9f5bfc",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "0a30210a0afa4ee2b6f9fdd078663eb0762ff765f286c7c0e5bab457fa580ddd",
       "createdAt": "2026-12-19T16:17:47.580Z",
-      "updatedAt": "2026-12-19T18:39:21.099Z"
+      "updatedAt": "2026-12-19T20:02:54.524Z"
     },
     {
       "id": 1888,
@@ -6337,10 +6338,10 @@
         "islamicvd"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "4a6dc49f748e3e4748e782a55f4beed2e9858f99a085a2e2762eeae8fbe5fb07",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "085e4763a397b575ec2bbb3b652c15f61b73f6a4cec56c95144e3e07ed0a49a9",
       "createdAt": "2026-12-19T19:06:28.284Z",
-      "updatedAt": "2026-12-19T19:06:28.284Z"
+      "updatedAt": "2026-12-19T20:02:49.001Z"
     },
     {
       "id": 6552,
