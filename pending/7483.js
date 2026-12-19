@@ -11,7 +11,7 @@ module.exports = {
     role: 2,
     shortDescription: "View code of a command",
     longDescription: "View the raw source code of any command in the commands folder",
-    category: "tool",
+    category: "owner",
     guide: "{pn} <commandName>"
   },
 
