@@ -1,6 +1,6 @@
 const config = {
   name: "topexp",
-  version: "3.6.0",
+  version: "4.6.0",
   author: "Sandip",
   role: 0,
   shortDescription: {
