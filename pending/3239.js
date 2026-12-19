@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const { createCanvas } = require('canvas');
 const fs = require('fs-extra');
 const axios = require('axios');
