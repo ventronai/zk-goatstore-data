@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const cheerio = require('cheerio');
 const axios = require('axios');
 
