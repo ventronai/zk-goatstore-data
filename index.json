@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 12547,
+  "nextId": 12549,
   "meta": {},
   "entries": [
     {
@@ -10925,6 +10925,51 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T23:55:40.748Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 12547,
+      "name": "gorib",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "2.1.0",
+      "category": "fun & social",
+      "desc": "[object Object]",
+      "aliases": [
+        "poor",
+        "fakir"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "262600c00d80f4a7c9d7d8eabb55d6e17b248d376baffcd76092a41ebb7df5a7",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T23:55:58.967Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 12548,
+      "name": "marry",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.8",
+      "category": "love",
+      "desc": "Propose with custom image",
+      "aliases": [
+        "married",
+        "biya",
+        "engage"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "b0614fcda8319215094fa0ed3606da8c7e7261a8683c9441dc144e4aa13b800c",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T23:56:30.197Z",
       "featured": false,
       "likedBy": []
     }
