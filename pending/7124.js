@@ -1,21 +1,63 @@
 const axios = require('axios');
 
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+
+  return apiConfigRequest;
+}
+
 module.exports = {
     config: {
         name: "cat",
         aliases: ["catimg"],
-        version: "1.2.0",
+        version: "2.3.0",
         author: "xalman",
         countDown: 5,
         role: 0,
         shortDescription: "Get random cat images or check list count",
-        category: "media",
+        category: "IMAGE",
         guide: "{pn} or {pn} list"
     },
 
     onStart: async function ({ api, event, args }) {
         const { threadID, messageID } = event;
-        const BASE_URL = "https://xalman-apis.vercel.app/api/cat"; 
+        const BASE_URL = `${await getApiBaseUrl()}/api/cat`; 
 
         if (args[0] === "list" || args[0] === "total") {
             try {
