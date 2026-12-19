@@ -1,16 +1,17 @@
-module.exports = {
-config: {
+// code from goatstore
+// api: https://store.agi.bd
+module.exports.config = {
  name: "daily",
  aliases: ["claim"],
- version: "1.0.1",
+ version: "1.0",
  author: "MOHAMMAD AKASH",
  countDown: 5,
  role: 0,
  shortDescription: "Claim daily reward",
- category: "economy" 
-},
+ category: "economy"
+};
 
-onStart: async function ({ api, event, usersData }) {
+module.exports.onStart = async function ({ api, event, usersData }) {
  const { senderID, threadID, messageID } = event;
 
  const cooldown = 24 * 60 * 60 * 1000; // 24h
@@ -55,5 +56,4 @@ onStart: async function ({ api, event, usersData }) {
  threadID,
  messageID
  );
-}
 };
