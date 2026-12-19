@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8148,
+  "nextId": 8150,
   "meta": {},
   "entries": [
     {
@@ -10947,6 +10947,48 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T20:12:02.063Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 8148,
+      "name": "marry",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.8",
+      "category": "love",
+      "desc": "Propose with custom image",
+      "aliases": [
+        "married",
+        "biya",
+        "engage"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "b0614fcda8319215094fa0ed3606da8c7e7261a8683c9441dc144e4aa13b800c",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T20:12:39.898Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 8149,
+      "name": "offbot",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Samir+modified by xalman",
+      "version": "2.0",
+      "category": "owner",
+      "desc": "Turn off bot",
+      "aliases": [],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "650d9b50b643d9bfeb0597cc4aa9ce96d3fae62daecec9fdb2594a8a65f1d613",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T20:13:05.725Z",
       "featured": false,
       "likedBy": []
     }
