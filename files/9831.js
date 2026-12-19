@@ -1,54 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
-function formatUptime(s) {
- const d = Math.floor(s / 86400);
- const h = Math.floor((s % 86400) / 3600);
- const m = Math.floor((s % 3600) / 60);
- const sec = Math.floor(s % 60);
- return `${d}𝐃 ${h}𝐇 ${m}𝐌 ${sec}𝐒`;
-}
+
+const axios = require("axios");
 
 module.exports = {
- config: {
- name: "runtime",
- aliases: ["rtm"],
- version: "1.3",
- author: "—͞𝐏ʀɪᴍᴇ́",
- countDown: 3,
- role: 0,
- shortDescription: "Runtime",
- category: "system",
- },
+  config: {
+    name: "gojo",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
+    role: 0,
+    shortDescription: "gojo Video",
+    longDescription: "gojo Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
+  },
 
- onStart: async function ({ api, event }) {
- const start = Date.now();
- const botName = global.GoatBot.config.nickNameBot || global.GoatBot.config.botName || "Bot";
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
- return api.sendMessage("✨ 𝐋𝐨𝐚𝐝𝐢𝐧𝐠...", event.threadID, (err, info) => {
- const ping = Date.now() - start;
- const uptime = formatUptime(process.uptime());
- const dhaka = new Date().toLocaleString("en-BD", {
- timeZone: "Asia/Dhaka",
- hour12: false,
- hour: "2-digit",
- minute: "2-digit",
- second: "2-digit",
- day: "2-digit",
- month: "2-digit",
- year: "numeric"
- });
+    const TEXT = {
+      title: `${EMOJI}Gojo 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
 
- api.editMessage(
-`✦━━━━━━━ 𝐑𝐓𝐌 ━━━━━━━✦
+    let keyword = "gojo";
+    if (args.length) keyword = `gojo ${args.join(" ")}`;
 
-🌟 𝐁𝐨𝐭 » ${botName}
-⏰ 𝐔𝐩𝐭𝐢𝐦𝐞 » ${uptime}
-🚀 𝐏𝐢𝐧𝐠 » ${ping}𝐦𝐬
-🕰️ 𝐃𝐡𝐚𝐤𝐚 » ${dhaka}
+    try {
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
-✦━━━━━━━━━━━━━━━━━━✦`,
- info.messageID
- );
- });
- }
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
+
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
+
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
+        );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+      }
+
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+    }
+  }
 };
