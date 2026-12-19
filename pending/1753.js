@@ -4,7 +4,7 @@ module.exports = {
 	config: {
 		name: 'shortcut',
 		aliases: ['short'],
-		version: '5.14',
+		version: '1.14',
 		author: 'NTKhang',
 		countDown: 5,
 		role: 0,
