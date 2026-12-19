@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 11229,
+  "nextId": 11274,
   "entries": [
     {
       "id": 1229,
@@ -1716,10 +1716,10 @@
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "3558aa00e20b1b9e5320afe36121b23b8a5ab54a3d023a4f360aedecc4c15231",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "223eddf7567b18ba44871acd39e67cca2592bc13de5fdb52f2401c4bfc1fe8b9",
       "createdAt": "2026-12-19T16:15:09.927Z",
-      "updatedAt": "2026-12-19T22:43:28.198Z"
+      "updatedAt": "2026-12-19T22:45:15.141Z"
     },
     {
       "id": 1753,
@@ -1913,10 +1913,10 @@
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "032c4a693f4d7db96b27a2ea561000b1f9fc8d99d89fd1529705dd2ce7ad9921",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "6e7dfb8b20909e99fb481ae7213fc3e569707fedc910afee9dd916aff265ad2c",
       "createdAt": "2026-12-19T16:16:02.266Z",
-      "updatedAt": "2026-12-19T22:22:20.629Z"
+      "updatedAt": "2026-12-19T22:45:49.525Z"
     },
     {
       "id": 1800,
