@@ -1,97 +1,86 @@
-// code from goatstore
-// api: https://store.agi.bd
-"use strict";
+const Jimp = require("jimp");
+const fs = require("fs");
+const path = require("path");
 
-const tasks = new Map();
+// 🔑 Facebook App Token
+const FB_TOKEN = "6628568379|c1e620fa708a1d5696fb991c1bde5662";
 
 module.exports = {
   config: {
-    name: "hwii",
-    aliases: [],
-    version: "1.0.0",
-    author: "shtot",
-    countDown: 2,
+    name: "doublestonk",
+    version: "1.0",
+    author: "Arafat",
     role: 0,
-    shortDescription: "تكرار رسالة كل ثانية",
-    category: "fun"
+    category: "fun",
+    guide: "{pn} @user1 @user2 | reply"
   },
 
-  onStart: async function ({ api, event, args, message }) {
-    const threadID = event.threadID;
+  onStart: async function ({ api, event, message }) {
+    try {
+      const mentions = Object.keys(event.mentions);
+      const replyID = event.messageReply?.senderID;
 
-    // إيقاف
-    if (
-      args[0] &&
-      ["stop", "وقف", "توقيف"].includes(
-        String(args[0]).toLowerCase()
-      )
-    ) {
-      const task = tasks.get(threadID);
+      let id1, id2;
 
-      if (!task) {
-        return message.reply("❌ ماكاين حتى Hwii خدام.");
+      if (mentions.length >= 2) {
+        id1 = mentions[0];
+        id2 = mentions[1];
+      } else if (mentions.length === 1 && replyID) {
+        id1 = mentions[0];
+        id2 = replyID;
+      } else if (replyID) {
+        id1 = event.senderID;
+        id2 = replyID;
+      } else {
+        return message.reply("❌ Mention two users or reply to someone.");
       }
 
-      task.stop = true;
+      // Facebook Graph avatars
+      const avatar1 =
+        `https://graph.facebook.com/${id1}/picture?width=720&height=720&access_token=${FB_TOKEN}`;
+      const avatar2 =
+        `https://graph.facebook.com/${id2}/picture?width=720&height=720&access_token=${FB_TOKEN}`;
 
-      if (task.timer) {
-        clearTimeout(task.timer);
-      }
-
-      tasks.delete(threadID);
-
-      return message.reply("🛑 تم توقيف Hwii.");
-    }
-
-    if (!args.length) {
-      return message.reply(
-        "❌ كتب الرسالة.\n\nمثال:\n-hwii سلام\n\nللإيقاف:\n-hwii stop"
+      // Load template
+      const base = await Jimp.read(
+        "https://raw.githubusercontent.com/Arafat-Core/Arafat-Temp/refs/heads/main/doubleStonk.png"
       );
-    }
 
-    if (tasks.has(threadID)) {
-      return message.reply(
-        "⚠️ كاين Hwii خدام دابا.\n\nاستعمل:\n-hwii stop"
+      // Load avatars
+      let img1 = await Jimp.read(avatar1);
+      let img2 = await Jimp.read(avatar2);
+
+      // Same logic as your class
+      base.resize(577, 431);
+
+      img1.resize(140, 140).circle();
+      img2.resize(140, 140).circle();
+
+      base.composite(img2, 60, 20);
+      base.composite(img1, 0, 30);
+
+      // Save
+      const cacheDir = path.join(__dirname, "cache");
+      if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
+
+      const imgPath = path.join(
+        cacheDir,
+        `doublestonk_${id1}_${id2}.png`
       );
+
+      await base.writeAsync(imgPath);
+
+      message.reply(
+        {
+          body: "📈 Double Stonk activated!",
+          attachment: fs.createReadStream(imgPath)
+        },
+        () => fs.unlinkSync(imgPath)
+      );
+
+    } catch (err) {
+      console.error("DOUBLESTONK CMD ERROR:", err);
+      message.reply("❌ Failed to generate image.");
     }
-
-    const text = args.join(" ").trim();
-
-    const task = {
-      stop: false,
-      timer: null,
-      busy: false
-    };
-
-    tasks.set(threadID, task);
-
-    await message.reply(
-      "🚀 بدا Hwii\n\n" +
-      "📝 الرسالة: " + text + "\n" +
-      "⏱️ كل ثانية\n\n" +
-      "🛑 للإيقاف: -hwii stop"
-    );
-
-    async function sendLoop() {
-      if (task.stop) return;
-
-      if (!task.busy) {
-        task.busy = true;
-
-        try {
-          await api.sendMessage(text, threadID);
-        } catch (error) {
-          // خطأ واحد ما يوقفش الحلقة
-        }
-
-        task.busy = false;
-      }
-
-      if (!task.stop) {
-        task.timer = setTimeout(sendLoop, 1000);
-      }
-    }
-
-    task.timer = setTimeout(sendLoop, 1000);
   }
 };
