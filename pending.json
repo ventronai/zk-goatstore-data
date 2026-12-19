@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 5740,
+  "nextId": 5793,
   "entries": [
     {
       "id": 1229,
@@ -96,15 +96,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "2.4",
       "category": "box chat",
-      "desc": "Ban user from box chat",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "6ecccbd23aaac071da10b60837a925f5932d5cc4db64d27126d8ca2aa8e9dca3",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "7d6ac9e26ac44dd4676ea8976c2665a370ec112e03c76e7f6b99a574d2254f7f",
       "createdAt": "2026-12-19T16:07:16.059Z",
-      "updatedAt": "2026-12-19T18:35:38.369Z"
+      "updatedAt": "2026-12-19T18:40:50.713Z"
     },
     {
       "id": 1318,
@@ -176,10 +176,10 @@
         "fake"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "c058ab6914732654e308116b1c64ed7c5afb16ec55f8722d1319b5117b0e8e7e",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "a0a8f489add9fb0bbf5ca7f5d28a2c06219975f23029a45767be9eeb817dcfdd",
       "createdAt": "2026-12-19T16:08:14.223Z",
-      "updatedAt": "2026-12-19T18:29:13.409Z"
+      "updatedAt": "2026-12-19T18:40:23.687Z"
     },
     {
       "id": 1368,
@@ -467,19 +467,19 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "2.3",
       "category": "box chat",
-      "desc": "turn on/off only admin box can use bot",
+      "desc": "No description",
       "aliases": [
         "onlyadbox",
         "adboxonly",
         "adminboxonly"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "56a0a179648c62cbb9c164acb3f256a660bd0108cbc92eece347f4da1dbfdbad",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "544825f41d37769b46922b54e02605dc272e72db42d646d7797a20d367136353",
       "createdAt": "2026-12-19T16:12:03.048Z",
-      "updatedAt": "2026-12-19T18:35:32.664Z"
+      "updatedAt": "2026-12-19T18:40:33.424Z"
     },
     {
       "id": 1586,
@@ -755,15 +755,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "2.6",
       "category": "box chat",
-      "desc": "turn on do not disturb mode, when you are tagged bot will notify",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "9c3d46cd118cd993c13e67feeb6f5de66f7e5785ab935ab57f644e3d828d7877",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "0a2b3c06e5e51b5e837c5b0476a3c26d42e64d786206a71c546703c0e2219525",
       "createdAt": "2026-12-19T16:12:43.133Z",
-      "updatedAt": "2026-12-19T18:35:10.523Z"
+      "updatedAt": "2026-12-19T18:41:03.713Z"
     },
     {
       "id": 1620,
@@ -1942,17 +1942,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "Loid Butter",
-      "version": "1.0",
+      "version": "2.0",
       "category": "utility",
       "desc": "accept users",
       "aliases": [
         "acp"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "9aaa8d4d1e6c2df8219dbfa4868027ced71c7be04ca56d2182e89905e055817b",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "76e853cf969e1d3999cf234aa160daacbfc45d2075daa52805ab234782e8ae37",
       "createdAt": "2026-12-19T16:16:09.487Z",
-      "updatedAt": "2026-12-19T18:35:29.966Z"
+      "updatedAt": "2026-12-19T18:40:28.246Z"
     },
     {
       "id": 1811,
@@ -2034,17 +2034,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "xemon",
-      "version": "1.0",
+      "version": "2.0",
       "category": "box chat",
       "desc": "See Box info",
       "aliases": [
-        "groupinfo"
+        "boxinfo"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "7b24613bc0041aac2773d44e635be732ce79dcc0518fa39f66c55dc151109895",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "661ca855d893e8f285427848fae138efbe02d3dbb6adc889523861e1a0d46ad3",
       "createdAt": "2026-12-19T16:16:39.561Z",
-      "updatedAt": "2026-12-19T18:33:17.395Z"
+      "updatedAt": "2026-12-19T18:40:56.370Z"
     },
     {
       "id": 1836,
@@ -2080,10 +2080,10 @@
         "dall-e"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "a3bf50343e7bc447212f871eb1bcc85c8eb3ce9b38477105999ff8f5bb61e695",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "2333345b82dcadeb11ca3bb284a0ba0e83edd956427c23cc947d75a952192aa0",
       "createdAt": "2026-12-19T16:16:55.872Z",
-      "updatedAt": "2026-12-19T18:29:11.929Z"
+      "updatedAt": "2026-12-19T18:40:07.928Z"
     },
     {
       "id": 1860,
@@ -4800,10 +4800,10 @@
         "flag"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "cc3b9af86626339df22794307f1ad50fafee7e7edf724300d68376b3e4051a0f",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "af513d85604fdb715eb8d9b832e71a2a1e19003089f95022f65399630595faa8",
       "createdAt": "2026-12-19T16:44:30.587Z",
-      "updatedAt": "2026-12-19T17:55:44.495Z"
+      "updatedAt": "2026-12-19T18:39:53.135Z"
     },
     {
       "id": 3269,
@@ -4814,16 +4814,16 @@
       "author": "xalman",
       "version": "2.1.0",
       "category": "ai",
-      "desc": "[object Object]",
+      "desc": "Generate or edit images with Flux 2 Max",
       "aliases": [
         "flux2-max",
         "fluxai"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "e3035eb85bb138b0aa284b19ccb692055a2fca3624901c1fe507221d50647b4f",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "11d639da18e7017804f75a825223e2ba79583bff9938f6ce402126eb9307d09c",
       "createdAt": "2026-12-19T16:44:32.085Z",
-      "updatedAt": "2026-12-19T17:55:47.018Z"
+      "updatedAt": "2026-12-19T18:39:55.330Z"
     },
     {
       "id": 3272,
@@ -4834,13 +4834,13 @@
       "author": "xalman",
       "version": "2.4",
       "category": "fun & social",
-      "desc": "[object Object]",
+      "desc": "Turn someone into a clown 🤡",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "34f70aaef3d7ba606e4e998261ee5c9e7400d286ec399910c9ed829d64ab4a8a",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "7f8ba3cea6f8d6454ce6c7b87976c92a3ef1b583a1b21be6b4332a955c9bde0f",
       "createdAt": "2026-12-19T16:44:38.341Z",
-      "updatedAt": "2026-12-19T17:55:16.152Z"
+      "updatedAt": "2026-12-19T18:40:01.059Z"
     },
     {
       "id": 3273,
@@ -4849,15 +4849,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKHANKI || modified by nx",
-      "version": "4.1",
+      "version": "4.0",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "System module controller",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "1e9aeedccb7d20b9aa9945d4c5f2d17277604df3fe6db933a2c6cf831f8b2de2",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "66b8083d90601711feb81a9aca6809e0442b8ccb652c5ce9012f0219042a645b",
       "createdAt": "2026-12-19T16:44:39.901Z",
-      "updatedAt": "2026-12-19T17:55:17.451Z"
+      "updatedAt": "2026-12-19T18:40:03.221Z"
     },
     {
       "id": 3274,
@@ -4868,13 +4868,13 @@
       "author": "xalman",
       "version": "3.1",
       "category": "economy",
-      "desc": "Claim your daily reward with a premium card design",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "25b17ab8bf1ff3e42b71344db2453103a6bbcc4170d013596a60efc8f7c7163a",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "856e060ff1f8a63ef675d5298f610a0887ac3b10b5c8e042a65697449ed05740",
       "createdAt": "2026-12-19T16:44:41.450Z",
-      "updatedAt": "2026-12-19T17:55:21.672Z"
+      "updatedAt": "2026-12-19T18:40:05.921Z"
     },
     {
       "id": 3275,
@@ -4890,10 +4890,10 @@
         "del"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "4fc43fb82fd2c8a3a743469218f0a8819eeed371bf900fb2a8b268abbea05a2d",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f6435605e672091793413b8cb11c5100da3a1b2884d3f94ecd7ae26cd3f4d7f8",
       "createdAt": "2026-12-19T16:44:44.651Z",
-      "updatedAt": "2026-12-19T17:55:24.196Z"
+      "updatedAt": "2026-12-19T18:40:09.654Z"
     },
     {
       "id": 3277,
@@ -4904,13 +4904,13 @@
       "author": "xalman",
       "version": "2.1",
       "category": "games",
-      "desc": "",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "10e48ccf557671e5a65391281bc9c73cc0895f71a32c70ac411138bdb94fa9fb",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "643b333fd4984f904c676def0f91d0cdf5c1b67b23cb08afa2dabff237b9f1df",
       "createdAt": "2026-12-19T16:44:48.210Z",
-      "updatedAt": "2026-12-19T17:55:26.428Z"
+      "updatedAt": "2026-12-19T18:40:13.439Z"
     },
     {
       "id": 3278,
@@ -4921,15 +4921,15 @@
       "author": "xalman",
       "version": "2.1",
       "category": "fun & social",
-      "desc": "[object Object]",
+      "desc": "Convert someone into a donkey",
       "aliases": [
         "gadha"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "7a6270f15e871374c547a0d2239443542888742c7a56b7f5acf2339099482755",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "695881f1eed6b41c3205c5ba68fe83b387585a600705c3b1fd58787696258b7c",
       "createdAt": "2026-12-19T16:44:49.735Z",
-      "updatedAt": "2026-12-19T17:55:30.000Z"
+      "updatedAt": "2026-12-19T18:40:15.607Z"
     },
     {
       "id": 3280,
@@ -4946,10 +4946,10 @@
         "ai-edit"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "30f148fe8ea3de0761fcaad1443426fd547cfb24820ede6e192b03d7047a2fbe",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "eb8ae4a7f04de82c933f753af9505aa3eb0ef6e5499445a357e8de3eff74a4ed",
       "createdAt": "2026-12-19T16:44:53.953Z",
-      "updatedAt": "2026-12-19T17:55:31.261Z"
+      "updatedAt": "2026-12-19T18:40:19.464Z"
     },
     {
       "id": 3281,
@@ -4960,13 +4960,13 @@
       "author": "Xalman",
       "version": "2.1",
       "category": "fun & social",
-      "desc": "[object Object]",
+      "desc": "Get emoji image",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "e7e037c06bd2c1d9141609ad178e55014facab636da7a2cb7d47be717e6cfd6f",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "da6bf02e34e9467c11f66fe47d4f7c4d2e4ded83f8babfb8eff7e28a5d0ab001",
       "createdAt": "2026-12-19T16:44:55.443Z",
-      "updatedAt": "2026-12-19T17:55:32.512Z"
+      "updatedAt": "2026-12-19T18:40:21.631Z"
     },
     {
       "id": 3282,
@@ -4982,10 +4982,10 @@
         "upscale"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "99d03c022bb184799363348b659acc3291dafe6a77f6296f1808bff18329be25",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f49dead40ddf700893fed04786459cd38b9b025d171d1c75fbcd429f6f234a82",
       "createdAt": "2026-12-19T16:44:58.837Z",
-      "updatedAt": "2026-12-19T17:54:30.719Z"
+      "updatedAt": "2026-12-19T18:40:25.364Z"
     },
     {
       "id": 3283,
@@ -4996,15 +4996,15 @@
       "author": "xalman",
       "version": "3.1",
       "category": "utility",
-      "desc": "",
+      "desc": "No description",
       "aliases": [
         "acceptme"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "b6d88220a1c7a3d0589dbb6dcb0f15723e45f83bf304c4d9c333af39ee8a5fa2",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "6c59a4b21f6728b96fc2fa8bfe423f163995584e4c5168603633eebf9abaac90",
       "createdAt": "2026-12-19T16:45:02.393Z",
-      "updatedAt": "2026-12-19T17:54:32.867Z"
+      "updatedAt": "2026-12-19T18:40:29.891Z"
     },
     {
       "id": 3284,
@@ -5015,15 +5015,15 @@
       "author": "xalman",
       "version": "4.1",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "Operator system",
       "aliases": [
         "operator"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "6cdf6a03948819c0aba11031698683fc5c6735648c10a92887630d659333fa57",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "3652fba0c4ffd8496eb4cd3b0ca3dd13e66fc433469d22c952b0632892d24e85",
       "createdAt": "2026-12-19T16:45:06.179Z",
-      "updatedAt": "2026-12-19T17:54:36.344Z"
+      "updatedAt": "2026-12-19T18:40:35.294Z"
     },
     {
       "id": 3285,
@@ -5037,10 +5037,10 @@
       "desc": "Animate an image using Wan-Video AI",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "8068236f74d1339ab9e722497ec9e10d467d029137005b9edf0fe61113d1fc6c",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "4ad95ca5e7ec2788d48640de7dd3da5b0be481a3f5c37a14e95d028dadb021ca",
       "createdAt": "2026-12-19T16:45:07.642Z",
-      "updatedAt": "2026-12-19T17:54:43.312Z"
+      "updatedAt": "2026-12-19T18:40:37.282Z"
     },
     {
       "id": 3286,
@@ -5057,10 +5057,10 @@
         "animesearch"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "9aa275d3a49648fec6acce863e080a8d6e4b127564601b735c8ed5830696ed7a",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "2ddffb63b4dfaf7d519484b2767e16fa1722296d7554d6fa8981f53b66af1823",
       "createdAt": "2026-12-19T16:45:09.387Z",
-      "updatedAt": "2026-12-19T17:54:45.707Z"
+      "updatedAt": "2026-12-19T18:40:39.522Z"
     },
     {
       "id": 3287,
@@ -5076,10 +5076,10 @@
         "artx"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "21bef1264df0fd40c75f65c97c6252b3b1abf53352a8727df41ae357a9523a51",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "18079a9be731b21c006bc092afb355be613b8eab7b9024c72fcf74e7009e01b9",
       "createdAt": "2026-12-19T16:45:12.039Z",
-      "updatedAt": "2026-12-19T17:54:51.801Z"
+      "updatedAt": "2026-12-19T18:40:41.595Z"
     },
     {
       "id": 3288,
@@ -5093,10 +5093,10 @@
       "desc": "Multi-Platform Media Downloader up to 22+",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "1cc0ea9b383e6aa794131450d38bd47c3868f83d97e5dbdc778e81652f6d1778",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "9eafae19c7f424997336e6ad6d6e8aec17933f10b14a1f8c29f1c7d665706598",
       "createdAt": "2026-12-19T16:45:14.649Z",
-      "updatedAt": "2026-12-19T17:54:53.143Z"
+      "updatedAt": "2026-12-19T18:40:43.996Z"
     },
     {
       "id": 3289,
@@ -5107,13 +5107,13 @@
       "author": "xalman",
       "version": "3.4",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "Auto react to messages in group",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "4464bb7bb09be248405bc6fcda5487f2e576f9e3ea22b72877b6dd68cad76236",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "0f4d0242f594595c98638a39a57d1df5c91c13c6b633c87d35902878e0268efe",
       "createdAt": "2026-12-19T16:45:17.291Z",
-      "updatedAt": "2026-12-19T17:54:54.448Z"
+      "updatedAt": "2026-12-19T18:40:46.529Z"
     },
     {
       "id": 3290,
@@ -5127,10 +5127,10 @@
       "desc": "Send a random sticker with cooldown. Reply-stickers are ignored.",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "67e8f682a734d5f9dd6c4f3553a7d7bdb91773abb9dfe85fa3001569bf445567",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "ef4e31bf5021293332bbc864b9cd811921926737c277a4683b135117aff40607",
       "createdAt": "2026-12-19T16:45:19.283Z",
-      "updatedAt": "2026-12-19T17:54:55.932Z"
+      "updatedAt": "2026-12-19T18:40:48.634Z"
     },
     {
       "id": 3291,
@@ -5141,13 +5141,13 @@
       "author": "xalman",
       "version": "12.1",
       "category": "games",
-      "desc": "[object Object]",
+      "desc": "Random multiplier bet game with hourly limit",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "3d1ffef45a5e739445acd3c821552840791475368d6d15eaec4f29924613bd2b",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "c1a0f5523df944186dc670c4942c94f890706eb50ff315083fb83956e9ef7b57",
       "createdAt": "2026-12-19T16:45:23.291Z",
-      "updatedAt": "2026-12-19T17:55:02.305Z"
+      "updatedAt": "2026-12-19T18:40:52.335Z"
     },
     {
       "id": 3292,
@@ -5163,10 +5163,10 @@
         "ba"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "b2a671e3931f41e4bfd27eb3b9a776732a171fb4e38ced9f0661e8f45003565f",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "59ee6a9bbc31bce48c4019b6d904e465bec138de5d77ab25ae2e0be303836f8e",
       "createdAt": "2026-12-19T16:45:24.779Z",
-      "updatedAt": "2026-12-19T17:55:03.680Z"
+      "updatedAt": "2026-12-19T18:40:54.338Z"
     },
     {
       "id": 3294,
@@ -5183,10 +5183,10 @@
         "cloud"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "2a2469088657a743684f670610bb5ab5fe9e24746fa5f139ec2a1e8af7983fca",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "93107a5bd8a5cb026b8b8932e71764cff2fee330e56d3665d922444775f434aa",
       "createdAt": "2026-12-19T16:45:29.673Z",
-      "updatedAt": "2026-12-19T17:55:14.710Z"
+      "updatedAt": "2026-12-19T18:40:59.803Z"
     },
     {
       "id": 3295,
@@ -5197,16 +5197,16 @@
       "author": "xalman",
       "version": "2.2",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "Clear cache folder",
       "aliases": [
         "ccache",
         "clear"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "fa81759baaceb7b187517e52eed0149fc1bc728e7c38c46dfa2f3d87484dcba4",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "9014717d00e42e46150c2fdf69494fe551f634410952f92af1bee2e4a4666bf3",
       "createdAt": "2026-12-19T16:45:31.835Z",
-      "updatedAt": "2026-12-19T17:55:13.450Z"
+      "updatedAt": "2026-12-19T18:41:01.741Z"
     },
     {
       "id": 3296,
@@ -5215,15 +5215,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "2.7",
+      "version": "2.6",
       "category": "fun & social",
       "desc": "Get random captions",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "197483c0cec0ab00b682770875c086eae9cc01f5dea0aac5e8158594dd9d2c4c",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "1ebe96a2394cc24b08c13ce93f62f565e157d6f2921dc072d1a84789bd6ea0e0",
       "createdAt": "2026-12-19T16:45:35.037Z",
-      "updatedAt": "2026-12-19T17:55:08.057Z"
+      "updatedAt": "2026-12-19T18:41:05.348Z"
     },
     {
       "id": 3297,
@@ -5237,10 +5237,10 @@
       "desc": "Age Checker",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "2b6d011f00451d4f2a757fc5db87fa44954d85fec4bd9f780610701916b3ca5f",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "4945ea0ab166ab42182e34c58a0a35210d324d2dafdc6ef0d5ccb934fb436c8c",
       "createdAt": "2026-12-19T16:45:36.839Z",
-      "updatedAt": "2026-12-19T17:54:37.593Z"
+      "updatedAt": "2026-12-19T18:41:07.432Z"
     },
     {
       "id": 3299,
@@ -5251,15 +5251,15 @@
       "author": "NirZon",
       "version": "1.0.0",
       "category": "image",
-      "desc": "",
+      "desc": "No description",
       "aliases": [
         "upscale"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "374bec184e12c49c71decdb45725af7402aac9798ea87f67bec8d9a1120fafdf",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "5ee3a6ee6409839b8532c1a6c0c5843aa070936e7e9ac403cea723f04dd733b9",
       "createdAt": "2026-12-19T16:45:40.635Z",
-      "updatedAt": "2026-12-19T18:18:02.933Z"
+      "updatedAt": "2026-12-19T18:41:12.435Z"
     },
     {
       "id": 3307,
@@ -5277,10 +5277,10 @@
         "lyricaledit"
       ],
       "uploaderID": "",
-      "source": "github:rocky-bot-320/Messenger-goat-bot",
-      "codeHash": "fa40da93796c9dffd314de3529041135545a2b2d7cdb6429d1ee562b3cabdaae",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "8e0811b8d763a4df4873e3339f70a42b4da843699a7699325e5962e302bdece2",
       "createdAt": "2026-12-19T16:45:57.774Z",
-      "updatedAt": "2026-12-19T18:01:16.559Z"
+      "updatedAt": "2026-12-19T18:41:32.457Z"
     },
     {
       "id": 3308,
@@ -5294,10 +5294,10 @@
       "desc": "All-in-one media downloader",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "0c688c7e0c39abf1947962998840e97b75909b2ec8666fd7460c4a5f33949a58",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "49620ad84589eaed2d53894fe9ce1cb2e4ccf2fa3cdc2dc264d8387212e54d9b",
       "createdAt": "2026-12-19T16:46:00.129Z",
-      "updatedAt": "2026-12-19T17:42:42.152Z"
+      "updatedAt": "2026-12-19T18:41:34.788Z"
     },
     {
       "id": 3334,
@@ -5313,10 +5313,10 @@
         "proposal"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "e6cbc0ebfa7e6c1b83e3c5b07a9f1296b758b7565e9b38bea5abf600ad86bcce",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "c672d6f545a734b96a5bf183ae6925a4dd928fbd95c0f3b648cc97632c117373",
       "createdAt": "2026-12-19T16:46:48.192Z",
-      "updatedAt": "2026-12-19T18:10:08.875Z"
+      "updatedAt": "2026-12-19T18:42:25.500Z"
     },
     {
       "id": 3349,
@@ -5330,10 +5330,10 @@
       "desc": "টেক্সটকে ভয়েসে রূপান্তর করে",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "7600a9cb80465ed18978b95890fb7d41d081bc5200e996bf469bdf73bd1b7f52",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "9781b32744f77dc144cb0c2b890d00060ed8afc9f4e4a06fd2de945550e7c441",
       "createdAt": "2026-12-19T16:47:14.451Z",
-      "updatedAt": "2026-12-19T18:19:49.936Z"
+      "updatedAt": "2026-12-19T18:42:57.236Z"
     },
     {
       "id": 3350,
@@ -5350,10 +5350,10 @@
         "tr"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "a5086f3e6ef0a7dda359817e0cc099ce0da93c051d7466966eb4c42c0c54d27f",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "e959b01931af1e9fdde38230d3ee024fee63a55af7105ec4c4dcd67a983298e1",
       "createdAt": "2026-12-19T16:47:16.231Z",
-      "updatedAt": "2026-12-19T18:20:13.670Z"
+      "updatedAt": "2026-12-19T18:42:59.585Z"
     },
     {
       "id": 3352,
