@@ -1,179 +1,51 @@
-// code from goatstore
-// api: https://store.agi.bd
-const { get } = require("axios");
-const { createCanvas, loadImage } = require("canvas");
-const { existsSync, mkdirSync, writeFileSync, unlinkSync, readFileSync } = require("fs-extra");
-const { join } = require("path");
-
-let cachedTemplate = null;
+const axios = require("axios");
 
 module.exports = {
   config: {
-    name: "murgi",
-    aliases: ["chicken", "poultry", "cluck"],
-    version: "3.2",
-    author: "Siam Ahmed Saan",
+    name: "gofile",
+    version: "6.0.0",
+    author: "Arafat",
     countDown: 5,
     role: 0,
-    shortDescription: { en: "Turn someone into a chicken" },
-    longDescription: { en: "Overlay user avatar on a chicken template" },
-    category: "FUN & SOCIAL",
-    guide: { en: "{pn} @mention / reply / UID" }
+    shortDescription: "𝐆𝐨𝐅𝐢𝐥𝐞 𝐮𝐩𝐥𝐨𝐚𝐝𝐞𝐫",
+    longDescription: "𝐔𝐩𝐥𝐨𝐚𝐝𝐬 𝐘𝐨𝐮𝐫 𝐟𝐢𝐥𝐞𝐬 𝐓𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐲 𝐨𝐧 𝐆𝐨𝐅𝐢𝐥𝐞 .",
+    category: "utility"
   },
 
-  onStart: async function ({ api, event, args }) {
-    const { threadID, messageID, senderID, messageReply, mentions, type } = event;
-
-    let targetID = null;
-
-    if (messageReply) {
-      targetID = messageReply.senderID;
-    } else if (Object.keys(mentions).length > 0) {
-      targetID = Object.keys(mentions)[0];
-    } else if (args.length > 0 && /^\d+$/.test(args[0])) {
-      targetID = args[0];
-    } else {
-      targetID = senderID;
-    }
-
-    if (!targetID) {
-      return api.sendMessage("❌ No target found.", threadID, messageID);
-    }
-
-    let userInfo;
+  onStart: async function ({ message, event }) {
     try {
-      userInfo = await api.getUserInfo(targetID);
-    } catch (e) {
-      console.error("Error fetching user info:", e);
-      return api.sendMessage("❌ Failed to fetch user info.", threadID, messageID);
-    }
+      const reply = event.messageReply;
 
-    const user = userInfo[targetID];
-    if (!user) {
-      return api.sendMessage("❌ User not found.", threadID, messageID);
-    }
+      if (!reply || !reply.attachments || reply.attachments.length === 0) {
+        return message.reply("𝐑𝐞𝐩𝐥𝐲 𝐭𝐨 𝐚𝐧𝐲 𝐟𝐢𝐥𝐞 𝐭𝐨 𝐮𝐩𝐥𝐨𝐚𝐝 𝐢𝐭 𝐭𝐨 𝐆𝐨𝐅𝐢𝐥𝐞.");
+      }
 
-    const name = user.name || "Unknown";
+      message.reply("𝐔𝐩𝐥𝐨𝐚𝐝𝐢𝐧𝐠 𝐘𝐨𝐮𝐫 𝐅𝐢𝐥𝐞...");
 
-    api.setMessageReaction("🐣", messageID, () => {}, true);
+      const fileURL = reply.attachments[0].url;
+      const fileName = reply.attachments[0].filename || "file";
 
-    const tempMsg = await api.sendMessage(`⏳ দাঁড়া ${name} কে মুরগি বানাচ্ছি... 🐔`, threadID);
+      // Your secure API
+      const apiURL = "https://gofile-api-arafat.vercel.app/upload";
 
-    try {
-      const imageStream = await generateChickenImage(targetID);
-      await api.unsendMessage(tempMsg.messageID);
+      const resUpload = await axios.post(apiURL, {
+        fileUrl: fileURL,
+        fileName: fileName
+      });
 
-      const reply = `🐔 এই নে মুরগি বানিয়ে দিলাম ${name}!`;
+      if (resUpload.data.status !== "ok") {
+        return message.reply("𝐔𝐩𝐥𝐨𝐚𝐝 𝐟𝐚𝐢𝐥𝐞𝐝. 𝐏𝐥𝐞𝐚𝐬𝐞 𝐭𝐫𝐲 𝐚𝐠𝐚𝐢𝐧.");
+      }
 
-      await api.sendMessage(
-        {
-          body: reply,
-          attachment: imageStream,
-          mentions: [{ tag: name, id: targetID }]
-        },
-        threadID,
-        () => {
-          if (imageStream.path && existsSync(imageStream.path)) {
-            unlinkSync(imageStream.path);
-          }
-        },
-        messageID
+      const link = resUpload.data.data.downloadPage;
+
+      return message.reply(
+        `𝐅𝐢𝐥𝐞 𝐔𝐩𝐥𝐨𝐚𝐝𝐞𝐝 𝐒𝐮𝐜𝐜𝐞𝐬𝐬𝐟𝐮𝐥𝐥𝐲\n\n𝐃𝐨𝐰𝐧𝐥𝐨𝐚𝐝 𝐋𝐢𝐧𝐤:\n${link}`
       );
 
-      api.setMessageReaction("✅", messageID, () => {}, true);
-
     } catch (err) {
-      console.error("Chicken generation error:", err);
-      api.setMessageReaction("❌", messageID, () => {}, true);
-      return api.sendMessage(`❌ মুরগি বানাতে সমস্যা হয়েছে! Error: ${err.message || err}`, threadID, messageID);
+      console.error(err);
+      return message.reply("𝐒𝐞𝐜𝐮𝐫𝐞 𝐮𝐩𝐥𝐨𝐚𝐝 𝐟𝐚𝐢𝐥𝐞𝐝. 𝐓𝐫𝐲 𝐚𝐧𝐨𝐭𝐡𝐞𝐫 𝐟𝐢𝐥𝐞.");
     }
   }
 };
-
-async function getTemplateImage() {
-  if (cachedTemplate) return cachedTemplate;
-
-  const CACHE = join(__dirname, "cache");
-  if (!existsSync(CACHE)) mkdirSync(CACHE, { recursive: true });
-
-  const templatePath = join(CACHE, "chicken_template.png");
-  if (existsSync(templatePath)) {
-    const buffer = readFileSync(templatePath);
-    cachedTemplate = await loadImage(buffer);
-    return cachedTemplate;
-  }
-
-  const templateUrl = "https://i.imgur.com/eitR3yP.jpeg";
-  let lastError = null;
-
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      const response = await get(templateUrl, {
-        responseType: "arraybuffer",
-        timeout: 15000,
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-        }
-      });
-      const buffer = Buffer.from(response.data);
-      writeFileSync(templatePath, buffer);
-      cachedTemplate = await loadImage(buffer);
-      return cachedTemplate;
-    } catch (err) {
-      lastError = err;
-      console.error(`Template download attempt ${attempt} failed:`, err.message);
-      if (err.response && err.response.status === 429) {
-        const wait = attempt * 2000;
-        await new Promise(r => setTimeout(r, wait));
-      } else {
-        break;
-      }
-    }
-  }
-
-  throw new Error(`Failed to download template after 3 attempts: ${lastError.message}`);
-}
-
-async function generateChickenImage(targetId) {
-  const CACHE = join(__dirname, "cache");
-  if (!existsSync(CACHE)) mkdirSync(CACHE, { recursive: true });
-
-  const avatarUrl = `https://graph.facebook.com/${targetId}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
-
-  let avatarBuf;
-  try {
-    const response = await get(avatarUrl, {
-      responseType: "arraybuffer",
-      timeout: 15000
-    });
-    avatarBuf = response.data;
-  } catch (err) {
-    throw new Error("Failed to download avatar: " + err.message);
-  }
-
-  const [avatarImg, templateImg] = await Promise.all([
-    loadImage(avatarBuf),
-    getTemplateImage()
-  ]);
-
-  const canvas = createCanvas(templateImg.width, templateImg.height);
-  const ctx = canvas.getContext("2d");
-
-  ctx.drawImage(templateImg, 0, 0);
-
-  const x = 410, y = 60, size = 80;
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(x + size/2, y + size/2, size/2, 0, Math.PI * 2, true);
-  ctx.closePath();
-  ctx.clip();
-  ctx.drawImage(avatarImg, x, y, size, size);
-  ctx.restore();
-
-  const outPath = join(CACHE, `chicken_${targetId}.png`);
-  writeFileSync(outPath, canvas.toBuffer());
-
-  const stream = require("fs").createReadStream(outPath);
-  stream.path = outPath;
-  return stream;
-}
