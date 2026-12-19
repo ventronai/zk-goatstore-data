@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const axios = require("axios");
 const DIG = require("discord-image-generation");
 const fs = require("fs-extra");
