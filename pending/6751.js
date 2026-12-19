@@ -1,12 +1,10 @@
-// code from goatstore
-// api: https://store.agi.bd
 const moment = require("moment-timezone");
 
 module.exports = {
   config: {
     name: "age",
     aliases: ["myage"],
-    version: "6.0",
+    version: "6.0.1",
     author: "𝐌𝐨𝐡𝐚ᴍᴍᴀᴅ 𝐀ᴋᴀsʜ",
     role: 0,
     category: "AI",
