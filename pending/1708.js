@@ -2,16 +2,16 @@ const fs = require("fs");
 const axios = require("axios");
 
 const baseApiUrl = async () => {
-  const base = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
+  const base = await axios.get("https://raw.githubusercontent.com/mahmudx7/HINATA/main/baseApiUrl.json");
   return base.data.mahmud;
 };
 
 module.exports.config = {
   name: "mygirl",
-  version: "5.7",
+  version: "1.7",
   role: 0,
   author: "MahMUD",
-  category: "love",
+  category: "fun",
   cooldowns: 5
 };
 
