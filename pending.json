@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7278,
+  "nextId": 7373,
   "entries": [
     {
       "id": 1229,
@@ -1870,17 +1870,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.5",
+      "version": "1.5",
       "category": "admin",
-      "desc": "Add, remove, edit whiteListIds role",
-      "aliases": [
-        "wl"
-      ],
+      "desc": "No description",
+      "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "6c5d6fd24c9720ed908f9096294553431d34113dbb8895d73c7fd9b273df1a4c",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "26b3ec09af491b804bf4e26164ddde0acc914d20717f748e4a4e5cc81adf67d9",
       "createdAt": "2026-12-19T16:15:55.917Z",
-      "updatedAt": "2026-12-19T18:28:45.029Z"
+      "updatedAt": "2026-12-19T19:30:20.149Z"
     },
     {
       "id": 1794,
