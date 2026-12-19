@@ -1,9 +1,7 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 module.exports = {
  config: {
  name: "settings",
- version: "2.0.4",
+ version: "1.0.4",
  author: "Chitron Bhattacharjee",
  countDown: 5,
  role: 2, // Only bot owner can use
