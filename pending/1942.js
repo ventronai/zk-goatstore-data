@@ -1,7 +1,9 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 module.exports = {
  config: {
  name: "settings",
- version: "1.0.4",
+ version: "2.0.4",
  author: "Chitron Bhattacharjee",
  countDown: 5,
  role: 2, // Only bot owner can use
@@ -13,7 +15,7 @@ module.exports = {
  vi: "Bảng điều khiển cài đặt và quản lý bot",
  en: "Configuration and management panel for the bot"
  },
- category: "admin",
+ category: "SYSTEM",
  guide: {
  vi: "Gửi lệnh để xem bảng điều khiển",
  en: "Send command to view control panel"
