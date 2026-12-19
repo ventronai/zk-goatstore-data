@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 10690,
+  "nextId": 10733,
   "entries": [
     {
       "id": 1229,
@@ -130,18 +130,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.12",
+      "version": "1.11",
       "category": "rank",
-      "desc": "Design rank card by your own",
+      "desc": "[object Object]",
       "aliases": [
         "crc",
         "customrank"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "9066345bef7d1053660ab58ed820f58af8556b6789556c796ccef87aad45ff18",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "6465f2cedb20caeb1d1a1227952f3b640f8a8d34ab4242cef66c090b3aa118f8",
       "createdAt": "2026-12-19T16:07:49.744Z",
-      "updatedAt": "2026-12-19T22:19:00.129Z"
+      "updatedAt": "2026-12-19T22:30:24.033Z"
     },
     {
       "id": 1349,
@@ -150,15 +150,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.3",
+      "version": "1.2",
       "category": "game",
-      "desc": "play game catch the word",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "29c6c8d870102ab7ea4315c276c67aaeb0ead0f484c8d0e98a275af65a7f741c",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "3f606d5b02da82b90f162606f7eaebf22a0073694d37c7c6acfbba46a2794952",
       "createdAt": "2026-12-19T16:07:58.928Z",
-      "updatedAt": "2026-12-19T22:15:07.763Z"
+      "updatedAt": "2026-12-19T22:30:34.961Z"
     },
     {
       "id": 1364,
@@ -903,15 +903,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.3",
+      "version": "1.2",
       "category": "box chat",
-      "desc": "View the number of messages of all members or yourself (since the bot joined the group)",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "6b27557079612756394c0b2a206ce9ca1e38a9ff2b232a07ee339bd55d40e28d",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "930aa3fc4d64092110275e84032d51d143b1e1ed5045ba4f545799a88cc28914",
       "createdAt": "2026-12-19T16:12:58.395Z",
-      "updatedAt": "2026-12-19T22:18:58.319Z"
+      "updatedAt": "2026-12-19T22:30:14.113Z"
     },
     {
       "id": 1637,
@@ -920,15 +920,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.2",
+      "version": "1.1",
       "category": "game",
-      "desc": "Receive daily gift",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "43793bce56f01b6f1b59f3d8b530de0a9184760806b4e2a1b116bf14ffe649af",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "a53af77f6ab7e02a1e5e6ea749b0c5a11029613d700955012e6738fcbbb611f9",
       "createdAt": "2026-12-19T16:13:04.328Z",
-      "updatedAt": "2026-12-19T22:15:02.079Z"
+      "updatedAt": "2026-12-19T22:30:26.876Z"
     },
     {
       "id": 1647,
@@ -937,15 +937,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.4",
+      "version": "1.2",
       "category": "wiki",
-      "desc": "Find the meaning of emoji",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "d3ba748a31d5608f9be8a88339b41878fae9618108ad59ce7cf83928e7270bb6",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "17ac3b28aa2bd4e90b205726c752b3a992264cfed8960c292cca1a16f0062e99",
       "createdAt": "2026-12-19T16:13:15.179Z",
-      "updatedAt": "2026-12-19T22:15:13.951Z"
+      "updatedAt": "2026-12-19T22:30:44.003Z"
     },
     {
       "id": 1648,
@@ -974,15 +974,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.9",
+      "version": "1.8",
       "category": "owner",
-      "desc": "Manage your event command files",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "2c49849bcd166ae53b2bf627808bdbd0100d5bcfe99c19110cc6683537cbe64a",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "6671c625b0567215538ef7e7a51876e84d79bc33f3842ef55a2118f106f57194",
       "createdAt": "2026-12-19T16:13:17.132Z",
-      "updatedAt": "2026-12-19T22:15:16.364Z"
+      "updatedAt": "2026-12-19T22:30:46.318Z"
     },
     {
       "id": 1653,
@@ -2372,15 +2372,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "1.3",
       "category": "fun",
-      "desc": "Mix 2 emoji together",
+      "desc": "Mix 2 emoji",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "96d0d06eeceaf4b2584059854cd29ab30044e2033e577484b116db9fa95299fb",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "bbdf49d30310698ac86b7e140ca85a17b1e7843e8e03d26741dbc91823d5c532",
       "createdAt": "2026-12-19T16:27:45.625Z",
-      "updatedAt": "2026-12-19T21:15:30.266Z"
+      "updatedAt": "2026-12-19T22:30:44.840Z"
     },
     {
       "id": 2490,
