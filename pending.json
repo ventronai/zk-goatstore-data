@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8898,
+  "nextId": 8945,
   "entries": [
     {
       "id": 1229,
@@ -305,10 +305,10 @@
       "desc": "Restart bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "6b2806d33ab6b767c7e13a7e1389bc1e77109a334283f213ed75ed57d4439d00",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "23cd4a7ce46e8a105194bbe94986aa347673c1793272b61aa546e61947ea98fd",
       "createdAt": "2026-12-19T16:10:21.721Z",
-      "updatedAt": "2026-12-19T20:33:19.561Z"
+      "updatedAt": "2026-12-19T20:36:07.452Z"
     },
     {
       "id": 1500,
@@ -1573,10 +1573,10 @@
       "desc": "refresh information of group chat or user",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "e4a07e245617781feef08b07d61b6f675973525b75634038bba692f5511f4722",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "11ec0c8079af1eb6845024102a068da1687a61bc066239d5c3fad474c6035019",
       "createdAt": "2026-12-19T16:14:54.726Z",
-      "updatedAt": "2026-12-19T20:33:17.615Z"
+      "updatedAt": "2026-12-19T20:36:04.440Z"
     },
     {
       "id": 1742,
@@ -3074,16 +3074,16 @@
       "framework": "goat",
       "author": "Sandy",
       "version": "1.0",
-      "category": "admin",
+      "category": "owner",
       "desc": "bot will leave gc",
       "aliases": [
-        "l"
+        "out"
       ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "cb519ef355529772a23d65d9b089413aefbe6fe4d1c342c6a6dfcd452c170e48",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "db05fc9817bdd0f60976b571316714508630593e82a979f15792737ee693ba34",
       "createdAt": "2026-12-19T16:36:30.236Z",
-      "updatedAt": "2026-12-19T20:26:06.415Z"
+      "updatedAt": "2026-12-19T20:35:29.310Z"
     },
     {
       "id": 3023,
