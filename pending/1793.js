@@ -5,6 +5,7 @@ const { client } = global;
 module.exports = {
 	config: {
 		name: "whitelists",
+		aliases: ["wl"],
 		version: "1.5",
 		author: "NTKhang",
 		countDown: 5,
@@ -12,7 +13,7 @@ module.exports = {
 		description: {
 			en: "Add, remove, edit whiteListIds role"
 		},
-		category: "Admin",
+		category: "admin",
 		guide: {
 			en: '   {pn} [add | -a] <uid | @tag>: Add whiteListIds role for user'
 				+ '\n	  {pn} [remove | -r] <uid | @tag>: Remove whiteListIds role of user'
