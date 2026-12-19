@@ -17,9 +17,9 @@
 module.exports = {
 	config: {
 		name: "commandName", // Name of command, it must be unique to identify with other commands
-		version: "5.1", // Version of command
+		version: "2.1", // Version of command
 		author: "NTKhang", // Author of command
-		countDown: 5, // Time to wait before HINATAcuting command again (seconds)
+		countDown: 5, // Time to wait before executing command again (seconds)
 		role: 0, // Role of user to use this command (0: normal user, 1: admin box chat, 2: owner bot)
 		shortDescription: {
 			vi: "đây là mô tả ngắn của lệnh",
@@ -47,7 +47,7 @@ module.exports = {
 		} // English language
 	},
 
-	// onStart is a function that will be HINATAcuted when the command is HINATAcuted
+	// onStart is a function that will be executed when the command is executed
 	onStart: async function ({ api, args, message, event, threadsData, usersData, dashBoardData, globalData, threadModel, userModel, dashBoardModel, globalModel, role, commandName, getLang }) {
 		// YOUR CODE HERE, use console.log() to see all properties in variables above
 
