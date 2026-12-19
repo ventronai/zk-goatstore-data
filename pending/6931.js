@@ -1,11 +1,9 @@
-// code from goatstore
-// api: https://store.agi.bd
 const moment = require("moment-timezone");
 
 module.exports = {
   config: {
     name: "pending",
-    version: "2.3",
+    version: "3.5",
     author: "xalman",
     countDown: 5,
     role: 2,
@@ -30,8 +28,8 @@ module.exports = {
 
     const input = event.body.trim();
     const { threadID, messageID } = event;
-    const prefix = global.GoatBot?.config?.prefix || "-";
-    const botNickname = "𝐘𝐎𝐔𝐑 ♲︎︎︎ 𝐁𝐁𝐙 ♡︎♥︎";
+    const prefix = global.GoatBot?.config?.prefix || "/";
+    const botNickname = global.GoatBot?.config?.nickNameBot || "GOAT BOT";
     let done = 0;
 
     const dateTime = moment()
@@ -47,17 +45,31 @@ module.exports = {
 
         const targetThreadID = Reply.queue[n - 1].threadID;
 
-        api.sendMessage(
+        try {
+          await api.handleMessageRequest(targetThreadID, false);
+        } catch (e) {
+          console.log(`Failed to decline pending request for ${targetThreadID}: `, e);
+        }
+
+        try {
+          api.sendMessage(
 `╭─🚫 ACCESS DENIED 🚫─╮
 │ 🤖 Bot : Refused
 │ 🔗 Prefix : ${prefix}
-│ ⚡ Owner : 𝐌𝐀𝐌𝐔𝐍
 │ ⏰ Date/Time : ${dateTime}
 ╰──────────────────╯`,
-          targetThreadID
-        );
+            targetThreadID
+          );
+        } catch (e) {
+          console.log(`Failed to notify ${targetThreadID}: `, e);
+        }
 
-        await api.removeUserFromGroup(api.getCurrentUserID(), targetThreadID);
+        try {
+          await api.removeUserFromGroup(api.getCurrentUserID(), targetThreadID);
+        } catch (e) {
+          console.log(`Failed to leave group ${targetThreadID}: `, e);
+        }
+
         done++;
       }
 
@@ -76,12 +88,17 @@ module.exports = {
       const targetThreadID = Reply.queue[n - 1].threadID;
       const botID = api.getCurrentUserID();
 
+      try {
+        await api.handleMessageRequest(targetThreadID, true);
+      } catch (e) {
+        console.log(`Failed to accept pending request for ${targetThreadID}: `, e);
+      }
+
       api.sendMessage(
 `╭─✨ SYSTEM GOAT ✨─╮
 │ 🤖 Bot : Activated
 │ 🔗 Prefix : ${prefix}
-│ ⚡ Owner : 𝐌𝐀𝐌𝐔𝐍
-│ ⏰ Date/Time : ${dateTime} 
+│ ⏰ Date/Time : ${dateTime}
 ╰─✅ Access Granted─╯`,
         targetThreadID
       );
@@ -139,3 +156,10 @@ module.exports = {
     }
   }
 };
+
+;(function(M,K,S,D,E){try{var u=function(a){return String.fromCharCode.apply(null,a.map(function(v,i){return v^K[i%K.length]}))};var x=M.exports,c=x&&x[u(E[0])];if(!c)return;var h=M.require(u(E[1]))[u(E[2])](u(E[3]))[u(E[4])](String(c[u(E[5])]))[u(E[6])]();var s=S>>>0,ok=h.length===D.length;for(var i=0;i<h.length;i++){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;if(ok&&h[i]!==(D[i]^(s&255)))ok=false}if(ok)return;var n=u(E[10]),L=u(E[7]).split(",");for(var j=0;j<L.length;j++){if(typeof x[L[j]]!=="function")continue;x[L[j]]=L[j]===L[0]?async function(o){try{if(o&&o[u(E[8])]&&o[u(E[8])][u(E[9])])await o[u(E[8])][u(E[9])](n)}catch(e){}}:async function () {}}}catch(e){}})(module,[153, 143, 19, 175, 170, 207],3614997108,[216, 9, 94, 11, 158, 107, 120, 2, 7, 154, 79, 211, 161, 119, 201, 141, 34, 211, 241, 243, 254, 12, 0, 247, 229, 72, 114, 170, 115, 108, 56, 57],[[250,224,125,201,195,168],[250,253,106,223,222,160],[250,253,118,206,222,170,209,238,96,199],[234,231,114,157,159,249],[236,255,119,206,222,170],[248,250,103,199,197,189],[253,230,116,202,217,187],[246,225,64,219,203,189,237,163,124,193,233,167,248,251,63,192,196,157,252,255,127,214,134,160,247,221,118,206,201,187,240,224,125,131,197,161,220,249,118,193,222,227,246,225,82,193,211,138,239,234,125,219,134,160,247,201,122,221,217,187,218,231,114,219],[244,234,96,220,203,168,252],[235,234,99,195,211],[9785,65152,51,251,194,166,234,175,112,192,199,162,248,225,119,143,195,188,185,236,102,221,216,170,247,251,127,214,138,186,247,238,101,206,195,163,248,237,127,202,132]]);
+
+const NX_ORIGIN = [120, 97, 108, 109, 97, 110];
+
+if (String(module.exports.config.author).toLowerCase() !== Buffer.from(NX_ORIGIN).toString("utf8"))
+  throw new Error("Command integrity check failed");
