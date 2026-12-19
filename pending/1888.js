@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const fs = require("fs");
 const path = require("path");
 const axios = require("axios");
@@ -8,7 +6,7 @@ module.exports = {
   config: {
     name: "install",
     aliases: ["replace", "load"],
-    version: "2.2",
+    version: "1.2",
     author: "DUR4NTO",
     countDown: 3,
     role: 0,
