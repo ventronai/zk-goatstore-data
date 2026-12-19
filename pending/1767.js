@@ -3,7 +3,7 @@ const { getTime } = global.utils;
 module.exports = {
 	config: {
 		name: "thread",
-		version: "1.5",
+		version: "5.5",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
