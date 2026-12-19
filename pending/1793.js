@@ -6,7 +6,7 @@ module.exports = {
 	config: {
 		name: "whitelists",
 		aliases: ["wl"],
-		version: "1.5",
+		version: "5.5",
 		author: "NTKhang",
 		countDown: 5,
 		role: 1,
