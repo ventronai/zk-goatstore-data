@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8663,
+  "nextId": 8700,
   "entries": [
     {
       "id": 1229,
@@ -1440,15 +1440,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.1",
+      "version": "1.0",
       "category": "categoryname",
-      "desc": "this is long description of command",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "8ac7e9afe98b592ce5fa56e332518140d4a117675aad0af01e781085c4736ae6",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "cf7b70e343b05eb2e9db245dcbf9a71745d87fc4f34b1e17c48d12bac8e313a5",
       "createdAt": "2026-12-19T16:14:24.907Z",
-      "updatedAt": "2026-12-19T20:12:59.398Z"
+      "updatedAt": "2026-12-19T20:26:53.933Z"
     },
     {
       "id": 1715,
@@ -1457,18 +1457,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.7",
+      "version": "1.6",
       "category": "owner",
-      "desc": "Send notification from admin to all box",
+      "desc": "[object Object]",
       "aliases": [
         "notify",
         "noti"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "8a30396590bbbd539c24f2b33a9cffa84669f327c5690ffbb41281a527bbc21b",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "d8b70fc35f7e14a3bb5043f12f854d2ef62a9096bbce6d1a37b03a10de39569a",
       "createdAt": "2026-12-19T16:14:26.741Z",
-      "updatedAt": "2026-12-19T20:08:34.446Z"
+      "updatedAt": "2026-12-19T20:27:03.752Z"
     },
     {
       "id": 1719,
@@ -2428,10 +2428,10 @@
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "d811fd5341e0b552493b4c1c5ac24ab4bd1874e4c82332cc6c5bb12feba35fa9",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "3a579736e70db58f3af481206ac61e3ff8a3f9f77a324c8e26d6c75ac803f8b4",
       "createdAt": "2026-12-19T16:30:27.553Z",
-      "updatedAt": "2026-12-19T19:59:06.737Z"
+      "updatedAt": "2026-12-19T20:27:12.073Z"
     },
     {
       "id": 2592,
@@ -2445,10 +2445,10 @@
       "desc": " ",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:rocky-bot-320/Messenger-goat-bot",
-      "codeHash": "43172b26a483dcf8b0ee576f4fb3af9509d5b8f4a5fcb0b2cbc0bdf691b8c864",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "9c9a6ffe27037019e64dd166144f85865a983f9cc1f7f0215a8fb0d2f9fb7789",
       "createdAt": "2026-12-19T16:30:28.645Z",
-      "updatedAt": "2026-12-19T20:18:21.113Z"
+      "updatedAt": "2026-12-19T20:27:13.049Z"
     },
     {
       "id": 2650,
@@ -2861,16 +2861,16 @@
       "framework": "goat",
       "author": "OtinXSandip",
       "version": "1.0",
-      "category": "nsfw",
+      "category": "18+",
       "desc": "send you pic of nude",
       "aliases": [
         "nangai"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "62dd866069291da339bbbba45436dcd4dcba90f40536bc5fb4cbd4f09fe0ef28",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "fa9b5799820ba08c8154baf297c4596ddfd7ed041c9c3b536fc5de035ea8886f",
       "createdAt": "2026-12-19T16:34:56.197Z",
-      "updatedAt": "2026-12-19T19:24:33.900Z"
+      "updatedAt": "2026-12-19T20:27:06.094Z"
     },
     {
       "id": 2829,
@@ -5310,10 +5310,10 @@
         "proposal"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "c672d6f545a734b96a5bf183ae6925a4dd928fbd95c0f3b648cc97632c117373",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "e6cbc0ebfa7e6c1b83e3c5b07a9f1296b758b7565e9b38bea5abf600ad86bcce",
       "createdAt": "2026-12-19T16:46:48.192Z",
-      "updatedAt": "2026-12-19T18:42:25.500Z"
+      "updatedAt": "2026-12-19T20:27:36.504Z"
     },
     {
       "id": 3349,
@@ -6859,15 +6859,15 @@
       "author": "Sandu",
       "version": "1.0",
       "category": "system",
-      "desc": "Displays the current ping of the bot",
+      "desc": "[object Object]",
       "aliases": [
         "ms"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "d9cf33c996a6e7e4385b077fb6a8489ea581e0ba6e7c3819a204d291b9fe757d",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "c38424b83a483ee3c812dc8c54971021669abc9335fe24a3c73189c343731642",
       "createdAt": "2026-12-19T19:08:15.426Z",
-      "updatedAt": "2026-12-19T19:08:15.426Z"
+      "updatedAt": "2026-12-19T20:27:23.703Z"
     },
     {
       "id": 6605,
@@ -6878,15 +6878,13 @@
       "author": "junjam",
       "version": "1.0",
       "category": "fun",
-      "desc": "No description",
-      "aliases": [
-        "phub"
-      ],
+      "desc": "[object Object]",
+      "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "0d3a95df65883faf8abdebde9f3d28ec7f3f6aab720d8118e85522ae0a339afa",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "5f3a08da8c529e210e8aee055ef4767e3a643ef055ff1dafb54f68406c069d18",
       "createdAt": "2026-12-19T19:08:16.944Z",
-      "updatedAt": "2026-12-19T19:08:16.944Z"
+      "updatedAt": "2026-12-19T20:27:35.256Z"
     },
     {
       "id": 6606,
@@ -6897,13 +6895,13 @@
       "author": "Rishad",
       "version": "1.0",
       "category": "info",
-      "desc": "Get Pokémon info",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "01ec5e62c6299b100a3f9e66d5ccee23c1360542b15a5ed329e11b47832cbd74",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "17310134c03c31834e8ea9bc5549b85bdf56a80d189993e6c45b59c7daa14266",
       "createdAt": "2026-12-19T19:08:18.589Z",
-      "updatedAt": "2026-12-19T19:08:18.589Z"
+      "updatedAt": "2026-12-19T20:27:32.959Z"
     },
     {
       "id": 6607,
@@ -6917,10 +6915,10 @@
       "desc": "Enable/disable Pokemon bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "9bc7179b0a1df148d32a2ccc4d99b9569b4dabe1bf108bb10be735432d2b1f96",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "bf3b54053f957eae00e0880145449dc1c65091de9f02eee75fb8856df9873095",
       "createdAt": "2026-12-19T19:08:20.100Z",
-      "updatedAt": "2026-12-19T19:08:20.100Z"
+      "updatedAt": "2026-12-19T20:27:29.235Z"
     },
     {
       "id": 6609,
@@ -6934,10 +6932,10 @@
       "desc": " ",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "f50a8d3a1bc6249b73ac1334615709289dee99cb27fde2ca74a3d148d91d8fa3",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "62724e968d9ec65fe250b7c68bef1597a89b49eb580c1f9787b9942d0c467e8e",
       "createdAt": "2026-12-19T19:08:23.205Z",
-      "updatedAt": "2026-12-19T19:08:23.205Z"
+      "updatedAt": "2026-12-19T20:27:15.300Z"
     },
     {
       "id": 6610,
@@ -6946,15 +6944,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Unknown",
-      "version": "N/A",
-      "category": "fun",
-      "desc": "No description",
+      "version": "1.0",
+      "category": "love",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "d3c68ffcea1ed2204065d8f04000443a245cc5d035fca42dd124b805f3f74e02",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "ececc79c3fc84a4f8adfe5fa74a897b9010c3ae4745d391a88eab81e2b9d7bd5",
       "createdAt": "2026-12-19T19:08:24.839Z",
-      "updatedAt": "2026-12-19T19:08:24.839Z"
+      "updatedAt": "2026-12-19T20:27:13.982Z"
     },
     {
       "id": 6612,
@@ -6970,10 +6968,10 @@
         "notif"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "a3b152ce5acc97a92ba7b28fe0ba37d88545352bbb1966735bd9e49a656b48fa",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "c06ba1725e539e6ce3be7f71fe1b59d2afe13a8ca6d6b10570bc890d4a0fb5d7",
       "createdAt": "2026-12-19T19:08:27.978Z",
-      "updatedAt": "2026-12-19T19:08:27.978Z"
+      "updatedAt": "2026-12-19T20:27:02.217Z"
     },
     {
       "id": 6614,
