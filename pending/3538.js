@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const { createCanvas } = require('canvas');
 const fs = require('fs');
 const path = require('path');
