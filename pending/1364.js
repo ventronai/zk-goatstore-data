@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const axios = require("axios");
 const fs = require("fs");
 const path = require("path");
@@ -13,16 +11,16 @@ module.exports = {
   config: {
     name: "fakechat",
     aliases: ["fc", "F", "fake"],
-    version: "2.7",
+    version: "1.7",
     author: "MahMUD",
     role: 0,
-    category: "FUN & SOCIAL",
+    category: "fun",
     description: "Generate fake chat via reply, mention, or user uid",
     countDown: 5,
   },
 
   onStart: async ({ event, message, args, usersData, api }) => {
-    const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); // "MahMUD"
+    const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);
     if (module.exports.config.author !== obfuscatedAuthor) {
       return api.sendMessage(
         "❌ | You are not authorized to change the author name.",
@@ -38,10 +36,12 @@ module.exports = {
       if (event.messageReply) {
         targetId = event.messageReply.senderID || event.messageReply.sender?.id;
       } else if (event.mentions && Object.keys(event.mentions).length > 0) {
+        
         targetId = Object.keys(event.mentions)[0];
         const mentionName = event.mentions[targetId];
         userText = args.join(" ").replace(new RegExp(`@?${mentionName}`, "gi"), "").trim();
       } else if (args.length > 0 && /^\d+$/.test(args[0])) {
+        
         targetId = args[0];
         userText = args.slice(1).join(" ").trim();
       } else {
@@ -75,7 +75,7 @@ module.exports = {
         try { fs.unlinkSync(filePath); } catch {}
       }, 5000);
     } catch {
-      await message.reply("🥹error.");
+      await message.reply("🥹error, contact MahMUD.");
     }
   },
 };
