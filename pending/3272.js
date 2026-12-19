@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const fs = require("fs-extra");
 const axios = require("axios");
 const path = require("path");
