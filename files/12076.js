@@ -1,73 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
-const fs = require("fs-extra");
-const path = require("path");
+
 const axios = require("axios");
 
 module.exports = {
   config: {
-    name: "hug",
+    name: "gojo",
     version: "1.0",
-    author: "Siam Ahmed Saan",
-    countDown: 5,
+    author: "Arafat",
+    countDown: 10,
     role: 0,
-    description:
-      "🤗 Create a cute hug image between you and your tagged partner! Just tag or reply to someone 💞",
-    category: "love",
-    guide: {
-      en: "{pn} @tag or reply — Generate hug image 🤗"
-    }
+    shortDescription: "gojo Video",
+    longDescription: "gojo Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
   },
 
-  langs: {
-    en: {
-      noTag: "Please tag someone or reply to their message to use this command 🤗",
-      fail: "❌ | Couldn't generate hug image, Please try again later."
-    }
-  },
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
-  onStart: async function ({ event, message, usersData, args, getLang }) {
-    const uid1 = event.senderID;
-    let uid2 = Object.keys(event.mentions || {})[0];
-    if (!uid2 && event.messageReply?.senderID) uid2 = event.messageReply.senderID;
-    if (!uid2) return message.reply(getLang("noTag"));
+    const TEXT = {
+      title: `${EMOJI}Gojo 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
+
+    let keyword = "gojo";
+    if (args.length) keyword = `gojo ${args.join(" ")}`;
 
     try {
-      const [name1, name2] = await Promise.all([
-        usersData.getName(uid1).catch(() => "Unknown"),
-        usersData.getName(uid2).catch(() => "Unknown")
-      ]);
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
-      const [avatar1, avatar2] = await Promise.all([
-        usersData.getAvatarUrl(uid1),
-        usersData.getAvatarUrl(uid2)
-      ]);
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
 
-      const GITHUB_RAW = "https://raw.githubusercontent.com/Saim-x69x/sakura/main/ApiUrl.json";
-      const rawRes = await axios.get(GITHUB_RAW);
-      const apiBase = rawRes.data.apiv1;
-      const apiURL = `${apiBase}/api/hug?boy=${encodeURIComponent(avatar1)}&girl=${encodeURIComponent(avatar2)}`;
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
 
-      const response = await axios.get(apiURL, { responseType: "arraybuffer" });
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
+        );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+      }
 
-      const savePath = path.join(__dirname, "tmp");
-      await fs.ensureDir(savePath);
-      const imgPath = path.join(savePath, `${uid1}_${uid2}_hug.jpg`);
-      await fs.writeFile(imgPath, response.data);
-
-      const text = `🤗 ${name1} just hugged ${name2}! ❤️`;
-      await message.reply({
-        body: text,
-        attachment: fs.createReadStream(imgPath)
-      });
-
-      setTimeout(() => {
-        if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
-      }, 5000);
-
-    } catch (err) {
-      console.error("❌ Hug command error:", err);
-      return message.reply(getLang("fail"));
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
     }
   }
 };
