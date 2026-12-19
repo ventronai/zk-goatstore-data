@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "nextId": 6684,
+  "nextId": 6692,
   "meta": {
-    "upstreamOffset:miraistore:store.cloudrx.cyou:command": 1100
+    "upstreamOffset:miraistore:store.cloudrx.cyou:command": 1200
   },
   "entries": [
     {
@@ -10989,7 +10989,7 @@
       "desc": "Give someone a tuntun effect",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:54:07.744Z",
       "featured": false,
@@ -11010,7 +11010,7 @@
         "uph"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:54:10.534Z",
       "featured": false,
@@ -11031,7 +11031,7 @@
         "v"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:54:13.432Z",
       "featured": false,
@@ -11050,7 +11050,7 @@
       "desc": "Search videos from YouTube and download your choice",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:54:14.376Z",
       "featured": false,
@@ -11069,7 +11069,7 @@
       "desc": "Add, remove, or list VIP users",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:54:15.230Z",
       "featured": false,
@@ -11090,7 +11090,7 @@
         "waifugame"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:54:16.275Z",
       "featured": false,
@@ -11109,7 +11109,7 @@
       "desc": "Check weather information for any location",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:54:18.216Z",
       "featured": false,
@@ -11131,7 +11131,7 @@
         "word"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:54:21.390Z",
       "featured": false,
@@ -11153,7 +11153,7 @@
         "লিখুন"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:54:22.442Z",
       "featured": false,
@@ -50948,6 +50948,91 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T19:10:30.327Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 6684,
+      "name": "pair5",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Jihad",
+      "version": "3.0.0",
+      "category": "fun & social",
+      "desc": "Romantic pair system",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "564df86615255365e9d312131400355bbe52d8e8398b2c785ecf4a75e5722370",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T19:10:33.266Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 6685,
+      "name": "pair4",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Jihad",
+      "version": "3.0.0",
+      "category": "fun & social",
+      "desc": "Futuristic romantic pair system",
+      "aliases": [
+        "4",
+        "pair 4"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "6f25f5e0c325efed10ea35f350fbc4020b49bdfde622155a633de46e0a1baf05",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T19:10:35.272Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 6686,
+      "name": "pair3",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Jihad",
+      "version": "4.0",
+      "category": "fun & social",
+      "desc": "Cute romantic pair system",
+      "aliases": [
+        "3",
+        "pair 3"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "87c87a5f8ced3c88fd4348e4e3706cd6ce5e20b665630fc187de4efe4c07aaf7",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T19:10:36.852Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 6687,
+      "name": "pair2",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Jihad",
+      "version": "1.1",
+      "category": "fun",
+      "desc": "Pair",
+      "aliases": [
+        "pair 2",
+        "2"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "6ffb61f069a6ad88dc7d16008468fd882e9aff143d1da93a37c19d25182f3389",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T19:10:38.387Z",
       "featured": false,
       "likedBy": []
     }
