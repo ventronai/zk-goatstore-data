@@ -1,57 +1,52 @@
-// code from goatstore
-// api: https://store.agi.bd
+const axios = require("axios");
+
 module.exports = {
- config: {
- name: "profilepicture",
- aliases: ["pp"],
- version: "1.0",
- author: "—͞𝐏ʀɪᴍᴇ́",
- role: 0,
- category: "media",
- guide: "{pn} [@mention/reply/uid/link]"
- },
+  config: {
+    name: "gpt",
+    aliases: ["chatgpt"],
+    version: "1.0.0",
+    author: "𝐀𝐫𝐚𝐟𝐚𝐭",
+    countDown: 5,
+    role: 0,
+    shortDescription: "𝐜𝐡𝐚𝐭 𝐠𝐩𝐭 𝐂𝐨𝐦𝐦𝐚𝐧𝐝",
+    longDescription: "𝐂𝐡𝐚𝐭 𝐰𝐢𝐭𝐡 𝐀𝐈 𝐮𝐬𝐢𝐧𝐠 𝐀𝐫𝐚𝐟𝐚𝐭'𝐬 𝐜𝐮𝐬𝐭𝐨𝐦 𝐆𝐏𝐓 𝐀𝐏𝐈",
+    category: "𝐚𝐢",
+    guide: {
+      en: "{pn} 𝐲𝐨𝐮𝐫 𝐪𝐮𝐞𝐬𝐭𝐢𝐨𝐧"
+    }
+  },
 
- onStart: async function ({ api, event, args }) {
- let uid = event.senderID;
+  onStart: async function ({ api, event, args }) {
+    const prompt = args.join(" ");
 
- if (event.type == "message_reply") {
- uid = event.messageReply.senderID;
- } else if (Object.keys(event.mentions).length > 0) {
- uid = Object.keys(event.mentions)[0];
- } else if (args[0]) {
- if (args[0].includes("facebook.com")) {
- uid = await api.getUID(args[0]);
- } else if (!isNaN(args[0])) {
- uid = args[0];
- }
- }
+    if (!prompt) {
+      return api.sendMessage("𝐓𝐲𝐩𝐞 𝐲𝐨𝐮𝐫 𝐪𝐮𝐞𝐬𝐭𝐢𝐨𝐧", event.threadID, event.messageID);
+    }
 
- try {
- // config.json theke bot nickname nebe
- let botName = "Bot";
- try {
- const config = require("../config.json");
- botName = config.nickname || config.botName || "Bot";
- } catch {
- botName = global.GoatBot?.config?.nickname || "Bot";
- }
+    try {
+      const res = await axios.post(
+        "https://arafat-gpt-api.vercel.app/api/chat",
+        {
+          messages: [
+            { role: "user", content: prompt }
+          ]
+        },
+        {
+          headers: { "Content-Type": "application/json" }
+        }
+      );
 
- const info = await api.getUserInfo(uid);
- const name = info[uid].name;
+      const ai = res.data?.choices?.[0]?.message?.content;
 
- const url = `https://graph.facebook.com/${uid}/picture?width=2048&height=2048&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
- const stream = await global.utils.getStreamFromURL(url);
+      if (!ai) {
+        return api.sendMessage("𝐀𝐏𝐈 𝐧𝐨 𝐫𝐞𝐬𝐩𝐨𝐧𝐬𝐞", event.threadID, event.messageID);
+      }
 
- const stylish = `💫 𝗣𝗥𝗢𝗙𝗜𝗟𝗘 𝗣𝗜𝗖𝗧𝗨𝗥𝗘 ✨
-🧸 𝗡𝗮𝗺𝗲 : ${name}`;
+      return api.sendMessage(ai, event.threadID, event.messageID);
 
- return api.sendMessage({
- body: stylish,
- attachment: stream
- }, event.threadID, event.messageID);
-
- } catch (e) {
- return api.sendMessage(`😕__বেবি....! এর তহহহ প্রোফাইল পিকচার পাইলাম না গোহহহহ -!😒🥲`, event.threadID, event.messageID);
- }
- }
+    } catch (e) {
+      console.log(e);
+      return api.sendMessage("❌ 𝐄𝐫𝐫𝐨𝐫: " + e.message, event.threadID, event.messageID);
+    }
+  }
 };
