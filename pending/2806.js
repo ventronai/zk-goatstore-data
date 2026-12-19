@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const { loadImage, createCanvas } = require("canvas");
 const fs = require("fs-extra");
 const axios = require("axios");
@@ -46,8 +44,8 @@ module.exports = {
   },
 
   onStart: async function ({ args, usersData, threadsData, api, event }) {
-    let pathImg = __dirname + "/tmp/background.png";
-    let pathAvt1 = __dirname + "/tmp/Avtmot.png";
+    let pathImg = __dirname + "/cache/background.png";
+    let pathAvt1 = __dirname + "/cache/Avtmot.png";
     var id = Object.keys(event.mentions)[0] || event.senderID;
     var name = await api.getUserInfo(id);
     name = name[id].name;
