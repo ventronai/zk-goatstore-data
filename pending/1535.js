@@ -1,7 +1,7 @@
 module.exports = {
 	config: {
 		name: "tid",
-		version: "1.2",
+		version: "5.2",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
@@ -9,7 +9,7 @@ module.exports = {
 			vi: "Xem id nhóm chat của bạn",
 			en: "View threadID of your group chat"
 		},
-		category: "SYSTEM",
+		category: "info",
 		guide: {
 			en: "{pn}"
 		}
