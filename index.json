@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 5793,
+  "nextId": 5794,
   "meta": {
     "upstreamOffset:miraistore:store.cloudrx.cyou:command": 200
   },
@@ -24973,7 +24973,7 @@
         "sq"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:34.329Z",
       "featured": false,
@@ -24994,7 +24994,7 @@
         "screenshot"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:35.357Z",
       "featured": false,
@@ -25013,7 +25013,7 @@
       "desc": "",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:36.246Z",
       "featured": false,
@@ -25034,7 +25034,7 @@
         "instastalk"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:37.427Z",
       "featured": false,
@@ -25055,7 +25055,7 @@
         "tiktokstalk"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:38.532Z",
       "featured": false,
@@ -25074,7 +25074,7 @@
       "desc": "Steal some money from another user",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:39.525Z",
       "featured": false,
@@ -25093,7 +25093,7 @@
       "desc": "[object Object]",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:40.513Z",
       "featured": false,
@@ -25115,7 +25115,7 @@
         "summa"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:41.505Z",
       "featured": false,
@@ -25138,7 +25138,7 @@
         "superadmin"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:42.646Z",
       "featured": false,
@@ -25157,7 +25157,7 @@
       "desc": "System",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:43.571Z",
       "featured": false,
@@ -25178,7 +25178,7 @@
         "taylorquote"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:44.534Z",
       "featured": false,
@@ -25199,7 +25199,7 @@
         "simteach"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:11:45.678Z",
       "featured": false,
@@ -34628,6 +34628,25 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T18:43:01.719Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 5793,
+      "name": "autolink",
+      "kind": "command",
+      "framework": "goat",
+      "author": "NirZon",
+      "version": "2.0.0",
+      "category": "media",
+      "desc": "Auto-download & send videos silently (no messages)",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "68a0c725624a7a34c8892316b7d3e961d83169eb6abc5606a2a6a0cc3699362e",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T18:43:28.116Z",
       "featured": false,
       "likedBy": []
     }
