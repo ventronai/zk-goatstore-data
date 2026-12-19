@@ -3,7 +3,7 @@ const { getStreamFromURL, uploadImgbb } = global.utils;
 module.exports = {
 	config: {
 		name: "antichangeinfobox",
-		version: "2.9",
+		version: "1.9",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
