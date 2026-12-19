@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 10304,
+  "nextId": 10308,
   "meta": {},
   "entries": [
     {
@@ -10970,6 +10970,87 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T22:20:05.963Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 10304,
+      "name": "offbot",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Samir+modified by xalman",
+      "version": "2.0",
+      "category": "owner",
+      "desc": "Turn off bot",
+      "aliases": [],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "650d9b50b643d9bfeb0597cc4aa9ce96d3fae62daecec9fdb2594a8a65f1d613",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:20:33.051Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 10305,
+      "name": "rip",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman+sadik",
+      "version": "3.6",
+      "category": "fun & social",
+      "desc": "RIP image with mention and sender avatars",
+      "aliases": [],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "dc284771f5396ea698230f5c48859dc149c1041e53a6049eb58fb4719cbc93a8",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:21:00.915Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 10306,
+      "name": "singvibe",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0",
+      "category": "media",
+      "desc": "Random Singing Vibe Audio",
+      "aliases": [
+        "sing-vibe",
+        "gan"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "f6ddbef16fde55629df4c81393ced600fc92abfb8cbc5908db8bb2c4c62ac803",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:21:19.846Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 10307,
+      "name": "spy",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.1",
+      "category": "utility",
+      "desc": "[object Object]",
+      "aliases": [
+        "userinfo"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "63d4ebf926409b196e6723d8832a90f95f96b0e6f0aaf0e2781b6dd0f960b43c",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:21:27.903Z",
       "featured": false,
       "likedBy": []
     }
