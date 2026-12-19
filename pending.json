@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7915,
+  "nextId": 7956,
   "entries": [
     {
       "id": 1229,
@@ -288,10 +288,10 @@
       "desc": "Turn on/off level up notification",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "e6a22662a84c45acb5a5b84de2ae40e23e9cff0835a20715b5a796ac0e99ec4e",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "21a231160a0c99b5ca6aa8baadaa667168dbf933dbbb4daf157444d9bca5aec1",
       "createdAt": "2026-12-19T16:10:16.675Z",
-      "updatedAt": "2026-12-19T19:56:12.308Z"
+      "updatedAt": "2026-12-19T20:04:09.405Z"
     },
     {
       "id": 1489,
@@ -300,15 +300,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.1",
+      "version": "1.2",
       "category": "owner",
       "desc": "Restart bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "6b2806d33ab6b767c7e13a7e1389bc1e77109a334283f213ed75ed57d4439d00",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "a9a3bb6559a421e64e30a09761995bcbc81a73492da9153ac4f0bbe8ab31846d",
       "createdAt": "2026-12-19T16:10:21.721Z",
-      "updatedAt": "2026-12-19T19:56:14.864Z"
+      "updatedAt": "2026-12-19T20:04:14.845Z"
     },
     {
       "id": 1500,
@@ -316,16 +316,16 @@
       "name": "setalias",
       "kind": "command",
       "framework": "goat",
-      "author": "NTKhang",
+      "author": "ntkhang",
       "version": "1.8",
-      "category": "config",
+      "category": "box chat",
       "desc": "Add an alias for any command in your group",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "76a0d25c2b030f518d316e918dedcf893c8ba6f4df547d705ba40e7ca870d9e8",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "a67a86da991ef58d9a91175072d2f8e4fd6e26a22b0119bc8f8cee6e492f3dbe",
       "createdAt": "2026-12-19T16:10:33.238Z",
-      "updatedAt": "2026-12-19T19:56:17.692Z"
+      "updatedAt": "2026-12-19T20:04:25.553Z"
     },
     {
       "id": 1502,
@@ -335,16 +335,16 @@
       "framework": "goat",
       "author": "NTKhang",
       "version": "1.7",
-      "category": "custom",
+      "category": "box chat",
       "desc": "Edit content/turn on/off leave message when member leave your group chat",
       "aliases": [
         "setl"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "0796d301286b314aa02611df6818b28cbad7aca7ee1e778445fc42e09e60be0d",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "917e7dd6475635a36e18c6a54ff0ce33a3de1d4a824ae8399fa1e2318ba60190",
       "createdAt": "2026-12-19T16:10:35.420Z",
-      "updatedAt": "2026-12-19T19:56:22.039Z"
+      "updatedAt": "2026-12-19T20:04:27.630Z"
     },
     {
       "id": 1503,
@@ -353,15 +353,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "2.0",
       "category": "box chat",
       "desc": "Change nickname of all members in chat or members tagged by a format",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "2e223f3c524e6bc767e9d64ad9cc5509613361534eea1317da1a9c6b1274e5f5",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "bc5d15b051da5bbdec7fd9ac2a4fcad04372be9a16bee9e2f442bc00c9207418",
       "createdAt": "2026-12-19T16:10:36.273Z",
-      "updatedAt": "2026-12-19T19:56:23.441Z"
+      "updatedAt": "2026-12-19T20:04:28.461Z"
     },
     {
       "id": 1507,
@@ -370,17 +370,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.7",
-      "category": "custom",
-      "desc": "Edit welcome message content when new member join your group chat",
+      "version": "1.6",
+      "category": "owner",
+      "desc": "[object Object]",
       "aliases": [
         "setwc"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "e8f15646d241c9c816f97c64ad1ac0c3d7ad45721ae017a80fb86bdc65b17195",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "f146f2218302c83c6ce9fc7f31884ebf45a55f9c2afb80724dc49be791c5aa5f",
       "createdAt": "2026-12-19T16:10:40.201Z",
-      "updatedAt": "2026-12-19T19:56:26.092Z"
+      "updatedAt": "2026-12-19T20:04:33.090Z"
     },
     {
       "id": 1532,
@@ -1581,10 +1581,10 @@
       "desc": "Enhance or restore image quality using Remini AI.",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "7403085b1220ee934c280c3fbb2c8b375df6eed0f5263b261f299e0e71161184",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "d4a9d21e1157d0e5809b7820304c9f9993d7d2793a4fd2cb5496a4ffbe5e5629",
       "createdAt": "2026-12-19T16:14:55.806Z",
-      "updatedAt": "2026-12-19T18:35:48.789Z"
+      "updatedAt": "2026-12-19T20:04:13.490Z"
     },
     {
       "id": 1744,
@@ -2153,15 +2153,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "2.4",
+      "version": "1.4",
       "category": "owner",
-      "desc": "No description",
+      "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "eb8267895621adee9ff5cdd549df4cd18212a98e7a9e8591cae2a59edc08a4d1",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "ae7beaaccd51490088b3aa61abee377369f33c732e3b45801c440e32743849ae",
       "createdAt": "2026-12-19T16:18:59.298Z",
-      "updatedAt": "2026-12-19T18:37:39.817Z"
+      "updatedAt": "2026-12-19T20:04:30.372Z"
     },
     {
       "id": 1942,
@@ -2170,15 +2170,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "2.0.4",
+      "version": "1.0.4",
       "category": "system",
-      "desc": "Bot configuration panel",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "89270c63764b16c8d5dbdbb4175d78c471ec8abe82eb5320ac07bb9df638b57d",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "8e752cf2c4eb197ec6d5eb5102175769d0067e10cd888b0ab274dd39e9d9b9a3",
       "createdAt": "2026-12-19T16:19:00.186Z",
-      "updatedAt": "2026-12-19T18:37:41.307Z"
+      "updatedAt": "2026-12-19T20:04:31.862Z"
     },
     {
       "id": 1967,
