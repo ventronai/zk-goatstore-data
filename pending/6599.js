@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const { createReadStream, unlinkSync, createWriteStream } = require("fs-extra");
 const { resolve } = require("path");
 const axios = require("axios");
@@ -31,14 +29,14 @@ module.exports = {
       const defaultLanguage = "en"; // Set the default language to "en"
       const languageToSay = supportedLanguages.some((item) => content.indexOf(item) === 0) ? content.slice(0, content.indexOf(" ")) : defaultLanguage;
       const msg = languageToSay !== defaultLanguage ? content.slice(3, content.length) : content;
-      const path = resolve(__dirname, "tmp", `${event.threadID}_${event.senderID}.mp3`);
+      const path = resolve(__dirname, "cache", `${event.threadID}_${event.senderID}.mp3`);
 
       const url = `https://translate.google.com/translate_tts?ie=UTF-8&q=${encodeURIComponent(msg)}&tl=${languageToSay}&client=tw-ob`;
       const response = await axios({
         method: "GET",
         url,
         responseType: "stream",
-      }); 
+      });
 
       const writer = response.data.pipe(createWriteStream(path));
       await new Promise((resolve, reject) => {
