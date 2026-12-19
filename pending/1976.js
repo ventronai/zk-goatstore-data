@@ -1,12 +1,10 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const { findUid: getFBID } = global.utils;
 const webUrlRegex = /^(https?:\/\/[^\s]+)$/;
 
 module.exports = {
   config: {
     name: "uid",
-    version: "3.0",
+    version: "2.0",
     author: "ntkhanki",
     role: 0,
     shortDescription: {
