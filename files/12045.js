@@ -1,296 +1,98 @@
-// code from goatstore
-// api: https://store.agi.bd
-const fs = require("fs-extra");
-const path = require("path");
-
-const DATA_FILE = path.join(__dirname, "autoreact.json");
-
-// ==========================
-// Load saved status
-// ==========================
-let autoReactEnabled = true;
-
-try {
-  if (fs.existsSync(DATA_FILE)) {
-    const data = fs.readJsonSync(DATA_FILE);
-
-    if (typeof data.enabled === "boolean") {
-      autoReactEnabled = data.enabled;
-    }
-  }
-} catch (e) {
-  autoReactEnabled = true;
-}
-
-// ==========================
-// Save status
-// ==========================
-function saveStatus() {
-  try {
-    fs.writeJsonSync(
-      DATA_FILE,
-      {
-        enabled: autoReactEnabled
-      },
-      { spaces: 2 }
-    );
-  } catch (e) {
-    console.error("AutoReact save error:", e);
-  }
-}
+const { getTime, drive } = global.utils;
 
 module.exports = {
-  config: {
-    name: "autoreact",
-    version: "5.0.0",
-    author: "𝐀𝐒𝐈𝐅 𝐁𝐁𝐘",
-    role: 1,
-    category: "system",
+	config: {
+		name: "leave",
+		version: "1.4",
+		author: "NTKhang",
+		category: "events"
+	},
 
-    shortDescription: "Auto react on/off",
-    longDescription:
-      "Automatically reacts to messages based on emoji and text triggers.",
+	langs: {
+		vi: {
+			session1: "sáng",
+			session2: "trưa",
+			session3: "chiều",
+			session4: "tối",
+			leaveType1: "tự rời",
+			leaveType2: "bị kick",
+			defaultLeaveMessage: "{userName} đã {type} khỏi nhóm"
+		},
+		en: {
+			session1: "morning",
+			session2: "noon",
+			session3: "afternoon",
+			session4: "evening",
+			leaveType1: "left",
+			leaveType2: "was kicked from",
+			defaultLeaveMessage: "{userName} {type} the group"
+		}
+	},
 
-    guide: {
-      en:
-        "{pn} on - Turn AutoReact on" +
-        "\n{pn} off - Turn AutoReact off" +
-        "\n{pn} status - Check AutoReact status"
-    }
-  },
+	onStart: async ({ threadsData, message, event, api, usersData, getLang }) => {
+		if (event.logMessageType == "log:unsubscribe")
+			return async function () {
+				const { threadID } = event;
+				const threadData = await threadsData.get(threadID);
+				if (!threadData.settings.sendLeaveMessage)
+					return;
+				const { leftParticipantFbId } = event.logMessageData;
+				if (leftParticipantFbId == api.getCurrentUserID())
+					return;
+				const hours = getTime("HH");
 
-  // ==========================
-  // COMMAND
-  // ==========================
-  onStart: async function ({ args, message }) {
-    const action = (args[0] || "").toLowerCase();
+				const threadName = threadData.threadName;
+				const userName = await usersData.getName(leftParticipantFbId);
 
-    // --------------------------
-    // ON
-    // --------------------------
-    if (action === "on") {
-      if (autoReactEnabled) {
-        return message.reply(
-          "╭━━━〔 🤖 AUTOREACT 〕━━━╮\n" +
-          "┃\n" +
-          "┃ ✅ AutoReact is already ON.\n" +
-          "┃\n" +
-          "╰━━━━━━━━━━━━━━━━━━━━╯"
-        );
-      }
+				// {userName}   : name of the user who left the group
+				// {type}       : type of the message (leave)
+				// {boxName}    : name of the box
+				// {threadName} : name of the box
+				// {time}       : time
+				// {session}    : session
 
-      autoReactEnabled = true;
-      saveStatus();
+				let { leaveMessage = getLang("defaultLeaveMessage") } = threadData.data;
+				const form = {
+					mentions: leaveMessage.match(/\{userNameTag\}/g) ? [{
+						tag: userName,
+						id: leftParticipantFbId
+					}] : null
+				};
 
-      return message.reply(
-        "╭━━━〔 🤖 AUTOREACT 〕━━━╮\n" +
-        "┃\n" +
-        "┃ ✅ AutoReact has been turned ON.\n" +
-        "┃\n" +
-        "┃ ⚡ Automatic reactions are active.\n" +
-        "┃\n" +
-        "╰━━━━━━━━━━━━━━━━━━━━╯"
-      );
-    }
+				leaveMessage = leaveMessage
+					.replace(/\{userName\}|\{userNameTag\}/g, userName)
+					.replace(/\{type\}/g, leftParticipantFbId == event.author ? getLang("leaveType1") : getLang("leaveType2"))
+					.replace(/\{threadName\}|\{boxName\}/g, threadName)
+					.replace(/\{time\}/g, hours)
+					.replace(/\{session\}/g, hours <= 10 ?
+						getLang("session1") :
+						hours <= 12 ?
+							getLang("session2") :
+							hours <= 18 ?
+								getLang("session3") :
+								getLang("session4")
+					);
 
-    // --------------------------
-    // OFF
-    // --------------------------
-    if (action === "off") {
-      if (!autoReactEnabled) {
-        return message.reply(
-          "╭━━━〔 🤖 AUTOREACT 〕━━━╮\n" +
-          "┃\n" +
-          "┃ ❌ AutoReact is already OFF.\n" +
-          "┃\n" +
-          "╰━━━━━━━━━━━━━━━━━━━━╯"
-        );
-      }
+				form.body = leaveMessage;
 
-      autoReactEnabled = false;
-      saveStatus();
+				if (leaveMessage.includes("{userNameTag}")) {
+					form.mentions = [{
+						id: leftParticipantFbId,
+						tag: userName
+					}];
+				}
 
-      return message.reply(
-        "╭━━━〔 🤖 AUTOREACT 〕━━━╮\n" +
-        "┃\n" +
-        "┃ ❌ AutoReact has been turned OFF.\n" +
-        "┃\n" +
-        "┃ 💤 Automatic reactions are disabled.\n" +
-        "┃\n" +
-        "╰━━━━━━━━━━━━━━━━━━━━╯"
-      );
-    }
-
-    // --------------------------
-    // STATUS
-    // --------------------------
-    if (action === "status") {
-      return message.reply(
-        "╭━━━〔 🤖 AUTOREACT STATUS 〕━━━╮\n" +
-        "┃\n" +
-        `┃ Status: ${autoReactEnabled ? "🟢 ON" : "🔴 OFF"}\n` +
-        "┃\n" +
-        "╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯"
-      );
-    }
-
-    // --------------------------
-    // INVALID
-    // --------------------------
-    return message.reply(
-      "╭━━━〔 🤖 AUTOREACT 〕━━━╮\n" +
-      "┃\n" +
-      "┃ Usage:\n" +
-      "┃ • autoreact on\n" +
-      "┃ • autoreact off\n" +
-      "┃ • autoreact status\n" +
-      "┃\n" +
-      "╰━━━━━━━━━━━━━━━━━━━━╯"
-    );
-  },
-
-  // ==========================
-  // AUTO REACTION
-  // ==========================
-  onChat: async function ({ api, event }) {
-    try {
-      // ❌ AutoReact OFF হলে কিছু করবে না
-      if (!autoReactEnabled) return;
-
-      const {
-        messageID,
-        body,
-        senderID,
-        threadID
-      } = event;
-
-      if (!messageID || !body) return;
-
-      // ❌ নিজের / বটের মেসেজে react না
-      if (senderID === api.getCurrentUserID()) return;
-
-      // ==========================
-      // Cooldown
-      // ==========================
-      global.__autoReactCooldown ??= {};
-
-      if (
-        global.__autoReactCooldown[threadID] &&
-        Date.now() - global.__autoReactCooldown[threadID] < 2500
-      ) {
-        return;
-      }
-
-      global.__autoReactCooldown[threadID] = Date.now();
-
-      const text = body.toLowerCase();
-      let react = null;
-
-      // ==========================
-      // Emoji Categories
-      // ==========================
-      const categories = [
-        {
-          e: ["😂", "🤣", "😆", "😄", "😁"],
-          r: "😆"
-        },
-        {
-          e: ["😭", "😢", "🥺", "💔"],
-          r: "😢"
-        },
-        {
-          e: ["❤️", "💖", "💘", "🥰", "😍"],
-          r: "❤️"
-        },
-        {
-          e: ["😡", "🤬"],
-          r: "😡"
-        },
-        {
-          e: ["😮", "😱", "😲"],
-          r: "😮"
-        },
-        {
-          e: ["😎", "🔥", "💯"],
-          r: "😎"
-        },
-        {
-          e: ["👍", "👌", "🙏"],
-          r: "👍"
-        },
-        {
-          e: ["🎉", "🥳"],
-          r: "🎉"
-        }
-      ];
-
-      // ==========================
-      // Text Triggers
-      // ==========================
-      const texts = [
-        {
-          k: ["haha", "lol", "moja", "xd"],
-          r: "😆"
-        },
-        {
-          k: ["sad", "kharap", "mon kharap", "cry"],
-          r: "😢"
-        },
-        {
-          k: ["love", "valobasi", "miss"],
-          r: "❤️"
-        },
-        {
-          k: ["rag", "angry", "rage"],
-          r: "😡"
-        },
-        {
-          k: ["wow", "omg"],
-          r: "😮"
-        },
-        {
-          k: ["ok", "yes", "okay", "hmm"],
-          r: "👍"
-        }
-      ];
-
-      // ==========================
-      // Emoji Check
-      // ==========================
-      for (const category of categories) {
-        if (category.e.some(x => text.includes(x))) {
-          react = category.r;
-          break;
-        }
-      }
-
-      // ==========================
-      // Text Check
-      // ==========================
-      if (!react) {
-        for (const trigger of texts) {
-          if (trigger.k.some(x => text.includes(x))) {
-            react = trigger.r;
-            break;
-          }
-        }
-      }
-
-      // ❌ Nothing matched
-      if (!react) return;
-
-      // ==========================
-      // Human-like Delay
-      // ==========================
-      await new Promise(resolve => setTimeout(resolve, 800));
-
-      // ==========================
-      // Final Reaction
-      // ==========================
-      api.setMessageReaction(react, messageID);
-
-    } catch (error) {
-      // Prevent bot crash from reaction errors
-    }
-  }
+				if (threadData.data.leaveAttachment) {
+					const files = threadData.data.leaveAttachment;
+					const attachments = files.reduce((acc, file) => {
+						acc.push(drive.getFile(file, "stream"));
+						return acc;
+					}, []);
+					form.attachment = (await Promise.allSettled(attachments))
+						.filter(({ status }) => status == "fulfilled")
+						.map(({ value }) => value);
+				}
+				message.send(form);
+			};
+	}
 };
