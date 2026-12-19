@@ -15,7 +15,7 @@ module.exports = {
 	config: {
 		name: "emojimean",
 		alias: ["em", "emojimeaning", "emojimean"],
-		version: "5.4",
+		version: "1.4",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
