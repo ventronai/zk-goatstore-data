@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require('axios');
 const baseApiUrl = async () => {
   const base = await axios.get(
@@ -25,7 +23,7 @@ module.exports.onStart = async ({ api, event,args }) =>{
       return api.sendMessage('Please reply to an image.', event.threadID, event.messageID);
     }
     try {
-      const prom = (await axios.get(`${await baseApiUrl()}/prompt?url=${encodeURIComponent(dip)}`)).data.prompt;
+      const prom = (await axios.get(`${await baseApiUrl()}/prompt?url=${encodeURIComponent(dip)}`)).data.data[0].response;
          api.sendMessage(prom, event.threadID, event.messageID);
     } catch (error) {
       console.error(error);
