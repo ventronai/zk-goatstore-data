@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8142,
+  "nextId": 8143,
   "meta": {},
   "entries": [
     {
@@ -10820,6 +10820,27 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T20:10:15.251Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 8142,
+      "name": "balance",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "7.1",
+      "category": "economy",
+      "desc": "View balance card, transfer money, and track balance history",
+      "aliases": [
+        "bal"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "b1c42c4f421403e7dcedff45489ac76ca667f11bb1b116cbed97a568fd39d5f6",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T20:10:54.889Z",
       "featured": false,
       "likedBy": []
     }
