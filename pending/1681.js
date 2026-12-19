@@ -2,7 +2,7 @@ module.exports = {
 	config: {
 		name: "ignoreonlyadbox",
 		aliases: ["ignoreadboxonly", "ignoreadminboxonly"],
-		version: "5.2",
+		version: "1.2",
 		author: "NTKhang",
 		countDown: 5,
 		role: 2,
