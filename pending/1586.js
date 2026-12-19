@@ -6,7 +6,7 @@ module.exports = {
 	config: {
 		name: "adminonly",
 		aliases: ["adonly", "onlyad", "onlyadmin"],
-		version: "5.5",
+		version: "1.5",
 		author: "NTKhang",
 		countDown: 5,
 		role: 2,
