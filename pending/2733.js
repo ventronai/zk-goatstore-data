@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require("axios");
 const ytdl = require("@distube/ytdl-core");
 const fs = require("fs-extra");
