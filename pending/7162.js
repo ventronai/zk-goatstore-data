@@ -9,7 +9,7 @@ module.exports = {
 		role: 2,
 		shortDescription: "send you pic of Nsfw",
 		longDescription: "",
-		category: "nsfw",
+		category: "18+",
 		guide: "{pn}"
 	},
 
