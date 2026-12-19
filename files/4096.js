@@ -1,0 +1,3 @@
+// code from goatstore
+// api: https://store.agi.bd
+module.exports.config = { name: "bump", version: "1.0.0", author: "Zihad", countDown: 2, role: 0, shortDescription: "Bump message", longDescription: "Bump a replied message", category: "utility" }; module.exports.onStart = async function ({ api, event }) { if (!event.messageReply) { return; } const message = event.messageReply; if (!message.body) { return; } return api.sendMessage( message.body, event.threadID, null, message.messageID ); };
