@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 6984,
+  "nextId": 7059,
   "entries": [
     {
       "id": 1229,
@@ -188,15 +188,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "2.2",
       "category": "box chat",
-      "desc": "filter group members by number of messages or locked account",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "70c21c87975d588f67015b1feca6ed6bac7b75af9db51d728b4aea19cf567aa7",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "fa52eab034916409dc8e90e2a9df934a1095673161f53960008b14eb26176c51",
       "createdAt": "2026-12-19T16:08:18.349Z",
-      "updatedAt": "2026-12-19T18:33:29.718Z"
+      "updatedAt": "2026-12-19T19:19:21.389Z"
     },
     {
       "id": 1395,
@@ -1960,19 +1960,18 @@
       "name": "guess",
       "kind": "command",
       "framework": "goat",
-      "author": "Mahu",
-      "version": "2.2",
-      "category": "games",
+      "author": "mahu",
+      "version": "1.2",
+      "category": "game",
       "desc": "Guess the anime character",
       "aliases": [
-        "enemy",
-        "anime"
+        "animeguess"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "80452c17e153b31a6de7a5b8108b4d4a7e43f55821b69c60ac4ec74beaa823bd",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "676983279553797429cb42a9afe51c44c8720f88f6b78347b722c66f043e6450",
       "createdAt": "2026-12-19T16:16:20.746Z",
-      "updatedAt": "2026-12-19T18:28:58.294Z"
+      "updatedAt": "2026-12-19T19:21:35.101Z"
     },
     {
       "id": 1813,
@@ -2250,15 +2249,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "T A N J I L",
-      "version": "2.7",
+      "version": "1.7",
       "category": "utility",
       "desc": "Get current weather info with BD time, sunrise and sunset",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "79d316094e58fa5ab5a6f8453ed04bb928a8ff95cfa95dd348f040554a8e0659",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "8588b9e1a10108dd2a286fb0f6603b8e8fc2b2a1fcd1101854a5332ec457db5e",
       "createdAt": "2026-12-19T16:19:50.035Z",
-      "updatedAt": "2026-12-19T18:29:48.068Z"
+      "updatedAt": "2026-12-19T19:19:52.089Z"
     },
     {
       "id": 2129,
@@ -8125,6 +8124,311 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T19:18:53.755Z",
       "updatedAt": "2026-12-19T19:18:53.755Z"
+    },
+    {
+      "id": 7004,
+      "targetId": 4671,
+      "name": "theme",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "5.0",
+      "category": "box chat",
+      "desc": "Create and apply AI themes for group chats",
+      "aliases": [
+        "aitheme"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "325067010115eb64ca46a69f7ad61879dabe4e6342fded6c5858b2305a687b63",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:19:54.184Z",
+      "updatedAt": "2026-12-19T19:19:54.184Z"
+    },
+    {
+      "id": 7006,
+      "targetId": 4668,
+      "name": "song",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.0",
+      "category": "anime & media",
+      "desc": "Search and play a song from SoundCloud",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "1adb989c8acbd4df1530a2d8818d512cf269fb4cb62bbf5228f789a5d32ec78a",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:19:57.223Z",
+      "updatedAt": "2026-12-19T19:19:57.223Z"
+    },
+    {
+      "id": 7007,
+      "targetId": 4665,
+      "name": "shazam",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0",
+      "category": "anime & media",
+      "desc": "Identify song from audio/video",
+      "aliases": [
+        "songid"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "eebf420f48b87591ec1644f653c900c665ade60dfd576f839cab69b73f8037a5",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:19:58.877Z",
+      "updatedAt": "2026-12-19T19:19:58.877Z"
+    },
+    {
+      "id": 7008,
+      "targetId": 4661,
+      "name": "pp",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "3.0",
+      "category": "image",
+      "desc": "Show profile picture by UID, mention or link",
+      "aliases": [
+        "pp"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "1f931310962d9aebabfca933d8b77c68a0b9b5d60c6f614850e9a4a83973cb3c",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:00.539Z",
+      "updatedAt": "2026-12-19T19:20:00.539Z"
+    },
+    {
+      "id": 7010,
+      "targetId": 4654,
+      "name": "lyricsvideo",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0",
+      "category": "anime & media",
+      "desc": "Get a lyrics video from TikTok",
+      "aliases": [
+        "lyricsvid",
+        "lvid"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "3a8904a704dc8654553d2bc7e2a1e6d9ffd34107bd7dc45fe70b8a91c85bc815",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:03.830Z",
+      "updatedAt": "2026-12-19T19:20:03.830Z"
+    },
+    {
+      "id": 7011,
+      "targetId": 4652,
+      "name": "hunt",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "2.0",
+      "category": "games",
+      "desc": "Treasure Chest Hunting Game",
+      "aliases": [
+        "treasure"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "e730dc2de102540e29d18d21b56c0e00c34852d493832239e695ae7ad52a4251",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:05.376Z",
+      "updatedAt": "2026-12-19T19:20:05.376Z"
+    },
+    {
+      "id": 7012,
+      "targetId": 4651,
+      "name": "gpt",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.0",
+      "category": "ai & image generation",
+      "desc": "AI Image Generator",
+      "aliases": [
+        "gptimg"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "4f6645f4f44d1280b3cff4488da4bab0cce8027de570f9d6f71dfd6abbe680f2",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:06.910Z",
+      "updatedAt": "2026-12-19T19:20:06.910Z"
+    },
+    {
+      "id": 7013,
+      "targetId": 4649,
+      "name": "googleimagesearch",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.0",
+      "category": "tools",
+      "desc": "Premium 21-Image Canvas Grid",
+      "aliases": [
+        "ggimg",
+        "googleimg"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "70995055969b2e23a4cd8dd388eb285218f125082b2a6cffa3e12e721e497113",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:08.503Z",
+      "updatedAt": "2026-12-19T19:20:08.503Z"
+    },
+    {
+      "id": 7014,
+      "targetId": 4648,
+      "name": "font",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.3",
+      "category": "tools",
+      "desc": "Generate stylish fonts & see list",
+      "aliases": [
+        "fontstyle"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "ef65c9e845a513b3f31f83463dcfc2a9945666e7643af18dc803bce82f8132d6",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:10.095Z",
+      "updatedAt": "2026-12-19T19:20:10.095Z"
+    },
+    {
+      "id": 7015,
+      "targetId": 4643,
+      "name": "emojimix",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0.0",
+      "category": "fun & social",
+      "desc": "Mix two emojis into one image",
+      "aliases": [
+        "mix"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f3575dde44cffdd76542ac35e924def431994226e978f7e0b70f9778d2cd2286",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:11.685Z",
+      "updatedAt": "2026-12-19T19:20:11.685Z"
+    },
+    {
+      "id": 7016,
+      "targetId": 4642,
+      "name": "emojimean",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0.0",
+      "category": "fun & social",
+      "desc": "Get the meaning of an emoji",
+      "aliases": [
+        "emojiinfo"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "9b64a6178960772a88b0f979bccf771a23043d0b30ef358343126a3f6d03e1d8",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:13.422Z",
+      "updatedAt": "2026-12-19T19:20:13.422Z"
+    },
+    {
+      "id": 7017,
+      "targetId": 4639,
+      "name": "developer",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "2.1",
+      "category": "owner",
+      "desc": "Manage the developer list",
+      "aliases": [
+        "dev"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "9f8ceec4330db1c8e010d654199a7a6174f2a4880081e31c16187c1d92ec0dc4",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:14.929Z",
+      "updatedAt": "2026-12-19T19:20:14.929Z"
+    },
+    {
+      "id": 7018,
+      "targetId": 4632,
+      "name": "approve",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "3.0",
+      "category": "box chat",
+      "desc": "Approve pending members",
+      "aliases": [
+        "aprv"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "bdb91bc4e15b037fe30dd1e27b6b6c3e383353fc6de02fd1e6d5dd3d7e5cf7e7",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:16.472Z",
+      "updatedAt": "2026-12-19T19:20:16.472Z"
+    },
+    {
+      "id": 7019,
+      "targetId": 4628,
+      "name": "4kpro",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0",
+      "category": "image",
+      "desc": "Upscale image to HD/4K quality",
+      "aliases": [
+        "4k-pro",
+        "4k2"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "98326c8eb7b553bebc56487efb1b3bd79bf157696c9ab6a146ec7374bf6c8c04",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:18.222Z",
+      "updatedAt": "2026-12-19T19:20:18.222Z"
+    },
+    {
+      "id": 7021,
+      "targetId": 5587,
+      "name": "ffinfo",
+      "kind": "command",
+      "framework": "goat",
+      "author": "EryXenX",
+      "version": "1.0",
+      "category": "utility",
+      "desc": "Free Fire player info",
+      "aliases": [
+        "ff"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "291eb492eab3221b0ad640d47fac49bba3ebde0701ff6379e3475769e2404d50",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:20:22.871Z",
+      "updatedAt": "2026-12-19T19:20:22.871Z"
+    },
+    {
+      "id": 7053,
+      "targetId": 5162,
+      "name": "hvd2",
+      "kind": "command",
+      "framework": "goat",
+      "author": "kshitiz",
+      "version": "1.0",
+      "category": "𝟭𝟴+",
+      "desc": "get hentai video",
+      "aliases": [
+        "hvdo"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "429f149582d8bdde10aac0272b9f6f700d831a1f645a9db08d964681642d3b1f",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:21:23.986Z",
+      "updatedAt": "2026-12-19T19:21:23.986Z"
     }
   ]
 }
