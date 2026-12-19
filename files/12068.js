@@ -1,135 +1,86 @@
-// code from goatstore
-// api: https://store.agi.bd
+const Jimp = require("jimp");
+const fs = require("fs");
+const path = require("path");
+
+// 🔑 Facebook App Token
+const FB_TOKEN = "6628568379|c1e620fa708a1d5696fb991c1bde5662";
+
 module.exports = {
   config: {
-    name: "slots",
-    aliases: ["slot", "spin"],
-    version: "1.3",
-    author: "Siam Ahmed Saan",
-    countDown: 3,
+    name: "doublestonk",
+    version: "1.0",
+    author: "Arafat",
     role: 0,
-    description: "🎰 Ultra-stylish slot machine with balanced odds",
-    category: "game",
-    guide: {
-      en: "Use: {pn} [bet amount]"
-    }
+    category: "fun",
+    guide: "{pn} @user1 @user2 | reply"
   },
 
-  onStart: async function ({ message, event, args, usersData }) {
-    const { senderID } = event;
-    const bet = parseInt(args[0]);
+  onStart: async function ({ api, event, message }) {
+    try {
+      const mentions = Object.keys(event.mentions);
+      const replyID = event.messageReply?.senderID;
 
-    // Enhanced money formatting with colors
-    const formatMoney = (amount) => {
-      if (isNaN(amount)) return "💲0";
-      amount = Number(amount);
-      const scales = [
-        { value: 1e15, suffix: 'Q', color: '🌈' },  // Quadrillion
-        { value: 1e12, suffix: 'T', color: '✨' },  // Trillion
-        { value: 1e9, suffix: 'B', color: '💎' },  // Billion
-        { value: 1e6, suffix: 'M', color: '💰' },   // Million
-        { value: 1e3, suffix: 'k', color: '💵' }    // Thousand
-      ];
-      const scale = scales.find(s => amount >= s.value);
-      if (scale) {
-        const scaledValue = amount / scale.value;
-        return `${scale.color}${scaledValue.toFixed(2)}${scale.suffix}`;
+      let id1, id2;
+
+      if (mentions.length >= 2) {
+        id1 = mentions[0];
+        id2 = mentions[1];
+      } else if (mentions.length === 1 && replyID) {
+        id1 = mentions[0];
+        id2 = replyID;
+      } else if (replyID) {
+        id1 = event.senderID;
+        id2 = replyID;
+      } else {
+        return message.reply("❌ Mention two users or reply to someone.");
       }
-      return `💲${amount.toLocaleString()}`;
-    };
 
-    if (isNaN(bet) || bet <= 0) {
-      return message.reply("🔴 𝗘𝗥𝗥𝗢𝗥: Please enter a valid bet amount!");
+      // Facebook Graph avatars
+      const avatar1 =
+        `https://graph.facebook.com/${id1}/picture?width=720&height=720&access_token=${FB_TOKEN}`;
+      const avatar2 =
+        `https://graph.facebook.com/${id2}/picture?width=720&height=720&access_token=${FB_TOKEN}`;
+
+      // Load template
+      const base = await Jimp.read(
+        "https://raw.githubusercontent.com/Arafat-Core/Arafat-Temp/refs/heads/main/doubleStonk.png"
+      );
+
+      // Load avatars
+      let img1 = await Jimp.read(avatar1);
+      let img2 = await Jimp.read(avatar2);
+
+      // Same logic as your class
+      base.resize(577, 431);
+
+      img1.resize(140, 140).circle();
+      img2.resize(140, 140).circle();
+
+      base.composite(img2, 60, 20);
+      base.composite(img1, 0, 30);
+
+      // Save
+      const cacheDir = path.join(__dirname, "cache");
+      if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
+
+      const imgPath = path.join(
+        cacheDir,
+        `doublestonk_${id1}_${id2}.png`
+      );
+
+      await base.writeAsync(imgPath);
+
+      message.reply(
+        {
+          body: "📈 Double Stonk activated!",
+          attachment: fs.createReadStream(imgPath)
+        },
+        () => fs.unlinkSync(imgPath)
+      );
+
+    } catch (err) {
+      console.error("DOUBLESTONK CMD ERROR:", err);
+      message.reply("❌ Failed to generate image.");
     }
-
-    const user = await usersData.get(senderID);
-    if (user.money < bet) {
-      return message.reply(`🔴 𝗜𝗡𝗦𝗨𝗙𝗙𝗜𝗖𝗜𝗘𝗡𝗧 𝗙𝗨𝗡𝗗𝗦: You need ${formatMoney(bet - user.money)} more to play!`);
-    }
-
-    // Premium symbols with different weights
-    const symbols = [
-      { emoji: "🍒", weight: 30 },
-      { emoji: "🍋", weight: 25 },
-      { emoji: "🍇", weight: 20 },
-      { emoji: "🍉", weight: 15 },
-      { emoji: "⭐", weight: 7 },
-      { emoji: "7️⃣", weight: 3 }
-    ];
-
-    // Weighted random selection
-    const roll = () => {
-      const totalWeight = symbols.reduce((sum, symbol) => sum + symbol.weight, 0);
-      let random = Math.random() * totalWeight;
-      for (const symbol of symbols) {
-        if (random < symbol.weight) return symbol.emoji;
-        random -= symbol.weight;
-      }
-      return symbols[0].emoji;
-    };
-
-    const slot1 = roll();
-    const slot2 = roll();
-    const slot3 = roll();
-
-    // 50% chance to win with various multipliers
-    let winnings = 0;
-    let outcome;
-    let winType = "";
-    let bonus = "";
-
-    if (slot1 === "7️⃣" && slot2 === "7️⃣" && slot3 === "7️⃣") {
-      winnings = bet * 10;
-      outcome = "🔥 𝗠𝗘𝗚𝗔 𝗝𝗔𝗖𝗞𝗣𝗢𝗧! 𝗧𝗥𝗜𝗣𝗟𝗘 7️⃣!";
-      winType = "💎 𝗠𝗔𝗫 𝗪𝗜𝗡";
-      bonus = "🎆 𝗕𝗢𝗡𝗨𝗦: +3% to your total balance!";
-      await usersData.set(senderID, { money: user.money * 1.03 });
-    } 
-    else if (slot1 === slot2 && slot2 === slot3) {
-      winnings = bet * 5;
-      outcome = "💰 𝗝𝗔𝗖𝗞𝗣𝗢𝗧! 3 matching symbols!";
-      winType = "💫 𝗕𝗜𝗚 𝗪𝗜𝗡";
-    } 
-    else if (slot1 === slot2 || slot2 === slot3 || slot1 === slot3) {
-      winnings = bet * 2;
-      outcome = "✨ 𝗡𝗜𝗖𝗘! 2 matching symbols!";
-      winType = "🌟 𝗪𝗜𝗡";
-    } 
-    else if (Math.random() < 0.5) { // 50% base chance to win something
-      winnings = bet * 1.5;
-      outcome = "🎯 𝗟𝗨𝗖𝗞𝗬 𝗦𝗣𝗜𝗡! Bonus win!";
-      winType = "🍀 𝗦𝗠𝗔𝗟𝗟 𝗪𝗜𝗡";
-    } 
-    else {
-      winnings = -bet;
-      outcome = "💸 𝗕𝗘𝗧𝗧𝗘𝗥 𝗟𝗨𝗖𝗞 𝗡𝗘𝗫𝗧 𝗧𝗜𝗠𝗘!";
-      winType = "☠️ 𝗟𝗢𝗦𝗦";
-    }
-
-    await usersData.set(senderID, { money: user.money + winnings });
-    const finalBalance = user.money + winnings;
-
-    // Fancy ASCII art for slots
-    const slotBox = 
-      "╔═════════════════════╗\n" +
-      "║  🎰 𝗦𝗟𝗢𝗧 𝗠𝗔𝗖𝗛𝗜𝗡𝗘 🎰  ║\n" +
-      "╠═════════════════════╣\n" +
-      `║     [ ${slot1} | ${slot2} | ${slot3} ]     ║\n` +
-      "╚═════════════════════╝";
-
-    // Color-coded result message
-    const resultColor = winnings >= 0 ? "🟢" : "🔴";
-    const resultText = winnings >= 0 ? `🏆 𝗪𝗢𝗡: ${formatMoney(winnings)}` : `💸 𝗟𝗢𝗦𝗧: ${formatMoney(bet)}`;
-
-    const messageContent = 
-      `${slotBox}\n\n` +
-      `🎯 𝗥𝗘𝗦𝗨𝗟𝗧: ${outcome}\n` +
-      `${winType ? `${winType}\n` : ""}` +
-      `${bonus ? `${bonus}\n` : ""}` +
-      `\n${resultColor} ${resultText}` +
-      `\n💰 𝗕𝗔𝗟𝗔𝗡𝗖𝗘: ${formatMoney(finalBalance)}` +
-      `\n\n💡 𝗧𝗜𝗣: Higher bets increase jackpot chances!`;
-
-    return message.reply(messageContent);
   }
 };
