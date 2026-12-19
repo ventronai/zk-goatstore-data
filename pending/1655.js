@@ -3,105 +3,62 @@ const fs = require("fs");
 const path = require("path");
 
 const mahmud = async () => {
-        const response = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
-        return response.data.mahmud;
+  const response = await axios.get("https://raw.githubusercontent.com/mahmudx7/exe/main/baseApiUrl.json");
+  return response.data.mahmud;
 };
 
 module.exports = {
-        config: {
-                name: "ffvideo",
-                aliases: ["ffvid", "freefirevideo", "ফ্রিফায়ার"],
-                version: "5.7",
-                author: "MahMUD",
-                countDown: 10,
-                role: 0,
-                description: {
-                        bn: "র‍্যান্ডম ফ্রি ফায়ার ভিডিও স্ট্যাটাস পান",
-                        en: "Get a random Free Fire video status",
-                        vi: "Lấy video trạng thái Free Fire ngẫu nhiên"
-                },
-                category: "media",
-                guide: {
-                        bn: '   {pn}: র‍্যান্ডম ফ্রি ফায়ার ভিডিও দেখতে ব্যবহার করুন',
-                        en: '   {pn}: Use to get a random Free Fire video',
-                        vi: '   {pn}: Sử dụng để lấy video Free Fire ngẫu nhiên'
-                }
-        },
+  config: {
+    name: "ffvideo",
+    aliases: ["ffvid", "freefirevideo"],
+    version: "1.7",
+    role: 0,
+    author: "MahMUD",
+    category: "media",
+    guide: {
+      en: "Use {pn} to get a random Free Fire video."
+    }
+  },
 
-        langs: {
-                bn: {
-                        wait: "🐤 | বেবি, তোমার জন্য ফ্রি ফায়ার ভিডিও খুঁজছি... <😘",
-                        noResult: "× কোনো ভিডিও খুঁজে পাওয়া যায়নি!",
-                        success: "✨ | 𝐇𝐞𝐫𝐞'𝐬 𝐲𝐨𝐮𝐫 𝐅𝐫𝐞𝐞 𝐟𝐢𝐫𝐞 𝐯𝐢𝐝𝐞𝐨 𝐛𝐚𝐛𝐲 <😘",
-                        error: "× সমস্যা হয়েছে: %1। প্রয়োজনে Contact MahMUD।"
-                },
-                en: {
-                        wait: "🐤 | Loading random Free Fire video... Please wait baby! <😘",
-                        noResult: "× No videos found!",
-                        success: "✨ | 𝐇𝐞𝐫𝐞'𝐬 𝐲𝐨𝐮𝐫 𝐅𝐫𝐞𝐞 𝐟𝐢𝐫𝐞 𝐯𝐢𝐝𝐞𝐨 𝐛𝐚𝐛𝐲 <😘",
-                        error: "× API error: %1. Contact MahMUD for help."
-                },
-                vi: {
-                        wait: "🐤 | Đang tải video Free Fire cho cưng... Chờ chút nhé! <😘",
-                        noResult: "× Không tìm thấy video nào!",
-                        success: "✨ | Video Free Fire của cưng đây <😘",
-                        error: "× Lỗi: %1. Liên hệ MahMUD để hỗ trợ."
-                }
-        },
+  onStart: async function ({ api, event, message }) {
+    try {
+      const loadingMessage = await message.reply("🐤 | 𝗟𝗼𝗮𝗱𝗶𝗻𝗴 𝗿𝗮𝗻𝗱𝗼𝗺 𝗳𝗿𝗲𝗲 𝗳𝗶𝗿𝗲 𝘃𝗶𝗱𝗲𝗼...𝗣𝗹𝗲𝗮𝘀𝗲 𝘄𝗮𝗶𝘁..!!");
 
-        onStart: async function ({ api, event, message, getLang }) {
-                const authorName = String.fromCharCode(77, 97, 104, 77, 85, 68);
-                if (this.config.author !== authorName) {
-                        return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
-                }
+      setTimeout(() => {
+        api.unsendMessage(loadingMessage.messageID);
+      }, 5000);
 
-                const cacheDir = path.join(__dirname, "cache");
-                if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
-                const filePath = path.join(cacheDir, `ffvid_${event.senderID}.mp4`);
+      const apiUrl = await mahmud();
+      const res = await axios.get(`${apiUrl}/api/album/videos/freefire?userID=${event.senderID}`);
+      if (!res.data.success || !res.data.videos.length)
+        return api.sendMessage("❌ | No videos found.", event.threadID, event.messageID);
 
-                try {
-                        api.setMessageReaction("⏳", event.messageID, () => {}, true);
-                        const waitMsg = await message.reply(getLang("wait"));
+      const url = res.data.videos[Math.floor(Math.random() * res.data.videos.length)];
+      const filePath = path.join(__dirname, "temp_video.mp4");
 
-                        const apiUrlBase = await mahmud();
-                        const res = await axios.get(`${apiUrlBase}/api/album/mahmud/videos/freefire?userID=${event.senderID}`);
+      const video = await axios({
+        url,
+        method: "GET",
+        responseType: "stream",
+        headers: { 'User-Agent': 'Mozilla/5.0' }
+      });
 
-                        if (!res.data.success || !res.data.videos.length) {
-                                if (waitMsg?.messageID) api.unsendMessage(waitMsg.messageID);
-                                return message.reply(getLang("noResult"));
-                        }
+      const writer = fs.createWriteStream(filePath);
+      video.data.pipe(writer);
 
-                        const videos = res.data.videos;
-                        const url = videos[Math.floor(Math.random() * videos.length)];
+      writer.on("finish", () => {
+        api.sendMessage({
+          body: "✨ | 𝐇𝐞𝐫𝐞'𝐬 𝐲𝐨𝐮𝐫 𝐅𝐫𝐞𝐞 𝐟𝐢𝐫𝐞 𝐯𝐢𝐝𝐞𝐨",
+          attachment: fs.createReadStream(filePath)
+        }, event.threadID, () => fs.unlinkSync(filePath), event.messageID);
+      });
 
-                        const videoStream = await axios({
-                                url,
-                                method: "GET",
-                                responseType: "stream",
-                                headers: { 'User-Agent': 'Mozilla/5.0' }
-                        });
-
-                        const writer = fs.createWriteStream(filePath);
-                        videoStream.data.pipe(writer);
-
-                        writer.on("finish", () => {
-                                if (waitMsg?.messageID) api.unsendMessage(waitMsg.messageID);
-                                return message.reply({
-                                        body: getLang("success"),
-                                        attachment: fs.createReadStream(filePath)
-                                }, () => {
-                                        api.setMessageReaction("✅", event.messageID, () => {}, true);
-                                        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-                                });
-                        });
-
-                        writer.on("error", (err) => { throw err; });
-
-                } catch (err) {
-                        console.error("FFVideo Error:", err);
-                        api.setMessageReaction("❌", event.messageID, () => {}, true);
-                        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-                        return message.reply(getLang("error", err.message));
-                }
-        }
+      writer.on("error", () => {
+        api.sendMessage("❌ | Download error.", event.threadID, event.messageID);
+      });
+    } catch (e) {
+      console.error("ERROR:", e);
+      api.sendMessage("🥹error, contact MahMUD.", event.threadID, event.messageID);
+    }
+  }
 };
