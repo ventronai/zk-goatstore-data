@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7743,
+  "nextId": 7753,
   "entries": [
     {
       "id": 1229,
@@ -1859,13 +1859,15 @@
       "author": "NTKhang",
       "version": "1.5",
       "category": "admin",
-      "desc": "No description",
-      "aliases": [],
+      "desc": "Add, remove, edit whiteListIds role",
+      "aliases": [
+        "wl"
+      ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "26b3ec09af491b804bf4e26164ddde0acc914d20717f748e4a4e5cc81adf67d9",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "b88bdecaa96213a6483ee6149cfa4a41d8e0423125049d2a79d35090cd5eeb53",
       "createdAt": "2026-12-19T16:15:55.917Z",
-      "updatedAt": "2026-12-19T19:30:20.149Z"
+      "updatedAt": "2026-12-19T19:59:54.594Z"
     },
     {
       "id": 1794,
@@ -1876,15 +1878,15 @@
       "author": "NTKhang",
       "version": "1.5",
       "category": "admin",
-      "desc": "No description",
+      "desc": "Add, remove, edit whiteListThreadIds role",
       "aliases": [
         "wlt"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "929b10bbfc4932427cd06d59debe26d1dff43c8e9809f17b738145b31a67198e",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "2069df08e30eee1eeb355c6578e3d154783ec096637195d7d72f6d58722cf4ba",
       "createdAt": "2026-12-19T16:15:56.869Z",
-      "updatedAt": "2026-12-19T18:57:19.223Z"
+      "updatedAt": "2026-12-19T19:59:56.041Z"
     },
     {
       "id": 1799,
