@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 10162,
+  "nextId": 10163,
   "meta": {},
   "entries": [
     {
@@ -8110,6 +8110,25 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T22:13:41.375Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 10162,
+      "name": "welcome",
+      "kind": "event",
+      "framework": "goat",
+      "author": "Saan",
+      "version": "5.0",
+      "category": "events",
+      "desc": "",
+      "aliases": [],
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "886535e47c3afa235ae9c2af4e2f88a5f8614be696010213e637227e95827ba0",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:13:54.152Z",
       "featured": false,
       "likedBy": []
     }
