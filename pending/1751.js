@@ -4,7 +4,7 @@ const checkUrlRegex = /(http(s)?:\/\/.)?(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[
 module.exports = {
 	config: {
 		name: "setrankup",
-		version: "1.2",
+		version: "5.2",
 		author: "NTKhang",
 		countDown: 0,
 		role: 0,
