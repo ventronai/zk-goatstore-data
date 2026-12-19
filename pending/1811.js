@@ -8,7 +8,7 @@ module.exports = {
   config: {
     name: "guess",
     aliases: ["enemy","anime"],
-    version: "2.2",
+    version: "1.2",
     author: "Mahu",
     role: 0,
     shortDescription: "Guess the anime character",
