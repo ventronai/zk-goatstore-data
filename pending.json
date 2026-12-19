@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 3083,
+  "nextId": 3178,
   "entries": [
     {
       "id": 1229,
@@ -113,15 +113,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "1.7",
       "category": "contacts admin",
-      "desc": "[object Object]",
+      "desc": "send report, feedback, bug,... to admin bot",
       "aliases": [],
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "705934b48ae8ae913def0ac571f0053851bc333121051d95718e292ea9373c08",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "bfd9ec25b7e91e7d18e10b2a715e58ed06cd8d60bbd002a65476b31767e6b12b",
       "uploaderID": "",
       "createdAt": "2026-12-19T16:07:27.023Z",
-      "updatedAt": "2026-12-19T16:26:45.568Z"
+      "updatedAt": "2026-12-19T16:40:24.730Z"
     },
     {
       "id": 1340,
@@ -1715,11 +1715,11 @@
       "category": "info",
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "3558aa00e20b1b9e5320afe36121b23b8a5ab54a3d023a4f360aedecc4c15231",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "223eddf7567b18ba44871acd39e67cca2592bc13de5fdb52f2401c4bfc1fe8b9",
       "uploaderID": "",
       "createdAt": "2026-12-19T16:15:09.927Z",
-      "updatedAt": "2026-12-19T16:39:25.869Z"
+      "updatedAt": "2026-12-19T16:41:06.593Z"
     },
     {
       "id": 1753,
@@ -1912,11 +1912,11 @@
       "category": "events",
       "desc": "",
       "aliases": [],
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "12ba881c7b1ac2e901abbb609df2da6b26531e90c108fd956c3011abbdccef1b",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "6e7dfb8b20909e99fb481ae7213fc3e569707fedc910afee9dd916aff265ad2c",
       "uploaderID": "",
       "createdAt": "2026-12-19T16:16:02.266Z",
-      "updatedAt": "2026-12-19T16:16:02.266Z"
+      "updatedAt": "2026-12-19T16:41:41.144Z"
     },
     {
       "id": 1800,
