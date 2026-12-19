@@ -1,14 +1,14 @@
 const axios = require("axios");
 
 const baseApiUrl = async () => {
-  const base = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
+  const base = await axios.get("https://raw.githubusercontent.com/mahmudx7/exe/main/baseApiUrl.json");
   return base.data.mahmud;
 };
 
 module.exports = {
   config: {
     name: "cat",
-    version: "5.7",
+    version: "1.7",
     author: "MahMUD",
     countDown: 10,
     role: 0,
