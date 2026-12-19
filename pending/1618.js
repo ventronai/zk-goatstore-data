@@ -1,10 +1,12 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 if (!global.client.busyList)
 	global.client.busyList = {};
 
 module.exports = {
 	config: {
 		name: "busy",
-		version: "1.6",
+		version: "2.6",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
