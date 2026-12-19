@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 11008,
+  "nextId": 11011,
   "meta": {},
   "entries": [
     {
@@ -24914,6 +24914,67 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T22:38:53.330Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 11008,
+      "name": "wanted",
+      "kind": "command",
+      "framework": "goat",
+      "author": "KSHITIZ",
+      "version": "1.0",
+      "category": "meme",
+      "desc": "wanted poster",
+      "aliases": [
+        "want"
+      ],
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "0bc5a986e56b3a96c31ba1c094dd0b389ce11af781a12803875701346300bbaf",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:39:02.246Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 11009,
+      "name": "wanted2",
+      "kind": "command",
+      "framework": "goat",
+      "author": "AceGun",
+      "version": "1.0",
+      "category": "fun",
+      "desc": "",
+      "aliases": [
+        "wan2"
+      ],
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "38a23e4a36256bc4fe113bd5e7fde3392c6c2d20b8ff8eeabbc76e46f07a6dd0",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:39:03.254Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 11010,
+      "name": "wordguess",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Kshitiz",
+      "version": "1.0",
+      "category": "fun",
+      "desc": "Guess the scrambled word",
+      "aliases": [],
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "1859f5f57c8e865c40ac45c3fef18268c16a0686ca41bf6e0cbb1179a96b634e",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:39:07.514Z",
       "featured": false,
       "likedBy": []
     }
