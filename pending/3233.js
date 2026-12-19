@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 const { getStreamsFromAttachment } = global.utils;
 const moment = require("moment-timezone");
 
@@ -13,7 +15,7 @@ module.exports = {
     longDescription: { en: "Send text/media notifications to all groups with anti-ban delay." },
     category: "owner",
     guide: { en: "{pn} <message or reply to media>" },
-    envConfig: { delayPerGroup: 600 }
+    envConfig: { delayPerGroup: 250 }
   },
 
   onStart: async function ({ message, api, event, args, envCommands, threadsData, usersData }) {
