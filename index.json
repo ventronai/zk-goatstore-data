@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 10297,
+  "nextId": 10301,
   "meta": {},
   "entries": [
     {
@@ -10820,6 +10820,90 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T22:18:11.685Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 10297,
+      "name": "balance",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "7.1",
+      "category": "economy",
+      "desc": "View balance card, transfer money, and track balance history",
+      "aliases": [
+        "bal"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "b1c42c4f421403e7dcedff45489ac76ca667f11bb1b116cbed97a568fd39d5f6",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:18:42.547Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 10298,
+      "name": "dog",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "3.1",
+      "category": "fun & social",
+      "desc": "Shows two users on a custom background",
+      "aliases": [
+        "kutta"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "6f5329f7ab25f8c7746af9bd1103c43d1b174162b765b3f12decaffa2b78ac72",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:19:06.103Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 10299,
+      "name": "fbcard",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0",
+      "category": "utility",
+      "desc": "Create a Facebook style profile card",
+      "aliases": [
+        "profilecard"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "7f9a69e8a34be40750cbca5c8c8fcc0c8ef32dc0d6c79657512c53a160ca86c5",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:19:12.600Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 10300,
+      "name": "ffquiz",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0",
+      "category": "games",
+      "desc": " Free Fire Quiz",
+      "aliases": [
+        "ffqz"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "c7035b59f57f97cc6382e3938c354e56337d0f9ba2077a0595985fbfe6642899",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T22:19:15.194Z",
       "featured": false,
       "likedBy": []
     }
