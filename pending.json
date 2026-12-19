@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8359,
+  "nextId": 8405,
   "entries": [
     {
       "id": 1229,
@@ -2166,15 +2166,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "2.4",
-      "category": "owner",
+      "version": "1.4",
+      "category": "info",
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "2f6010ba1d773792d2051d57856746d5136610070e8bf7cf8b5401a7a64ccad2",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "f58b63df1cce7ef25865f2350e3ddd18f03dbc9ca563d86e480c8ed4678b6578",
       "createdAt": "2026-12-19T16:18:59.298Z",
-      "updatedAt": "2026-12-19T20:13:58.997Z"
+      "updatedAt": "2026-12-19T20:19:04.386Z"
     },
     {
       "id": 1942,
@@ -2183,15 +2183,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "2.0.4",
-      "category": "system",
+      "version": "1.0.4",
+      "category": "admin",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "b4e17c38f33ad3c6d805fddcaedc32d5ab1739b1d5e97fc2ec3ff3640ffe9716",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "a2ba8aa13ab76425bb6e8fe11c0698962db6ce8f807a7bf1bb0206fc2b9f9dc2",
       "createdAt": "2026-12-19T16:19:00.186Z",
-      "updatedAt": "2026-12-19T20:13:59.959Z"
+      "updatedAt": "2026-12-19T20:19:05.249Z"
     },
     {
       "id": 1967,
@@ -2234,15 +2234,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "3.1",
-      "category": "box chat",
+      "version": "2.1",
+      "category": "admin",
       "desc": "📊 Command usage statistics",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "74bca7c4a051526d7e34ef6374a104c34c5926c16873927cacf05a45bf466452",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "189c79f9f9d7a031ebe92a27ecc6626c788b797f489a4aa964e677ab2c225849",
       "createdAt": "2026-12-19T16:19:44.354Z",
-      "updatedAt": "2026-12-19T20:14:56.754Z"
+      "updatedAt": "2026-12-19T20:19:40.312Z"
     },
     {
       "id": 1988,
@@ -2287,13 +2287,13 @@
       "author": "Chitron Bhattacharjee",
       "version": "1.0",
       "category": "admin",
-      "desc": "[object Object]",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
       "source": "github:rocky-bot-320/Messenger-goat-bot",
-      "codeHash": "0c94175094f4a6f5ce1435b3c22745f84fd380fff14922e1648060850a0e3000",
+      "codeHash": "9ab0c3be29fe9ad34992abdeb8d70957fe38c1f498e95608bbf973a3a7d9e3c6",
       "createdAt": "2026-12-19T16:24:06.079Z",
-      "updatedAt": "2026-12-19T18:30:17.534Z"
+      "updatedAt": "2026-12-19T20:19:44.230Z"
     },
     {
       "id": 2266,
