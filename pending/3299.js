@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://rx.agi.bd
 const axios = require("axios");
 const fs = require("fs");
 const os = require("os");
