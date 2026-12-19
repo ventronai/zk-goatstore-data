@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 9263,
+  "nextId": 9349,
   "entries": [
     {
       "id": 1229,
@@ -2053,17 +2053,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "3.1",
+      "version": "2.0",
       "category": "fun & social",
-      "desc": "[object Object]",
+      "desc": "Convert someone into a cow",
       "aliases": [
         "goru"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "6c95a3dd02ced26b3889291db2772737dc2c94cb5d91bc062bbd64a225ed897d",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "5acdf09bde0adfd157eaf98bc89fff53e39ff08d110423280ffdebe1dd6bce03",
       "createdAt": "2026-12-19T16:16:52.864Z",
-      "updatedAt": "2026-12-19T21:10:38.668Z"
+      "updatedAt": "2026-12-19T21:31:52.896Z"
     },
     {
       "id": 1838,
@@ -5535,15 +5535,15 @@
       "author": "EryXenX",
       "version": "1.0.5",
       "category": "image",
-      "desc": "Search Pinterest pins and browse the results page by page",
+      "desc": "No description",
       "aliases": [
         "pin"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "a64f4ab6f7ffa5a609de6558db22968e28d480ad3bf525cdaad518baeaa78b60",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "2375669241bcb4fe9a21fb22c59d06e9bc3dd6376d6b70c167f385166e1e546e",
       "createdAt": "2026-12-19T16:50:18.492Z",
-      "updatedAt": "2026-12-19T21:19:06.888Z"
+      "updatedAt": "2026-12-19T21:30:58.327Z"
     },
     {
       "id": 3488,
@@ -5552,15 +5552,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NirZon",
-      "version": "2.0.1",
+      "version": "2.0.0",
       "category": "system",
       "desc": "Fork Link",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "d5cf753d047e82a296939b8186aee1a626f546dd42a52b83428297a87b9c3c33",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "7ebbeb457f687e9a00caf8c78b0f0d51ef9364b8441a72a71ed10b0862f7b951",
       "createdAt": "2026-12-19T16:51:14.416Z",
-      "updatedAt": "2026-12-19T21:18:19.109Z"
+      "updatedAt": "2026-12-19T21:31:54.339Z"
     },
     {
       "id": 3503,
@@ -5571,15 +5571,15 @@
       "author": "EryXenX",
       "version": "1.0.0",
       "category": "fun",
-      "desc": "Fake video call screen with you and target",
+      "desc": "No description",
       "aliases": [
         "vcall"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "ad87a7250e8a8bfcd44bd076303067cc18ad39dd0b5282dab076533d122ff2ca",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "dc99030454f9df320852f78498e919e705d096d63b0c02a6acfa5a8aa29d32ad",
       "createdAt": "2026-12-19T16:51:38.623Z",
-      "updatedAt": "2026-12-19T21:20:02.003Z"
+      "updatedAt": "2026-12-19T21:32:18.677Z"
     },
     {
       "id": 3507,
@@ -5588,15 +5588,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NirZon",
-      "version": "3.3.5",
+      "version": "3.4.0",
       "category": "system",
-      "desc": "Keyword AutoReply with reply-only Baby API fallback",
+      "desc": "Group AutoReply with Baby API fallback",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "ee38e4f6b0121fa3273eb802d32f631a829386e27a343454f4fbefc55167c2a6",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "03244ce730955ef7e0747c97af38338026483ca801d912cf119861eb9b662f9d",
       "createdAt": "2026-12-19T16:51:45.734Z",
-      "updatedAt": "2026-12-19T21:17:46.793Z"
+      "updatedAt": "2026-12-19T21:32:25.736Z"
     },
     {
       "id": 3535,
@@ -5613,10 +5613,10 @@
         "convertmp3"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "c4240f1524451ca9d188f42f59ffd2869fabce07319c789a0bb08416b3e2c0a7",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "2fcd9c8cd0db17a4e1e62c94e92fd17f2050d6fed51b2792644bc13851ba3379",
       "createdAt": "2026-12-19T16:52:31.529Z",
-      "updatedAt": "2026-12-19T21:18:54.377Z"
+      "updatedAt": "2026-12-19T21:33:11.365Z"
     },
     {
       "id": 3536,
@@ -5630,10 +5630,10 @@
       "desc": "Change group emoji 😘",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "fb96e853aca226c833f42c331ed23e28448064df3268becf2d6ceb37272a4ab5",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "0b6315c31daa9ed7c7a73f584c6196e9b37e0335f9a54c173af3c08d1a757832",
       "createdAt": "2026-12-19T16:52:33.155Z",
-      "updatedAt": "2026-12-19T21:18:31.932Z"
+      "updatedAt": "2026-12-19T21:33:12.966Z"
     },
     {
       "id": 3537,
@@ -5642,17 +5642,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MOHAMMAD AKASH",
-      "version": "1.0.1",
+      "version": "1.0",
       "category": "economy",
       "desc": "Claim daily reward",
       "aliases": [
         "claim"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "34d585e4783d96ddf030931a0bd6b578d1edbd91f3b27adcbd8aba0541db2c8a",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "a8efc96f2aecdc5c7cb6719394498e28c2053578a40427549c6c3729bc5f09b0",
       "createdAt": "2026-12-19T16:52:34.935Z",
-      "updatedAt": "2026-12-19T21:18:04.704Z"
+      "updatedAt": "2026-12-19T21:33:14.373Z"
     },
     {
       "id": 3538,
@@ -5666,10 +5666,10 @@
       "desc": "Calendar up time card",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "6bbf790ffc293480c513a434ec38a61124ba03890e962f1ecb066b02d256e1c9",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "594e7168014bea8c11eb7c2bbcf6ea2ea2968fbb8b7d64dfb5d086791f9ae72e",
       "createdAt": "2026-12-19T16:52:36.504Z",
-      "updatedAt": "2026-12-19T21:19:51.115Z"
+      "updatedAt": "2026-12-19T21:33:15.917Z"
     },
     {
       "id": 3539,
@@ -5678,15 +5678,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MOHAMMAD AKASH",
-      "version": "3.0.1",
+      "version": "3.0",
       "category": "economy",
       "desc": "Casino betting game",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "6022c7480c270cea234fa1342bb69894bc655669d4a3fe9a8a3a2d8ba915cf45",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "bb19cecd4737683a216637a51c1549ac5af7151d506efcc453c3139f478677ee",
       "createdAt": "2026-12-19T16:52:38.180Z",
-      "updatedAt": "2026-12-19T21:17:52.954Z"
+      "updatedAt": "2026-12-19T21:33:17.443Z"
     },
     {
       "id": 3551,
