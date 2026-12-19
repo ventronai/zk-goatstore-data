@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
@@ -119,7 +117,7 @@ function loadEvent(fileName, configCommands, api, threadModel, userModel, dashBo
 module.exports = {
 	config: {
 		name: "event",
-		version: "3.0",
+		version: "4.0",
 		author: "NTKHANKI || modified by nx",
 		countDown: 5,
 		role: 2,
