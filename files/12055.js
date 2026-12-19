@@ -1,51 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
+const axios = require("axios");
+
 module.exports = {
- config: {
- name: "group",
- aliases: ["gc", "groupinfo", "gcinfo", "boxinfo"],
- version: "2.0",
- author: "Sakib",
- countDown: 5,
- role: 0,
- shortDescription: {
- en: "Group info stylish"
- },
- longDescription: {
- en: "Show stylish group information"
- },
- category: "group",
- guide: {
- en: "{pn}"
- }
- },
+  config: {
+    name: "alya",
+    version: "1.1",
+    author: "Arafat",
+    countDown: 10,
+    role: 0,
+    shortDescription: "alya Video",
+    longDescription: "alya Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
+  },
 
- onStart: async function ({ api, event, args }) {
- try {
- const info = await api.getThreadInfo(event.threadID);
- 
- const msg = `━━━━━━━━━━━━━━━━━━━━━
- 𓆩 𝘍𝘐𝘓𝘌 𝘊𝘖𝘋𝘌 𝘝𝘐𝘌𝘞 𓆪
-📂 𝘍𝘪𝘭𝘦: group.js
-👤 𝘈𝘶𝘵𝘩𝘰𝘳: Sakib
-━━━━━━━━━━━━━━━━━━━━━
-💫___GROUP INFO___💫
-━━━━━━━━━━━━━━━━━━━━━
-👑 Name: ${info.threadName || "Unnamed Group"}
-🆔 TID: ${event.threadID}
-👥 Members: ${info.participantIDs.length}
-🛡️ Admins: ${info.adminIDs.length}
-🔒 Approval: ${info.approvalMode ? "On ✅" : "Off ❌"}
-💬 Emoji: ${info.emoji || "None"}
-💌 Message Count: ${info.messageCount || "0"}
-━━━━━━━━━━━━━━━━━━━━━
-✨ Made With Love By Sakib ✨
-━━━━━━━━━━━━━━━━━━━━━`;
+  onStart: async function ({ api, event, args }) {
 
- return api.sendMessage(msg, event.threadID, event.messageID);
- } catch (e) {
- console.log(e);
- return api.sendMessage("❌ Group info load failed\n👤 Author: Sakib", event.threadID, event.messageID);
- }
- }
+    const EMOJIS = ["🎀","💖","✨","🌸","💫","💝","🩷","🌷"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+
+    const FONT = {
+      title: `${EMOJI}𝐀𝐥𝐲𝐚 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
+
+    let keyword = "alya";
+    if (args.length) keyword = `alya ${args.join(" ")}`;
+
+    try {
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
+
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(FONT.notFound, event.threadID, event.messageID);
+
+      const data = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!data.videoUrl)
+        return api.sendMessage(FONT.error, event.threadID, event.messageID);
+
+      try {
+        await api.sendMessage(
+          {
+            body: `${FONT.title}\n⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${data.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(data.videoUrl)
+          },
+          event.threadID,
+          event.messageID
+        );
+      } catch {
+        api.sendMessage(FONT.blocked, event.threadID, event.messageID);
+      }
+
+    } catch {
+      api.sendMessage(FONT.blocked, event.threadID, event.messageID);
+    }
+  }
 };
