@@ -1,7 +1,9 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 module.exports = {
 	config: {
 		name: "refresh",
-		version: "1.2",
+		version: "2.2",
 		author: "NTKhang",
 		countDown: 60,
 		role: 0,
