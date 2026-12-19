@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 9073,
+  "nextId": 9118,
   "entries": [
     {
       "id": 1229,
@@ -1716,10 +1716,10 @@
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "3558aa00e20b1b9e5320afe36121b23b8a5ab54a3d023a4f360aedecc4c15231",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "223eddf7567b18ba44871acd39e67cca2592bc13de5fdb52f2401c4bfc1fe8b9",
       "createdAt": "2026-12-19T16:15:09.927Z",
-      "updatedAt": "2026-12-19T21:19:37.609Z"
+      "updatedAt": "2026-12-19T21:21:25.292Z"
     },
     {
       "id": 1753,
@@ -1913,10 +1913,10 @@
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "032c4a693f4d7db96b27a2ea561000b1f9fc8d99d89fd1529705dd2ce7ad9921",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "6e7dfb8b20909e99fb481ae7213fc3e569707fedc910afee9dd916aff265ad2c",
       "createdAt": "2026-12-19T16:16:02.266Z",
-      "updatedAt": "2026-12-19T21:11:14.785Z"
+      "updatedAt": "2026-12-19T21:21:59.715Z"
     },
     {
       "id": 1800,
@@ -8880,17 +8880,17 @@
       "author": "SIFAT",
       "version": "6.0.0",
       "category": "18+",
-      "desc": "No description",
+      "desc": "Search & stream 18+ videos from xncdi",
       "aliases": [
         "xvideo",
         "xnxx",
         "xv"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "7656d482a04dc3df6ac45fc506f143fcdbbb2569bb77b237f883770229422030",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "3981c0bc34f8b33202b30aa8e5f7e308fb7540e690c73db4aae5f6f728f4808e",
       "createdAt": "2026-12-19T19:36:10.675Z",
-      "updatedAt": "2026-12-19T19:36:10.675Z"
+      "updatedAt": "2026-12-19T21:21:49.002Z"
     },
     {
       "id": 7546,
