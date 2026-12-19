@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require("axios");
 const { createCanvas, loadImage } = require("canvas");
 const fs = require("fs-extra");
@@ -8,8 +6,8 @@ const path = require("path");
 module.exports = {
   config: {
     name: "cow",
-    aliases: ["goru"],
-    version: "2.0",
+    aliases: ["cows", "goru"],
+    version: "1.0",
     author: "xalman",
     countDown: 5,
     role: 0,
@@ -86,4 +84,3 @@ module.exports = {
     }
   }
 };
-			
