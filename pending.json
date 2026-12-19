@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 9828,
+  "nextId": 9870,
   "entries": [
     {
       "id": 1229,
@@ -1080,15 +1080,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "5.7",
+      "version": "1.7",
       "category": "image gen",
-      "desc": "Generate high-quality AI images using Flux Pro model",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "8fa503443c69f75ae80f0c5ace87c73f47145b2a2e29fdbcacb67f270c7abd5b",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "e58a56253424413d7a4139d4f46d9e807b8dc6ec6bd7012c390a355939bb4954",
       "createdAt": "2026-12-19T16:13:29.681Z",
-      "updatedAt": "2026-12-19T21:08:59.241Z"
+      "updatedAt": "2026-12-19T22:06:10.069Z"
     },
     {
       "id": 1662,
@@ -1097,17 +1097,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "5.7",
+      "version": "1.7",
       "category": "game",
       "desc": "",
       "aliases": [
         "football"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "a3dac0feb5130f00e53a1788d7ed2c01374bbc3fd571bf7687c87c960e23663e",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "cd598107a2ae7c00bcdab3b0a6b00ef38b4506da45a857fab2e7c3ba0df814ab",
       "createdAt": "2026-12-19T16:13:31.397Z",
-      "updatedAt": "2026-12-19T21:09:00.153Z"
+      "updatedAt": "2026-12-19T22:06:16.533Z"
     },
     {
       "id": 1663,
@@ -1116,7 +1116,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "5.7",
+      "version": "1.7",
       "category": "game",
       "desc": "",
       "aliases": [
@@ -1125,10 +1125,10 @@
         "footballqz2"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "35222b68a560d91e3664497815d36c95c8ecdb8a2af809c8ee98e9c899e6f472",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "3ae4f7b514c4de2374dbd60fb5cc8c40ec36eeaceb46155d6bc4268a72754a2e",
       "createdAt": "2026-12-19T16:13:32.313Z",
-      "updatedAt": "2026-12-19T21:09:00.993Z"
+      "updatedAt": "2026-12-19T22:06:17.716Z"
     },
     {
       "id": 1677,
@@ -1137,15 +1137,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "5.7",
+      "version": "1.7",
       "category": "info",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "b78c2501084f9cccf961d4aedd05e09dbdd021a9447775f9b6c55941555dc586",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "fe8dabf85e475ab38e40e0cbf68a07903c0607f78944897f9d32fbdd48c728e9",
       "createdAt": "2026-12-19T16:13:48.404Z",
-      "updatedAt": "2026-12-19T21:09:05.666Z"
+      "updatedAt": "2026-12-19T22:06:28.526Z"
     },
     {
       "id": 1679,
@@ -1212,18 +1212,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "5.7",
+      "version": "1.7",
       "category": "system",
-      "desc": "Send a message to the user's inbox",
+      "desc": "",
       "aliases": [
-        "in",
-        "ইনবক্স"
+        "in"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "433a99fc29412c8dc6973198ac428f0711765cd74a8882a71daf19e738e2af6a",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "5cf61d5b90a86b3a22eb4de0a88c2868b44c649b456dc81c0c03054999ecd719",
       "createdAt": "2026-12-19T16:13:55.173Z",
-      "updatedAt": "2026-12-19T21:09:16.623Z"
+      "updatedAt": "2026-12-19T22:06:34.824Z"
     },
     {
       "id": 1689,
@@ -1285,17 +1284,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "5.7",
+      "version": "1.7",
       "category": "game",
-      "desc": "Play fun math quizzes to win coins and exp",
+      "desc": "",
       "aliases": [
         "math"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "352e5a7906d536033d523510e73072d5dc83633c9e2b5eb1f0feffb4d567e227",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "cff41b097288cc1c06628cfaf9fcc00427e3fd5ce689684afb3268f62224d788",
       "createdAt": "2026-12-19T16:14:11.010Z",
-      "updatedAt": "2026-12-19T21:09:22.415Z"
+      "updatedAt": "2026-12-19T22:06:55.159Z"
     },
     {
       "id": 1701,
@@ -1304,17 +1303,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "5.7",
+      "version": "1.7",
       "category": "fun",
       "desc": "",
       "aliases": [
         "memevid"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "18b37b2f7d6daddf0f5556a7415ed2ca88c3aafa25f6320c9da275327f8e2b50",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "1d73a0676685d183ce2dcc69d9a4f8add2a6999ee48aff2573ec33486b74ec7f",
       "createdAt": "2026-12-19T16:14:12.868Z",
-      "updatedAt": "2026-12-19T21:09:23.285Z"
+      "updatedAt": "2026-12-19T22:06:59.327Z"
     },
     {
       "id": 1704,
@@ -1340,15 +1339,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "5.7",
+      "version": "1.7",
       "category": "love",
-      "desc": "Tag someone to be your boy",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "59bdb14132c54c78992c68179cbc2950a667b58be585649d2a5a0a3f1e6888e8",
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "3321146707f0f79a78f92265fdee134ad6c92837990bef1fcdf62cb295637693",
       "createdAt": "2026-12-19T16:14:18.916Z",
-      "updatedAt": "2026-12-19T21:09:25.725Z"
+      "updatedAt": "2026-12-19T22:07:07.962Z"
     },
     {
       "id": 1708,
