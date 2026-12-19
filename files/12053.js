@@ -1,43 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
+
+const axios = require("axios");
+
 module.exports = {
- config: {
- name: "tag",
- category: "box chat",
- role: 0,
- author: "Sakib",
- countDown: 3,
- description: { en: "Tag members by name, reply or everyone" },
- guide: { en: "{p}tag [name] [msg]\n{p}tag all [msg]\nReply + {p}tag [msg]" }
- },
- onStart: async ({ api, event, usersData, threadsData, args }) => {
- const { threadID, messageID, messageReply } = event;
- try {
- const threadData = await threadsData.get(threadID);
- const members = threadData.members.filter(m => m.inGroup).map(m => ({ name: m.name, id: m.userID }));
- let tagUsers = [];
- let text = "";
- if (messageReply) {
- const uid = messageReply.senderID;
- const name = await usersData.getName(uid);
- tagUsers.push({ name, id: uid });
- text = args.join(" ");
- } else if (args[0] && ["all","everyone","cdi","sobai"].includes(args[0].toLowerCase())) {
- tagUsers = members;
- text = args.slice(1).join(" ");
- } else {
- if (!args[0]) return api.sendMessage("⚠️ Reply, name or all use korun. Ex: tag sakib hi\nAuthor: Sakib", threadID, messageID);
- const searchName = args[0].toLowerCase();
- text = args.slice(1).join(" ");
- tagUsers = members.filter(m => m.name.toLowerCase().includes(searchName));
- if (tagUsers.length === 0) return api.sendMessage(`❌ User Not Found: ${args[0]}\nAuthor: Sakib`, threadID, messageID);
- }
- const mentions = tagUsers.map(u => ({ tag: u.name, id: u.id }));
- const namesText = tagUsers.map(u => `│ • ${u.name}`).join("\n");
- const body = text? `╭─❍━─❍ TAG NOTICE ❍━─❍─╮\n${namesText}\n├─❍━─❍─❍─❍\n│ 💬 Msg: ${text}\n╰─❍━─❍─❍─❍─❍─❍─❍─╯\n✨ Made By Sakib ✨` : `╭─❍━─❍ TAG NOTICE ❍━─❍─╮\n${namesText}\n╰─❍━─❍─❍─❍─❍─❍─❍─╯\n✨ Made By Sakib ✨`;
- return api.sendMessage({ body, mentions }, threadID, messageReply? messageReply.messageID : messageID);
- } catch (error) {
- return api.sendMessage(`❌ Error: ${error.message}\nAuthor: Sakib`, threadID, messageID);
- }
- }
+  config: {
+    name: "aizen",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
+    role: 0,
+    shortDescription: "aizen Video",
+    longDescription: "aizen Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
+  },
+
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+
+    const TEXT = {
+      title: `${EMOJI}Aizen 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
+
+    let keyword = "aizen";
+    if (args.length) keyword = `aizen ${args.join(" ")}`;
+
+    try {
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
+
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
+
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
+
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
+        );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+      }
+
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+    }
+  }
 };
