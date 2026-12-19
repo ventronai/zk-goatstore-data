@@ -802,13 +802,13 @@
         "adboxonly",
         "adminboxonly"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "660c0b766a2741d1f5cf016f65fa7f839d9edd0f3390f3e9cdcc5caf8aab4386",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:08:57.797Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "660c0b766a2741d1f5cf016f65fa7f839d9edd0f3390f3e9cdcc5caf8aab4386",
       "likedBy": []
     },
     {
@@ -821,13 +821,13 @@
       "category": "box chat",
       "desc": "Add user to box chat of you",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "a0b9c003e82be366186170470eb4ebdce691dbb097e5214a7a40bb0257b275f7",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:08:59.036Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "a0b9c003e82be366186170470eb4ebdce691dbb097e5214a7a40bb0257b275f7",
       "likedBy": []
     },
     {
@@ -840,13 +840,13 @@
       "category": "box chat",
       "desc": "Add, remove, edit admin role",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "50660df9ef781e5167914d27320bdf6ccdf86c59e3a6bc00edc9f0410335edf7",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:00.191Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "50660df9ef781e5167914d27320bdf6ccdf86c59e3a6bc00edc9f0410335edf7",
       "likedBy": []
     },
     {
@@ -863,13 +863,13 @@
         "onlyad",
         "onlyadmin"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "f22e62c720a6c411bdead933e91b01797e692574d8e1747febedf72ffb8c61e6",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:01.197Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "f22e62c720a6c411bdead933e91b01797e692574d8e1747febedf72ffb8c61e6",
       "likedBy": []
     },
     {
@@ -882,13 +882,13 @@
       "category": "box chat",
       "desc": "Tag all members in your group chat",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "fe74b0ac26a13d1bbb15ee696828b2655e3942aaa5a83424d62035929bda274d",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:02.121Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "fe74b0ac26a13d1bbb15ee696828b2655e3942aaa5a83424d62035929bda274d",
       "likedBy": []
     },
     {
@@ -901,13 +901,13 @@
       "category": "box chat",
       "desc": "Turn on/off anti change info box",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "667b88b0cf0277a9147a1ab2245bdd275023138b391cb02d3b062e3658b2c3fd",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:03.230Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "667b88b0cf0277a9147a1ab2245bdd275023138b391cb02d3b062e3658b2c3fd",
       "likedBy": []
     },
     {
@@ -920,13 +920,13 @@
       "category": "software",
       "desc": "Search app on appstore",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "e9258cf300cce86139f206740ad2515e247bca7d1ef3de00ab074cb073221fc5",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:04.258Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "e9258cf300cce86139f206740ad2515e247bca7d1ef3de00ab074cb073221fc5",
       "likedBy": []
     },
     {
@@ -939,13 +939,13 @@
       "category": "box chat",
       "desc": "Auto change nickname of new member",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "ab8d89862978ff9baf1c87d7a4b8a45994e87baf6c76f5424ae22ff5c8345eaf",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:05.238Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "ab8d89862978ff9baf1c87d7a4b8a45994e87baf6c76f5424ae22ff5c8345eaf",
       "likedBy": []
     },
     {
@@ -958,13 +958,13 @@
       "category": "image",
       "desc": "create anime avatar with signature",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "f6ae992b25539cf8be416551cc80a38210a4ee5da2da29068ff9db90beb1041f",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:06.162Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "f6ae992b25539cf8be416551cc80a38210a4ee5da2da29068ff9db90beb1041f",
       "likedBy": []
     },
     {
@@ -977,13 +977,13 @@
       "category": "owner",
       "desc": "Backup data of bot (threads, users, dashboard, globalData)",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "622d74772db905ea468e4a9affdbd92b4c2167643ad117c0bc6fec1efcbc6b57",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:07.208Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "622d74772db905ea468e4a9affdbd92b4c2167643ad117c0bc6fec1efcbc6b57",
       "likedBy": []
     },
     {
@@ -998,13 +998,13 @@
       "aliases": [
         "badword"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "83515727f70f68d9f94687aa53963806e245a441f6a6012df15da0eea8778660",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:08.149Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "83515727f70f68d9f94687aa53963806e245a441f6a6012df15da0eea8778660",
       "likedBy": []
     },
     {
@@ -1019,13 +1019,13 @@
       "aliases": [
         "bal"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "abdc344c169f721b713305427d297361b62e19f140955f4ea59b3b62db10e678",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:09.229Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "abdc344c169f721b713305427d297361b62e19f140955f4ea59b3b62db10e678",
       "likedBy": []
     },
     {
@@ -1038,13 +1038,13 @@
       "category": "box chat",
       "desc": "Ban user from box chat",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "6257f2597a07e727770bd57613a4b6a084d4847e5a72647660942bef1035451d",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:10.241Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "6257f2597a07e727770bd57613a4b6a084d4847e5a72647660942bef1035451d",
       "likedBy": []
     },
     {
@@ -1057,13 +1057,13 @@
       "category": "box chat",
       "desc": "turn on do not disturb mode, when you are tagged bot will notify",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "9c3d46cd118cd993c13e67feeb6f5de66f7e5785ab935ab57f644e3d828d7877",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:11.322Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "9c3d46cd118cd993c13e67feeb6f5de66f7e5785ab935ab57f644e3d828d7877",
       "likedBy": []
     },
     {
@@ -1076,13 +1076,13 @@
       "category": "contacts admin",
       "desc": "send report, feedback, bug,... to admin bot",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "1966ed1c6793fd3a9e0123187a53e43ff21ca5050faa384e8071b55652287399",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:12.539Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "1966ed1c6793fd3a9e0123187a53e43ff21ca5050faa384e8071b55652287399",
       "likedBy": []
     },
     {
@@ -1095,13 +1095,13 @@
       "category": "box chat",
       "desc": "View the number of messages of all members or yourself (since the bot joined the group)",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "84e6fb080c747484db08a89443a463c5b16b4fdfa4bf695b3f0718981b5f3fcf",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:13.747Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "84e6fb080c747484db08a89443a463c5b16b4fdfa4bf695b3f0718981b5f3fcf",
       "likedBy": []
     },
     {
@@ -1117,13 +1117,13 @@
         "crc",
         "customrank"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "aff4752051963aeeadca6f6ace59d28829d3be73c299e899f76ac0273f9d64ae",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:14.691Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "aff4752051963aeeadca6f6ace59d28829d3be73c299e899f76ac0273f9d64ae",
       "likedBy": []
     },
     {
@@ -1136,13 +1136,13 @@
       "category": "game",
       "desc": "Receive daily gift",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "9dcbac4d94e7a1f139db1fcffec8b921fdb34ae05ea188bbd9b91fed08c26e83",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:15.703Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "9dcbac4d94e7a1f139db1fcffec8b921fdb34ae05ea188bbd9b91fed08c26e83",
       "likedBy": []
     },
     {
@@ -1155,13 +1155,13 @@
       "category": "game",
       "desc": "play game catch the word",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "3e576e1cabdca6d6d6d4e434efb51b4ac39d2b0d15178ae98ebfa67dc26398c0",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:16.715Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "3e576e1cabdca6d6d6d4e434efb51b4ac39d2b0d15178ae98ebfa67dc26398c0",
       "likedBy": []
     },
     {
@@ -1174,13 +1174,13 @@
       "category": "wiki",
       "desc": "Find the meaning of emoji",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "3f849e445cc53e14e66b442eaaf7339c45b732862e914f35e9006fff260ce2b5",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:17.806Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "3f849e445cc53e14e66b442eaaf7339c45b732862e914f35e9006fff260ce2b5",
       "likedBy": []
     },
     {
@@ -1193,13 +1193,13 @@
       "category": "fun",
       "desc": "Mix 2 emoji together",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "96d0d06eeceaf4b2584059854cd29ab30044e2033e577484b116db9fa95299fb",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:18.748Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "96d0d06eeceaf4b2584059854cd29ab30044e2033e577484b116db9fa95299fb",
       "likedBy": []
     },
     {
@@ -1212,13 +1212,13 @@
       "category": "owner",
       "desc": "Manage your event command files",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "80cee341e026f2e4318d0eb5c762c2cb3374adf2b43878395027baca1ca71be9",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:19.756Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "80cee341e026f2e4318d0eb5c762c2cb3374adf2b43878395027baca1ca71be9",
       "likedBy": []
     },
     {
@@ -1231,13 +1231,13 @@
       "category": "box chat",
       "desc": "filter group members by number of messages or locked account",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "70c21c87975d588f67015b1feca6ed6bac7b75af9db51d728b4aea19cf567aa7",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:20.841Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "70c21c87975d588f67015b1feca6ed6bac7b75af9db51d728b4aea19cf567aa7",
       "likedBy": []
     },
     {
@@ -1250,13 +1250,13 @@
       "category": "box chat",
       "desc": "",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "6b909b3e88c4973d4447f37c574994b13d099dd0f18788325b243f2a3d401d6a",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:21.952Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "6b909b3e88c4973d4447f37c574994b13d099dd0f18788325b243f2a3d401d6a",
       "likedBy": []
     },
     {
@@ -1271,13 +1271,13 @@
       "aliases": [
         "grtag"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "870b70b1ad239fb9ce0a0a6ae36a9b9e5f279c06e47ca99c7a04662b5a1c1d02",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:23.061Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "870b70b1ad239fb9ce0a0a6ae36a9b9e5f279c06e47ca99c7a04662b5a1c1d02",
       "likedBy": []
     },
     {
@@ -1292,13 +1292,13 @@
       "aliases": [
         "guessnum"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "481d1fad968f6fbd9a377fd7ff9a80589c18a67edbdd38550ab540a05f0ceb5c",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:24.247Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "481d1fad968f6fbd9a377fd7ff9a80589c18a67edbdd38550ab540a05f0ceb5c",
       "likedBy": []
     },
     {
@@ -1311,13 +1311,13 @@
       "category": "info",
       "desc": "View command usage",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c8c08ea8f904708d4dc3c5431db44442adeb52b9db9acf033a46494d5a62cc1e",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:25.404Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "c8c08ea8f904708d4dc3c5431db44442adeb52b9db9acf033a46494d5a62cc1e",
       "likedBy": []
     },
     {
@@ -1330,13 +1330,13 @@
       "category": "owner",
       "desc": "View Hubble images",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "9e2acae652a7f714e2582245ab643a276c5f1263aad394e6399e99a189f10e6a",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:26.441Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "9e2acae652a7f714e2582245ab643a276c5f1263aad394e6399e99a189f10e6a",
       "likedBy": []
     },
     {
@@ -1353,13 +1353,13 @@
         "ignoreonlyadmin",
         "ignoreadminonly"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "0a3a862aa028b1c38bb329d059269217b5efc307be4ed41f8db4e941f5f5bb4d",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:27.397Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "0a3a862aa028b1c38bb329d059269217b5efc307be4ed41f8db4e941f5f5bb4d",
       "likedBy": []
     },
     {
@@ -1375,13 +1375,13 @@
         "ignoreadboxonly",
         "ignoreadminboxonly"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "033cb7a1601fdb313b9e6607c30fdda946c24bbf4e18ad78dd889c24f2c279e8",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:28.411Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "033cb7a1601fdb313b9e6607c30fdda946c24bbf4e18ad78dd889c24f2c279e8",
       "likedBy": []
     },
     {
@@ -1396,13 +1396,13 @@
       "aliases": [
         "jsontomongo"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "558b073bd300d10d1951d47aa2fa56ba5bb52c9656787d71aefcf280a725edbf",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:29.484Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "558b073bd300d10d1951d47aa2fa56ba5bb52c9656787d71aefcf280a725edbf",
       "likedBy": []
     },
     {
@@ -1415,13 +1415,13 @@
       "category": "owner",
       "desc": "",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c85a89492637f2d3b16a88a1512313ae6dea4f337f5eab92427f7b0393b0accf",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:30.526Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "c85a89492637f2d3b16a88a1512313ae6dea4f337f5eab92427f7b0393b0accf",
       "likedBy": []
     },
     {
@@ -1434,13 +1434,13 @@
       "category": "box chat",
       "desc": "Kick member out of chat box",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "19aa5994be48d73d4b8066c6dda522f2b8d612bc40b52fce64bf4c22e5780da1",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:31.511Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "19aa5994be48d73d4b8066c6dda522f2b8d612bc40b52fce64bf4c22e5780da1",
       "likedBy": []
     },
     {
@@ -1455,13 +1455,13 @@
       "aliases": [
         "loadcf"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "bbb1cf9c2b3a7bc6b28385dc77ed6c680866ad8a50a9076c6cff633ed3b8d543",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:32.561Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "bbb1cf9c2b3a7bc6b28385dc77ed6c680866ad8a50a9076c6cff633ed3b8d543",
       "likedBy": []
     },
     {
@@ -1474,13 +1474,13 @@
       "category": "image",
       "desc": "view moon image on the night you choose (dd/mm/yyyy)",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "d7f2bf1050b7485936a286b48b4496ccf7a8e00b28c6fbce966d48c35c091f02",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:33.664Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "d7f2bf1050b7485936a286b48b4496ccf7a8e00b28c6fbce966d48c35c091f02",
       "likedBy": []
     },
     {
@@ -1493,13 +1493,13 @@
       "category": "categoryname",
       "desc": "this is long description of command",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "e91c35764f9f655289c9178a3621b0291a98240a37d7d1d4c872bbd257e2b730",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:34.584Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "e91c35764f9f655289c9178a3621b0291a98240a37d7d1d4c872bbd257e2b730",
       "likedBy": []
     },
     {
@@ -1515,13 +1515,13 @@
         "notify",
         "noti"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "5d8b4ece6d0276969da56d8680844fc1d52b08a796f15ceabaa016a78816c788",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:35.597Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "5d8b4ece6d0276969da56d8680844fc1d52b08a796f15ceabaa016a78816c788",
       "likedBy": []
     },
     {
@@ -1534,13 +1534,13 @@
       "category": "config",
       "desc": "Thay đổi dấu lệnh của bot trong box chat của bạn hoặc cả hệ thống bot (chỉ admin bot)",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "861f113abf477a53ceabb3514f5600cd2eda401897539dc37f4443f5f1bdb78a",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:36.573Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "861f113abf477a53ceabb3514f5600cd2eda401897539dc37f4443f5f1bdb78a",
       "likedBy": []
     },
     {
@@ -1553,13 +1553,13 @@
       "category": "rank",
       "desc": "View your level or the level of the tagged person. You can tag many people",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "71a5d056c87ebc41707eac741dd299908d7f424687bca209e251641cbfef81be",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:37.592Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "71a5d056c87ebc41707eac741dd299908d7f424687bca209e251641cbfef81be",
       "likedBy": []
     },
     {
@@ -1572,13 +1572,13 @@
       "category": "rank",
       "desc": "Turn on/off level up notification",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "e6a22662a84c45acb5a5b84de2ae40e23e9cff0835a20715b5a796ac0e99ec4e",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:38.545Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "e6a22662a84c45acb5a5b84de2ae40e23e9cff0835a20715b5a796ac0e99ec4e",
       "likedBy": []
     },
     {
@@ -1591,13 +1591,13 @@
       "category": "box chat",
       "desc": "refresh information of group chat or user",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "11ec0c8079af1eb6845024102a068da1687a61bc066239d5c3fad474c6035019",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:39.480Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "11ec0c8079af1eb6845024102a068da1687a61bc066239d5c3fad474c6035019",
       "likedBy": []
     },
     {
@@ -1610,13 +1610,13 @@
       "category": "owner",
       "desc": "Restart bot",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "6b2806d33ab6b767c7e13a7e1389bc1e77109a334283f213ed75ed57d4439d00",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:40.495Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "6b2806d33ab6b767c7e13a7e1389bc1e77109a334283f213ed75ed57d4439d00",
       "likedBy": []
     },
     {
@@ -1629,13 +1629,13 @@
       "category": "box chat",
       "desc": "Create/view/add/edit/change position/delete group rules of you",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "caf8b4b385cd882436367e996911631cc824bb00849e3fefe238d8ac73450f82",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:41.424Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "caf8b4b385cd882436367e996911631cc824bb00849e3fefe238d8ac73450f82",
       "likedBy": []
     },
     {
@@ -1648,13 +1648,13 @@
       "category": "box chat",
       "desc": "Create and send notification to groups that you manage",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "669cf6dc32c399a8b620f8ad31b5f3c9241615f95d59f5156da3e29cef854a62",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:42.582Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "669cf6dc32c399a8b620f8ad31b5f3c9241615f95d59f5156da3e29cef854a62",
       "likedBy": []
     },
     {
@@ -1667,13 +1667,13 @@
       "category": "config",
       "desc": "Add an alias for any command in your group",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "76a0d25c2b030f518d316e918dedcf893c8ba6f4df547d705ba40e7ca870d9e8",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:43.653Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "76a0d25c2b030f518d316e918dedcf893c8ba6f4df547d705ba40e7ca870d9e8",
       "likedBy": []
     },
     {
@@ -1689,13 +1689,13 @@
         "changeavt",
         "setavatar"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "33b2c4af9efe61e66efa8f2f3ec2426a488d314b285e8643f8413d0782050ba5",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:44.691Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "33b2c4af9efe61e66efa8f2f3ec2426a488d314b285e8643f8413d0782050ba5",
       "likedBy": []
     },
     {
@@ -1708,13 +1708,13 @@
       "category": "owner",
       "desc": "Set default language of bot for current chat or all chats",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "a0186c2d8c12af58b4168d975c1b1db9af3c7ed311a448dfd605fe47fe4755c2",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:45.675Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "a0186c2d8c12af58b4168d975c1b1db9af3c7ed311a448dfd605fe47fe4755c2",
       "likedBy": []
     },
     {
@@ -1729,13 +1729,13 @@
       "aliases": [
         "setl"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "0796d301286b314aa02611df6818b28cbad7aca7ee1e778445fc42e09e60be0d",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:46.661Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "0796d301286b314aa02611df6818b28cbad7aca7ee1e778445fc42e09e60be0d",
       "likedBy": []
     },
     {
@@ -1748,13 +1748,13 @@
       "category": "box chat",
       "desc": "Change nickname of all members in chat or members tagged by a format",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "2e223f3c524e6bc767e9d64ad9cc5509613361534eea1317da1a9c6b1274e5f5",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:47.618Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "2e223f3c524e6bc767e9d64ad9cc5509613361534eea1317da1a9c6b1274e5f5",
       "likedBy": []
     },
     {
@@ -1767,13 +1767,13 @@
       "category": "owner",
       "desc": "Configure rankup",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "13c616fc2be72fb5eaa3c64eea0e2ce89ba0373e0d8259c071cf037bbaf01e78",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:48.655Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "13c616fc2be72fb5eaa3c64eea0e2ce89ba0373e0d8259c071cf037bbaf01e78",
       "likedBy": []
     },
     {
@@ -1786,13 +1786,13 @@
       "category": "info",
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c81bd6c1df48f54ee235f0eb3774d6529ea28b5fe0b0af281922b4f4d4ff6b0f",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:49.667Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "c81bd6c1df48f54ee235f0eb3774d6529ea28b5fe0b0af281922b4f4d4ff6b0f",
       "likedBy": []
     },
     {
@@ -1807,13 +1807,13 @@
       "aliases": [
         "setwc"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "e8f15646d241c9c816f97c64ad1ac0c3d7ad45721ae017a80fb86bdc65b17195",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:50.712Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "e8f15646d241c9c816f97c64ad1ac0c3d7ad45721ae017a80fb86bdc65b17195",
       "likedBy": []
     },
     {
@@ -1828,13 +1828,13 @@
       "aliases": [
         "short"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "36cfc97d4c0e38c25d19e37eff082ee0ec3eb2f93826cd759082f3f04ca72936",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:51.759Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "36cfc97d4c0e38c25d19e37eff082ee0ec3eb2f93826cd759082f3f04ca72936",
       "likedBy": []
     },
     {
@@ -1847,13 +1847,13 @@
       "category": "image",
       "desc": "Sort help list",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c2f258f1bd36fc5ea166e4daac62f547636f9cda8c68185f54960b41be74bbf2",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:53.723Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "c2f258f1bd36fc5ea166e4daac62f547636f9cda8c68185f54960b41be74bbf2",
       "likedBy": []
     },
     {
@@ -1870,13 +1870,13 @@
         "openjourney",
         "text2image"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c8399ad3e3d28752133b9b0483d630b8230a674047a39a16f898f4f47a6a2fc0",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:54.666Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "c8399ad3e3d28752133b9b0483d630b8230a674047a39a16f898f4f47a6a2fc0",
       "likedBy": []
     },
     {
@@ -1889,13 +1889,13 @@
       "category": "owner",
       "desc": "Manage group chat in bot system",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "317ebc30fd49b5d61ebb1adc527f317eda6e5cf9185ab0a62a2b4dace41642b5",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:55.638Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "317ebc30fd49b5d61ebb1adc527f317eda6e5cf9185ab0a62a2b4dace41642b5",
       "likedBy": []
     },
     {
@@ -1908,13 +1908,13 @@
       "category": "info",
       "desc": "View threadID of your group chat",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "a093e5eb6f44432cd33ca6710e5398a0dfd53d9ecebde8fcc426238a4517cbfd",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:56.652Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "a093e5eb6f44432cd33ca6710e5398a0dfd53d9ecebde8fcc426238a4517cbfd",
       "likedBy": []
     },
     {
@@ -1929,13 +1929,13 @@
       "aliases": [
         "trans"
       ],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c1e81ba60836edb120b70be51ed7b18f99aaa0371ebbeeb3ecccd3249bc4d908",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:57.706Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "c1e81ba60836edb120b70be51ed7b18f99aaa0371ebbeeb3ecccd3249bc4d908",
       "likedBy": []
     },
     {
@@ -1948,13 +1948,13 @@
       "category": "info",
       "desc": "View facebook user id of user",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "1c92d5e5106c74b9bfb8402158461c4102c63a91ba5cc40ed0610b5f36394fc5",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:58.887Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "1c92d5e5106c74b9bfb8402158461c4102c63a91ba5cc40ed0610b5f36394fc5",
       "likedBy": []
     },
     {
@@ -1967,13 +1967,13 @@
       "category": "box chat",
       "desc": "Unsend bot's message",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "0656b36f9e64ee3b8a06e1bfe9e2887b402314cf404afe48421fcaed8b639f25",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:09:59.988Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "0656b36f9e64ee3b8a06e1bfe9e2887b402314cf404afe48421fcaed8b639f25",
       "likedBy": []
     },
     {
@@ -1986,13 +1986,13 @@
       "category": "owner",
       "desc": "Manage users in bot system",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "fdfe3df2e5fa7dd57fd9052f67cfadf3ff03c488045348cf7b435086d8aa00cb",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:01.089Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "fdfe3df2e5fa7dd57fd9052f67cfadf3ff03c488045348cf7b435086d8aa00cb",
       "likedBy": []
     },
     {
@@ -2005,13 +2005,13 @@
       "category": "box chat",
       "desc": "warn member in group, if they have 3 warns, they will be banned",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "82ffb7152d0674b338dd48187bcc846ecae2c87bac9929862d3e7c4a9913321b",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:02.019Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "82ffb7152d0674b338dd48187bcc846ecae2c87bac9929862d3e7c4a9913321b",
       "likedBy": []
     },
     {
@@ -2024,13 +2024,13 @@
       "category": "other",
       "desc": "view the current and next 5 days weather forecast",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "3230ba282994c5d98cce09ce7a4d8ce9865ed8fa63bcf4449d2db2ac7b7a5ade",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:03.084Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "3230ba282994c5d98cce09ce7a4d8ce9865ed8fa63bcf4449d2db2ac7b7a5ade",
       "likedBy": []
     },
     {
@@ -2043,13 +2043,13 @@
       "category": "media",
       "desc": "Download video, audio or view video information on YouTube",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "834e071b4cc7272355a36599691e7d16f0fd7177645206f009a26d50d4e193ef",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:04.149Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "834e071b4cc7272355a36599691e7d16f0fd7177645206f009a26d50d4e193ef",
       "likedBy": []
     },
     {
@@ -2062,13 +2062,13 @@
       "category": "events",
       "desc": "",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "28a02359ad2ec5b087eecf11d81560db43a0ef7e1f2b59134c9de45081e74004",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:05.255Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "28a02359ad2ec5b087eecf11d81560db43a0ef7e1f2b59134c9de45081e74004",
       "likedBy": []
     },
     {
@@ -2081,13 +2081,13 @@
       "category": "events",
       "desc": "",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "9cd3916c355eb20db21e2b295ff4cefd85e888a3334fb236899c96909db2f8eb",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:06.248Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "9cd3916c355eb20db21e2b295ff4cefd85e888a3334fb236899c96909db2f8eb",
       "likedBy": []
     },
     {
@@ -2100,13 +2100,13 @@
       "category": "events",
       "desc": "",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "43b3827d2f82de5d5074b218a830194dd7ca9410ccd81d49f558153b7636e7a6",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:07.215Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "43b3827d2f82de5d5074b218a830194dd7ca9410ccd81d49f558153b7636e7a6",
       "likedBy": []
     },
     {
@@ -2119,13 +2119,13 @@
       "category": "events",
       "desc": "",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "23406635abc38ca844488d50bf55236c1cc3cf803aa6ce0d5482b4fd406c1f43",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:08.169Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "23406635abc38ca844488d50bf55236c1cc3cf803aa6ce0d5482b4fd406c1f43",
       "likedBy": []
     },
     {
@@ -2138,13 +2138,13 @@
       "category": "events",
       "desc": "",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "032c4a693f4d7db96b27a2ea561000b1f9fc8d99d89fd1529705dd2ce7ad9921",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:09.221Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "032c4a693f4d7db96b27a2ea561000b1f9fc8d99d89fd1529705dd2ce7ad9921",
       "likedBy": []
     },
     {
@@ -2157,13 +2157,13 @@
       "category": "events",
       "desc": "Loop to all event in global.GoatBot.onEvent and run when have new event",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "658bf23d65486285917c0ac90c4f362192ae30fc6d259cb48fa64ac4d6de229c",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:10.142Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "658bf23d65486285917c0ac90c4f362192ae30fc6d259cb48fa64ac4d6de229c",
       "likedBy": []
     },
     {
@@ -2176,13 +2176,13 @@
       "category": "events",
       "desc": "",
       "aliases": [],
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "59155cfc90cd188ab9bf4b9cb1e75dc8dc8dc4fd55fa017eeb6e3c9f64597c1a",
       "likes": 0,
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T15:10:11.291Z",
       "featured": false,
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "59155cfc90cd188ab9bf4b9cb1e75dc8dc8dc4fd55fa017eeb6e3c9f64597c1a",
       "likedBy": []
     }
   ]
