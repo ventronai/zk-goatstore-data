@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 const moment = require("moment-timezone");
 
 module.exports = {
