@@ -2166,15 +2166,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "2.4",
-      "category": "owner",
+      "version": "1.4",
+      "category": "info",
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "2f6010ba1d773792d2051d57856746d5136610070e8bf7cf8b5401a7a64ccad2",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "f58b63df1cce7ef25865f2350e3ddd18f03dbc9ca563d86e480c8ed4678b6578",
       "createdAt": "2026-12-19T16:18:59.298Z",
-      "updatedAt": "2026-12-19T21:11:04.614Z"
+      "updatedAt": "2026-12-19T21:11:35.583Z"
     },
     {
       "id": 1942,
@@ -2183,15 +2183,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "2.0.4",
-      "category": "system",
+      "version": "1.0.4",
+      "category": "admin",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "b4e17c38f33ad3c6d805fddcaedc32d5ab1739b1d5e97fc2ec3ff3640ffe9716",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "a2ba8aa13ab76425bb6e8fe11c0698962db6ce8f807a7bf1bb0206fc2b9f9dc2",
       "createdAt": "2026-12-19T16:19:00.186Z",
-      "updatedAt": "2026-12-19T21:11:05.405Z"
+      "updatedAt": "2026-12-19T21:11:36.425Z"
     },
     {
       "id": 1967,
@@ -2234,15 +2234,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "3.1",
-      "category": "box chat",
+      "version": "2.1",
+      "category": "admin",
       "desc": "📊 Command usage statistics",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "74bca7c4a051526d7e34ef6374a104c34c5926c16873927cacf05a45bf466452",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "189c79f9f9d7a031ebe92a27ecc6626c788b797f489a4aa964e677ab2c225849",
       "createdAt": "2026-12-19T16:19:44.354Z",
-      "updatedAt": "2026-12-19T21:11:11.281Z"
+      "updatedAt": "2026-12-19T21:11:38.048Z"
     },
     {
       "id": 1988,
@@ -2276,7 +2276,7 @@
       "source": "github:rocky-bot-320/Messenger-goat-bot",
       "codeHash": "61fd89ddf2ea765633c154a40643a7c9a0ba4f4a163d37ad7f40247ae0bcbda5",
       "createdAt": "2026-12-19T16:22:13.668Z",
-      "updatedAt": "2026-12-19T20:17:45.796Z"
+      "updatedAt": "2026-12-19T21:11:30.337Z"
     },
     {
       "id": 2241,
@@ -2293,7 +2293,7 @@
       "source": "github:rocky-bot-320/Messenger-goat-bot",
       "codeHash": "0c94175094f4a6f5ce1435b3c22745f84fd380fff14922e1648060850a0e3000",
       "createdAt": "2026-12-19T16:24:06.079Z",
-      "updatedAt": "2026-12-19T20:19:48.573Z"
+      "updatedAt": "2026-12-19T21:11:40.425Z"
     },
     {
       "id": 2266,
@@ -2445,10 +2445,10 @@
       "desc": " ",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "b8061f238cd18168a98fdbd8f68c138986f499ec13843969646620db99f623b4",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "43172b26a483dcf8b0ee576f4fb3af9509d5b8f4a5fcb0b2cbc0bdf691b8c864",
       "createdAt": "2026-12-19T16:30:28.645Z",
-      "updatedAt": "2026-12-19T20:33:03.082Z"
+      "updatedAt": "2026-12-19T21:11:31.935Z"
     },
     {
       "id": 2650,
@@ -2462,10 +2462,10 @@
       "desc": "Play rock-paper-scissors game with the bot using emoji.",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "f4cde062eda45f2c54c3a5b55f0e05705117409499e98d3f2b38c37adf79e2e3",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "591cfb758839f3b6fe7023aef402f5328c226f7cd9dfffe045709e12a7e48360",
       "createdAt": "2026-12-19T16:31:30.270Z",
-      "updatedAt": "2026-12-19T20:28:23.294Z"
+      "updatedAt": "2026-12-19T21:11:33.912Z"
     },
     {
       "id": 2697,
