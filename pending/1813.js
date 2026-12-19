@@ -1,13 +1,13 @@
 module.exports = {
   config: {
     name: "antiout",
-    version: "2.0",
+    version: "1.0",
     author: "AceGun",
     countDown: 5,
     role: 0,
     shortDescription: "Enable or disable antiout",
     longDescription: "",
-    category: "box chat",
+    category: "boxchat",
     guide: "{pn} {{[on | off]}}",
     envConfig: {
       deltaNext: 5
