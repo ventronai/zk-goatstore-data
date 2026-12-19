@@ -6,7 +6,7 @@ module.exports = {
   config: {
     name: "install",
     aliases: ["replace", "load"],
-    version: "1.2",
+    version: "2.2",
     author: "DUR4NTO",
     countDown: 3,
     role: 0,
