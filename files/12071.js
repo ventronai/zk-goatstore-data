@@ -1,51 +1,53 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require("axios");
-const fs = require("fs");
-const path = require("path");
 
 module.exports = {
   config: {
-    name: "pfp2",
-    aliases: ["pp2"],
-    version: "0.0.1",
-    author: "Azadx69x",
-    countDown: 3,
+    name: "emilia",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
     role: 0,
-    shortDescription: "𝐒𝐡𝐨𝐰 𝐩𝐫𝐨𝐟𝐢𝐥𝐞 𝐩𝐢𝐜𝐭𝐮𝐫𝐞",
-    longDescription: "𝐩𝐢𝐜𝐭𝐮𝐫𝐞 𝐨𝐟 𝐲𝐨𝐮𝐫𝐬𝐞𝐥𝐟 𝐨𝐫 𝐚𝐧𝐲 𝐮𝐬𝐞𝐫",
-    category: "image",
-    guide: {
-      en: "{pn}[@tag | reply | uid]"
-    }
+    shortDescription: "emilia Video",
+    longDescription: "emilia Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
   },
 
-  onStart: async function ({ event, message, args, usersData }) {
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🎀","💖","✨","🌸","💫","💝","🩷","🌷"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+
+    const TEXT = {
+      title: `${EMOJI}𝐄𝐦𝐢𝐥𝐢𝐚 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
+
+    let keyword = "emilia";
+    if (args.length) keyword = `emilia ${args.join(" ")}`;
+
     try {
-      let targetID =
-        (event.type === "message_reply" && event.messageReply?.senderID) ||
-        (event.mentions && Object.keys(event.mentions)[0]) ||
-        (args[0] && !isNaN(args[0]) && args[0]) ||
-        event.senderID;
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
-      const name = await usersData.getName(targetID).catch(() => "Unknown User");
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
 
-      const avatarURL = await usersData.getAvatarUrl(targetID);
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
 
-      const replyText = `𝐇𝐞𝐫𝐞 𝐢𝐬 𝐭𝐡𝐞 𝐩𝐫𝐨𝐟𝐢𝐥𝐞 𝐩𝐢𝐜𝐭𝐮𝐫𝐞: 🙂 ${name}`;
+      try {
+        await api.sendMessage(
+          { body: `${TEXT.title}\n⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl) },
+          event.threadID, event.messageID
+        );
+      } catch { api.sendMessage(TEXT.blocked, event.threadID, event.messageID); }
 
-      return message.reply({
-        body: replyText,
-        attachment: await global.utils.getStreamFromURL(avatarURL)
-      });
-
-    } catch (err) {
-      console.error("𝐜𝐨𝐦𝐦𝐚𝐧𝐝 𝐞𝐫𝐫𝐨𝐫:", err);
-
-      const errorText = `❌ 𝐂𝐨𝐮𝐥𝐝 𝐧𝐨𝐭 𝐟𝐞𝐭𝐜𝐡 𝐩𝐢𝐜𝐭𝐮𝐫𝐞.
-⛔ 𝐢𝐧𝐯𝐚𝐥𝐢𝐝 𝐨𝐫 𝐩𝐫𝐢𝐯𝐚𝐜𝐲 𝐛𝐥𝐨𝐜𝐤𝐞𝐝.`;
-
-      return message.reply(errorText);
-    }
+    } catch { api.sendMessage(TEXT.blocked, event.threadID, event.messageID); }
   }
 };
