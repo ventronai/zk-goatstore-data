@@ -1,7 +1,7 @@
 module.exports = {
 	config: {
 		name: "all",
-		version: "5.2",
+		version: "2.2",
 		author: "NTKhang",
 		countDown: 5,
 		role: 1,
