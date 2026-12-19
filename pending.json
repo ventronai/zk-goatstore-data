@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 11011,
+  "nextId": 11053,
   "entries": [
     {
       "id": 1229,
@@ -26,15 +26,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "1.5",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "Add user to box chat of you",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "dc11202172eaf11e076ad7a7e0311cfaaad50ef873502bbd356fb052ce5accfb",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "a0b9c003e82be366186170470eb4ebdce691dbb097e5214a7a40bb0257b275f7",
       "createdAt": "2026-12-19T16:06:47.886Z",
-      "updatedAt": "2026-12-19T22:28:20.620Z"
+      "updatedAt": "2026-12-19T22:39:22.100Z"
     },
     {
       "id": 1301,
@@ -84,10 +84,10 @@
         "badword"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "9ed7197c4b62c5bfac583e92b95395c568f41217cb378f49744f628077b79e2f",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "83515727f70f68d9f94687aa53963806e245a441f6a6012df15da0eea8778660",
       "createdAt": "2026-12-19T16:07:14.150Z",
-      "updatedAt": "2026-12-19T22:36:48.281Z"
+      "updatedAt": "2026-12-19T22:39:28.993Z"
     },
     {
       "id": 1307,
@@ -155,10 +155,10 @@
       "desc": "play game catch the word",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "e0b468aae218c43ceb3838e776e741c6677f69870c219f0e546c469ed9b9c095",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "3e576e1cabdca6d6d6d4e434efb51b4ac39d2b0d15178ae98ebfa67dc26398c0",
       "createdAt": "2026-12-19T16:07:58.928Z",
-      "updatedAt": "2026-12-19T22:37:04.953Z"
+      "updatedAt": "2026-12-19T22:39:41.171Z"
     },
     {
       "id": 1364,
@@ -212,10 +212,10 @@
         "grtag"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "4cce408918adfae6bcd994b489173aea29ee7488cc4a5f1a1a4e92f0deeaedc2",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "870b70b1ad239fb9ce0a0a6ae36a9b9e5f279c06e47ca99c7a04662b5a1c1d02",
       "createdAt": "2026-12-19T16:08:46.306Z",
-      "updatedAt": "2026-12-19T22:37:30.727Z"
+      "updatedAt": "2026-12-19T22:40:00.342Z"
     },
     {
       "id": 1396,
@@ -756,10 +756,10 @@
       "desc": "turn on do not disturb mode, when you are tagged bot will notify",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "b896b1a6ad8f074e07153aa40b3c018fbe30e5788c5e11527af1062b763d83a5",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "9c3d46cd118cd993c13e67feeb6f5de66f7e5785ab935ab57f644e3d828d7877",
       "createdAt": "2026-12-19T16:12:43.133Z",
-      "updatedAt": "2026-12-19T22:36:54.131Z"
+      "updatedAt": "2026-12-19T22:39:34.994Z"
     },
     {
       "id": 1620,
@@ -2336,10 +2336,10 @@
       "desc": "Add, remove, edit admin role",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "50660df9ef781e5167914d27320bdf6ccdf86c59e3a6bc00edc9f0410335edf7",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "33ecb3bed8c2fd08b825a78929def29f919d7e3618fcaf24f1c309167681f4a6",
       "createdAt": "2026-12-19T16:25:26.216Z",
-      "updatedAt": "2026-12-19T22:36:22.931Z"
+      "updatedAt": "2026-12-19T22:39:23.087Z"
     },
     {
       "id": 2350,
@@ -3054,15 +3054,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "7.7",
+      "version": "1.7",
       "category": "ai",
-      "desc": "Chat with GPT AI assistant",
-      "aliases": [],
+      "desc": "Chat with GPT-4 AI",
+      "aliases": [
+        "gpt4"
+      ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "deac199d762594f31174c537c6cd5c44ebbd509f63ce8f8187974ebec5de7b21",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "e44d3d0f476e179c91e92477878bfdf3dd4390ae69ce7dbfb7b796d9435e6e06",
       "createdAt": "2026-12-19T16:36:21.887Z",
-      "updatedAt": "2026-12-19T22:15:44.756Z"
+      "updatedAt": "2026-12-19T22:39:59.475Z"
     },
     {
       "id": 2907,
@@ -5735,10 +5737,10 @@
       "desc": "Edit image",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "4db9a8bb249a043553ac66f3e957610337635e3f5c26d5f5a80af0345b9c3dee",
+      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
+      "codeHash": "42ef6f925b0281e5c931700d591406e81c4d227dba7c1ace19b40aed7834d8e7",
       "createdAt": "2026-12-19T16:53:50.755Z",
-      "updatedAt": "2026-12-19T21:34:34.282Z"
+      "updatedAt": "2026-12-19T22:39:45.743Z"
     },
     {
       "id": 3616,
