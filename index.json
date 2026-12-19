@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "nextId": 6415,
+  "nextId": 6417,
   "meta": {
-    "upstreamOffset:miraistore:store.cloudrx.cyou:command": 800
+    "upstreamOffset:miraistore:store.cloudrx.cyou:command": 900
   },
   "entries": [
     {
@@ -14302,7 +14302,7 @@
       "desc": "",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:00:33.798Z",
       "featured": false,
@@ -14321,7 +14321,7 @@
       "desc": "Fetch GitHub user profile details using username",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:00:34.801Z",
       "featured": false,
@@ -47078,6 +47078,50 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T19:02:29.583Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 6415,
+      "name": "aotvideo",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Saimx69x",
+      "version": "1.0",
+      "category": "media",
+      "desc": "Sends a random attack on titan video.",
+      "aliases": [
+        "aotvid",
+        "attackontitanvid",
+        "attackontitanvideo"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "0add20e2ac2838508a40cd0f1d28ec9a0d7a293f7fbb631c4bcea43783f6eed0",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T19:02:32.632Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 6416,
+      "name": "antispam",
+      "kind": "command",
+      "framework": "goat",
+      "author": "HRIDOY",
+      "version": "1.0",
+      "category": "admin",
+      "desc": "No description",
+      "aliases": [
+        "aspam"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f5baf9aceef7ed9057e863befcef631b3d125a05ffaa04a372712313ecdd1f7b",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T19:02:34.584Z",
       "featured": false,
       "likedBy": []
     }
