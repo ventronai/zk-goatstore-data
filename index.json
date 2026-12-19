@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8143,
+  "nextId": 8148,
   "meta": {},
   "entries": [
     {
@@ -10841,6 +10841,112 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T20:10:54.889Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 8143,
+      "name": "dog",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "3.1",
+      "category": "fun & social",
+      "desc": "Shows two users on a custom background",
+      "aliases": [
+        "kutta"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "6f5329f7ab25f8c7746af9bd1103c43d1b174162b765b3f12decaffa2b78ac72",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T20:11:27.295Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 8144,
+      "name": "fbcard",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0",
+      "category": "utility",
+      "desc": "Create a Facebook style profile card",
+      "aliases": [
+        "profilecard"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "7f9a69e8a34be40750cbca5c8c8fcc0c8ef32dc0d6c79657512c53a160ca86c5",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T20:11:38.496Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 8145,
+      "name": "ffquiz",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0",
+      "category": "games",
+      "desc": " Free Fire Quiz",
+      "aliases": [
+        "ffqz"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "c7035b59f57f97cc6382e3938c354e56337d0f9ba2077a0595985fbfe6642899",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T20:11:41.123Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 8146,
+      "name": "flux",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.6",
+      "category": "ai",
+      "desc": "Generate High-Quality AI Images",
+      "aliases": [
+        "flux-schnell"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "2434abeb17039ec66ea81f965b9510c7a1fe67d2754188f6cbade7de17c63232",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T20:11:47.321Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 8147,
+      "name": "gorib",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "2.1.0",
+      "category": "fun & social",
+      "desc": "[object Object]",
+      "aliases": [
+        "poor",
+        "fakir"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "262600c00d80f4a7c9d7d8eabb55d6e17b248d376baffcd76092a41ebb7df5a7",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T20:12:02.063Z",
       "featured": false,
       "likedBy": []
     }
