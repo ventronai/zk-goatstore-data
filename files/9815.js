@@ -1,174 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
-const fs = require("fs");
-const { downloadVideo } = require("sagor-video-downloader");
+
+const axios = require("axios");
 
 module.exports = {
-    config: {
-        name: "autolink",
-        version: "2.2.0",
-        author: "ᴍᴇʜᴇᴅɪ × Maisha",
-        countDown: 5,
-        role: 0,
-        shortDescription: "Auto-download & send videos (Fastest + Real Loading Animation)",
-        category: "media",
-    },
+  config: {
+    name: "benimaru",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
+    role: 0,
+    shortDescription: "benimaru Video",
+    longDescription: "benimaru Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
+  },
 
-    onStart: async function () {},
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
-    onChat: async function ({ api, event }) {
-        const threadID = event.threadID;
-        const message = event.body || "";
+    const TEXT = {
+      title: `${EMOJI}Benimaru 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
 
-        const linkMatches = message.match(/(https?:\/\/[^\s]+)/g);
-        if (!linkMatches || linkMatches.length === 0) return;
+    let keyword = "benimaru";
+    if (args.length) keyword = `benimaru ${args.join(" ")}`;
 
-        const uniqueLinks = [...new Set(linkMatches)];
+    try {
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
-        // 〽️ React to the original message
-        if (event.messageID && typeof api.setMessageReaction === "function") {
-            try {
-                api.setMessageReaction("〽️", event.messageID, () => {}, true);
-            } catch {}
-        }
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
 
-        for (const url of uniqueLinks) {
-            let filePath = null;
-            let loadingMessageID = null;
-            let stopTyping = null;
-            let animationInterval = null;
-            let isDownloading = true;
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
 
-            try {
-                // 🔥 Typing Indicator
-                if (typeof api.sendTypingIndicator === "function") {
-                    try {
-                        stopTyping = await api.sendTypingIndicator(threadID);
-                    } catch {}
-                }
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
+        );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+      }
 
-                // Send Initial Loading Message (Stylish)
-                const loadingMsg = await new Promise((resolve, reject) => {
-                    api.sendMessage(
-                        { body: "🌸 𝐌𝐚𝐢𝐬𝐡𝐚 𝐋𝐨𝐚𝐝𝐢𝐧𝐠. 🌸" },
-                        threadID,
-                        (err, info) => {
-                            if (err) reject(err);
-                            else resolve(info);
-                        }
-                    );
-                });
-
-                if (loadingMsg && loadingMsg.messageID) {
-                    loadingMessageID = loadingMsg.messageID;
-                }
-
-                // 🎬 Real Loading Animation (Stylish + dots rotating)
-                const frames = [
-                    "🌸 𝐌𝐚𝐢𝐬𝐡𝐚 𝐋𝐨𝐚𝐝𝐢𝐧𝐠. 🌸",
-                    "🌸 𝐌𝐚𝐢𝐬𝐡𝐚 𝐋𝐨𝐚𝐝𝐢𝐧𝐠.. 🌸",
-                    "🌸 𝐌𝐚𝐢𝐬𝐡𝐚 𝐋𝐨𝐚𝐝𝐢𝐧𝐠... 🌸",
-                    "🌸 𝐌𝐚𝐢𝐬𝐡𝐚 𝐋𝐨𝐚𝐝𝐢𝐧𝐠.... 🌸",
-                    "🌸 𝐌𝐚𝐢𝐬𝐡𝐚 𝐋𝐨𝐚𝐝𝐢𝐧𝐠..... 🌸",
-                    "🌸 𝐌𝐚𝐢𝐬𝐡𝐚 𝐋𝐨𝐚𝐝𝐢𝐧𝐠...... 🌸",
-                    "🌸 𝐌𝐚𝐢𝐬𝐡𝐚 𝐋𝐨𝐚𝐝𝐢𝐧𝐠....... 🌸",
-                    "🌸 𝐌𝐚𝐢𝐬𝐡𝐚 𝐋𝐨𝐚𝐝𝐢𝐧𝐠........ 🌸"
-                ];
-                let frameIndex = 0;
-
-                if (loadingMessageID && typeof api.editMessage === "function") {
-                    animationInterval = setInterval(async () => {
-                        if (!isDownloading) return;
-
-                        frameIndex = (frameIndex + 1) % frames.length;
-                        try {
-                            await new Promise((resolve) => {
-                                api.editMessage(frames[frameIndex], loadingMessageID, () => resolve());
-                            });
-                        } catch {}
-                    }, 400);
-                }
-
-                // ⚡ Fastest Download
-                const result = await downloadVideo(url);
-                filePath = result?.filePath;
-
-                // Download শেষ → অ্যানিমেশন বন্ধ
-                isDownloading = false;
-                if (animationInterval) {
-                    clearInterval(animationInterval);
-                    animationInterval = null;
-                }
-
-                if (!filePath || !fs.existsSync(filePath)) {
-                    throw new Error("Video file not found");
-                }
-
-                const stats = fs.statSync(filePath);
-                const fileSizeInMB = stats.size / (1024 * 1024);
-
-                // ২৫MB এর বেশি হলে স্কিপ
-                if (fileSizeInMB > 25) {
-                    if (filePath && fs.existsSync(filePath)) {
-                        try { fs.unlinkSync(filePath); } catch {}
-                    }
-                    filePath = null;
-
-                    if (loadingMessageID && typeof api.unsendMessage === "function") {
-                        try { await api.unsendMessage(loadingMessageID); } catch {}
-                    }
-                    continue;
-                }
-
-                // ভিডিও পাঠাও
-                await new Promise((resolve, reject) => {
-                    api.sendMessage(
-                        {
-                            body: `🤡 𝐇𝐞𝐫𝐞 𝐃𝐨𝐰𝐧𝐥𝐨𝐚𝐝𝐞𝐝 𝐕𝐢𝐝𝐞𝐨
-  𓆩♡𓆪𝐄𝐧𝐣𝐨𝐲 𝐖𝐚𝐭𝐜𝐡𝐢𝐧𝐠𓆩♡𓆪
- 𝐁𝐨𝐭 𝗢𝘄𝗻𝗲𝗿 ♡𝐌𝙴ʜ𝐄ᴅ𝐈♡ `,
-                            attachment: fs.createReadStream(filePath)
-                        },
-                        threadID,
-                        (err) => {
-                            if (filePath && fs.existsSync(filePath)) {
-                                try { fs.unlinkSync(filePath); } catch {}
-                            }
-                            filePath = null;
-
-                            if (err) reject(err);
-                            else resolve();
-                        }
-                    );
-                });
-
-                // ✅ সফল হলে লোডিং মেসেজ আনসেন্ড করো
-                if (loadingMessageID && typeof api.unsendMessage === "function") {
-                    try {
-                        await api.unsendMessage(loadingMessageID);
-                    } catch {}
-                }
-
-            } catch (error) {
-                isDownloading = false;
-                if (animationInterval) {
-                    clearInterval(animationInterval);
-                    animationInterval = null;
-                }
-
-                if (filePath && fs.existsSync(filePath)) {
-                    try { fs.unlinkSync(filePath); } catch {}
-                }
-
-                if (loadingMessageID && typeof api.unsendMessage === "function") {
-                    try { await api.unsendMessage(loadingMessageID); } catch {}
-                }
-            } finally {
-                if (typeof stopTyping === "function") {
-                    try { stopTyping(); } catch {}
-                }
-            }
-        }
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
     }
+  }
 };
-
