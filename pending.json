@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 6886,
+  "nextId": 6984,
   "entries": [
     {
       "id": 1229,
@@ -7956,6 +7956,175 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T19:16:13.730Z",
       "updatedAt": "2026-12-19T19:16:13.730Z"
+    },
+    {
+      "id": 6887,
+      "targetId": 5176,
+      "name": "join",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Unknown",
+      "version": "1.6.1",
+      "category": "admin",
+      "desc": "Manage all groups: List, Leave, or Add yourself to any group.",
+      "aliases": [
+        "addgc"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "bdff62d26a67b6669e6539f64dc0d9c4bebecebeae095fd31515c8e6960acce8",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:16:27.864Z",
+      "updatedAt": "2026-12-19T19:16:27.864Z"
+    },
+    {
+      "id": 6906,
+      "targetId": 5611,
+      "name": "pair",
+      "kind": "command",
+      "framework": "goat",
+      "author": "EryXenX",
+      "version": "2.0.0",
+      "category": "fun",
+      "desc": "No description",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "815517b2bb8a91d1641f66c30271d2adb2f7aa359b6ddd8e48cde34aec93ee88",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:17:00.287Z",
+      "updatedAt": "2026-12-19T19:17:00.287Z"
+    },
+    {
+      "id": 6913,
+      "targetId": 5600,
+      "name": "join",
+      "kind": "command",
+      "framework": "goat",
+      "author": "MOHAMMAD AKASH",
+      "version": "1.6.0",
+      "category": "system",
+      "desc": "Paginated active group list & add yourself",
+      "aliases": [
+        "boxlist"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "98690c93f57bf795ee63a37e633f19bd6b85cc34369c599877d144f0fb9721cb",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:17:11.388Z",
+      "updatedAt": "2026-12-19T19:17:11.388Z"
+    },
+    {
+      "id": 6914,
+      "targetId": 5568,
+      "name": "allbox",
+      "kind": "command",
+      "framework": "goat",
+      "author": "MOHAMMAD AKASH",
+      "version": "1.1.0",
+      "category": "box chat",
+      "desc": "Manage all joined groups",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "fc0936a87f497bf85eba794deb92d6aecd0f93ad97195ff0277bd0e8c2cbb9c8",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:17:12.838Z",
+      "updatedAt": "2026-12-19T19:17:12.838Z"
+    },
+    {
+      "id": 6922,
+      "targetId": 4629,
+      "name": "ai-song",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.1",
+      "category": "ai-music",
+      "desc": "Generate AI songs",
+      "aliases": [
+        "aisong",
+        "aimusic"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f90d46a77cd2953fee568bd44d40317fc87e57db15cdcc8e9bc35e9d5e2af8c7",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:17:26.015Z",
+      "updatedAt": "2026-12-19T19:17:26.015Z"
+    },
+    {
+      "id": 6931,
+      "targetId": 4660,
+      "name": "pending",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "2.3",
+      "category": "owner",
+      "desc": "Manage pending group requests",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "19de00a3318a9c7f5d464e02ae04feb166d4bc6921cacb9cb433eb0813f0e72e",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:17:42.444Z",
+      "updatedAt": "2026-12-19T19:17:42.444Z"
+    },
+    {
+      "id": 6953,
+      "targetId": 5622,
+      "name": "sing",
+      "kind": "command",
+      "framework": "goat",
+      "author": "EryXenX",
+      "version": "2.0.0",
+      "category": "media",
+      "desc": "YouTube theke gaan download",
+      "aliases": [
+        "song"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "031f775465ca72c24c5ed09765232deef07fea50a3b0d9189b091c16e9ecf038",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:18:18.374Z",
+      "updatedAt": "2026-12-19T19:18:18.374Z"
+    },
+    {
+      "id": 6955,
+      "targetId": 5630,
+      "name": "video",
+      "kind": "command",
+      "framework": "goat",
+      "author": "EryXenX",
+      "version": "2.2.0",
+      "category": "media",
+      "desc": "Search and download a YouTube video",
+      "aliases": [
+        "yt",
+        "ytvideo"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "16f308a5be4b1e3104699c15dc7ae40468f659fa8be0d076df71299ffe635455",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:18:21.431Z",
+      "updatedAt": "2026-12-19T19:18:21.431Z"
+    },
+    {
+      "id": 6974,
+      "targetId": 4361,
+      "name": "marry",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Siam Ahmed Saan",
+      "version": "3.7",
+      "category": "fun & social",
+      "desc": "Propose with custom image",
+      "aliases": [
+        "married",
+        "biya",
+        "engage"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "a27fc85014933ae4163cc7916be10c7f02979f6df8bc56d6d1f9ed7d065c7776",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:18:53.755Z",
+      "updatedAt": "2026-12-19T19:18:53.755Z"
     }
   ]
 }
