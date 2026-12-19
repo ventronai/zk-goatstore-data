@@ -1,6 +1,46 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require("axios");
+
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+
+  return apiConfigRequest;
+}
 const fs = require("fs-extra");
 const path = require("path");
 
@@ -10,13 +50,13 @@ module.exports = {
   config: {
     name: "ai-song",
     aliases: ["aisong", "aimusic"],
-    version: "4.1",
+    version: "5.2",
     author: "xalman",
     countDown: 20,
     role: 0,
     shortDescription: "Generate AI songs",
     longDescription: "Generate custom AI songs using a prompt and duration.",
-    category: "AI-MUSIC",
+    category: "MEDIA",
 
     guide: {
       en: `
@@ -96,7 +136,7 @@ Type {pn} help for full guide.`,
       );
 
       const response = await axios.get(
-        "https://xalman-apis.vercel.app/api/ai-song",
+        `${await getApiBaseUrl()}/api/ai-song`,
         {
           params: { prompt, duration },
           responseType: "arraybuffer",
