@@ -4,7 +4,7 @@ const path = require("path");
 
 const baseApiUrl = async () => {
   const base = await axios.get(
-    "https://raw.githubusercontent.com/mahmudx7/exe/main/baseApiUrl.json"
+    "https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json"
   );
   return base.data.mahmud;
 };
@@ -17,7 +17,7 @@ const baseApiUrl = async () => {
 module.exports = {
   config: {
     name: "myqueen",
-    version: "1.7",
+    version: "5.7",
     author: "MahMUD",
     category: "love",
     guide: "{pn} @mention | reply | UID",
