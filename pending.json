@@ -118,10 +118,10 @@
       "desc": "send report, feedback, bug,... to admin bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "1966ed1c6793fd3a9e0123187a53e43ff21ca5050faa384e8071b55652287399",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "bfd9ec25b7e91e7d18e10b2a715e58ed06cd8d60bbd002a65476b31767e6b12b",
       "createdAt": "2026-12-19T16:07:27.023Z",
-      "updatedAt": "2026-12-19T18:33:20.526Z"
+      "updatedAt": "2026-12-19T18:36:12.999Z"
     },
     {
       "id": 1340,
@@ -1716,10 +1716,10 @@
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "3558aa00e20b1b9e5320afe36121b23b8a5ab54a3d023a4f360aedecc4c15231",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "223eddf7567b18ba44871acd39e67cca2592bc13de5fdb52f2401c4bfc1fe8b9",
       "createdAt": "2026-12-19T16:15:09.927Z",
-      "updatedAt": "2026-12-19T18:35:57.236Z"
+      "updatedAt": "2026-12-19T18:36:15.257Z"
     },
     {
       "id": 1753,
@@ -1913,10 +1913,10 @@
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "032c4a693f4d7db96b27a2ea561000b1f9fc8d99d89fd1529705dd2ce7ad9921",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "6e7dfb8b20909e99fb481ae7213fc3e569707fedc910afee9dd916aff265ad2c",
       "createdAt": "2026-12-19T16:16:02.266Z",
-      "updatedAt": "2026-12-19T18:29:49.362Z"
+      "updatedAt": "2026-12-19T18:36:17.414Z"
     },
     {
       "id": 1800,
