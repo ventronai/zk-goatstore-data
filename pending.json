@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8419,
+  "nextId": 8458,
   "entries": [
     {
       "id": 1229,
@@ -1999,17 +1999,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "milan-says",
-      "version": "2.0",
-      "category": "fun & social",
+      "version": "1.0",
+      "category": "image",
       "desc": "arret the rapist",
       "aliases": [
-        "ar"
+        "arrest"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "1ec3769899e4afdc005971d530262275e29b407c99e177d934d249a9661c743a",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "1fa4ecdb3bf0979712865da85f619153733e96dc3c833afb342db787bd6cfc01",
       "createdAt": "2026-12-19T16:16:27.014Z",
-      "updatedAt": "2026-12-19T20:10:46.203Z"
+      "updatedAt": "2026-12-19T20:20:23.553Z"
     },
     {
       "id": 1823,
@@ -2302,15 +2302,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.21",
+      "version": "1.17",
       "category": "info",
-      "desc": "View command usage",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c8c08ea8f904708d4dc3c5431db44442adeb52b9db9acf033a46494d5a62cc1e",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "89fdb75cb819d5e1b0bca549c3df9a2e901f2b0e3f7daab67773767cf4232509",
       "createdAt": "2026-12-19T16:24:34.522Z",
-      "updatedAt": "2026-12-19T19:56:05.378Z"
+      "updatedAt": "2026-12-19T20:20:19.193Z"
     },
     {
       "id": 2304,
@@ -2319,15 +2319,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "1.2",
       "category": "box chat",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "6b909b3e88c4973d4447f37c574994b13d099dd0f18788325b243f2a3d401d6a",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "159dcd0fcfd6202a24c2ca4236bae280b5011c52e35823f1ff988a7c766638a3",
       "createdAt": "2026-12-19T16:25:12.417Z",
-      "updatedAt": "2026-12-19T19:56:04.061Z"
+      "updatedAt": "2026-12-19T20:20:59.109Z"
     },
     {
       "id": 2316,
@@ -2390,14 +2390,14 @@
       "framework": "goat",
       "author": "EDINST",
       "version": "1.0",
-      "category": "𝗔𝗜",
+      "category": "ai chat",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
       "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "90c3d09d4d8667e7415492b3c6256471a460e3eac07f85a329464ec9913384df",
+      "codeHash": "5d9c3395a67e1cdd0579fd05cbb1d5eb1c7db966524f8aad7b7cdf1d80cc7b54",
       "createdAt": "2026-12-19T16:28:36.491Z",
-      "updatedAt": "2026-12-19T18:31:18.429Z"
+      "updatedAt": "2026-12-19T20:20:59.971Z"
     },
     {
       "id": 2491,
@@ -2474,15 +2474,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "kshitiz",
-      "version": "2.0",
-      "category": "info",
-      "desc": "Search for TikTok videos",
+      "version": "1.0",
+      "category": "entertainment",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
       "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "b4d42377a2261956334e015416c983ca2e8daba2458d4b25fa1923485a7ec5a5",
+      "codeHash": "3d0b85333d3c453d98dd7d9d4d1c3a679f50b13eaac13b81e6636ed5fd5c11be",
       "createdAt": "2026-12-19T16:32:31.091Z",
-      "updatedAt": "2026-12-19T18:32:23.551Z"
+      "updatedAt": "2026-12-19T20:20:42.616Z"
     },
     {
       "id": 2721,
@@ -5859,13 +5859,13 @@
       "author": "Kshitiz",
       "version": "1.0",
       "category": "custom",
-      "desc": "Manage videos",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "12218b0c381ecdeb4ccabb2794626ff11d7a81f9768fa0185cbfee8ab3efa76b",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "4f1117334db36c534e0f66f4a132fb3f3a8521baf24c6f3367a334b4ed77051f",
       "createdAt": "2026-12-19T16:56:50.938Z",
-      "updatedAt": "2026-12-19T18:53:07.983Z"
+      "updatedAt": "2026-12-19T20:20:36.398Z"
     },
     {
       "id": 3756,
@@ -7465,15 +7465,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "AceGun",
-      "version": "1.1",
+      "version": "1.0",
       "category": "no prefix",
       "desc": "no prefix",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "1dd1040cdd6f529bb794e0ffa0e3aef8932c7697c8226ef5ba45310b0c64357f",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "83eeecbd2bff9d2d084d8dad70343c6ef5e6822f7054cc721028fc7590bc6d76",
       "createdAt": "2026-12-19T19:10:05.096Z",
-      "updatedAt": "2026-12-19T19:10:05.096Z"
+      "updatedAt": "2026-12-19T20:20:24.501Z"
     },
     {
       "id": 6671,
@@ -7501,15 +7501,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "cliff",
-      "version": "N/A",
+      "version": "1.0",
       "category": "member",
-      "desc": "No description",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "05c213ae354d5d4f7157f15ba60b63319f371fb0bd4af1971b270d15831b3e62",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "0b19a6c2245868e2d8c2e5583504d4437fcc42dfb7461a248709e3b8dd02c722",
       "createdAt": "2026-12-19T19:10:22.699Z",
-      "updatedAt": "2026-12-19T19:10:22.699Z"
+      "updatedAt": "2026-12-19T20:20:15.586Z"
     },
     {
       "id": 6679,
@@ -7520,13 +7520,13 @@
       "author": "cliff",
       "version": "1.0.3",
       "category": "member",
-      "desc": "get a random image of a cat",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "952234599ed5c9eda97ebe969d8dd97d4b0e5e1e6d17ea41dfde6735d7a0c9b9",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "0006cefae9ef41d27131a0dc9fd53cb872a04a1fd41a709c769d7152bbbbc48e",
       "createdAt": "2026-12-19T19:10:24.210Z",
-      "updatedAt": "2026-12-19T19:10:24.210Z"
+      "updatedAt": "2026-12-19T20:20:14.203Z"
     },
     {
       "id": 6681,
@@ -7537,13 +7537,13 @@
       "author": "Cliff",
       "version": "2.0",
       "category": "talk",
-      "desc": "Talk with besh",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "74c8ecfc99faca30461aea2e6c37b8b5bb4bf9247e0334ce89e092e944fa8054",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "03f1bcc6a5b97bc2ab254cc7d1c524d0408ee8d65c4816d9e1ad43df8ccab16d",
       "createdAt": "2026-12-19T19:10:27.272Z",
-      "updatedAt": "2026-12-19T19:10:27.272Z"
+      "updatedAt": "2026-12-19T20:20:10.848Z"
     },
     {
       "id": 6688,
@@ -8719,14 +8719,14 @@
       "framework": "goat",
       "author": "Samuel Kâñèñgeè",
       "version": "1.0",
-      "category": "owner",
-      "desc": "No description",
+      "category": "admin",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "eb568bb83038fa822e66e8b411662ef46ec1e610bad7c89c538b3c4fc7f3bcd8",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "fef88bf23a9dbdfde5509228ae735371dfc7058b0f38d494c00bfbfdd326697f",
       "createdAt": "2026-12-19T19:24:40.527Z",
-      "updatedAt": "2026-12-19T19:24:40.527Z"
+      "updatedAt": "2026-12-19T20:20:21.098Z"
     },
     {
       "id": 7162,
