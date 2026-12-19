@@ -1,11 +1,10 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
 
 const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
 
 const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
-
 const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
 
 let apiBaseUrl = null;
@@ -44,44 +43,117 @@ async function getApiBaseUrl() {
   return apiConfigRequest;
 }
 
+const RATIOS = ["auto", "1:1", "16:9", "9:16", "3:2", "2:3", "3:4", "4:3", "21:9"];
+
 module.exports = {
   config: {
     name: "nanobanana",
     aliases: ["nb"],
-    version: "2.3",
+    version: "1.5.1",
     author: "xalman",
     countDown: 10,
     role: 0,
-    shortDescription: "Generate images using Nano Banana AI",
-    longDescription: "Generate high-quality images from text prompts using Xalman's Nano Banana API",
+    shortDescription: "Generate or edit images using Nano Banana AI",
+    longDescription: "Generate or edit high-quality images using Nano Banana AI",
     category: "AI",
-    guide: "{pn} <prompt>"
+    guide: {
+      en:
+        "{pn} <prompt> → generate image (default ratio 1:1)\n" +
+        "{pn} <prompt> --ar 16:9 → generate with specific ratio\n" +
+        "{pn} <prompt> (reply to an image) → edit that image\n" +
+        "{pn} <prompt> --ar 9:16 (reply to an image) → edit image with specific ratio\n" +
+        "Available ratios: auto, 1:1, 16:9, 9:16, 3:2, 2:3, 3:4, 4:3, 21:9"
+    }
   },
 
   onStart: async function ({ api, event, args }) {
     const { threadID, messageID } = event;
-    const prompt = args.join(" ");
+
+    let ratio = "1:1";
+    const ratioIdx = args.findIndex(a => a === "--ar" || a === "-ar" || a === "--ratio" || a === "-r");
+    if (ratioIdx !== -1 && args[ratioIdx + 1]) {
+      const req = args[ratioIdx + 1];
+      if (RATIOS.includes(req)) ratio = req;
+      args.splice(ratioIdx, 2);
+    }
+
+    const prompt = args.join(" ").trim();
+    const hasImage = event.messageReply && event.messageReply.attachments?.length > 0 &&
+      event.messageReply.attachments[0].type === "photo";
 
     if (!prompt) {
-      return api.sendMessage("Please provide a prompt to generate an image.", threadID, messageID);
+      return api.sendMessage(
+        "Please provide a prompt.\n" +
+        "• Generate: nanobanana a cute cat\n" +
+        "• Edit: reply to an image with nanobanana make it anime style",
+        threadID,
+        messageID
+      );
     }
 
     try {
-      api.setMessageReaction("🎨", messageID, () => {}, true);
-      
-      const url = `${await getApiBaseUrl()}/api/nb?prompt=${encodeURIComponent(prompt)}`;
-      const response = await axios.get(url, { responseType: "stream" });
+      api.setMessageReaction(hasImage ? "✏️" : "🎨", messageID, () => {}, true);
 
-      await api.sendMessage({
-        body: "𝗡𝗔𝗡𝗢𝗕𝗔𝗡𝗔𝗡𝗔 𝗔𝗜 𝗚𝗘𝗡𝗘𝗥𝗔𝗧𝗘𝗗 🎨",
-        attachment: response.data
-      }, threadID, messageID);
+      const base = await getApiBaseUrl();
+      let url = `${base}/api/nb?prompt=${encodeURIComponent(prompt)}&ratio=${encodeURIComponent(ratio)}`;
 
-      return api.setMessageReaction("✅", messageID, () => {}, true);
+      if (hasImage) {
+        const imgUrl = event.messageReply.attachments[0].url;
+        url += `&image=${encodeURIComponent(imgUrl)}`;
+      }
+
+      const response = await axios.get(url, {
+        responseType: "arraybuffer",
+        timeout: 120000,
+        validateStatus: () => true,
+        headers: { "User-Agent": "Mozilla/5.0" }
+      });
+
+      const contentType = response.headers["content-type"] || "";
+
+      if (!contentType.includes("image")) {
+        let errMsg = "Failed to generate image.";
+        try {
+          const jsonStr = Buffer.from(response.data).toString();
+          const json = JSON.parse(jsonStr);
+          if (json.message) {
+            errMsg = `⚠️ ${json.message}`;
+            if (json.available_ratios) {
+              errMsg += `\n\n📐 𝗔𝘃𝗮𝗶𝗹𝗮𝗯𝗹𝗲 𝗥𝗮𝘁𝗶𝗼𝘀:\n• ${json.available_ratios.join(", ")}`;
+            }
+          }
+        } catch { }
+        api.setMessageReaction("❌", messageID, () => {}, true);
+        return api.sendMessage(errMsg, threadID, messageID);
+      }
+
+      const cacheDir = path.join(__dirname, "cache");
+      await fs.ensureDir(cacheDir);
+      const filePath = path.join(cacheDir, `nb_${event.senderID}_${Date.now()}.png`);
+      await fs.writeFile(filePath, Buffer.from(response.data));
+
+      api.setMessageReaction("✅", messageID, () => {}, true);
+
+      let caption = `🎨 𝗡𝗔𝗡𝗢𝗕𝗔𝗡𝗔𝗡𝗔 𝗚𝗘𝗡𝗘𝗥𝗔𝗧𝗘𝗗\n━━━━━━━━━━━━━━━━━━`;
+      if (hasImage) {
+        caption += `\n🖼️ Mode: Edit`;
+        if (ratio !== "auto") caption += `\n📐 Ratio: ${ratio}`;
+      } else {
+        caption += `\n🖼️ Mode: Text2Image`;
+        if (ratio !== "auto") caption += `\n📐 Ratio: ${ratio}`;
+      }
+
+      return api.sendMessage({
+        body: caption,
+        attachment: fs.createReadStream(filePath)
+      }, threadID, async () => {
+        if (fs.existsSync(filePath)) await fs.unlink(filePath);
+      }, messageID);
 
     } catch (error) {
+      console.error(error);
       api.setMessageReaction("❌", messageID, () => {}, true);
-      return api.sendMessage("Failed to generate image. Please try again later.", threadID, messageID);
+      return api.sendMessage("❌ Failed: " + error.message, threadID, messageID);
     }
   }
 };
