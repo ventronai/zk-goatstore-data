@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 6786,
+  "nextId": 6886,
   "entries": [
     {
       "id": 1229,
@@ -7884,6 +7884,78 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T19:12:42.195Z",
       "updatedAt": "2026-12-19T19:12:42.195Z"
+    },
+    {
+      "id": 6806,
+      "targetId": 4171,
+      "name": "luffy",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Arafat",
+      "version": "1.0",
+      "category": "anime",
+      "desc": "luffy Video",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "649b7c6545ea379f9bbce0fa890787313cf72c772711eecd24712b5141b919d6",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:14:11.383Z",
+      "updatedAt": "2026-12-19T19:14:11.383Z"
+    },
+    {
+      "id": 6856,
+      "targetId": 5038,
+      "name": "bigtxt",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Samir",
+      "version": "1.0",
+      "category": "text",
+      "desc": "No description",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "192f749b14d5f2b1185b15183ce485a3cc1d01539b6b8f303b358135d10ecda7",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:15:34.363Z",
+      "updatedAt": "2026-12-19T19:15:34.363Z"
+    },
+    {
+      "id": 6880,
+      "targetId": 4662,
+      "name": "raw",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "2.0",
+      "category": "owner",
+      "desc": "Upload file or text to Pastebin and get raw link",
+      "aliases": [
+        "bin"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "908db0d75ceb19f71376e0ec6aa707c30011144ff8b46c2878625dc736112fbd",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:16:12.272Z",
+      "updatedAt": "2026-12-19T19:16:12.272Z"
+    },
+    {
+      "id": 6881,
+      "targetId": 4631,
+      "name": "applemusic",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.0",
+      "category": "anime & media",
+      "desc": "Search and download Apple Music songs",
+      "aliases": [
+        "amusic"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "48aa68f338950aa0cb790b137f085079f626d576ef14499447c0ca9e10459ec1",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:16:13.730Z",
+      "updatedAt": "2026-12-19T19:16:13.730Z"
     }
   ]
 }
