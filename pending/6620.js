@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 let axios = require("axios"); 
 module.exports = {
   config: {
