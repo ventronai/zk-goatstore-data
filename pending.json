@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8626,
+  "nextId": 8663,
   "entries": [
     {
       "id": 1229,
@@ -1243,15 +1243,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.4",
+      "version": "1.3",
       "category": "owner",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "d721572685a27764b104ddcd34b3ab0f43c2d455c5a0d184e8ee26a9a422583d",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "72e6bd1b7bd221d349bba0d55a9b443f911f83eb2516bf41161e9886a1a7ecbd",
       "createdAt": "2026-12-19T16:14:00.791Z",
-      "updatedAt": "2026-12-19T20:08:06.557Z"
+      "updatedAt": "2026-12-19T20:25:51.639Z"
     },
     {
       "id": 1691,
@@ -1260,15 +1260,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.3",
+      "version": "1.2",
       "category": "box chat",
-      "desc": "Kick member out of chat box",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "ff6f08e09150cba26083c707efe0e395861b79b2db125daf46df1bb2a78cda38",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "5d13f5c4600b43868a3eefac4affa6393a1bb2edd029bc7ad0279243c4c673ef",
       "createdAt": "2026-12-19T16:14:02.758Z",
-      "updatedAt": "2026-12-19T20:08:08.935Z"
+      "updatedAt": "2026-12-19T20:25:58.666Z"
     },
     {
       "id": 1696,
@@ -1277,17 +1277,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.4",
+      "version": "1.3",
       "category": "owner",
-      "desc": "Reload config of bot",
+      "desc": "[object Object]",
       "aliases": [
         "loadcf"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "d419124c059af092e4ec8f8c80b5dd489a27debe8728f91974a9c91dcf5af2ea",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "fed5ab55098714fe8261a4b679e215d9f980817f468762be184def507eaa013c",
       "createdAt": "2026-12-19T16:14:08.007Z",
-      "updatedAt": "2026-12-19T20:12:36.211Z"
+      "updatedAt": "2026-12-19T20:26:10.413Z"
     },
     {
       "id": 1699,
@@ -1334,15 +1334,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.4",
+      "version": "1.3",
       "category": "image",
-      "desc": "view moon image on the night you choose (dd/mm/yyyy)",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "67e183483cb1db7deea1d164c7cd581800ef9a2b9ba1532fdd7284216f2035e8",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "1317d7673101d96ad75274c52a65a605ca501a87be8b73d333fe3348cd089023",
       "createdAt": "2026-12-19T16:14:15.927Z",
-      "updatedAt": "2026-12-19T20:08:22.813Z"
+      "updatedAt": "2026-12-19T20:26:37.011Z"
     },
     {
       "id": 1707,
@@ -2848,10 +2848,10 @@
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "4264a624bdb1a3c6f9bdc759c6ba4abfe63dfc4ba26c082945dd2255f5b8423c",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "b3c3b5c1eaa15abc62366956327094619e10215a454f59090fe25d3ea741c91a",
       "createdAt": "2026-12-19T16:34:45.385Z",
-      "updatedAt": "2026-12-19T18:34:02.216Z"
+      "updatedAt": "2026-12-19T20:25:56.160Z"
     },
     {
       "id": 2828,
@@ -3072,16 +3072,16 @@
       "framework": "goat",
       "author": "Sandy",
       "version": "1.0",
-      "category": "owner",
+      "category": "admin",
       "desc": "bot will leave gc",
       "aliases": [
-        "out"
+        "l"
       ],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "db05fc9817bdd0f60976b571316714508630593e82a979f15792737ee693ba34",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "cb519ef355529772a23d65d9b089413aefbe6fe4d1c342c6a6dfcd452c170e48",
       "createdAt": "2026-12-19T16:36:30.236Z",
-      "updatedAt": "2026-12-19T18:35:16.545Z"
+      "updatedAt": "2026-12-19T20:26:06.415Z"
     },
     {
       "id": 3023,
@@ -3110,17 +3110,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "Otineeeeyyyy",
-      "version": "N/A",
-      "category": "fun",
-      "desc": "No description",
+      "version": "1.0",
+      "category": "write",
+      "desc": "[object Object]",
       "aliases": [
         "mia khalifa"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "79a2b49a1809a9c7caa7541b390fd580f6bcb8b561b0ef69a732e95f54cd8e78",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "275655fb03c610990e351efcc7b5936357c08a8ce21d0674b664d0dac99f9c19",
       "createdAt": "2026-12-19T16:38:50.667Z",
-      "updatedAt": "2026-12-19T19:33:06.458Z"
+      "updatedAt": "2026-12-19T20:26:31.646Z"
     },
     {
       "id": 3041,
@@ -5750,12 +5750,14 @@
       "version": "1.0",
       "category": "funny",
       "desc": "KISS",
-      "aliases": [],
+      "aliases": [
+        "kiss"
+      ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "033f358ebacfd63b8ac162ed4109769f46f02b2b401281dcd7c060805a58bc9a",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "48c79b6f4f9987182859baf02c1eea99012d16f8dcb2c164a5cb1f24825f6629",
       "createdAt": "2026-12-19T16:54:46.699Z",
-      "updatedAt": "2026-12-19T18:50:55.301Z"
+      "updatedAt": "2026-12-19T20:26:00.753Z"
     },
     {
       "id": 3626,
@@ -6987,10 +6989,10 @@
         "married"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "f4826db956efdabf2fe438c62fca96bf5a1c8c548ac11de9d757d1abde48d9bc",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "f330573894c0cf015b09bf9ee1b2bdeb7bbd740d113a51b7f654f9a5a6b86c3d",
       "createdAt": "2026-12-19T19:08:32.276Z",
-      "updatedAt": "2026-12-19T19:08:32.276Z"
+      "updatedAt": "2026-12-19T20:26:23.188Z"
     },
     {
       "id": 6615,
@@ -7001,13 +7003,13 @@
       "author": "MILAN",
       "version": "1.0",
       "category": "info",
-      "desc": "Get song lyrics",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "68d565f6877deaee0f3b324dac1f442397ca3468707f7c6f9848a9dc7739fb76",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "f2971640507ea7ee381556d64a4284c49204a7a48f0d899345f9c4dc89c0f051",
       "createdAt": "2026-12-19T19:08:34.045Z",
-      "updatedAt": "2026-12-19T19:08:34.045Z"
+      "updatedAt": "2026-12-19T20:26:16.293Z"
     },
     {
       "id": 6616,
@@ -7025,10 +7027,10 @@
         "lyricaledit"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "f63ab11c411fe592624c04535d08eebc1d15f9b9a4425683b8683daacb34f4ac",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "949619125a1d75c976d3fa54113641515d9704f5ff97944f2e1638c4535ae8a7",
       "createdAt": "2026-12-19T19:08:35.849Z",
-      "updatedAt": "2026-12-19T19:08:35.849Z"
+      "updatedAt": "2026-12-19T20:26:14.835Z"
     },
     {
       "id": 6617,
@@ -7039,13 +7041,13 @@
       "author": "kshitiz",
       "version": "2.0",
       "category": "owner",
-      "desc": "List all group chats the bot is in.",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "9a11535d5a2c7c5dbaa7397e30ebe6ab01f08d4d9ae74c31148d1258ab8c201b",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "777a7c3c975b2e808de50af1adbc0895fa9752162c83c1b716393bf25cb1688d",
       "createdAt": "2026-12-19T19:08:37.521Z",
-      "updatedAt": "2026-12-19T19:08:37.521Z"
+      "updatedAt": "2026-12-19T20:26:09.168Z"
     },
     {
       "id": 6618,
@@ -7056,15 +7058,15 @@
       "author": "kshitiz",
       "version": "2.0",
       "category": "𝟭𝟴+",
-      "desc": "No description",
+      "desc": "",
       "aliases": [
         "kanda2.0"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "edc3513c6a6ae7b828223d4da0956148c5810d1cf02e7489ce53b2203c445df8",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "2a12ddd41ecb89153606f5c2e7ac5d24fb78c41fe57c90f45f080626a299231e",
       "createdAt": "2026-12-19T19:08:39.229Z",
-      "updatedAt": "2026-12-19T19:08:39.229Z"
+      "updatedAt": "2026-12-19T20:25:53.740Z"
     },
     {
       "id": 6619,
