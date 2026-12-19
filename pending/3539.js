@@ -1,14 +1,15 @@
-module.exports = {
-config: {
+// code from goatstore
+// api: https://store.agi.bd
+module.exports.config = {
   name: "bet",
-  version: "3.0.1",
+  version: "3.0",
   author: "MOHAMMAD AKASH",
   role: 0,
   category: "economy",
-  shortDescription: "Casino betting game" 
-},
+  shortDescription: "Casino betting game"
+};
 
-onStart: async function ({ api, event, args, usersData }) {
+module.exports.onStart = async function ({ api, event, args, usersData }) {
   const { senderID, threadID, messageID } = event;
 
   if (!args[0])
@@ -57,5 +58,4 @@ onStart: async function ({ api, event, args, usersData }) {
 💰 New balance: ${balance}$`;
 
   api.sendMessage(msg, threadID, messageID);
-}
 };
