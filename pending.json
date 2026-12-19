@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8523,
+  "nextId": 8564,
   "entries": [
     {
       "id": 1229,
@@ -130,18 +130,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.12",
+      "version": "1.11",
       "category": "rank",
-      "desc": "Design rank card by your own",
+      "desc": "[object Object]",
       "aliases": [
         "crc",
         "customrank"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "9066345bef7d1053660ab58ed820f58af8556b6789556c796ccef87aad45ff18",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "6465f2cedb20caeb1d1a1227952f3b640f8a8d34ab4242cef66c090b3aa118f8",
       "createdAt": "2026-12-19T16:07:49.744Z",
-      "updatedAt": "2026-12-19T20:11:17.406Z"
+      "updatedAt": "2026-12-19T20:23:29.880Z"
     },
     {
       "id": 1349,
@@ -150,15 +150,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.3",
+      "version": "1.2",
       "category": "game",
-      "desc": "play game catch the word",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "29c6c8d870102ab7ea4315c276c67aaeb0ead0f484c8d0e98a275af65a7f741c",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "3f606d5b02da82b90f162606f7eaebf22a0073694d37c7c6acfbba46a2794952",
       "createdAt": "2026-12-19T16:07:58.928Z",
-      "updatedAt": "2026-12-19T20:07:11.678Z"
+      "updatedAt": "2026-12-19T20:23:41.850Z"
     },
     {
       "id": 1364,
@@ -903,15 +903,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.3",
+      "version": "1.2",
       "category": "box chat",
-      "desc": "View the number of messages of all members or yourself (since the bot joined the group)",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "6b27557079612756394c0b2a206ce9ca1e38a9ff2b232a07ee339bd55d40e28d",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "930aa3fc4d64092110275e84032d51d143b1e1ed5045ba4f545799a88cc28914",
       "createdAt": "2026-12-19T16:12:58.395Z",
-      "updatedAt": "2026-12-19T20:11:15.771Z"
+      "updatedAt": "2026-12-19T20:23:19.503Z"
     },
     {
       "id": 1637,
@@ -920,15 +920,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.2",
+      "version": "1.1",
       "category": "game",
-      "desc": "Receive daily gift",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "43793bce56f01b6f1b59f3d8b530de0a9184760806b4e2a1b116bf14ffe649af",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "a53af77f6ab7e02a1e5e6ea749b0c5a11029613d700955012e6738fcbbb611f9",
       "createdAt": "2026-12-19T16:13:04.328Z",
-      "updatedAt": "2026-12-19T20:07:06.615Z"
+      "updatedAt": "2026-12-19T20:23:32.647Z"
     },
     {
       "id": 1647,
@@ -2674,10 +2674,10 @@
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "e1b3f5bfcdf1d80320792f2132f711352d69ad90ec5344821391a169f68ef20f",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "370ace18fbd4064c66b8410aec6a55d2ebd9d3a959b60b682434d90535b83bf4",
       "createdAt": "2026-12-19T16:34:10.038Z",
-      "updatedAt": "2026-12-19T18:33:21.631Z"
+      "updatedAt": "2026-12-19T20:22:58.284Z"
     },
     {
       "id": 2795,
@@ -7308,13 +7308,13 @@
       "author": "August Quinn & kshitiz",
       "version": "1.0",
       "category": "info",
-      "desc": "No description",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "b11ed3cfe6f3e13f41e0f1616a1977b1488f87408dbcc45286d4e80383caba42",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "215b54b9bad170d710aa7b545178680f7a8419ed1a9b72ceeddfda61ac223ee6",
       "createdAt": "2026-12-19T19:09:13.908Z",
-      "updatedAt": "2026-12-19T19:09:13.908Z"
+      "updatedAt": "2026-12-19T20:23:36.593Z"
     },
     {
       "id": 6641,
@@ -7325,13 +7325,13 @@
       "author": "AceGun",
       "version": "1.0",
       "category": "love",
-      "desc": "هديه للكراش",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "e7438c54b2ea903481d3967650a3ee82d82d8d53f9c9c0e986904715512aa6e9",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "2470be7b9237c24d23018174695964607dc67d289439c90182b8e02e2c8c07cd",
       "createdAt": "2026-12-19T19:09:17.205Z",
-      "updatedAt": "2026-12-19T19:09:17.205Z"
+      "updatedAt": "2026-12-19T20:23:25.313Z"
     },
     {
       "id": 6642,
@@ -7342,13 +7342,13 @@
       "author": "August Quinn & kshitiz",
       "version": "1.0",
       "category": "media",
-      "desc": "No description",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "f0cd3dbcbae7d1211b2a5231588995d8ab44fd1cd7d621df4d0ad0dd62fcb8f6",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "58d05cb59f3766c2b6aab32e80f1c853a84ab018b858e869555b73cb430416e3",
       "createdAt": "2026-12-19T19:09:18.714Z",
-      "updatedAt": "2026-12-19T19:09:18.714Z"
+      "updatedAt": "2026-12-19T20:23:15.197Z"
     },
     {
       "id": 6644,
@@ -7364,10 +7364,10 @@
         "chad"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "fc4749bb538cede7b8e8244c205751bab5f4bc213ac45faca0fabd20ce972edb",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "dda0957358dea4baf677308943ae0804d87d2b1629f6b4062f42e4aea88e57e4",
       "createdAt": "2026-12-19T19:09:21.793Z",
-      "updatedAt": "2026-12-19T19:09:21.793Z"
+      "updatedAt": "2026-12-19T20:23:02.463Z"
     },
     {
       "id": 6646,
