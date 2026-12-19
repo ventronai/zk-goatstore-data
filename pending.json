@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 10301,
+  "nextId": 10304,
   "entries": [
     {
       "id": 1229,
@@ -245,17 +245,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.1",
-      "category": "game",
+      "version": "2.1",
+      "category": "games",
       "desc": "Guess number game",
       "aliases": [
         "guessnum"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "8906f79f2157e27949e58cebc9104880de3cbeb3ae09cd947bc0155ed56f720e",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "a972ec5a2c416547800660f563c8a14e4e341fd0b53e7780efa5425f25278f81",
       "createdAt": "2026-12-19T16:08:48.330Z",
-      "updatedAt": "2026-12-19T22:15:48.164Z"
+      "updatedAt": "2026-12-19T22:19:37.343Z"
     },
     {
       "id": 1414,
@@ -263,18 +263,18 @@
       "name": "jsontomongodb",
       "kind": "command",
       "framework": "goat",
-      "author": "NTKhang",
-      "version": "5.5",
+      "author": "NtKhang",
+      "version": "2.5",
       "category": "owner",
       "desc": "Synchronize data from json to mongodb",
       "aliases": [
         "jsontomongo"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "756167a40ef5aea1cb4e323d46c5f46d074797bccbce9f10a8b417b00e361732",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "48a6e3c3bb722e89aa8d29a10555a22519d9b788250e8283a2559914d8fc3662",
       "createdAt": "2026-12-19T16:09:05.209Z",
-      "updatedAt": "2026-12-19T22:16:03.066Z"
+      "updatedAt": "2026-12-19T22:19:52.624Z"
     },
     {
       "id": 1484,
@@ -1182,7 +1182,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.2",
+      "version": "2.2",
       "category": "owner",
       "desc": "Ignore command in adminonly (when turn on adminonly, user can use command added from this command)",
       "aliases": [
@@ -1191,10 +1191,10 @@
         "ignoreadminonly"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "7c6d919063bc6124daf2323ccdedcf2492cf911d8d2696254d55ff6ae2798d50",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "daa199d44b8fafe4389e37ab7de77984f6774b0f359ec452b9caf0a87558c670",
       "createdAt": "2026-12-19T16:13:51.380Z",
-      "updatedAt": "2026-12-19T22:15:53.204Z"
+      "updatedAt": "2026-12-19T22:19:42.529Z"
     },
     {
       "id": 1681,
@@ -1203,7 +1203,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.2",
+      "version": "2.2",
       "category": "owner",
       "desc": "Ignore command in adminonly (when turn on adminonly, user can use command added from this command)",
       "aliases": [
@@ -1211,10 +1211,10 @@
         "ignoreadminboxonly"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "6096756100910d7629dcb4b1967964edaad63827a11804c8014813ebef59d8fb",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "48471e19cf7d930cdc9f54230c8830b5c44ce9a9349cb532e74e1bf3d83a8286",
       "createdAt": "2026-12-19T16:13:52.378Z",
-      "updatedAt": "2026-12-19T22:15:54.533Z"
+      "updatedAt": "2026-12-19T22:19:43.694Z"
     },
     {
       "id": 1684,
@@ -1277,17 +1277,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.4",
+      "version": "2.4",
       "category": "owner",
       "desc": "Reload config of bot",
       "aliases": [
         "loadcf"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "513719d2492c587700bec75ad255e39e699fee49b85b612d26b97726555fb959",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "d419124c059af092e4ec8f8c80b5dd489a27debe8728f91974a9c91dcf5af2ea",
       "createdAt": "2026-12-19T16:14:08.007Z",
-      "updatedAt": "2026-12-19T22:16:11.870Z"
+      "updatedAt": "2026-12-19T22:20:03.408Z"
     },
     {
       "id": 1699,
@@ -1440,15 +1440,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.1",
+      "version": "2.1",
       "category": "categoryname",
       "desc": "this is long description of command",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "3f391a68a37faa969ec5858b5dcd9846779b0f3cc3a87c60c6d125b7111eb5bb",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "8ac7e9afe98b592ce5fa56e332518140d4a117675aad0af01e781085c4736ae6",
       "createdAt": "2026-12-19T16:14:24.907Z",
-      "updatedAt": "2026-12-19T22:16:29.163Z"
+      "updatedAt": "2026-12-19T22:20:24.155Z"
     },
     {
       "id": 1715,
@@ -2093,15 +2093,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "〲T A N J I L ツ | Edited by ChatGPT",
-      "version": "1.1",
+      "version": "2.1",
       "category": "box chat",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "1ba88ebd3f3b511e656b3b1e1d021dbba4b90793131823cc0c4ecf7ebdb39534",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "57851d5f6aab46b53badfa9f1322265e281147033983b6483b16c0941f16acb6",
       "createdAt": "2026-12-19T16:17:20.778Z",
-      "updatedAt": "2026-12-19T22:10:09.525Z"
+      "updatedAt": "2026-12-19T22:19:27.245Z"
     },
     {
       "id": 1866,
@@ -2110,17 +2110,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "〲T A N J I L ツ",
-      "version": "1.0",
+      "version": "2.0",
       "category": "box chat",
       "desc": "[object Object]",
       "aliases": [
         "210"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "747b1dce5450d96371ea26db59cb701867a0f0904cdd81f447d75ce3b8506e04",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "9ac6d95a5b6272886040c1854022d264eada4b9d8077f2fcfe330a179696e93c",
       "createdAt": "2026-12-19T16:17:27.134Z",
-      "updatedAt": "2026-12-19T22:10:21.454Z"
+      "updatedAt": "2026-12-19T22:19:35.247Z"
     },
     {
       "id": 1882,
@@ -2129,15 +2129,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Cliff",
-      "version": "2.1.0",
+      "version": "3.1.0",
       "category": "box chat",
       "desc": "Remove all group members",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "0a30210a0afa4ee2b6f9fdd078663eb0762ff765f286c7c0e5bab457fa580ddd",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "8bf888fe38dee38dcf8fffabf4546aef4ea7a49ab03be784ec311a82c519f342",
       "createdAt": "2026-12-19T16:17:47.580Z",
-      "updatedAt": "2026-12-19T22:10:47.243Z"
+      "updatedAt": "2026-12-19T22:19:55.023Z"
     },
     {
       "id": 1888,
@@ -2146,7 +2146,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "DUR4NTO",
-      "version": "1.2",
+      "version": "2.2",
       "category": "owner",
       "desc": "Replace & load from path",
       "aliases": [
@@ -2154,10 +2154,10 @@
         "load"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "bcd9e9c2767ed293331d582ab2afb9c97e3869e9db79a418e1b5f2e5b7e06521",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "cd0818d3225b9136045bfe131d174e219cb5935efe2d0524dd04849ca43f6fc2",
       "createdAt": "2026-12-19T16:17:53.615Z",
-      "updatedAt": "2026-12-19T22:10:55.565Z"
+      "updatedAt": "2026-12-19T22:20:02.537Z"
     },
     {
       "id": 1941,
@@ -3201,19 +3201,19 @@
       "name": "help",
       "kind": "command",
       "framework": "goat",
-      "author": "xalman",
-      "version": "3.5",
+      "author": "Xalman",
+      "version": "4.1",
       "category": "system",
-      "desc": "View command usage",
+      "desc": "View command usage and command list",
       "aliases": [
         "commands",
         "cmds"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "eded65609b2848d2e6841ea440f3faf406cdfa76c40f06b949226c4a944bf46b",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "5bba82ba87952fa7801433dbfffd92e0595843a1d1b644d352aa5e6c0abef171",
       "createdAt": "2026-12-19T16:41:51.687Z",
-      "updatedAt": "2026-12-19T21:22:10.578Z"
+      "updatedAt": "2026-12-19T22:19:39.881Z"
     },
     {
       "id": 3180,
@@ -3227,10 +3227,10 @@
       "desc": "Couple canvas - myboy",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "c3dbd3e54873575cc82492f6e11f08acc129a657cfe0c2e3ee07d7578c65bf34",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "b12bae14794460d1dc3c209ece5cf089bf6751ca2fa0d7781fa57cb968d88da8",
       "createdAt": "2026-12-19T16:41:53.159Z",
-      "updatedAt": "2026-12-19T21:22:12.493Z"
+      "updatedAt": "2026-12-19T22:20:17.188Z"
     },
     {
       "id": 3181,
@@ -3559,15 +3559,15 @@
       "author": "xalman",
       "version": "7.1",
       "category": "games",
-      "desc": "No description",
+      "desc": "",
       "aliases": [
         "math"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "3d7f6cb8fb8f45af45ead3c0723769c5d6f95f041ea7a9c3c7ed53149d79259d",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "fe2af9cdfa45ce48a9c4784f0bda969e70454ee40d6800937a787d001900063c",
       "createdAt": "2026-12-19T16:42:26.058Z",
-      "updatedAt": "2026-12-19T21:22:51.116Z"
+      "updatedAt": "2026-12-19T22:20:06.893Z"
     },
     {
       "id": 3199,
@@ -3578,16 +3578,16 @@
       "author": "xalman",
       "version": "2.1",
       "category": "tts",
-      "desc": "Text to speech with Murf voices",
+      "desc": "[object Object]",
       "aliases": [
         "murftts",
         "mtts"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "5c307c3e1d88c37ee063bd87cacb90ccaff753bf476142b0ee5c2fcf3672c63f",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "8d37a67a9947d6a595644c305fdd6a51e96b325819183c7e0afe7c8cc6f9c2c7",
       "createdAt": "2026-12-19T16:42:27.524Z",
-      "updatedAt": "2026-12-19T21:22:53.018Z"
+      "updatedAt": "2026-12-19T22:20:14.141Z"
     },
     {
       "id": 3200,
@@ -3949,10 +3949,10 @@
         "kik"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "34eb07154c7ee5a43831795a3fd06e6221eebd445af78eccca8f0251b2ab5e20",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "795ba67f5acebe434c5cb428bb2d9dbf8849a6939cf06ce87ceffeb9b62f32a4",
       "createdAt": "2026-12-19T16:43:08.441Z",
-      "updatedAt": "2026-12-19T21:23:39.383Z"
+      "updatedAt": "2026-12-19T22:19:53.493Z"
     },
     {
       "id": 3222,
@@ -3968,10 +3968,10 @@
         "memevideo"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "77332087cc4a5f49d64c75ab5e442da5e0cfc19c0045f619fdf290f3ea9d44f3",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "0db5ea43f6a25a18e3d57d8164ec605e45a6a958dfdc854bdf0240bf822544a3",
       "createdAt": "2026-12-19T16:43:10.001Z",
-      "updatedAt": "2026-12-19T21:23:41.249Z"
+      "updatedAt": "2026-12-19T22:20:08.428Z"
     },
     {
       "id": 3223,
@@ -3982,13 +3982,13 @@
       "author": "xalman",
       "version": "2.3",
       "category": "owner",
-      "desc": "Reply when specific user is mentioned",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "5322b293dc7ca61f24979bc41d77a146483639d299d195ac6940edc5df9d39c8",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "fafa0b50dafde2b26dfa83455ab1d91b2bab810a4c7d43887f0c35ca5b94acd4",
       "createdAt": "2026-12-19T16:43:11.484Z",
-      "updatedAt": "2026-12-19T21:23:43.039Z"
+      "updatedAt": "2026-12-19T22:20:09.686Z"
     },
     {
       "id": 3224,
@@ -4004,10 +4004,10 @@
         "mj"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "7be41c9a67dcc1ed9b007a525d7e17f17c1ed7e9ed717de7b069bf4fa1411c73",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "29d6df6ac396171f33d8d54e5b7f61daa36df3469a74db945295d2c25a9e7eeb",
       "createdAt": "2026-12-19T16:43:13.163Z",
-      "updatedAt": "2026-12-19T21:23:44.881Z"
+      "updatedAt": "2026-12-19T22:20:11.111Z"
     },
     {
       "id": 3225,
@@ -4018,15 +4018,15 @@
       "author": "xalman",
       "version": "2.6",
       "category": "tools",
-      "desc": "Add a URL to the uptime monitoring system",
+      "desc": "[object Object]",
       "aliases": [
         "addmonitor"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "1ac1e2d9251e26d3d75f37a59cf9c4d11d8bccf293ea0447891f2c05b2662f6a",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "7d5dfec2f9e5b065e2ddc1dc54827483a00b464a56dc51f25d561f9b5795cea9",
       "createdAt": "2026-12-19T16:43:14.945Z",
-      "updatedAt": "2026-12-19T21:23:46.858Z"
+      "updatedAt": "2026-12-19T22:20:12.674Z"
     },
     {
       "id": 3226,
@@ -4037,17 +4037,17 @@
       "author": "xalman",
       "version": "4.3",
       "category": "fun & social",
-      "desc": "Turn someone into a chicken",
+      "desc": "[object Object]",
       "aliases": [
         "chicken",
         "poultry",
         "cluck"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "1260e624d5fa89987a6aefab6269b8b1c8bab7693cc94ca60337ee21cc7fca5c",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "03348ab87ad356c0fbaff662dda9c92ecd9551e292adb16f85edc09b1fe0c51b",
       "createdAt": "2026-12-19T16:43:16.437Z",
-      "updatedAt": "2026-12-19T21:23:48.622Z"
+      "updatedAt": "2026-12-19T22:20:15.672Z"
     },
     {
       "id": 3227,
@@ -4064,10 +4064,10 @@
         "nagin"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "9013455383f25722485eaf5f589eab664b6a7eac2ad891354b79a9518afb9d70",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "679280229767cb9aaa98947c8dc24eb8c17239ea955ae9e3a7e3ca05f44e777b",
       "createdAt": "2026-12-19T16:43:18.079Z",
-      "updatedAt": "2026-12-19T21:23:50.499Z"
+      "updatedAt": "2026-12-19T22:20:18.385Z"
     },
     {
       "id": 3228,
@@ -4081,10 +4081,10 @@
       "desc": "Couple canvas - mygirl",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "e9e421a285ddd9e7ba546fb84bf16556d51d43493bc9592f558280690f7b1b11",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "9ad7891b3d3de24ccd8b17196a00e99f5dbd0e0ad0317bac8cfad5fc9c4142e1",
       "createdAt": "2026-12-19T16:43:19.758Z",
-      "updatedAt": "2026-12-19T21:23:52.323Z"
+      "updatedAt": "2026-12-19T22:20:19.657Z"
     },
     {
       "id": 3229,
@@ -4101,10 +4101,10 @@
         "namaj"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "10124724108aa5f2cb7bdde7e911d4d3b7910cf086b62c8dd440ebcf4a5e74b4",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "37b5dea8cb58319eed6fb14807b594c53c0ac830af21cd8692213d977ec72c51",
       "createdAt": "2026-12-19T16:43:21.341Z",
-      "updatedAt": "2026-12-19T21:23:54.105Z"
+      "updatedAt": "2026-12-19T22:20:21.140Z"
     },
     {
       "id": 3230,
@@ -4113,17 +4113,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "2.3",
+      "version": "1.5.1",
       "category": "ai",
-      "desc": "Generate images using Nano Banana AI",
+      "desc": "Generate or edit images using Nano Banana AI",
       "aliases": [
         "nb"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "63b40059de23667f014b5cc689248885c8d3c44d1b440c8e15305255a38c2c4d",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "20ef548f2af35a8a3b3a15ea9524ec75d800a27e444a91e3413006905f1d0979",
       "createdAt": "2026-12-19T16:43:22.877Z",
-      "updatedAt": "2026-12-19T21:23:56.041Z"
+      "updatedAt": "2026-12-19T22:20:22.625Z"
     },
     {
       "id": 3231,
@@ -4378,10 +4378,10 @@
       "desc": "Show github repository link ",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "38e3fcbec2f6bb6ae8edb68e5d0ae9ef5e000af5addc518d3dcd7a43297daddb",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "4e6d338c54cec7fdfa9580e073a8f3cbef367696b21f3c6acc95a0c4a73ea8af",
       "createdAt": "2026-12-19T16:43:45.248Z",
-      "updatedAt": "2026-12-19T21:24:22.093Z"
+      "updatedAt": "2026-12-19T22:19:25.952Z"
     },
     {
       "id": 3245,
@@ -4392,15 +4392,15 @@
       "author": "xalman",
       "version": "2.6",
       "category": "ai",
-      "desc": "Generate or edit images with ${TOTAL} AI models",
+      "desc": "[object Object]",
       "aliases": [
         "gnx"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "a6234448cd143b4333d345831d6ec55f2fc74b13c8648ea1d095c5ff3ad4d03d",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "2a17da5f3adffa22b6bd8287cc3ef33534c06d54740e55bb24351805d448abfe",
       "createdAt": "2026-12-19T16:43:46.864Z",
-      "updatedAt": "2026-12-19T21:24:24.084Z"
+      "updatedAt": "2026-12-19T22:19:28.386Z"
     },
     {
       "id": 3246,
@@ -4414,10 +4414,10 @@
       "desc": "Get direct link of replied media (image/video/voice)",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "6c7e44e06178e1de522236fe9a190571c209f947cb2e11bc6278907f39dc629e",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "e616ffa51cff88b23fa4ae6e6cc5c7de471a39ab9b0ad1d2231f1d9f4074dfea",
       "createdAt": "2026-12-19T16:43:48.407Z",
-      "updatedAt": "2026-12-19T21:24:26.005Z"
+      "updatedAt": "2026-12-19T22:19:29.772Z"
     },
     {
       "id": 3247,
@@ -4434,10 +4434,10 @@
         "agif"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "128ce2e036279b887635744f8f28840997ae1301c9cb6b2321cf8f067c387340",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "49f18c231f7f48080c33880941e4a08a8b21b0adef6becc9b1e23c23a392c229",
       "createdAt": "2026-12-19T16:43:49.840Z",
-      "updatedAt": "2026-12-19T21:24:27.908Z"
+      "updatedAt": "2026-12-19T22:19:31.196Z"
     },
     {
       "id": 3248,
@@ -4448,13 +4448,13 @@
       "author": "xalman",
       "version": "2.1",
       "category": "utility",
-      "desc": "Fetch GitHub user profile and top repositories",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "bfaaeeb8c70276ba1b6d3ab1d5e66b6516ed07854e8a324270a2c13b09f4089d",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "204c097c69831f594abfe5e4c269c42d33c32d393f0ee5a26defe057e694eab8",
       "createdAt": "2026-12-19T16:43:51.535Z",
-      "updatedAt": "2026-12-19T21:24:29.686Z"
+      "updatedAt": "2026-12-19T22:19:32.399Z"
     },
     {
       "id": 3249,
@@ -4471,10 +4471,10 @@
         "transfer"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "846585794b54acfd2421ad56ccf1eac892b2334594deb9be7a9324e695e0dabf",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "0a49bf4bf6e99195cd15c1906b3f6923649a6c2f604ec94f4972908503585fac",
       "createdAt": "2026-12-19T16:43:52.999Z",
-      "updatedAt": "2026-12-19T21:24:31.736Z"
+      "updatedAt": "2026-12-19T22:19:33.766Z"
     },
     {
       "id": 3250,
@@ -4485,13 +4485,13 @@
       "author": "xalman",
       "version": "3.6",
       "category": "fun & social",
-      "desc": "Generates a hacking image with profile picture",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "58e22c3eaf90f6e1f54bae0ca6490a451be9f19a4cf6313fc638d59f1e18e982",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "a833e65e6af7a0f2d7b0e50bd660cc8428c702106943fa72bc8708626fb2ea0c",
       "createdAt": "2026-12-19T16:43:56.157Z",
-      "updatedAt": "2026-12-19T21:24:34.993Z"
+      "updatedAt": "2026-12-19T22:19:38.471Z"
     },
     {
       "id": 3251,
@@ -4505,10 +4505,10 @@
       "desc": "Send a warm hug!",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "5e048f41347bae5d46c2f920e0106534b967bfba27fbb81130d91f3e5c0582ea",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "eb23d23aebd692979561e6c537313e02e3afb3517acec2abc9b18a5f68d818aa",
       "createdAt": "2026-12-19T16:43:57.816Z",
-      "updatedAt": "2026-12-19T21:24:36.812Z"
+      "updatedAt": "2026-12-19T22:19:41.242Z"
     },
     {
       "id": 3252,
@@ -4525,10 +4525,10 @@
         "imgfilter"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "c0bb49173d1f03890296ba01ea069b0600abf4d3d4e12a4a27647d0daf115814",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "3f96e2f090d74aba88531b79160bac95c3573cda2c52c3ba334eb08b55d2c343",
       "createdAt": "2026-12-19T16:43:59.372Z",
-      "updatedAt": "2026-12-19T21:24:38.863Z"
+      "updatedAt": "2026-12-19T22:19:44.563Z"
     },
     {
       "id": 3253,
@@ -4545,10 +4545,10 @@
         "imghost"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "161514425f347e8604c64ce6a97c8fc513ae5aeb8a21acfad1439d060805b1d8",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "c9dd99eb0b9d40b5531c3be1d709bdea5fe33a99e5c2f190e488ee50e43555f7",
       "createdAt": "2026-12-19T16:44:00.968Z",
-      "updatedAt": "2026-12-19T21:24:40.914Z"
+      "updatedAt": "2026-12-19T22:19:45.927Z"
     },
     {
       "id": 3254,
@@ -4565,10 +4565,10 @@
         "i"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "d171e4573ecee09ff8df1412a95f6adc1d31c3a5f1e0ba689a2cd717284c06a6",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "e90f30b7c19b9e19f14c5cb8c710d693990a27d5eeb8761f1e54ceb375249185",
       "createdAt": "2026-12-19T16:44:02.908Z",
-      "updatedAt": "2026-12-19T21:24:42.871Z"
+      "updatedAt": "2026-12-19T22:19:47.196Z"
     },
     {
       "id": 3255,
@@ -4582,10 +4582,10 @@
       "desc": "Upload media to Imgur (supports multiple)",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "f5aef525f45c3430f627e5d877866994b4720a17f75bab205817e19f11d21d4b",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "92fbeda1e760f20365ff595731c3a63e8a9f64e096ec777f23326d26fd122b6a",
       "createdAt": "2026-12-19T16:44:04.602Z",
-      "updatedAt": "2026-12-19T21:24:44.949Z"
+      "updatedAt": "2026-12-19T22:19:48.616Z"
     },
     {
       "id": 3256,
@@ -4596,16 +4596,16 @@
       "author": "xalman",
       "version": "2.2.0",
       "category": "utility",
-      "desc": "Bot sends a message to your inbox",
+      "desc": "[object Object]",
       "aliases": [
         "dm",
         "pm"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "35dda4105f50ef949b261b400fd06e60d03bba19331bb002c9d49bac72ab2627",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "fb1ca5cb8caf06764d655d771a09398e8a36b55727d9bbb2030a63868d26b603",
       "createdAt": "2026-12-19T16:44:06.109Z",
-      "updatedAt": "2026-12-19T21:24:46.868Z"
+      "updatedAt": "2026-12-19T22:19:50.142Z"
     },
     {
       "id": 3257,
@@ -4619,10 +4619,10 @@
       "desc": "jail picture",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "89c5bb6f54295b26e03f73acd29d0547576b868d469c41ed5d49d43e96b137b5",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "dbf5af156064793b8e5747172f9c3a78a38658d3a82637bfd77cdcad3a3fe3a3",
       "createdAt": "2026-12-19T16:44:07.757Z",
-      "updatedAt": "2026-12-19T21:24:48.729Z"
+      "updatedAt": "2026-12-19T22:19:51.359Z"
     },
     {
       "id": 3258,
@@ -4636,10 +4636,10 @@
       "desc": "Generate a kick image with circular avatars",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "54366283cafc83baa221bbb3bbe47a728fabdb5429fc389352b5c46906612f56",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "cf360012c2004b36aff5f555bb4c8bcb79b3d234672c99bb349acd54caf7e389",
       "createdAt": "2026-12-19T16:44:10.844Z",
-      "updatedAt": "2026-12-19T21:24:52.338Z"
+      "updatedAt": "2026-12-19T22:19:55.904Z"
     },
     {
       "id": 3259,
@@ -4655,10 +4655,10 @@
         "kdnp"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "e5d3d379052c9454afb853acccaf4c70cc2c67b86e5b3bb2837be9160b39a117",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "4e2f8d7756741d5d3df84cdaf50ec88a1441a2562d0e1bb4f5a91f160efdc9cf",
       "createdAt": "2026-12-19T16:44:12.435Z",
-      "updatedAt": "2026-12-19T21:24:54.257Z"
+      "updatedAt": "2026-12-19T22:19:57.140Z"
     },
     {
       "id": 3261,
@@ -4672,10 +4672,10 @@
       "desc": "Kiss someone using mention, reply, or UID",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "69676ca8e265bb633d0d8d7a436454d48c08c76c9d6f7a24994fa3cba79d4ecd",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "7ca5b15dc76af2a450fa4f81b31efc27592d0bd0711109e3238f8d7834baaf71",
       "createdAt": "2026-12-19T16:44:16.009Z",
-      "updatedAt": "2026-12-19T21:24:57.850Z"
+      "updatedAt": "2026-12-19T22:19:58.574Z"
     },
     {
       "id": 3262,
@@ -4686,16 +4686,16 @@
       "author": "xalman",
       "version": "3.8",
       "category": "box chat",
-      "desc": "List all groups with pagination and control options.",
+      "desc": "[object Object]",
       "aliases": [
         "grouplist",
         "listgroup"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "00de7d508ab16ade0df53a323d8ddf13d20b71d9584b8509f390b33c638a372f",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "855b92875e1fd35d102aacac3102c1929cfeb0ed70fe4c4988c7546854d12b9f",
       "createdAt": "2026-12-19T16:44:17.446Z",
-      "updatedAt": "2026-12-19T21:24:59.660Z"
+      "updatedAt": "2026-12-19T22:20:01.211Z"
     },
     {
       "id": 3263,
@@ -4711,10 +4711,10 @@
         "ocr"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "cc0d830381bb069b7be57a22bd29c0a9fda28aca43bfcc450c00243f8eff5e3a",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "b27153ff8c196ba8caa5bd0d143c805e05bacd172ba5025cf0ebf482a5a19fc2",
       "createdAt": "2026-12-19T16:44:20.816Z",
-      "updatedAt": "2026-12-19T21:25:03.068Z"
+      "updatedAt": "2026-12-19T22:19:59.814Z"
     },
     {
       "id": 3264,
@@ -4780,13 +4780,13 @@
       "author": "xalman",
       "version": "3.1",
       "category": "fun & social",
-      "desc": "Finds the gayest person",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "8dda7fa35d51b3823d5056d6163239b419b7c3f102bf26e6d424ad34f2677d28",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "415a77a81ab0a3056520ab57f9c63bd9b8dbd6c42f98edea50120b1a21242761",
       "createdAt": "2026-12-19T16:44:27.013Z",
-      "updatedAt": "2026-12-19T21:25:10.609Z"
+      "updatedAt": "2026-12-19T22:19:20.839Z"
     },
     {
       "id": 3268,
@@ -4802,10 +4802,10 @@
         "flag"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "af513d85604fdb715eb8d9b832e71a2a1e19003089f95022f65399630595faa8",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "cc3b9af86626339df22794307f1ad50fafee7e7edf724300d68376b3e4051a0f",
       "createdAt": "2026-12-19T16:44:30.587Z",
-      "updatedAt": "2026-12-19T21:25:17.901Z"
+      "updatedAt": "2026-12-19T22:19:22.101Z"
     },
     {
       "id": 3269,
@@ -4816,16 +4816,16 @@
       "author": "xalman",
       "version": "2.1.0",
       "category": "ai",
-      "desc": "Generate or edit images with Flux 2 Max",
+      "desc": "[object Object]",
       "aliases": [
         "flux2-max",
         "fluxai"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "11d639da18e7017804f75a825223e2ba79583bff9938f6ce402126eb9307d09c",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "e3035eb85bb138b0aa284b19ccb692055a2fca3624901c1fe507221d50647b4f",
       "createdAt": "2026-12-19T16:44:32.085Z",
-      "updatedAt": "2026-12-19T21:25:19.858Z"
+      "updatedAt": "2026-12-19T22:19:24.580Z"
     },
     {
       "id": 3272,
@@ -5716,17 +5716,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "2.0",
+      "version": "3.1",
       "category": "tools",
       "desc": "Get song lyrics",
       "aliases": [
         "songlyrics"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "f8f83a637830448a6957b368c249d90ea78f675d5e9847516f4fa7cfd3e0dfe1",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "4ded8cd47568af0d2078ff21429aaa2501d81ca592812bae8a79a08975d2f2c2",
       "createdAt": "2026-12-19T16:53:04.539Z",
-      "updatedAt": "2026-12-19T21:33:47.199Z"
+      "updatedAt": "2026-12-19T22:20:04.335Z"
     },
     {
       "id": 3581,
