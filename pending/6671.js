@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require("axios");
 const fs = require("fs-extra");
 
@@ -59,7 +57,7 @@ module.exports = {
     response.data.on("end", () => {
       api.sendMessage(
         {
-          body: "「 Here is your aniblur avatar 🥰 」\n\n author: ＮＩＲＯＢ ",
+          body: "「 Here is your aniblur avatar 🥰 」",
           attachment: fs.createReadStream(filePath),
         },
         event.threadID,
