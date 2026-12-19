@@ -381,4 +381,4 @@ message.send({
 	body: '「 Here is your Babe😻 」',attachment: await global.utils.getStreamFromURL(img)
 })
 }
-     }
+		 }
