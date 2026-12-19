@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const fs = require("fs-extra");
 const request = require("request");
 
@@ -7,7 +5,7 @@ module.exports = {
 config: {
     name: "boxinfo",
     aliases: ['boxinfo'],
-    version: "2.0",
+    version: "1.0",
     author: "xemon",
     countDown: 5,
     role: 0,
