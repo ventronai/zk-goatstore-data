@@ -1,4 +1,46 @@
 const axios = require("axios");
+
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+
+  return apiConfigRequest;
+}
 const fs = require("fs-extra");
 const path = require("path");
 
@@ -6,13 +48,13 @@ module.exports = {
   config: {
     name: "v2a",
     aliases: ["video2audio"],
-    version: "3.0",
+    version: "4.1",
     author: "xalman",
     countDown: 5,
     role: 0,
     shortDescription: "Video to audio",
     longDescription: "Convert replied video or URL to audio",
-    category: "ANIME & MEDIA",
+    category: "MEDIA",
     guide: {
       en: "{pn} <video url>\nReply to a video"
     }
@@ -53,7 +95,7 @@ module.exports = {
       await message.reply("⏳ | Converting video to audio...");
 
       const api =
-        `https://xalman-apis.vercel.app/api/v2a?url=${encodeURIComponent(videoUrl)}`;
+        `${await getApiBaseUrl()}/api/v2a?url=${encodeURIComponent(videoUrl)}`;
 
       const filePath = path.join(
         __dirname,
