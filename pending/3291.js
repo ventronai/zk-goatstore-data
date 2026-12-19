@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 module.exports = {
   config: {
     name: "bet",
