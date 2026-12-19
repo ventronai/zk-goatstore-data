@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const delay = (ms) => new Promise(res => setTimeout(res, ms));
 
 const activeFlirts = new Map();
