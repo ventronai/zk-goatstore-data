@@ -4,11 +4,15 @@ const regExCheckURL = /^(http|https):\/\/[^ "]+$/;
 module.exports = {
 	config: {
 		name: "uid",
-		version: "5.3",
+		version: "1.2",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		shortDescription: {
+			vi: "Xem uid",
+			en: "View uid"
+		},
+		longDescription: {
 			vi: "Xem user id facebook của người dùng",
 			en: "View facebook user id of user"
 		},
