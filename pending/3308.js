@@ -1,7 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
-// code from goatstore
-// api: https://omega-store-owe7.onrender.com
 const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
