@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 5736,
+  "nextId": 5737,
   "meta": {},
   "entries": [
     {
@@ -29013,7 +29013,7 @@
       "desc": "[object Object]",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:17:10.753Z",
       "featured": false,
@@ -29036,7 +29036,7 @@
         "buccanier"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:17:12.228Z",
       "featured": false,
@@ -29059,7 +29059,7 @@
         "pokergame"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:17:13.181Z",
       "featured": false,
@@ -29078,7 +29078,7 @@
       "desc": "Change the bot prefix in this chat or globally",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:17:14.149Z",
       "featured": false,
@@ -29099,7 +29099,7 @@
         "profile"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:17:15.225Z",
       "featured": false,
@@ -29120,7 +29120,7 @@
         "q"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:17:16.177Z",
       "featured": false,
@@ -33453,6 +33453,25 @@
       "featured": false,
       "source": "github:FX-SIF4T/GOATBOT-V2",
       "codeHash": "271772805e56035b14f7233fb3857dfb6c7f0c05ba5cdeb6a30ef7ad536d6bd3",
+      "likedBy": []
+    },
+    {
+      "id": 5736,
+      "name": "smm",
+      "kind": "command",
+      "framework": "goat",
+      "author": "SmmRx",
+      "version": "2.0.0",
+      "category": "tools",
+      "desc": "No description",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "641d58a4cdf25e74fe25e216bd4254c2cc4d44e9d7b8617c90b0af8c1ba653e4",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T18:36:23.688Z",
+      "featured": false,
       "likedBy": []
     }
   ]
