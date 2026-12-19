@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const axios = require('axios');
 
 const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
