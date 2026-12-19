@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7059,
+  "nextId": 7140,
   "entries": [
     {
       "id": 1229,
@@ -1985,10 +1985,10 @@
       "desc": "Enable or disable antiout",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "873d235db00aee24c6cf5549e947ff4c0052929d9df032655553722f8e787052",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "e53cfde5afa234272075d8e5366e415ec1ac76c199a4e0432f24a84517e4299e",
       "createdAt": "2026-12-19T16:16:23.690Z",
-      "updatedAt": "2026-12-19T18:30:45.615Z"
+      "updatedAt": "2026-12-19T19:23:42.756Z"
     },
     {
       "id": 1816,
@@ -1999,15 +1999,15 @@
       "author": "milan-says",
       "version": "1.0",
       "category": "image",
-      "desc": "arrest the rapist",
+      "desc": "arret the rapist",
       "aliases": [
-        "arrest"
+        "ar"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "e65f4b76cc6b8e558f6c7ae404d154aeb215edeb03eaab3365c5af7761f56740",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "7ad1664afbc48be973ff870ed73c7f74e04c465cf30632c88a1037b648bf1bc9",
       "createdAt": "2026-12-19T16:16:27.014Z",
-      "updatedAt": "2026-12-19T18:33:05.761Z"
+      "updatedAt": "2026-12-19T19:23:41.309Z"
     },
     {
       "id": 1823,
@@ -8429,6 +8429,227 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T19:21:23.986Z",
       "updatedAt": "2026-12-19T19:21:23.986Z"
+    },
+    {
+      "id": 7070,
+      "targetId": 4142,
+      "name": "facepalm",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Arafat",
+      "version": "1.0",
+      "category": "fun",
+      "desc": "No description",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "98d69b2086b28e5bb71cd193e831b1adc0503774625e0ba7ff9342b861317135",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:21:59.432Z",
+      "updatedAt": "2026-12-19T19:21:59.432Z"
+    },
+    {
+      "id": 7073,
+      "targetId": 4641,
+      "name": "dog2",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "2.0",
+      "category": "image",
+      "desc": "Shows two users on a custom background",
+      "aliases": [
+        "kutta2"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "d949acd4802c2d5e6107460e14d2c70b8f948cea289fe6a723289673463ce84e",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:22:05.064Z",
+      "updatedAt": "2026-12-19T19:22:05.064Z"
+    },
+    {
+      "id": 7092,
+      "targetId": 5011,
+      "name": "anya2",
+      "kind": "command",
+      "framework": "goat",
+      "author": "kshitiz",
+      "version": "2.0",
+      "category": "𝗔𝗜",
+      "desc": "No description",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "8ccb77ec7f2b5a09bb2e27f70e1604b87bbb996c8bd4e2eaf12adda6eda551e2",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:22:41.540Z",
+      "updatedAt": "2026-12-19T19:22:41.540Z"
+    },
+    {
+      "id": 7105,
+      "targetId": 4193,
+      "name": "rem",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Arafat",
+      "version": "1.0",
+      "category": "anime",
+      "desc": "rem Video",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "498b0f91a9b415076cb4b91432ea5b313ea8735067906ddebe20edf5b765045d",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:23:04.801Z",
+      "updatedAt": "2026-12-19T19:23:04.801Z"
+    },
+    {
+      "id": 7108,
+      "targetId": 4656,
+      "name": "marry2",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "3.7",
+      "category": "fun & social",
+      "desc": "Propose with custom image",
+      "aliases": [
+        "married2",
+        "biya",
+        "engage"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f6ae360e1afaeb71dcc6d4ed2fcd1ed1e36fecd616c0a3629b56869af1752e89",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:23:09.344Z",
+      "updatedAt": "2026-12-19T19:23:09.344Z"
+    },
+    {
+      "id": 7110,
+      "targetId": 4653,
+      "name": "islamicquiz",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "6.1",
+      "category": "games",
+      "desc": "Play Islamic quiz with rewards",
+      "aliases": [
+        "iquiz",
+        "iqz"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "619b60066892b6f9f5b00a1f3f1e496fb72af0051c250cd419b154c13260b709",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:23:12.265Z",
+      "updatedAt": "2026-12-19T19:23:12.265Z"
+    },
+    {
+      "id": 7115,
+      "targetId": 5141,
+      "name": "girl",
+      "kind": "command",
+      "framework": "goat",
+      "author": "AceGun",
+      "version": "1.0",
+      "category": "media",
+      "desc": "send you a girl photos",
+      "aliases": [
+        "girl"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "cf876e306b0ca4d4b4231244dec104701b6edfb2a99326b5f7fcca749a260b6e",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:23:19.995Z",
+      "updatedAt": "2026-12-19T19:23:19.995Z"
+    },
+    {
+      "id": 7122,
+      "targetId": 4133,
+      "name": "choso",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Arafat",
+      "version": "1.0",
+      "category": "anime",
+      "desc": "choso Video",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "19a8f8f1047f8af6c5688906c15b8220967cc693da32fb4005639ea75bbc15bc",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:23:33.048Z",
+      "updatedAt": "2026-12-19T19:23:33.048Z"
+    },
+    {
+      "id": 7124,
+      "targetId": 4635,
+      "name": "cat",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "1.2.0",
+      "category": "media",
+      "desc": "Get random cat images or check list count",
+      "aliases": [
+        "catimg"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "b8e570506124cd8359bbbb08eabb4102316ff6be95fca034c38dabae9d82820c",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:23:36.179Z",
+      "updatedAt": "2026-12-19T19:23:36.179Z"
+    },
+    {
+      "id": 7126,
+      "targetId": 4633,
+      "name": "baby",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "11.1",
+      "category": "chatting",
+      "desc": "api by dipto || aryan",
+      "aliases": [
+        "bby"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "866c2d9e1d85e19db7c5f95e54cd7a53199350b8662e6de070e70f6cb1b2814f",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:23:39.732Z",
+      "updatedAt": "2026-12-19T19:23:39.732Z"
+    },
+    {
+      "id": 7133,
+      "targetId": 5625,
+      "name": "suspend",
+      "kind": "command",
+      "framework": "goat",
+      "author": "EryXenX",
+      "version": "3.0.0",
+      "category": "fun",
+      "desc": "No description",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "84b707c1081badd75a3f5f1287a593843f8640845e43a6c5dc9cabbdfeda4c43",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:23:54.083Z",
+      "updatedAt": "2026-12-19T19:23:54.083Z"
+    },
+    {
+      "id": 7139,
+      "targetId": 4681,
+      "name": "v2a",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "3.0",
+      "category": "anime & media",
+      "desc": "Video to audio",
+      "aliases": [
+        "video2audio"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "4f4cff6f8910b04f5ab0f6fc4d62f68c954d4e1b64d03750254a8043e936ac01",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:24:03.666Z",
+      "updatedAt": "2026-12-19T19:24:03.666Z"
     }
   ]
 }
