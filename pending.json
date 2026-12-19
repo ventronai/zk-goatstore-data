@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 11008,
+  "nextId": 11011,
   "entries": [
     {
       "id": 1229,
@@ -1849,15 +1849,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "1.8",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "warn member in group, if they have 3 warns, they will be banned",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "a692fab4aeceb3af514ba6e00bf5e3fe3c10a33d44e17c1ce96854dabda62a49",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "82ffb7152d0674b338dd48187bcc846ecae2c87bac9929862d3e7c4a9913321b",
       "createdAt": "2026-12-19T16:15:54.035Z",
-      "updatedAt": "2026-12-19T22:35:43.917Z"
+      "updatedAt": "2026-12-19T22:39:04.281Z"
     },
     {
       "id": 1793,
@@ -2486,15 +2486,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.1",
+      "version": "1.2",
       "category": "other",
-      "desc": "[object Object]",
+      "desc": "view the current and next 5 days weather forecast",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "8372ab33f0119a28864f4e5780294ec9cfdb3b5fbfcb5369ffdb1dc467d3fa0d",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "3230ba282994c5d98cce09ce7a4d8ce9865ed8fa63bcf4449d2db2ac7b7a5ade",
       "createdAt": "2026-12-19T16:33:00.079Z",
-      "updatedAt": "2026-12-19T22:35:44.907Z"
+      "updatedAt": "2026-12-19T22:39:05.607Z"
     },
     {
       "id": 2733,
@@ -2503,15 +2503,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.14",
+      "version": "1.15",
       "category": "media",
       "desc": "YouTube",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "8c28f921d539e3b2163c1221f8cc7d6743c33372414072923228290d35716931",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "95d46d96329208bc74d4f9e5df0bf708dd8a4c781a87a217c85a095134cdcdfe",
       "createdAt": "2026-12-19T16:33:12.060Z",
-      "updatedAt": "2026-12-19T22:35:55.031Z"
+      "updatedAt": "2026-12-19T22:39:08.488Z"
     },
     {
       "id": 2763,
@@ -3025,10 +3025,10 @@
       "desc": "no prefix",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "528afec50cf3dd112ed5532eb434feab54c7a967be1618ae73d1750deff1f6e4",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "ed2c393e9ecfd7a2a051907427cb6b589be2e6faf117ac1f56c9ebd74a89ae48",
       "createdAt": "2026-12-19T16:35:33.565Z",
-      "updatedAt": "2026-12-19T22:35:51.122Z"
+      "updatedAt": "2026-12-19T22:39:06.612Z"
     },
     {
       "id": 2861,
@@ -3042,10 +3042,10 @@
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "cd5dea3759d631c7c883ef2c96d979e09bff36169bc183d687ae16aeca1e112c",
+      "source": "github:ntg-11/GoatBot-v2",
+      "codeHash": "024f34bb2cd73ef922f77d3b7ebd507e32228815cd5ee22a8654c15f5a609e2d",
       "createdAt": "2026-12-19T16:35:36.629Z",
-      "updatedAt": "2026-12-19T22:36:09.134Z"
+      "updatedAt": "2026-12-19T22:39:09.546Z"
     },
     {
       "id": 2899,
