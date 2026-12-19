@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const util = require("util");
 
 async function sendToInbox(api, body, targetID) {
