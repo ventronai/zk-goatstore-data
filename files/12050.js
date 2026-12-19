@@ -1,223 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
-module.exports.config = {
-  name: "status",
-  version: "1.0.0",
-  author: "Zihad",
-  countDown: 5,
-  role: 2,
-  shortDescription: "Server status notification",
-  longDescription: "Automatically sends server online/recovery notifications.",
-  category: "system",
-  guide: {
-    en: "{pn} on | {pn} off | {pn} test"
-  }
-};
 
-const fs = require("fs");
-const path = require("path");
+const axios = require("axios");
 
-const DATA_FILE = path.join(__dirname, "status_data.json");
+module.exports = {
+  config: {
+    name: "ace",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
+    role: 0,
+    shortDescription: "ace Video",
+    longDescription: "ace Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
+  },
 
-// কত মিনিট পরপর check করবে
-const CHECK_MINUTES = 2;
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
-// Runtime state
-let timer = null;
-let started = false;
-
-function loadData() {
-  try {
-    if (!fs.existsSync(DATA_FILE)) {
-      fs.writeFileSync(
-        DATA_FILE,
-        JSON.stringify({
-          enabled: true,
-          threads: []
-        }, null, 2)
-      );
-    }
-
-    return JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-  } catch (e) {
-    return {
-      enabled: true,
-      threads: []
+    const TEXT = {
+      title: `${EMOJI}Ace 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
     };
-  }
-}
 
-function saveData(data) {
-  try {
-    fs.writeFileSync(
-      DATA_FILE,
-      JSON.stringify(data, null, 2)
-    );
-  } catch (e) {}
-}
+    let keyword = "ace";
+    if (args.length) keyword = `ace ${args.join(" ")}`;
 
-async function sendStatus(api, threadID, message) {
-  try {
-    await api.sendMessage(message, threadID);
-  } catch (e) {}
-}
+    try {
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
-function startMonitor(api) {
-  if (started) return;
-  started = true;
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
 
-  const check = async () => {
-    const data = loadData();
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
 
-    if (!data.enabled || !data.threads.length) return;
-
-    const uptime = process.uptime();
-
-    const days = Math.floor(uptime / 86400);
-    const hours = Math.floor((uptime % 86400) / 3600);
-    const minutes = Math.floor((uptime % 3600) / 60);
-    const seconds = Math.floor(uptime % 60);
-
-    let uptimeText = "";
-
-    if (days > 0)
-      uptimeText += `${days}d `;
-
-    if (hours > 0)
-      uptimeText += `${hours}h `;
-
-    if (minutes > 0)
-      uptimeText += `${minutes}m `;
-
-    uptimeText += `${seconds}s`;
-
-    const message =
-`╭━━〔 🟢 SERVER ONLINE 〕━━╮
-┃
-┃ 🤖 Bot Status : ONLINE
-┃ ⚡ Server     : RUNNING
-┃ ⏱️ Uptime     : ${uptimeText}
-┃
-┃ 🔄 Auto Status Monitor
-┃ 👤 Author : Zihad
-┃
-╰━━━━━━━━━━━━━━━━━━━━━━╯`;
-
-    // প্রথমবার monitor শুরু হলে শুধু status save করবে
-    // প্রতিবার message পাঠাবে না
-    if (!data.lastStatus) {
-      data.lastStatus = "online";
-      saveData(data);
-      return;
-    }
-
-    // Restart হলে online notification
-    if (data.lastStatus === "offline") {
-      for (const threadID of data.threads) {
-        await sendStatus(api, threadID, message);
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
+        );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
       }
 
-      data.lastStatus = "online";
-      saveData(data);
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
     }
-  };
-
-  // Bot চালু হওয়ার কিছুক্ষণ পর প্রথম check
-  setTimeout(check, 10000);
-
-  // এরপর নির্দিষ্ট সময় পরপর
-  timer = setInterval(
-    check,
-    CHECK_MINUTES * 60 * 1000
-  );
-}
-
-module.exports.onStart = async function ({ api, event, args }) {
-  const threadID = event.threadID;
-  const data = loadData();
-
-  const command = args[0]
-    ? args[0].toLowerCase()
-    : "on";
-
-  // ON
-  if (command === "on") {
-    if (!data.threads.includes(threadID)) {
-      data.threads.push(threadID);
-    }
-
-    data.enabled = true;
-    saveData(data);
-
-    startMonitor(api);
-
-    return api.sendMessage(
-`╭━━〔 🔔 STATUS MONITOR 〕━━╮
-┃
-┃ ✅ Auto notification : ON
-┃
-┃ 🤖 Server status monitor
-┃ 🔄 Automatic recovery alert
-┃ ⏱️ Check interval : ${CHECK_MINUTES} min
-┃
-┃ এখন থেকে server restart
-┃ হলে notification আসবে।
-┃
-╰━━━━━━━━━━━━━━━━━━━━━━╯`,
-      threadID
-    );
   }
-
-  // OFF
-  if (command === "off") {
-    data.threads = data.threads.filter(
-      id => id !== threadID
-    );
-
-    saveData(data);
-
-    return api.sendMessage(
-`╭━━〔 🔕 STATUS MONITOR 〕━━╮
-┃
-┃ ❌ Auto notification : OFF
-┃
-┃ এই গ্রুপে আর status
-┃ notification আসবে না।
-┃
-╰━━━━━━━━━━━━━━━━━━━━━━╯`,
-      threadID
-    );
-  }
-
-  // TEST
-  if (command === "test") {
-    return api.sendMessage(
-`╭━━〔 🟢 SERVER STATUS 〕━━╮
-┃
-┃ 🤖 Bot : ONLINE
-┃ ⚡ Server : RUNNING
-┃ 👤 Author : Zihad
-┃
-┃ ✅ Status system working!
-┃
-╰━━━━━━━━━━━━━━━━━━━━━━╯`,
-      threadID
-    );
-  }
-
-  return api.sendMessage(
-`╭━━〔 📖 STATUS HELP 〕━━╮
-┃
-┃ ${global.GoatBot?.config?.prefix || ""}status on
-┃ ${global.GoatBot?.config?.prefix || ""}status off
-┃ ${global.GoatBot?.config?.prefix || ""}status test
-┃
-╰━━━━━━━━━━━━━━━━━━━━━━╯`,
-    threadID
-  );
-};
-
-// Bot restart হলে monitor আবার চালু
-module.exports.onLoad = async function ({ api }) {
-  startMonitor(api);
 };
