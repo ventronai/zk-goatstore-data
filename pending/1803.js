@@ -1,12 +1,10 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const moment = require("moment-timezone");
 
 module.exports = {
   config: {
     name: "accept",
     aliases: ['acp'],
-    version: "2.0",
+    version: "1.0",
     author: "Loid Butter",
     countDown: 8,
     role: 2,
