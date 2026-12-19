@@ -1,125 +1,175 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
-const { createCanvas, loadImage } = require("canvas");
+const sharp = require("sharp");
 
 module.exports = {
   config: {
-    name: "pic",
-    aliases: ["mentionpic", "frame", "dp"],
-    version: "1.0.8",
-    author: "Bot",
-    countDown: 5,
+    name: "edit",
+    aliases: ["e"],
+    version: "2.0.0",
+    author: "Arafat Sarder",
+    countDown: 10,
     role: 0,
-    description: {
-      en: "Create customized image template with clean red bold user name",
-      ur: "Red font ke sath clean aur stylish photo edit karein"
+    shortDescription: {
+      en: "AI Image Editor"
     },
-    category: "image",
-    guide: {
-      en: "{pn} [@mention / reply]",
-      ur: "{pn} [@mention / reply]"
-    }
+    category: "image"
   },
 
-  TEMPLATE_URL: "https://i.ibb.co/jvgBPgm2/19ca15e7654d.jpg",
-
-  async onStart({ api, event, args }) {
-    const { threadID, messageID, senderID, mentions, type, messageReply } = event;
-
-    if (api.setMessageReaction) api.setMessageReaction("⌛", messageID, () => {}, true);
-
-    let targetID;
-    let targetName = "";
-
-    // Mention, Reply ya Self ID check
-    if (mentions && Object.keys(mentions).length > 0) {
-      targetID = Object.keys(mentions)[0];
-      targetName = mentions[targetID].replace(/@/g, "").trim();
-    } else if (type === "message_reply") {
-      targetID = messageReply.senderID;
-    } else {
-      targetID = senderID;
-    }
-
-    // Name fetch logic if not mentioned directly
-    if (!targetName) {
-      try {
-        const userInfo = await api.getUserInfo(targetID);
-        targetName = userInfo[targetID]?.name || "User";
-      } catch (e) {
-        targetName = "User";
-      }
-    }
-
-    const cacheDir = path.join(__dirname, "cache");
-    await fs.ensureDir(cacheDir);
-    const outputPath = path.join(cacheDir, `pic_${targetID}_${Date.now()}.png`);
+  onStart: async function ({ message, event, args, api }) {
+    const { messageReply, messageID, threadID, senderID } = event;
+    const username = "Public";
+    const apiBase = "https://arafatas.vercel.app/edit6";
 
     try {
-      // Background Template Load
-      const bgImage = await loadImage(this.TEMPLATE_URL);
-      const canvas = createCanvas(bgImage.width, bgImage.height);
-      const ctx = canvas.getContext("2d");
+      if (args[0] === "-balance" || args[0] === "-bal") {
+        try {
+          const res = await axios.get(`${apiBase}/credit?username=${username}`, { timeout: 10000 });
+          const data = res.data;
+          
+          let msg = `• Hᴇᴀʀ ɪs ʏᴏᴜʀ ʙᴀʟᴀɴᴄᴇ sᴛᴀᴛᴜs ʙᴀʙᴀʏ <'3\n\n`;
+          msg += `• Tᴏᴛᴀʟ: ${data.credits} CR\n`;
+          msg += `• Tᴏᴛᴀʟ Usᴇ: ${data.status === "active" ? "Aᴄᴛɪᴠᴇ" : "Iɴsᴜғғɪᴄɪᴇɴᴛ"}`;
+          
+          return message.reply(msg);
+        } catch (error) {
+          return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ʙᴀʟᴀɴᴄᴇ sᴛᴀᴛᴜs ʙᴀʙᴀʏ <'3\n\n❌ Fᴀɪʟᴇᴅ`);
+        }
+      }
 
-      // Draw Original Background
-      ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
+      if (!messageReply || !messageReply.attachments || messageReply.attachments[0].type !== "photo") {
+        let msg = `• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n`;
+        msg += `📸 Rᴇᴘʟʏ ᴛᴏ ᴀɴ ɪᴍᴀɢᴇ\n`;
+        msg += `edit -g2 ᴇɴʜᴀɴᴄᴇ\n\n`;
+        msg += `🎯 Mᴏᴅᴇʟs:\n`;
+        msg += `-n  Nᴀɴᴏʙᴀɴᴀɴᴀ 2.5\n`;
+        msg += `-n2 Nᴀɴᴏʙᴀɴᴀɴᴀ 3.1\n`;
+        msg += `-s  Sᴇᴇᴅʀᴇᴀᴍ 4.0\n`;
+        msg += `-s2 Sᴇᴇᴅʀᴇᴀᴍ 4.5\n`;
+        msg += `-s3 Sᴇᴇᴅʀᴇᴀᴍ 5.0\n`;
+        msg += `-g  GPT 1.5\n`;
+        msg += `-g2 GPT 2.0\n`;
+        msg += `-q  Qᴡᴇɴ Pʟᴜs\n`;
+        msg += `-q2 Wᴀɴ 2.7\n`;
+        msg += `-q3 Wᴀɴ 2.7 Pʀᴏ\n\n`;
+        msg += `📌 Dᴜᴀʟ Iᴍᴀɢᴇ: 2x Cʀᴇᴅɪᴛ\n`;
+        msg += `📌 Usᴇ -ʙᴀʟᴀɴᴄᴇ ᴛᴏ ᴄʜᴇᴄᴋ`;
+        
+        return message.reply(msg);
+      }
 
-      // Position logic: Upper Center
-      const centerX = canvas.width / 2;
-      const topY = canvas.height * 0.22;
+      if (args.length === 0) {
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n⚠️ Pʀᴏᴠɪᴅᴇ ᴘʀᴏᴍᴘᴛ`);
+      }
 
-      // Font Size: Bara Bold Font
-      const fontSize = Math.floor(canvas.width * 0.085);
-      ctx.font = `900 ${fontSize}px "Impact", "Arial Black", sans-serif`;
-      ctx.textAlign = "center";
+      const modelMap = {
+        "-n":   { path: "nanobanana",  name: "Nᴀɴᴏʙᴀɴᴀɴᴀ 2.5", cost: 5 },
+        "-n2":  { path: "nanobanana2", name: "Nᴀɴᴏʙᴀɴᴀɴᴀ 3.1", cost: 5 },
+        "-s":   { path: "seedream",    name: "Sᴇᴇᴅʀᴇᴀᴍ 4.0",   cost: 5 },
+        "-s2":  { path: "seedream2",   name: "Sᴇᴇᴅʀᴇᴀᴍ 4.5",   cost: 10 },
+        "-s3":  { path: "seedream3",   name: "Sᴇᴇᴅʀᴇᴀᴍ 5.0",   cost: 5 },
+        "-g":   { path: "gpt",         name: "GPT 1.5",        cost: 5 },
+        "-g2":  { path: "gpt2",        name: "GPT 2.0",        cost: 10 },
+        "-q":   { path: "qwen",        name: "Qᴡᴇɴ Pʟᴜs",      cost: 5 },
+        "-q2":  { path: "qwen2",       name: "Wᴀɴ 2.7",        cost: 5 },
+        "-q3":  { path: "qwen3",       name: "Wᴀɴ 2.7 Pʀᴏ",    cost: 5 }
+      };
 
-      const formattedName = targetName.toUpperCase();
+      let modelPath = "nanobanana2";
+      let modelName = "Nᴀɴᴏʙᴀɴᴀɴᴀ 3.1";
+      let modelCost = 5;
+      let prompt = args.join(" ");
 
-      // Soft Shadow for Clean Readability
-      ctx.shadowColor = "rgba(0, 0, 0, 0.25)";
-      ctx.shadowBlur = 8;
-      ctx.shadowOffsetX = 2;
-      ctx.shadowOffsetY = 4;
+      const firstArg = args[0]?.toLowerCase();
+      if (modelMap[firstArg]) {
+        const target = modelMap[firstArg];
+        modelPath = target.path;
+        modelName = target.name;
+        modelCost = target.cost;
+        prompt = args.slice(1).join(" ");
+      }
 
-      // Red Gradient Fill (Bright Red to Deep Red)
-      const gradient = ctx.createLinearGradient(0, topY - fontSize, 0, topY);
-      gradient.addColorStop(0, "#FF3333"); // Bright Red
-      gradient.addColorStop(0.6, "#E60000"); // Standard Red
-      gradient.addColorStop(1, "#990000"); // Deep Red
+      if (!prompt || prompt.trim().length === 0) {
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n⚠️ Pʀᴏᴠɪᴅᴇ ᴘʀᴏᴍᴘᴛ`);
+      }
 
-      ctx.fillStyle = gradient;
-      ctx.fillText(formattedName, centerX, topY);
+      const hasUrl2 = messageReply.attachments.length > 1 && 
+                     messageReply.attachments[1].type === "photo";
+      const totalCost = hasUrl2 ? modelCost * 2 : modelCost;
 
-      // Save to PNG File
-      const buffer = canvas.toBuffer("image/png");
-      await fs.writeFile(outputPath, buffer);
+      try {
+        const creditCheck = await axios.get(`${apiBase}/credit?username=${username}`, { timeout: 10000 });
+        const available = creditCheck.data.credits || 0;
 
-      if (api.setMessageReaction) api.setMessageReaction("✅", messageID, () => {}, true);
+        if (available < totalCost) {
+          return message.reply(
+`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3
 
-      // Clean Caption
-      await api.sendMessage(
-        {
-          body: `🔴 𝐍𝐀𝐌𝐄 𝐀𝐑𝐓 🔴\n\n👤 𝐍𝐚𝐦𝐞:  pic banana k style ${targetName}`,
-          attachment: fs.createReadStream(outputPath)
-        },
-        threadID,
-        messageID
-      );
+❌ Iɴsᴜғғɪᴄɪᴇɴᴛ Cʀᴇᴅɪᴛs
+💰 Rᴇǫᴜɪʀᴇᴅ: ${totalCost} CR
+📊 Aᴠᴀɪʟᴀʙʟᴇ: ${available} CR`
+          );
+        }
+      } catch (error) {
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n❌ Cʀᴇᴅɪᴛ Eʀʀᴏʀ`);
+      }
 
-      if (fs.existsSync(outputPath)) await fs.unlink(outputPath);
+      const url1 = messageReply.attachments[0].url;
+      let url2 = "";
+      
+      if (hasUrl2) {
+        url2 = messageReply.attachments[1].url;
+      }
 
-    } catch (err) {
-      console.error("[PIC CMD ERROR]:", err);
-      if (fs.existsSync(outputPath)) await fs.unlink(outputPath);
-      if (api.setMessageReaction) api.setMessageReaction("❌", messageID, () => {}, true);
-      return api.sendMessage(
-        "❌ Picture edit karne me error aaya!",
-        threadID,
-        messageID
-      );
+      message.reaction("⏳", messageID);
+
+      let finalUrl = `${apiBase}/${modelPath}?url=${encodeURIComponent(url1)}&prompt=${encodeURIComponent(prompt)}&user=${username}`;
+      if (url2) {
+        finalUrl += `&url2=${encodeURIComponent(url2)}`;
+      }
+
+      const response = await axios({
+        method: "GET",
+        url: finalUrl,
+        responseType: "json",
+        timeout: 300000
+      });
+
+      const imageUrl = response.data?.data?.imageUrl;
+
+      if (!imageUrl) {
+        message.reaction("❌", messageID);
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n❌ Nᴏ ɪᴍᴀɢᴇ URL`);
+      }
+
+      try {
+        const imageResponse = await axios({
+          method: "GET",
+          url: imageUrl,
+          responseType: "stream",
+          timeout: 60000,
+          headers: {
+            "User-Agent": "Mozilla/5.0"
+          }
+        });
+
+        await message.reply({
+          body: `• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n• Pʀᴏᴍᴘᴛ: ${prompt}`,
+          attachment: imageResponse.data
+        }, threadID);
+
+        message.reaction("✅", messageID);
+
+      } catch (imageError) {
+        message.reaction("❌", messageID);
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n❌ Fᴀɪʟᴇᴅ ᴛᴏ ᴅᴏᴡɴʟᴏᴀᴅ`);
+      }
+
+    } catch (error) {
+      console.error("Edit Error:", error);
+      message.reaction("💔", messageID);
+      return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n❌ Sʏsᴛᴇᴍ Eʀʀᴏʀ`);
     }
   }
 };
