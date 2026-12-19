@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 4494,
+  "nextId": 4628,
   "entries": [
     {
       "id": 1229,
@@ -9,15 +9,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.7",
+      "version": "5.7",
       "category": "rank",
       "desc": "View your level or the level of the tagged person. You can tag many people",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "f4cef91f8aa746794a5931b78764780f53487ab939705856944dbb512b8736af",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "17c0a6bfa9121eb2c4e7d7f0e49cb6058d770eb2157e0ec0ba0865a3f450365c",
       "createdAt": "2026-12-19T16:05:52.960Z",
-      "updatedAt": "2026-12-19T17:44:12.859Z"
+      "updatedAt": "2026-12-19T17:53:18.178Z"
     },
     {
       "id": 1280,
@@ -26,15 +26,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.5",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "Add user to box chat of you",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "4e8e6c328fd1f0d2370969204ed72efd10090bf32c19bfc344a8617dc2f66f99",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "3c62ccddd3b727c00058b26d3198e502e8e4ca9c25d9dda9a3c1e520d229ff5d",
       "createdAt": "2026-12-19T16:06:47.886Z",
-      "updatedAt": "2026-12-19T17:45:09.527Z"
+      "updatedAt": "2026-12-19T17:50:33.490Z"
     },
     {
       "id": 1301,
@@ -43,15 +43,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "box chat",
       "desc": "Auto change nickname of new member",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "8181d060cd24cdc2bc0b190c09b2e699f372bd56d55d67e157e5b489ace67db6",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "bf2083adbd5cca989c6756c9794aefb239d290077403244e6f842c744eb6408a",
       "createdAt": "2026-12-19T16:07:09.936Z",
-      "updatedAt": "2026-12-19T17:45:32.612Z"
+      "updatedAt": "2026-12-19T17:50:56.944Z"
     },
     {
       "id": 1303,
@@ -60,15 +60,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "5.6",
       "category": "image",
       "desc": "create anime avatar with signature",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "ff079a80bd9df6d561eec1be78185d987f6eac35b52ee2bb889d3d6b8f56520a",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "fb17e4f8668f9f3d46dd6e10dd6a99288813b91c534fcd062dbd61464a5e7a43",
       "createdAt": "2026-12-19T16:07:11.997Z",
-      "updatedAt": "2026-12-19T17:45:35.016Z"
+      "updatedAt": "2026-12-19T17:50:57.776Z"
     },
     {
       "id": 1305,
@@ -77,17 +77,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "box chat",
       "desc": "Turn on/off/add/remove bad words warning, if a member violates, he will be warned, the second time he will be kicked out of the chat box",
       "aliases": [
         "badword"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "4ebfa7dfc974b2df36ae84f8ef7bd24bb59da2761e5f835e1e93d1289892c1d9",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "8b61b823438abb67ed21ac71d0e7f2d8a5d02055738e5717c55920c6d63ad493",
       "createdAt": "2026-12-19T16:07:14.150Z",
-      "updatedAt": "2026-12-19T17:45:37.254Z"
+      "updatedAt": "2026-12-19T17:50:59.721Z"
     },
     {
       "id": 1307,
@@ -96,15 +96,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "box chat",
       "desc": "Ban user from box chat",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "3b50e065635be6bfe288067104ae2a109a916fde8a1755dbb17933eb1c34d39d",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "6fe52bbd3da87c9d236dd8a0bb9cf901dc7b710cbe2d4df0294c31b77e3aa130",
       "createdAt": "2026-12-19T16:07:16.059Z",
-      "updatedAt": "2026-12-19T17:45:39.157Z"
+      "updatedAt": "2026-12-19T17:51:01.572Z"
     },
     {
       "id": 1318,
@@ -113,15 +113,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.7",
-      "category": "box chat",
+      "version": "5.7",
+      "category": "contacts admin",
       "desc": "send report, feedback, bug,... to admin bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "68761fba669c7ee1814d589d3805dc48add4c443ec3468bf4c7f4294d06aa0b3",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "fa6548d808e427b6768c5ef113270f763d58fa0597d26ed68046fe4cf1860c4c",
       "createdAt": "2026-12-19T16:07:27.023Z",
-      "updatedAt": "2026-12-19T17:45:51.963Z"
+      "updatedAt": "2026-12-19T17:51:12.012Z"
     },
     {
       "id": 1340,
@@ -130,7 +130,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.12",
+      "version": "5.12",
       "category": "rank",
       "desc": "Design rank card by your own",
       "aliases": [
@@ -138,10 +138,10 @@
         "customrank"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "7cf6b6d5ad830705e75668ced704b145e43500cf1100c34c0cfb601cf0ed44e2",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "215204138e593d63e2fac9b0924d1fa1e3924c83365ea36befaf7481bd5d7442",
       "createdAt": "2026-12-19T16:07:49.744Z",
-      "updatedAt": "2026-12-19T17:46:15.261Z"
+      "updatedAt": "2026-12-19T17:51:29.687Z"
     },
     {
       "id": 1349,
@@ -150,15 +150,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "game",
       "desc": "play game catch the word",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "445d387146b651c80c621721c2d992ac93879f62c2b2a336f127714f1da0c818",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "29c6c8d870102ab7ea4315c276c67aaeb0ead0f484c8d0e98a275af65a7f741c",
       "createdAt": "2026-12-19T16:07:58.928Z",
-      "updatedAt": "2026-12-19T17:46:24.654Z"
+      "updatedAt": "2026-12-19T17:51:35.503Z"
     },
     {
       "id": 1364,
@@ -188,15 +188,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.2",
+      "version": "5.6",
       "category": "box chat",
       "desc": "filter group members by number of messages or locked account",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "e72280e8379bcef371b7b2677145f9a5689d7d50b21875524d9a8a59ff025aa1",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "c0785d62378a4ca2edce0663e6dd14412a3ce666f8b242245967bc9ddfb76227",
       "createdAt": "2026-12-19T16:08:18.349Z",
-      "updatedAt": "2026-12-19T17:46:44.360Z"
+      "updatedAt": "2026-12-19T17:51:50.977Z"
     },
     {
       "id": 1395,
@@ -205,17 +205,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "5.5",
       "category": "info",
       "desc": "Tag members by group",
       "aliases": [
         "grtag"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "1fda9bbdca20c533d82d3d7a475d71570e4d293c9d7b07cf0d47c3d2ada4b99a",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "399d750458a65f4d43845f86a21b105827650ff74cc0d6c6caef3c90f1b9386f",
       "createdAt": "2026-12-19T16:08:46.306Z",
-      "updatedAt": "2026-12-19T17:47:13.603Z"
+      "updatedAt": "2026-12-19T17:52:10.396Z"
     },
     {
       "id": 1396,
@@ -245,17 +245,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.1",
-      "category": "games",
+      "version": "5.1",
+      "category": "game",
       "desc": "Guess number game",
       "aliases": [
         "guessnum"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "3a54aecafd50e2de29a18f5ac504c1487f0d92d77705b2954396455efb26bfff",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "8906f79f2157e27949e58cebc9104880de3cbeb3ae09cd947bc0155ed56f720e",
       "createdAt": "2026-12-19T16:08:48.330Z",
-      "updatedAt": "2026-12-19T17:47:15.421Z"
+      "updatedAt": "2026-12-19T17:52:11.386Z"
     },
     {
       "id": 1414,
@@ -263,18 +263,18 @@
       "name": "jsontomongodb",
       "kind": "command",
       "framework": "goat",
-      "author": "NtKhang",
-      "version": "1.5",
+      "author": "NTKhang",
+      "version": "5.5",
       "category": "owner",
       "desc": "Synchronize data from json to mongodb",
       "aliases": [
         "jsontomongo"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "f1c94a682ddde340e57b3a2a48300c503d3e868060da7427f5b2766fa2f6441d",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "756167a40ef5aea1cb4e323d46c5f46d074797bccbce9f10a8b417b00e361732",
       "createdAt": "2026-12-19T16:09:05.209Z",
-      "updatedAt": "2026-12-19T17:47:31.951Z"
+      "updatedAt": "2026-12-19T17:52:25.545Z"
     },
     {
       "id": 1484,
@@ -283,15 +283,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "rank",
       "desc": "Turn on/off level up notification",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "21a231160a0c99b5ca6aa8baadaa667168dbf933dbbb4daf157444d9bca5aec1",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "38c3d7303db5e8492eb3d95d95945619533bf4143c92623e7adf6864a2404697",
       "createdAt": "2026-12-19T16:10:16.675Z",
-      "updatedAt": "2026-12-19T17:48:44.369Z"
+      "updatedAt": "2026-12-19T17:53:19.524Z"
     },
     {
       "id": 1489,
@@ -300,15 +300,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.1",
       "category": "owner",
       "desc": "Restart bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "a9a3bb6559a421e64e30a09761995bcbc81a73492da9153ac4f0bbe8ab31846d",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "fcc2cf63166cbcfb9741bbfb707252012007641b79c25349e5e7f86b687e8d2a",
       "createdAt": "2026-12-19T16:10:21.721Z",
-      "updatedAt": "2026-12-19T17:48:49.753Z"
+      "updatedAt": "2026-12-19T17:53:23.130Z"
     },
     {
       "id": 1500,
@@ -316,16 +316,16 @@
       "name": "setalias",
       "kind": "command",
       "framework": "goat",
-      "author": "ntkhang",
-      "version": "1.8",
-      "category": "box chat",
+      "author": "NTKhang",
+      "version": "5.8",
+      "category": "config",
       "desc": "Add an alias for any command in your group",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "a67a86da991ef58d9a91175072d2f8e4fd6e26a22b0119bc8f8cee6e492f3dbe",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "bb46350b4272c8ddcf9948581056a1788422e1629d1a53b81520ce85dd012ba4",
       "createdAt": "2026-12-19T16:10:33.238Z",
-      "updatedAt": "2026-12-19T17:49:00.811Z"
+      "updatedAt": "2026-12-19T17:53:29.131Z"
     },
     {
       "id": 1502,
@@ -334,17 +334,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.7",
-      "category": "box chat",
+      "version": "5.7",
+      "category": "custom",
       "desc": "Edit content/turn on/off leave message when member leave your group chat",
       "aliases": [
         "setl"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "917e7dd6475635a36e18c6a54ff0ce33a3de1d4a824ae8399fa1e2318ba60190",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "4e4393fe3b1d8f8b96cd0ca2979ad8c1db30bfd8d61dc121a813cf501454c7f7",
       "createdAt": "2026-12-19T16:10:35.420Z",
-      "updatedAt": "2026-12-19T17:49:02.801Z"
+      "updatedAt": "2026-12-19T17:53:31.962Z"
     },
     {
       "id": 1503,
@@ -353,15 +353,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.0",
+      "version": "5.5",
       "category": "box chat",
       "desc": "Change nickname of all members in chat or members tagged by a format",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "bc5d15b051da5bbdec7fd9ac2a4fcad04372be9a16bee9e2f442bc00c9207418",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "14df91d7faea5c1a50f5ed3c50618878eccda176e026e9a47d9eadf5ccdc057a",
       "createdAt": "2026-12-19T16:10:36.273Z",
-      "updatedAt": "2026-12-19T17:49:03.767Z"
+      "updatedAt": "2026-12-19T17:53:32.924Z"
     },
     {
       "id": 1507,
@@ -370,17 +370,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
-      "category": "owner",
-      "desc": "[object Object]",
+      "version": "5.7",
+      "category": "custom",
+      "desc": "Edit welcome message content when new member join your group chat",
       "aliases": [
         "setwc"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "f146f2218302c83c6ce9fc7f31884ebf45a55f9c2afb80724dc49be791c5aa5f",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "6e8cb6378d95baff1bd3ca48dbf94b282ced5fd3d1c8d02a5e75d966352694b7",
       "createdAt": "2026-12-19T16:10:40.201Z",
-      "updatedAt": "2026-12-19T17:49:08.652Z"
+      "updatedAt": "2026-12-19T17:53:35.801Z"
     },
     {
       "id": 1532,
@@ -389,7 +389,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "info",
       "desc": "Create image from your text",
       "aliases": [
@@ -398,10 +398,10 @@
         "text2image"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "d78fae90deb80ee21579755ede255c66ec2b797b641d6ee2d851c3ae614be0d0",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "ff14e5a5fc307ca6d18e3e4484f3738626831f23295c719dbdb4533a2d568fbe",
       "createdAt": "2026-12-19T16:11:05.927Z",
-      "updatedAt": "2026-12-19T17:49:34.475Z"
+      "updatedAt": "2026-12-19T17:53:50.578Z"
     },
     {
       "id": 1535,
@@ -410,15 +410,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
-      "category": "system",
+      "version": "5.2",
+      "category": "info",
       "desc": "View threadID of your group chat",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "6921fb88fd108d9dbc46878ef25a03a8c57980d188720839da13c136e455ac3e",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "69bb7f10e0490b4d462ea0d8bced28b42fe8cb92ba00722458a5bd029ae4e52a",
       "createdAt": "2026-12-19T16:11:09.474Z",
-      "updatedAt": "2026-12-19T17:49:37.518Z"
+      "updatedAt": "2026-12-19T17:53:52.561Z"
     },
     {
       "id": 1556,
@@ -427,19 +427,20 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.2",
       "category": "box chat",
       "desc": "Unsend bot's message",
       "aliases": [
+        "uns",
+        "un",
         "u",
-        "r",
-        "uns"
+        "r"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "e9df3b94c3a44e850d5a0b5b3165e9fb2009b29bac228f886fe1c97ebf12d51a",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "bbd66442ae5d10af338996f17e75fb3739e21451a484ea046eb09142704558b9",
       "createdAt": "2026-12-19T16:11:31.436Z",
-      "updatedAt": "2026-12-19T17:49:59.569Z"
+      "updatedAt": "2026-12-19T17:54:09.502Z"
     },
     {
       "id": 1583,
@@ -448,17 +449,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "game",
-      "desc": "",
+      "desc": "Guess the actor name by looking at the picture",
       "aliases": [
         "actorgame"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "0ba8a082463c8a1ffb8aa29a7570b8b3fb0e6197e2d5aa8ca29e20f7bad90bd7",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "a99282dcf8fd5f5ca05926e2acb530d5b43af9a51325e8fa4127cb93b025d4d9",
       "createdAt": "2026-12-19T16:12:01.974Z",
-      "updatedAt": "2026-12-19T17:41:56.917Z"
+      "updatedAt": "2026-12-19T17:50:31.713Z"
     },
     {
       "id": 1584,
@@ -467,7 +468,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "box chat",
       "desc": "turn on/off only admin box can use bot",
       "aliases": [
@@ -476,10 +477,10 @@
         "adminboxonly"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "660c0b766a2741d1f5cf016f65fa7f839d9edd0f3390f3e9cdcc5caf8aab4386",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "bc102329c73d220121c58e7a09fafe2ceae8753b218d9bf8d3f82b3c3bb9dfbb",
       "createdAt": "2026-12-19T16:12:03.048Z",
-      "updatedAt": "2026-12-19T17:40:16.223Z"
+      "updatedAt": "2026-12-19T17:50:32.603Z"
     },
     {
       "id": 1586,
@@ -488,7 +489,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "5.5",
       "category": "owner",
       "desc": "turn on/off only admin can use bot",
       "aliases": [
@@ -497,10 +498,10 @@
         "onlyadmin"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "f22e62c720a6c411bdead933e91b01797e692574d8e1747febedf72ffb8c61e6",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "9e56dc8968e273d77bc734385819baef60f6be1b2a647bb210545ac48ac8412f",
       "createdAt": "2026-12-19T16:12:06.147Z",
-      "updatedAt": "2026-12-19T17:40:20.011Z"
+      "updatedAt": "2026-12-19T17:50:35.564Z"
     },
     {
       "id": 1590,
@@ -509,15 +510,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "6.7",
       "category": "media",
-      "desc": "",
+      "desc": "Watch video albums from various categories",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "cca8545bda8b10816183c4ba67b81daa2365dd912a343c81f6078643fa762e19",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "beba58388c5f8c33d81a7787fbd72946ab582d32f21a6ea38800b7f6bbc6547b",
       "createdAt": "2026-12-19T16:12:10.445Z",
-      "updatedAt": "2026-12-19T17:42:02.872Z"
+      "updatedAt": "2026-12-19T17:50:39.419Z"
     },
     {
       "id": 1591,
@@ -526,15 +527,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.2",
       "category": "box chat",
       "desc": "Tag all members in your group chat",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "fe74b0ac26a13d1bbb15ee696828b2655e3942aaa5a83424d62035929bda274d",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "eacaaf829a2f334e27f812a88e3ab3b63605ccbd41e741101df8d7e4c9c5727e",
       "createdAt": "2026-12-19T16:12:11.368Z",
-      "updatedAt": "2026-12-19T17:40:21.434Z"
+      "updatedAt": "2026-12-19T17:50:40.295Z"
     },
     {
       "id": 1593,
@@ -543,17 +544,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "media",
-      "desc": "",
+      "desc": "Get random anime couple profile pictures",
       "aliases": [
         "animecdp"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "4f6c7859b662d2eddae0a26e176aed9d49a76afce51b2c7e5c59f7cb858d0ffc",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "2459597ada41c626d93356fc764d47b4450f0db816cd4a32205d1d2663405a7e",
       "createdAt": "2026-12-19T16:12:13.399Z",
-      "updatedAt": "2026-12-19T17:42:05.494Z"
+      "updatedAt": "2026-12-19T17:50:42.190Z"
     },
     {
       "id": 1596,
@@ -562,18 +563,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "anime",
-      "desc": "",
+      "desc": "Get a random anime video status",
       "aliases": [
         "anivid",
         "animevideo"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "95ec7e97f1bb5403135a4810064ea353b3731e4a436473d69ef95ef2c2189fb4",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "d4c2f5e38fabcc908aa4ce2ce29b66842eef21539c6da1e7158df7857749dc80",
       "createdAt": "2026-12-19T16:12:16.566Z",
-      "updatedAt": "2026-12-19T17:42:06.785Z"
+      "updatedAt": "2026-12-19T17:50:45.213Z"
     },
     {
       "id": 1597,
@@ -582,17 +583,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.0",
+      "version": "5.7",
       "category": "anime",
-      "desc": "Anime info fetcher",
+      "desc": "Get detailed information about any anime",
       "aliases": [
         "aniinfo"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "f0b2736705093b9914038bc80354b3b53886ded9fe09a20882c6cf356032f14b",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "0cd261ed9bde734c887ae0f057dcccbb578d43c01df9fa6fd86e704c4f9fd254",
       "createdAt": "2026-12-19T16:12:17.518Z",
-      "updatedAt": "2026-12-19T17:42:08.180Z"
+      "updatedAt": "2026-12-19T17:50:46.156Z"
     },
     {
       "id": 1598,
@@ -601,17 +602,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "anime",
-      "desc": "",
+      "desc": "Get anime pictures from various categories",
       "aliases": [
         "animepic"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "0ebb6fa586dc0a6a2782251ed87380bd2f777ff4f9365ad4f066710819e212c3",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "477f700f4aebada3dcf697405fee3e875f97202bbf3f912232c9d7c5005a3d64",
       "createdAt": "2026-12-19T16:12:18.531Z",
-      "updatedAt": "2026-12-19T17:42:09.552Z"
+      "updatedAt": "2026-12-19T17:50:47.374Z"
     },
     {
       "id": 1600,
@@ -620,17 +621,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "game",
-      "desc": "",
+      "desc": "Play anime quiz to win coins and exp",
       "aliases": [
         "animeqz2"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "8cc8b258012f1374932eb8bfef1094b5df9b735c07d158d8c21c1063d21a8ff3",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "f666fde060b153834dcdc6e86307d262b13aa25dafd1a8fac421e2fd3bd17d58",
       "createdAt": "2026-12-19T16:12:20.726Z",
-      "updatedAt": "2026-12-19T17:42:11.048Z"
+      "updatedAt": "2026-12-19T17:50:49.449Z"
     },
     {
       "id": 1602,
@@ -639,15 +640,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.9",
+      "version": "5.9",
       "category": "box chat",
       "desc": "Turn on/off anti change info box",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "667b88b0cf0277a9147a1ab2245bdd275023138b391cb02d3b062e3658b2c3fd",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "265ed13935a09090c1ec8e9db8b9cd5941a6d7b85318ce020d2f09fa6582242f",
       "createdAt": "2026-12-19T16:12:22.577Z",
-      "updatedAt": "2026-12-19T17:40:22.878Z"
+      "updatedAt": "2026-12-19T17:50:51.373Z"
     },
     {
       "id": 1603,
@@ -656,15 +657,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.2",
       "category": "software",
       "desc": "Search app on appstore",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "e9258cf300cce86139f206740ad2515e247bca7d1ef3de00ab074cb073221fc5",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "95b281f1b50144c8ee7c0abf08bc0fb83c860aabfab93ebe38848fe0560531f6",
       "createdAt": "2026-12-19T16:12:23.619Z",
-      "updatedAt": "2026-12-19T17:40:24.274Z"
+      "updatedAt": "2026-12-19T17:50:52.257Z"
     },
     {
       "id": 1608,
@@ -673,15 +674,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "owner",
       "desc": "Backup data of bot (threads, users, dashboard, globalData)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "622d74772db905ea468e4a9affdbd92b4c2167643ad117c0bc6fec1efcbc6b57",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "a7e8b3eea709a20d19dad9f1d4edc82628bbb9e9a596aa61d9147300e71b29e0",
       "createdAt": "2026-12-19T16:12:30.956Z",
-      "updatedAt": "2026-12-19T17:40:28.158Z"
+      "updatedAt": "2026-12-19T17:50:58.809Z"
     },
     {
       "id": 1610,
@@ -690,17 +691,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "anime",
-      "desc": "",
+      "desc": "Get a random Bankai video from Bleach anime",
       "aliases": [
         "bankaivid"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "8de032ed81aac0c409f8c8d42ac89ea364c3fdbdafde47c8c672d3337be0fc17",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "f9c8e1a100ec7ee608e062ac2303f7eaf499c942b6ee3afbd3e9bafd80ac6dca",
       "createdAt": "2026-12-19T16:12:34.981Z",
-      "updatedAt": "2026-12-19T17:42:17.585Z"
+      "updatedAt": "2026-12-19T17:51:02.457Z"
     },
     {
       "id": 1611,
@@ -709,7 +710,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "4.7",
+      "version": "9.0.8",
       "category": "chat",
       "desc": "better than all sim simi and most fastest",
       "aliases": [
@@ -723,10 +724,10 @@
         "hina"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "5276f78291a376385e37a2482501d7b705185d593bfb00f42860956fd389e54e",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "f550a7efabc658891616459c3b5182fd6d94ffda184d75a986e48c265091567f",
       "createdAt": "2026-12-19T16:12:36.239Z",
-      "updatedAt": "2026-12-19T17:42:18.985Z"
+      "updatedAt": "2026-12-19T17:51:03.417Z"
     },
     {
       "id": 1613,
@@ -735,7 +736,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "media",
       "desc": "",
       "aliases": [
@@ -743,10 +744,10 @@
         "bikevid"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "b3f8f67b020443c27de326af7f6f0bbb385409e635cae123202375b93753ed2b",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "296ed4a95ffc5772017935561e6b99857663d2ffcc86318c1dc3b58c5b08702f",
       "createdAt": "2026-12-19T16:12:38.118Z",
-      "updatedAt": "2026-12-19T17:42:21.636Z"
+      "updatedAt": "2026-12-19T17:51:05.277Z"
     },
     {
       "id": 1618,
@@ -755,15 +756,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "5.6",
       "category": "box chat",
       "desc": "turn on do not disturb mode, when you are tagged bot will notify",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "9c3d46cd118cd993c13e67feeb6f5de66f7e5785ab935ab57f644e3d828d7877",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "223530488924e1b83beb89f814159d3398ba7acafbe0926db518fc54f05a29cd",
       "createdAt": "2026-12-19T16:12:43.133Z",
-      "updatedAt": "2026-12-19T17:40:33.679Z"
+      "updatedAt": "2026-12-19T17:51:10.112Z"
     },
     {
       "id": 1620,
@@ -772,15 +773,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "love",
-      "desc": "",
-      "aliases": [],
+      "desc": "Get captions from various categories or add new ones",
+      "aliases": [
+        "cp",
+        "ক্যাপশন"
+      ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "905bcf2a4dc279af0c7ee6f7c643d942456298ba0b8f312a74bd771c84360de0",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "cf1742fbcd317667081a3d00337eab08b6be32aa92cded23cb05e90de31805eb",
       "createdAt": "2026-12-19T16:12:46.123Z",
-      "updatedAt": "2026-12-19T17:42:25.205Z"
+      "updatedAt": "2026-12-19T17:51:13.093Z"
     },
     {
       "id": 1621,
@@ -789,18 +793,19 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "media",
-      "desc": "",
+      "desc": "Get a random car edit video",
       "aliases": [
         "carvideo",
-        "carvid"
+        "carvid",
+        "গাড়ি"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "b738bb607a9f7d380ab545418af4727e25e4045ef27b566eda5bf1128888ec67",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "60e828e7f82e17c0b723748be245bea859bc5127182ef79b507f66cf19dae574",
       "createdAt": "2026-12-19T16:12:47.174Z",
-      "updatedAt": "2026-12-19T17:42:26.527Z"
+      "updatedAt": "2026-12-19T17:51:13.903Z"
     },
     {
       "id": 1623,
@@ -809,15 +814,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "image",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "54427eab4d9411c39955bd84a3b339bec3fc05f75d404670ae6e70e98f710f5c",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "0feba20fc29b49880fac83785b25614cb3ec8ef001fa4a7a3103e1fa93f5fba5",
       "createdAt": "2026-12-19T16:12:49.098Z",
-      "updatedAt": "2026-12-19T17:42:27.868Z"
+      "updatedAt": "2026-12-19T17:51:15.607Z"
     },
     {
       "id": 1624,
@@ -826,17 +831,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "media",
       "desc": "",
       "aliases": [
         "catvid"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "c701a83f2451c732f4bfa5e58a21cfebed649136b03f16faf59575843834e332",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "d29b8a836e9a06faad794a444bcab4e6fb128c49a68f63b30f663bc848324b82",
       "createdAt": "2026-12-19T16:12:50.323Z",
-      "updatedAt": "2026-12-19T17:42:29.415Z"
+      "updatedAt": "2026-12-19T17:51:16.463Z"
     },
     {
       "id": 1626,
@@ -845,15 +850,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "love",
-      "desc": "",
+      "desc": "Get random couple profile pictures",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "e70126a0e517c692d70ada1566e04939f7e3b2c866cb616478265e42e84402d1",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "a0303e46b5e95b75ced1ac0e1e0fefe6d4416179fa8dea17cbb954bfc1e33230",
       "createdAt": "2026-12-19T16:12:52.538Z",
-      "updatedAt": "2026-12-19T17:42:31.732Z"
+      "updatedAt": "2026-12-19T17:51:18.559Z"
     },
     {
       "id": 1627,
@@ -862,17 +867,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "image",
-      "desc": "",
+      "desc": "Fetch a random couple DP for nibba and nibbi (v2)",
       "aliases": [
         "cdp2"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "35a249b7193a422fa93afb5506a140e0a9eaf1d76905ccfe7c33651143883547",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "3e2ac51d32fa4b6dc14aa9a1a17088a0cb12d295e3211ed1f1997210e4713469",
       "createdAt": "2026-12-19T16:12:53.497Z",
-      "updatedAt": "2026-12-19T17:42:33.188Z"
+      "updatedAt": "2026-12-19T17:51:19.390Z"
     },
     {
       "id": 1628,
@@ -881,15 +886,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "media",
-      "desc": "",
+      "desc": "Get VIP couple DPs by category",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "b12d42c74a5a1f9e95a3f4b4aadaca10b1a4ae2562cf18d492175bfd1bd9309c",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "78d8a1cda47aef78861167d24aa154a83602b9275837ae7fa377dc51b7bc2060",
       "createdAt": "2026-12-19T16:12:54.455Z",
-      "updatedAt": "2026-12-19T17:42:34.540Z"
+      "updatedAt": "2026-12-19T17:51:20.251Z"
     },
     {
       "id": 1632,
@@ -898,15 +903,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "box chat",
       "desc": "View the number of messages of all members or yourself (since the bot joined the group)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "84e6fb080c747484db08a89443a463c5b16b4fdfa4bf695b3f0718981b5f3fcf",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "57a27be0fca09310a56a9a662742e8f5a38639af7b719d1f6257fa3749d3b605",
       "createdAt": "2026-12-19T16:12:58.395Z",
-      "updatedAt": "2026-12-19T17:40:36.657Z"
+      "updatedAt": "2026-12-19T17:51:24.219Z"
     },
     {
       "id": 1637,
@@ -915,15 +920,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.2",
       "category": "game",
       "desc": "Receive daily gift",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "9dcbac4d94e7a1f139db1fcffec8b921fdb34ae05ea188bbd9b91fed08c26e83",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "43793bce56f01b6f1b59f3d8b530de0a9184760806b4e2a1b116bf14ffe649af",
       "createdAt": "2026-12-19T16:13:04.328Z",
-      "updatedAt": "2026-12-19T17:40:39.601Z"
+      "updatedAt": "2026-12-19T17:51:30.550Z"
     },
     {
       "id": 1647,
@@ -932,15 +937,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "wiki",
       "desc": "Find the meaning of emoji",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "3f849e445cc53e14e66b442eaaf7339c45b732862e914f35e9006fff260ce2b5",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "d3ba748a31d5608f9be8a88339b41878fae9618108ad59ce7cf83928e7270bb6",
       "createdAt": "2026-12-19T16:13:15.179Z",
-      "updatedAt": "2026-12-19T17:40:42.708Z"
+      "updatedAt": "2026-12-19T17:51:41.287Z"
     },
     {
       "id": 1648,
@@ -949,17 +954,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "fun",
-      "desc": "",
+      "desc": "Mix two emojis to create a new sticker",
       "aliases": [
-        "mix"
+        "mix",
+        "ইমোজি"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "3f2ce2598b8aae05fbb713d6ae377708ceffe5de79db9f7ef7e5368ba7b97b0d",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "457207e890700db0b068308b2347a6a1428792066b1ae59e936bf65f92b2dfdd",
       "createdAt": "2026-12-19T16:13:16.178Z",
-      "updatedAt": "2026-12-19T17:42:46.695Z"
+      "updatedAt": "2026-12-19T17:51:42.171Z"
     },
     {
       "id": 1649,
@@ -968,15 +974,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.9",
+      "version": "5.9",
       "category": "owner",
       "desc": "Manage your event command files",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "80cee341e026f2e4318d0eb5c762c2cb3374adf2b43878395027baca1ca71be9",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "2c49849bcd166ae53b2bf627808bdbd0100d5bcfe99c19110cc6683537cbe64a",
       "createdAt": "2026-12-19T16:13:17.132Z",
-      "updatedAt": "2026-12-19T17:40:45.190Z"
+      "updatedAt": "2026-12-19T17:51:43.131Z"
     },
     {
       "id": 1653,
@@ -985,9 +991,9 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "game",
-      "desc": "",
+      "desc": "Guess the Free Fire character name by looking at the image",
       "aliases": [
         "ffqz",
         "ffgame",
@@ -995,10 +1001,10 @@
         "ff"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "584da93cd3f13ece58887ad665a3f863c68b90c9c6f67bd9eff383aee6e633dc",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "2e8eaae59df7e5a33712f487532beb8874de13c8209e0f46d98126f5ab2d9aea",
       "createdAt": "2026-12-19T16:13:21.233Z",
-      "updatedAt": "2026-12-19T17:42:51.457Z"
+      "updatedAt": "2026-12-19T17:51:46.979Z"
     },
     {
       "id": 1654,
@@ -1007,19 +1013,19 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "game",
-      "desc": "",
+      "desc": "Play Free Fire quiz to win coins and exp",
       "aliases": [
         "ffquiz2",
         "freefire2",
         "freefireqz2"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "c9379bac342a196f3b05380d04706414cb77abbfac6899cf17dd4c16f62dbe48",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "976e5d9cd1698f54fbdd9adc96ac6169eb72985526974f799268dde1ae0b72e6",
       "createdAt": "2026-12-19T16:13:22.312Z",
-      "updatedAt": "2026-12-19T17:42:52.857Z"
+      "updatedAt": "2026-12-19T17:51:47.927Z"
     },
     {
       "id": 1655,
@@ -1028,18 +1034,19 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "media",
-      "desc": "",
+      "desc": "Get a random Free Fire video status",
       "aliases": [
         "ffvid",
-        "freefirevideo"
+        "freefirevideo",
+        "ফ্রিফায়ার"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "9f4a94294aef6c007e2d6066e2f823558705fb95f1ecafb1686bcf9413c50c6a",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "a58f70d17ec92527689ceddd65f08fa3e32dba7643edd2aa7816b4ae5f891710",
       "createdAt": "2026-12-19T16:13:23.483Z",
-      "updatedAt": "2026-12-19T17:42:54.295Z"
+      "updatedAt": "2026-12-19T17:51:48.860Z"
     },
     {
       "id": 1657,
@@ -1048,17 +1055,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "game",
-      "desc": "",
+      "desc": "Guess the country name by looking at the flag",
       "aliases": [
         "flag"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "22670ca7d396a01c64f0589cd73ea571e59189b0bbeaf90e7a7940774e6422a1",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "58a8fd49fb34ea9edf28951743990b3192576cf76b460caa014e222e28df1189",
       "createdAt": "2026-12-19T16:13:26.573Z",
-      "updatedAt": "2026-12-19T17:42:55.633Z"
+      "updatedAt": "2026-12-19T17:51:51.932Z"
     },
     {
       "id": 1658,
@@ -1067,15 +1074,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "media",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "c1b5d25c35dbf8938e80443eb028fd3f20cd78c51cadddce9e3cd0b8be366438",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "bb693802903b5fe1457ae24a8c4f7dc21ad22100dc580be882fc9a4fcc9d4028",
       "createdAt": "2026-12-19T16:13:27.560Z",
-      "updatedAt": "2026-12-19T17:42:56.913Z"
+      "updatedAt": "2026-12-19T17:51:52.866Z"
     },
     {
       "id": 1660,
@@ -1084,15 +1091,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "image gen",
-      "desc": "",
+      "desc": "Generate high-quality AI images using Flux Pro model",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "e58a56253424413d7a4139d4f46d9e807b8dc6ec6bd7012c390a355939bb4954",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "8fa503443c69f75ae80f0c5ace87c73f47145b2a2e29fdbcacb67f270c7abd5b",
       "createdAt": "2026-12-19T16:13:29.681Z",
-      "updatedAt": "2026-12-19T17:42:58.213Z"
+      "updatedAt": "2026-12-19T17:51:54.666Z"
     },
     {
       "id": 1662,
@@ -1101,17 +1108,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "game",
       "desc": "",
       "aliases": [
         "football"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "cd598107a2ae7c00bcdab3b0a6b00ef38b4506da45a857fab2e7c3ba0df814ab",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "a3dac0feb5130f00e53a1788d7ed2c01374bbc3fd571bf7687c87c960e23663e",
       "createdAt": "2026-12-19T16:13:31.397Z",
-      "updatedAt": "2026-12-19T17:43:00.739Z"
+      "updatedAt": "2026-12-19T17:51:56.367Z"
     },
     {
       "id": 1663,
@@ -1120,7 +1127,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "game",
       "desc": "",
       "aliases": [
@@ -1129,10 +1136,10 @@
         "footballqz2"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "3ae4f7b514c4de2374dbd60fb5cc8c40ec36eeaceb46155d6bc4268a72754a2e",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "35222b68a560d91e3664497815d36c95c8ecdb8a2af809c8ee98e9c899e6f472",
       "createdAt": "2026-12-19T16:13:32.313Z",
-      "updatedAt": "2026-12-19T17:43:02.192Z"
+      "updatedAt": "2026-12-19T17:51:57.347Z"
     },
     {
       "id": 1677,
@@ -1141,15 +1148,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "info",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "fe8dabf85e475ab38e40e0cbf68a07903c0607f78944897f9d32fbdd48c728e9",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "b78c2501084f9cccf961d4aedd05e09dbdd021a9447775f9b6c55941555dc586",
       "createdAt": "2026-12-19T16:13:48.404Z",
-      "updatedAt": "2026-12-19T17:43:10.358Z"
+      "updatedAt": "2026-12-19T17:52:13.439Z"
     },
     {
       "id": 1679,
@@ -1158,15 +1165,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "owner",
       "desc": "View Hubble images",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "9e2acae652a7f714e2582245ab643a276c5f1263aad394e6399e99a189f10e6a",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "4b8af71ad883c63d471361e68e5d06c1bbdf1e817d9c1a3e87645536b9649b3f",
       "createdAt": "2026-12-19T16:13:50.540Z",
-      "updatedAt": "2026-12-19T17:40:53.272Z"
+      "updatedAt": "2026-12-19T17:52:15.905Z"
     },
     {
       "id": 1680,
@@ -1175,7 +1182,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.2",
       "category": "owner",
       "desc": "Ignore command in adminonly (when turn on adminonly, user can use command added from this command)",
       "aliases": [
@@ -1184,10 +1191,10 @@
         "ignoreadminonly"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "0a3a862aa028b1c38bb329d059269217b5efc307be4ed41f8db4e941f5f5bb4d",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "7c6d919063bc6124daf2323ccdedcf2492cf911d8d2696254d55ff6ae2798d50",
       "createdAt": "2026-12-19T16:13:51.380Z",
-      "updatedAt": "2026-12-19T17:40:54.579Z"
+      "updatedAt": "2026-12-19T17:52:16.766Z"
     },
     {
       "id": 1681,
@@ -1196,7 +1203,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.2",
       "category": "owner",
       "desc": "Ignore command in adminonly (when turn on adminonly, user can use command added from this command)",
       "aliases": [
@@ -1204,10 +1211,10 @@
         "ignoreadminboxonly"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "033cb7a1601fdb313b9e6607c30fdda946c24bbf4e18ad78dd889c24f2c279e8",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "6096756100910d7629dcb4b1967964edaad63827a11804c8014813ebef59d8fb",
       "createdAt": "2026-12-19T16:13:52.378Z",
-      "updatedAt": "2026-12-19T17:40:55.763Z"
+      "updatedAt": "2026-12-19T17:52:17.728Z"
     },
     {
       "id": 1684,
@@ -1216,17 +1223,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "system",
-      "desc": "",
+      "desc": "Send a message to the user's inbox",
       "aliases": [
-        "in"
+        "in",
+        "ইনবক্স"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "5cf61d5b90a86b3a22eb4de0a88c2868b44c649b456dc81c0c03054999ecd719",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "433a99fc29412c8dc6973198ac428f0711765cd74a8882a71daf19e738e2af6a",
       "createdAt": "2026-12-19T16:13:55.173Z",
-      "updatedAt": "2026-12-19T17:43:16.945Z"
+      "updatedAt": "2026-12-19T17:52:20.577Z"
     },
     {
       "id": 1689,
@@ -1235,15 +1243,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "owner",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c85a89492637f2d3b16a88a1512313ae6dea4f337f5eab92427f7b0393b0accf",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "d721572685a27764b104ddcd34b3ab0f43c2d455c5a0d184e8ee26a9a422583d",
       "createdAt": "2026-12-19T16:14:00.791Z",
-      "updatedAt": "2026-12-19T17:40:58.382Z"
+      "updatedAt": "2026-12-19T17:52:26.433Z"
     },
     {
       "id": 1691,
@@ -1252,15 +1260,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "box chat",
       "desc": "Kick member out of chat box",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "19aa5994be48d73d4b8066c6dda522f2b8d612bc40b52fce64bf4c22e5780da1",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "ff6f08e09150cba26083c707efe0e395861b79b2db125daf46df1bb2a78cda38",
       "createdAt": "2026-12-19T16:14:02.758Z",
-      "updatedAt": "2026-12-19T17:40:59.730Z"
+      "updatedAt": "2026-12-19T17:52:28.305Z"
     },
     {
       "id": 1696,
@@ -1269,17 +1277,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "owner",
       "desc": "Reload config of bot",
       "aliases": [
         "loadcf"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "bbb1cf9c2b3a7bc6b28385dc77ed6c680866ad8a50a9076c6cff633ed3b8d543",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "513719d2492c587700bec75ad255e39e699fee49b85b612d26b97726555fb959",
       "createdAt": "2026-12-19T16:14:08.007Z",
-      "updatedAt": "2026-12-19T17:41:00.931Z"
+      "updatedAt": "2026-12-19T17:52:33.573Z"
     },
     {
       "id": 1699,
@@ -1288,17 +1296,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "game",
-      "desc": "",
+      "desc": "Play fun math quizzes to win coins and exp",
       "aliases": [
         "math"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "cff41b097288cc1c06628cfaf9fcc00427e3fd5ce689684afb3268f62224d788",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "352e5a7906d536033d523510e73072d5dc83633c9e2b5eb1f0feffb4d567e227",
       "createdAt": "2026-12-19T16:14:11.010Z",
-      "updatedAt": "2026-12-19T17:43:38.569Z"
+      "updatedAt": "2026-12-19T17:52:36.858Z"
     },
     {
       "id": 1701,
@@ -1307,17 +1315,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "fun",
       "desc": "",
       "aliases": [
         "memevid"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "1d73a0676685d183ce2dcc69d9a4f8add2a6999ee48aff2573ec33486b74ec7f",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "18b37b2f7d6daddf0f5556a7415ed2ca88c3aafa25f6320c9da275327f8e2b50",
       "createdAt": "2026-12-19T16:14:12.868Z",
-      "updatedAt": "2026-12-19T17:43:43.266Z"
+      "updatedAt": "2026-12-19T17:52:38.719Z"
     },
     {
       "id": 1704,
@@ -1326,15 +1334,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "image",
       "desc": "view moon image on the night you choose (dd/mm/yyyy)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "d7f2bf1050b7485936a286b48b4496ccf7a8e00b28c6fbce966d48c35c091f02",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "67e183483cb1db7deea1d164c7cd581800ef9a2b9ba1532fdd7284216f2035e8",
       "createdAt": "2026-12-19T16:14:15.927Z",
-      "updatedAt": "2026-12-19T17:41:02.196Z"
+      "updatedAt": "2026-12-19T17:52:41.531Z"
     },
     {
       "id": 1707,
@@ -1343,15 +1351,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "love",
-      "desc": "",
+      "desc": "Tag someone to be your boy",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "3321146707f0f79a78f92265fdee134ad6c92837990bef1fcdf62cb295637693",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "59bdb14132c54c78992c68179cbc2950a667b58be585649d2a5a0a3f1e6888e8",
       "createdAt": "2026-12-19T16:14:18.916Z",
-      "updatedAt": "2026-12-19T17:43:51.688Z"
+      "updatedAt": "2026-12-19T17:52:44.388Z"
     },
     {
       "id": 1708,
@@ -1360,15 +1368,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "love",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "8e79b7cc33d3bed48eab4de363463ee8d48f31c8cc75de3feef8c75bfc5e0517",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "cf861eb98bce280879ea51bca26899737bad6d20da728b70070e1ea29275135e",
       "createdAt": "2026-12-19T16:14:19.926Z",
-      "updatedAt": "2026-12-19T17:43:53.208Z"
+      "updatedAt": "2026-12-19T17:52:45.319Z"
     },
     {
       "id": 1709,
@@ -1377,15 +1385,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "love",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "5eb9f29bce2f3970eb2af5cca3a3ec2c3d1287dacd2a4d4a209845f8eac10a8f",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "69b3dc3adda2954fb4b020b9c4357c120b0b9146b01c857bd2b74f42ff4ee700",
       "createdAt": "2026-12-19T16:14:20.881Z",
-      "updatedAt": "2026-12-19T17:43:54.617Z"
+      "updatedAt": "2026-12-19T17:52:46.419Z"
     },
     {
       "id": 1710,
@@ -1394,15 +1402,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "love",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "ed66f32a2d5bc7ea6a4ec17fba4307de5ad33c3c5982d8cdf4b3c573e4f78efd",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "5a6e3c43c1fe2e4f1f800fb803afc9659783fe59fa30ea120b5d88638e24a245",
       "createdAt": "2026-12-19T16:14:21.835Z",
-      "updatedAt": "2026-12-19T17:43:56.048Z"
+      "updatedAt": "2026-12-19T17:52:47.421Z"
     },
     {
       "id": 1711,
@@ -1411,18 +1419,19 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "islamic",
-      "desc": "",
+      "desc": "Get prayer times for your city",
       "aliases": [
         "prayer",
-        "salah"
+        "salah",
+        "নামাজ"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "bc0d5d48c9b50d198268df8685b0fe1e174294a1b283fe4ad23287a7cc7402ed",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "d6b55f17ea22d21a73ba3ad563f34066bf68663f8f87c1fb57ce1be91a6e2d99",
       "createdAt": "2026-12-19T16:14:22.807Z",
-      "updatedAt": "2026-12-19T17:43:57.357Z"
+      "updatedAt": "2026-12-19T17:52:48.531Z"
     },
     {
       "id": 1713,
@@ -1431,15 +1440,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.1",
+      "version": "5.1",
       "category": "categoryname",
       "desc": "this is long description of command",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "e91c35764f9f655289c9178a3621b0291a98240a37d7d1d4c872bbd257e2b730",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "3f391a68a37faa969ec5858b5dcd9846779b0f3cc3a87c60c6d125b7111eb5bb",
       "createdAt": "2026-12-19T16:14:24.907Z",
-      "updatedAt": "2026-12-19T17:41:03.554Z"
+      "updatedAt": "2026-12-19T17:52:50.654Z"
     },
     {
       "id": 1715,
@@ -1448,7 +1457,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.7",
+      "version": "5.7",
       "category": "owner",
       "desc": "Send notification from admin to all box",
       "aliases": [
@@ -1456,10 +1465,10 @@
         "noti"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "5d8b4ece6d0276969da56d8680844fc1d52b08a796f15ceabaa016a78816c788",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "8a30396590bbbd539c24f2b33a9cffa84669f327c5690ffbb41281a527bbc21b",
       "createdAt": "2026-12-19T16:14:26.741Z",
-      "updatedAt": "2026-12-19T17:41:04.804Z"
+      "updatedAt": "2026-12-19T17:52:52.634Z"
     },
     {
       "id": 1719,
@@ -1468,7 +1477,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "anime",
       "desc": "",
       "aliases": [
@@ -1477,10 +1486,10 @@
         "onepvideo"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "be8ef64d9153d218c2b16f25d192a6fe7644faa2eeaca461bebbf289b6d9db85",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "5d8122e6971411d3058677c78c061ff5ac9254a34630d490e88f8e610e3167fc",
       "createdAt": "2026-12-19T16:14:30.667Z",
-      "updatedAt": "2026-12-19T17:44:02.810Z"
+      "updatedAt": "2026-12-19T17:52:56.602Z"
     },
     {
       "id": 1720,
@@ -1489,15 +1498,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "love",
-      "desc": "",
+      "desc": "Find your perfect match among group members",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "1500535326e77f350c7d19fd7778e0e06664533c12a0683691b606fbf112929d",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "94c6529be5a0e4d01a2d1d88b8684a83c8c146019800939fec82f7f173d28016",
       "createdAt": "2026-12-19T16:14:31.559Z",
-      "updatedAt": "2026-12-19T17:44:05.512Z"
+      "updatedAt": "2026-12-19T17:52:57.438Z"
     },
     {
       "id": 1734,
@@ -1506,15 +1515,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "config",
       "desc": "Thay đổi dấu lệnh của bot trong box chat của bạn hoặc cả hệ thống bot (chỉ admin bot)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "861f113abf477a53ceabb3514f5600cd2eda401897539dc37f4443f5f1bdb78a",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "0eb8ecbb28d4e62f3031005e75d2aeac03f079b4aecaffa5930990e09ea09f20",
       "createdAt": "2026-12-19T16:14:45.757Z",
-      "updatedAt": "2026-12-19T17:41:06.445Z"
+      "updatedAt": "2026-12-19T17:53:11.557Z"
     },
     {
       "id": 1735,
@@ -1523,19 +1532,20 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
-      "category": "media",
-      "desc": "",
+      "version": "5.7",
+      "category": "utility",
+      "desc": "Fetch user's profile picture",
       "aliases": [
         "pp",
         "dp",
-        "pfp"
+        "pfp",
+        "প্রোফাইল"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "37c67c59e8670d19df23a2d586ba6cad12e1f6475845cae98edaba0246f49f26",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "f95316785c3e0a13960383f1bf8fe6e7504d3f0c35b94d2ed1b7d5db6020989e",
       "createdAt": "2026-12-19T16:14:46.728Z",
-      "updatedAt": "2026-12-19T17:44:09.010Z"
+      "updatedAt": "2026-12-19T17:53:12.499Z"
     },
     {
       "id": 1737,
@@ -1544,17 +1554,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "game",
-      "desc": "",
+      "desc": "Play general knowledge quiz to win coins and exp",
       "aliases": [
         "qz"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "19ea711c13cbb4c4558368e141f2212049b4365c2ce0f50f0a0e575f19eedd52",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "39a6f77c915cf4959c1435822bc35c6bb1942f594983f19a508baf4cfab35ff9",
       "createdAt": "2026-12-19T16:14:48.964Z",
-      "updatedAt": "2026-12-19T17:44:11.360Z"
+      "updatedAt": "2026-12-19T17:53:14.567Z"
     },
     {
       "id": 1741,
@@ -1563,15 +1573,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.2",
       "category": "box chat",
       "desc": "refresh information of group chat or user",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "11ec0c8079af1eb6845024102a068da1687a61bc066239d5c3fad474c6035019",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "b032abdd66998a7af6681294454b1c9c6318ff625c7cd3a4f12054306d079f42",
       "createdAt": "2026-12-19T16:14:54.726Z",
-      "updatedAt": "2026-12-19T17:41:10.640Z"
+      "updatedAt": "2026-12-19T17:53:20.339Z"
     },
     {
       "id": 1742,
@@ -1580,15 +1590,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
-      "category": "ai",
-      "desc": "Enhance or restore image quality using Remini AI.",
+      "version": "7.7",
+      "category": "tools",
+      "desc": "Enhance or restore image quality using Remini AI",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "d4a9d21e1157d0e5809b7820304c9f9993d7d2793a4fd2cb5496a4ffbe5e5629",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "4b709081bf51f7e6008d43d8f01ea3e3f7db548831ff21cbd8d4242f6e08e572",
       "createdAt": "2026-12-19T16:14:55.806Z",
-      "updatedAt": "2026-12-19T17:48:48.460Z"
+      "updatedAt": "2026-12-19T17:53:21.257Z"
     },
     {
       "id": 1744,
@@ -1597,15 +1607,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "5.6",
       "category": "box chat",
       "desc": "Create/view/add/edit/change position/delete group rules of you",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "caf8b4b385cd882436367e996911631cc824bb00849e3fefe238d8ac73450f82",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "d373d718351649d2040f5de6e2ea61edd9afeae6e09a2ac2bf33bc1a79b7bf7f",
       "createdAt": "2026-12-19T16:14:58.988Z",
-      "updatedAt": "2026-12-19T17:41:13.327Z"
+      "updatedAt": "2026-12-19T17:53:24.173Z"
     },
     {
       "id": 1746,
@@ -1614,15 +1624,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "9.8",
       "category": "media",
-      "desc": "",
+      "desc": "Text to speech with multi-language character voices",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "1245e8277e1229238a381c9eb35a90d1989f66c1402b4ec7e920cf513a9ed85a",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "3badcc291c267a5509f28689d40e3529379faa5a3ce6ca5e9cc286d4ca55770c",
       "createdAt": "2026-12-19T16:15:00.780Z",
-      "updatedAt": "2026-12-19T17:44:21.005Z"
+      "updatedAt": "2026-12-19T17:53:26.039Z"
     },
     {
       "id": 1747,
@@ -1631,15 +1641,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "5.5",
       "category": "box chat",
       "desc": "Create and send notification to groups that you manage",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "669cf6dc32c399a8b620f8ad31b5f3c9241615f95d59f5156da3e29cef854a62",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "d55eff2d9a00a744bb3a659690aad1ad629b8930edea2606207dbadba10a335d",
       "createdAt": "2026-12-19T16:15:01.737Z",
-      "updatedAt": "2026-12-19T17:41:14.778Z"
+      "updatedAt": "2026-12-19T17:53:26.990Z"
     },
     {
       "id": 1749,
@@ -1648,7 +1658,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "owner",
       "desc": "Change bot avatar",
       "aliases": [
@@ -1656,10 +1666,10 @@
         "setavatar"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "33b2c4af9efe61e66efa8f2f3ec2426a488d314b285e8643f8413d0782050ba5",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "20d7b792e5e056a1fe956ddd0b5c188c01c66f9e90967e24c8930ce26feea8ae",
       "createdAt": "2026-12-19T16:15:04.874Z",
-      "updatedAt": "2026-12-19T17:41:17.479Z"
+      "updatedAt": "2026-12-19T17:53:30.075Z"
     },
     {
       "id": 1750,
@@ -1668,15 +1678,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "5.5",
       "category": "owner",
       "desc": "Set default language of bot for current chat or all chats",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "a0186c2d8c12af58b4168d975c1b1db9af3c7ed311a448dfd605fe47fe4755c2",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "4a35f5ff0a396ff5f7bc38dd632bc601ba074945d21fe6b83bc7a4846284769b",
       "createdAt": "2026-12-19T16:15:05.909Z",
-      "updatedAt": "2026-12-19T17:41:18.872Z"
+      "updatedAt": "2026-12-19T17:53:30.941Z"
     },
     {
       "id": 1751,
@@ -1685,15 +1695,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.2",
       "category": "owner",
       "desc": "Configure rankup",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "13c616fc2be72fb5eaa3c64eea0e2ce89ba0373e0d8259c071cf037bbaf01e78",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "e5ddfffe8105ccc99242ab96204ee281fe43b45effa7bedc62562d9c8b0faf1f",
       "createdAt": "2026-12-19T16:15:08.822Z",
-      "updatedAt": "2026-12-19T17:41:22.856Z"
+      "updatedAt": "2026-12-19T17:53:33.984Z"
     },
     {
       "id": 1752,
@@ -1702,15 +1712,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "info",
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c81bd6c1df48f54ee235f0eb3774d6529ea28b5fe0b0af281922b4f4d4ff6b0f",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "264653b29cee5fa869ab1ed7bc2155dd5d319e2fe9d70ea8c5c3f38fd7d27e05",
       "createdAt": "2026-12-19T16:15:09.927Z",
-      "updatedAt": "2026-12-19T17:41:24.090Z"
+      "updatedAt": "2026-12-19T17:53:34.842Z"
     },
     {
       "id": 1753,
@@ -1719,17 +1729,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.14",
+      "version": "5.14",
       "category": "custom",
       "desc": "Add a shortcut for your message in group chat",
       "aliases": [
         "short"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "36cfc97d4c0e38c25d19e37eff082ee0ec3eb2f93826cd759082f3f04ca72936",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "0303896d71a023342bc5d2ab3e244fddeaa9c38985d38649345fdc60852e2de4",
       "createdAt": "2026-12-19T16:15:12.211Z",
-      "updatedAt": "2026-12-19T17:41:26.686Z"
+      "updatedAt": "2026-12-19T17:53:36.775Z"
     },
     {
       "id": 1759,
@@ -1738,15 +1748,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "5.2",
       "category": "image",
       "desc": "Sort help list",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c2f258f1bd36fc5ea166e4daac62f547636f9cda8c68185f54960b41be74bbf2",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "b8c88751c3f8eb36b0b94c05727124e5b162c2804b16220ef1e25930d0b8c46a",
       "createdAt": "2026-12-19T16:15:19.450Z",
-      "updatedAt": "2026-12-19T17:41:28.120Z"
+      "updatedAt": "2026-12-19T17:53:42.945Z"
     },
     {
       "id": 1767,
@@ -1755,15 +1765,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "5.5",
       "category": "owner",
       "desc": "Manage group chat in bot system",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "317ebc30fd49b5d61ebb1adc527f317eda6e5cf9185ab0a62a2b4dace41642b5",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "6eee5b1b6b1c44d80dd462b3cea8df70acc532f130aceb7646d7168a16aa7220",
       "createdAt": "2026-12-19T16:15:28.024Z",
-      "updatedAt": "2026-12-19T17:41:30.802Z"
+      "updatedAt": "2026-12-19T17:53:51.525Z"
     },
     {
       "id": 1777,
@@ -1772,17 +1782,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "5.5",
       "category": "utility",
       "desc": "Translate text to the desired language",
       "aliases": [
         "trans"
       ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "c1e81ba60836edb120b70be51ed7b18f99aaa0371ebbeeb3ecccd3249bc4d908",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "09b36fab163ea7b446a63e60699327e592287e01e533ed7e1dcf6b8390308621",
       "createdAt": "2026-12-19T16:15:39.259Z",
-      "updatedAt": "2026-12-19T17:41:33.785Z"
+      "updatedAt": "2026-12-19T17:54:02.430Z"
     },
     {
       "id": 1783,
@@ -1791,15 +1801,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "5.3",
       "category": "info",
       "desc": "View facebook user id of user",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "1c92d5e5106c74b9bfb8402158461c4102c63a91ba5cc40ed0610b5f36394fc5",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "161479aca08355473a25de9ca4af310e1a6f69c4fa70e15394d3775c9cfcfe5a",
       "createdAt": "2026-12-19T16:15:45.303Z",
-      "updatedAt": "2026-12-19T17:41:35.114Z"
+      "updatedAt": "2026-12-19T17:54:08.651Z"
     },
     {
       "id": 1785,
@@ -1808,17 +1818,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "general",
       "desc": "",
       "aliases": [
         "upt"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "3836185aa54d77fdd3dee4bafe889db3a6eae4256453610608dd685dda1229dc",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "d1e83eb224dfb985f6b49c2ac390742f51d50582251eb358b9befab10227f7db",
       "createdAt": "2026-12-19T16:15:48.149Z",
-      "updatedAt": "2026-12-19T17:44:40.561Z"
+      "updatedAt": "2026-12-19T17:54:11.625Z"
     },
     {
       "id": 1786,
@@ -1827,15 +1837,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.4",
+      "version": "5.4",
       "category": "owner",
       "desc": "Manage users in bot system",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "fdfe3df2e5fa7dd57fd9052f67cfadf3ff03c488045348cf7b435086d8aa00cb",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "8eedbfb9a927080fbd86f943f6a5c15bc08d44480ec954a4d3c30d6a08ff8f04",
       "createdAt": "2026-12-19T16:15:49.076Z",
-      "updatedAt": "2026-12-19T17:41:37.894Z"
+      "updatedAt": "2026-12-19T17:54:12.588Z"
     },
     {
       "id": 1791,
@@ -1844,15 +1854,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.8",
+      "version": "5.8",
       "category": "box chat",
       "desc": "warn member in group, if they have 3 warns, they will be banned",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "82ffb7152d0674b338dd48187bcc846ecae2c87bac9929862d3e7c4a9913321b",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "4c4e6fcaaf38662d0e272fb721c7a090201138c07b332dc09eaff66fdd238da5",
       "createdAt": "2026-12-19T16:15:54.035Z",
-      "updatedAt": "2026-12-19T17:41:39.423Z"
+      "updatedAt": "2026-12-19T17:54:17.206Z"
     },
     {
       "id": 1793,
@@ -1861,17 +1871,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "5.5",
       "category": "admin",
       "desc": "Add, remove, edit whiteListIds role",
       "aliases": [
         "wl"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "b88bdecaa96213a6483ee6149cfa4a41d8e0423125049d2a79d35090cd5eeb53",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "6c5d6fd24c9720ed908f9096294553431d34113dbb8895d73c7fd9b273df1a4c",
       "createdAt": "2026-12-19T16:15:55.917Z",
-      "updatedAt": "2026-12-19T17:44:47.412Z"
+      "updatedAt": "2026-12-19T17:54:19.315Z"
     },
     {
       "id": 1794,
@@ -1880,17 +1890,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "5.5",
       "category": "admin",
       "desc": "Add, remove, edit whiteListThreadIds role",
       "aliases": [
         "wlt"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "2069df08e30eee1eeb355c6578e3d154783ec096637195d7d72f6d58722cf4ba",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "5b72b6ecc160f2783ddb34ced7c7e281ca09247c8d9265b90919b2ed51e2a2f7",
       "createdAt": "2026-12-19T16:15:56.869Z",
-      "updatedAt": "2026-12-19T17:44:48.671Z"
+      "updatedAt": "2026-12-19T17:54:20.255Z"
     },
     {
       "id": 1799,
@@ -1904,10 +1914,10 @@
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "032c4a693f4d7db96b27a2ea561000b1f9fc8d99d89fd1529705dd2ce7ad9921",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "12ba881c7b1ac2e901abbb609df2da6b26531e90c108fd956c3011abbdccef1b",
       "createdAt": "2026-12-19T16:16:02.266Z",
-      "updatedAt": "2026-12-19T17:41:48.107Z"
+      "updatedAt": "2026-12-19T17:54:25.412Z"
     },
     {
       "id": 1800,
@@ -1921,10 +1931,10 @@
       "desc": "Loop to all event in global.GoatBot.onEvent and run when have new event",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "658bf23d65486285917c0ac90c4f362192ae30fc6d259cb48fa64ac4d6de229c",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "5ad27a702ae851afaa0b1d4fe57f5ac3a12daa9597f3de8914b55a272ba0fa18",
       "createdAt": "2026-12-19T16:16:03.357Z",
-      "updatedAt": "2026-12-19T17:41:49.572Z"
+      "updatedAt": "2026-12-19T17:54:26.431Z"
     },
     {
       "id": 1803,
@@ -3050,17 +3060,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "7.7",
       "category": "ai",
-      "desc": "Chat with GPT-4 AI",
-      "aliases": [
-        "gpt4"
-      ],
+      "desc": "Chat with GPT AI assistant",
+      "aliases": [],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "e44d3d0f476e179c91e92477878bfdf3dd4390ae69ce7dbfb7b796d9435e6e06",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "deac199d762594f31174c537c6cd5c44ebbd509f63ce8f8187974ebec5de7b21",
       "createdAt": "2026-12-19T16:36:21.887Z",
-      "updatedAt": "2026-12-19T16:36:21.887Z"
+      "updatedAt": "2026-12-19T17:52:08.000Z"
     },
     {
       "id": 2907,
@@ -3088,15 +3096,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "5.7",
       "category": "love",
-      "desc": "",
-      "aliases": [],
+      "desc": "Generate a romantic kiss image by mentioning someone",
+      "aliases": [
+        "চুমা",
+        "কিস"
+      ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "3066cf8c859e74f21451f3224abfafdb5881d55d08c741df502dd93a5164eb03",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "0f2e834f89a5f30727b196913b4feb526773db66fa033b91e94af207d3ed71e7",
       "createdAt": "2026-12-19T16:38:42.934Z",
-      "updatedAt": "2026-12-19T16:38:42.934Z"
+      "updatedAt": "2026-12-19T17:52:30.275Z"
     },
     {
       "id": 3029,
@@ -3124,15 +3135,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
-      "category": "ai-image",
+      "version": "5.7",
+      "category": "image gen",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "e43fd6413989ac97fbd8bd0835c314e562e09305d1baf3d565818fa49de359fb",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "767f7ab5679222d100911ef54c58cb8655b5681b8d4b7fae7ae54906dce0513a",
       "createdAt": "2026-12-19T16:39:03.537Z",
-      "updatedAt": "2026-12-19T16:39:03.537Z"
+      "updatedAt": "2026-12-19T17:53:09.971Z"
     },
     {
       "id": 3063,
@@ -3141,15 +3152,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "7.7",
       "category": "fun",
-      "desc": "",
+      "desc": "Give someone a toilet effect",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "2afe0b4ce89d0ee5354dc8bf0cd74edd8dc9affa95695ac02732f59c246c4937",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "b7e5870e994d7a0421bde2df3e1079419075f1c30eec709d49932d68fe50b49d",
       "createdAt": "2026-12-19T16:39:38.939Z",
-      "updatedAt": "2026-12-19T16:39:38.939Z"
+      "updatedAt": "2026-12-19T17:53:59.093Z"
     },
     {
       "id": 3066,
@@ -3158,15 +3169,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "1.7",
+      "version": "6.7",
       "category": "fun",
-      "desc": "",
+      "desc": "Give someone a trash effect",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "0c1e5291bdebc5379bdaa8493853bbe69d16257de83e2f0d3f42daed06dc3c3a",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "745a44c753837aa2b20c63d9cd1b33e4d111801f13ec52debdceb90d36444832",
       "createdAt": "2026-12-19T16:39:42.038Z",
-      "updatedAt": "2026-12-19T16:39:42.038Z"
+      "updatedAt": "2026-12-19T17:54:03.333Z"
     },
     {
       "id": 3080,
