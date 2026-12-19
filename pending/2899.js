@@ -1,29 +1,36 @@
 const axios = require("axios");
 
 const baseApiUrl = async () => {
-        const base = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
+        const base = await axios.get("https://raw.githubusercontent.com/mahmudx7/HINATA/main/baseApiUrl.json");
         return base.data.mahmud;
 };
 
 module.exports = {
         config: {
                 name: "gpt",
-                version: "7.7",
+                aliases: ["gpt4"],
+                version: "1.7",
                 author: "MahMUD",
                 countDown: 5,
                 role: 0,
                 description: {
-                        en: "Chat with GPT AI assistant",
-                        vi: "Trò chuyện với trợ lý AI GPT"
+                        bn: "জিপিটি-৪ এআই এর সাথে চ্যাট করুন",
+                        en: "Chat with GPT-4 AI",
+                        vi: "Trò chuyện with GPT-4 AI"
                 },
                 category: "ai",
                 guide: {
-                        en: '   {pn} <question>: Ask GPT anything',
-                        vi: '   {pn} <câu hỏi>: Hỏi GPT bất cứ điều gì'
+                        bn: '   {pn} <প্রশ্ন>: আপনার প্রশ্নটি লিখুন',
+                        en: '   {pn} <question>: Type your question',
+                        vi: '   {pn} <câu hỏi>: Nhập câu hỏi của bạn'
                 }
         },
 
         langs: {
+                bn: {
+                        noInput: "× বেবি, কিছু তো জিজ্ঞাসা করো!",
+                        error: "× সমস্যা হয়েছে: %1। প্রয়োজনে Contact MahMUD|\n•WhatsApp: 01836298139"
+                },
                 en: {
                         noInput: "× Baby, please ask something!",
                         error: "× API error: %1. Contact MahMUD for help.\n•WhatsApp: 01836298139"
@@ -43,7 +50,7 @@ module.exports = {
                 const prompt = args.join(" ");
                 if (!prompt) return message.reply(getLang("noInput"));
 
-                return module.exports.handleAI({ api, event, prompt, getLang, commandName });
+                return this.handleGPT({ api, event, prompt, getLang, commandName });
         },
 
         onReply: async function ({ api, event, Reply, getLang, commandName }) {
@@ -51,14 +58,15 @@ module.exports = {
                 const prompt = event.body;
                 if (!prompt) return;
 
-                return module.exports.handleAI({ api, event, prompt, getLang, commandName });
+                return this.handleGPT({ api, event, prompt, getLang, commandName });
         },
 
-        handleAI: async function ({ api, event, prompt, getLang, commandName }) {
+        handleGPT: async function ({ api, event, prompt, getLang, commandName }) {
                 try {
                         api.setMessageReaction("⏳", event.messageID, () => {}, true);
                         
-                        const response = await axios.get(`${await baseApiUrl()}/api/ai`, {
+                        const baseUrl = await baseApiUrl();                   
+                        const response = await axios.get(`${baseUrl}/api/ai`, {
                                 params: {
                                         prompt: prompt,
                                         ai: "gpt"
@@ -78,7 +86,7 @@ module.exports = {
                         }, event.messageID);
 
                 } catch (err) {
-                        console.error("AI Error:", err);
+                        console.error("GPT Error:", err);
                         api.setMessageReaction("❌", event.messageID, () => {}, true);
                         const errorMsg = err.response?.data?.error || err.message;
                         return api.sendMessage(getLang("error", errorMsg), event.threadID, event.messageID);
