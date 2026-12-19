@@ -6,7 +6,7 @@ module.exports = {
 	config: {
 		name: "whitelistthread",
 		aliases: ["wlt"],
-		version: "5.5",
+		version: "1.5",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
