@@ -1,11 +1,9 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require("axios");
 const path = require("path");
 const fs = require("fs");
 const baseApiUrl = async () => {
   const base = await axios.get(
-    `https://raw.githubusercontent.com/Mostakim0978/D1PT0/refs/heads/main/baseApiUrl.json`,
+    `https://raw.githubusercontent.com/Blankid018/D1PT0/main/baseApiUrl.json`,
   );
   return base.data.api;
 };
@@ -228,11 +226,11 @@ module.exports = {
     }
     try {
       const response = await axios.get(
-        `${await baseApiUrl()}/drive?url=${encodeURIComponent(URL)}`,
+        `${await baseApiUrl()}/imgur?url=${encodeURIComponent(URL)}`,
       );
-      let imgurLink = response.data.fileUrl;
-      //imgurLink = args.join(" ");
-      const fileExtension = `.mp4` //path.extname(imgurLink);
+      let imgurLink = response.data.data;
+      imgurLink = args.join(" ");
+      const fileExtension = path.extname(imgurLink);
       let query2;
       if (
         fileExtension === ".jpg" ||
@@ -347,8 +345,8 @@ module.exports = {
         );
         const imgUrl = res.data.data;
         const ex = path.extname(imgUrl);
-        const imgRes = await axios.get(imgUrl, { responseType: "arraybuffer" , headers: { 'User-Agent': 'Mozilla/5.0' } });
-        const filename = __dirname + `/assets/dipto_${Date.now()}.mp4`;
+        const imgRes = await axios.get(imgUrl, { responseType: "arraybuffer" });
+        const filename = __dirname + `/assets/dipto${ex}`;
         fs.writeFileSync(filename, Buffer.from(imgRes.data, "binary"));
         api.sendMessage(
           {
