@@ -22,7 +22,7 @@ function darken(hex, amt) {
 module.exports = {
     config: {
         name: "bank",
-        version: "1.0.7",
+        version: "0.0.7",
         author: "Azadx69x",
         role: 0,
         shortDescription: "𝐔𝐥𝐭𝐢𝐦𝐚𝐭𝐞 𝐁𝐚𝐧𝐤𝐢𝐧𝐠 𝐒𝐲𝐬𝐭𝐞𝐦",
