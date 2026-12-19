@@ -1,3 +1,4 @@
+
 const axios = require("axios");
 const fs = require("fs-extra");
 const canvas = require("canvas");
@@ -6,21 +7,21 @@ module.exports = {
   config: {
     name: "mia",
     aliases: ["mia khalifa"],
-    author: "Otineeeeyyyy",//fixed by Denish and updated 
+    author: "Otineeeeyyyy",
     countDown: 5,
     role: 0,
-    category: "fun",
+    category: "write",
+    shortDescription: {
+      en: "",
+    },
   },
-
   wrapText: async (ctx, text, maxWidth) => {
     return new Promise((resolve) => {
       if (ctx.measureText(text).width < maxWidth) return resolve([text]);
       if (ctx.measureText("W").width > maxWidth) return resolve(null);
-
       const words = text.split(" ");
       const lines = [];
       let line = "";
-
       while (words.length > 0) {
         let split = false;
         while (ctx.measureText(words[0]).width >= maxWidth) {
@@ -32,60 +33,53 @@ module.exports = {
             words.splice(1, 0, temp.slice(-1));
           }
         }
-
-        if (ctx.measureText(`${line}${words[0]}`).width < maxWidth) {
+        if (ctx.measureText(`${line}${words[0]}`).width < maxWidth)
           line += `${words.shift()} `;
-        } else {
+        else {
           lines.push(line.trim());
           line = "";
         }
-
         if (words.length === 0) lines.push(line.trim());
       }
-      resolve(lines);
+      return resolve(lines);
     });
   },
 
   onStart: async function ({ api, event, args }) {
+    let { senderID, threadID, messageID } = event;
     const { loadImage, createCanvas } = require("canvas");
-    let { threadID, messageID } = event;
-
-    const text = args.join(" ");
-    if (!text) return api.sendMessage("Enter text!", threadID, messageID);
-
-    const imageURL = "https://i.ibb.co/4gDpt4Tx/img-1765026096438.jpg";
-    const pathImg = __dirname + "/cache/mia.png";
-
-    try {
-      const res = await axios.get(imageURL, { responseType: "arraybuffer" });
-      fs.writeFileSync(pathImg, Buffer.from(res.data));
-    } catch (err) {
-      return api.sendMessage("❌ Failed to download image!", threadID, messageID);
-    }
-
-    const baseImage = await loadImage(pathImg);
-    const canvasImg = createCanvas(baseImage.width, baseImage.height);
-    const ctx = canvasImg.getContext("2d");
-
-    // Draw image
-    ctx.drawImage(baseImage, 0, 0, canvasImg.width, canvasImg.height);
-
-    // 🔥 FIXED TEXT SETTINGS
-    ctx.font = "300 32px Arial"; // thin + smaller
+    const fs = require("fs-extra");
+    const axios = require("axios");
+    let pathImg = __dirname + "/cache/mia.png";
+    var text = args.join(" ");
+    if (!text)return api.sendMessage(
+      "Enter the content of the comment on the board",
+      threadID,
+      messageID
+    );
+    let getPorn = (
+      await axios.get(`https://imgur.com/iXbcwYy.png`, {
+        responseType: "arraybuffer",
+      })
+    ).data;
+    fs.writeFileSync(pathImg, Buffer.from(getPorn, "utf-8"));
+    let baseImage = await loadImage(pathImg);
+    let canvas = createCanvas(baseImage.width, baseImage.height);
+    let ctx = canvas.getContext("2d");
+    ctx.drawImage(baseImage, 0, 0, canvas.width, canvas.height);
+    ctx.font = "400 20px Arial";
     ctx.fillStyle = "#000000";
     ctx.textAlign = "start";
-
-    // Wrap text
+    let fontSize = 250;
+    while (ctx.measureText(text).width > 2600) {
+      fontSize--;
+      ctx.font = `400 ${fontSize}px Arial, sans-serif`;
+    }
     const lines = await this.wrapText(ctx, text, 600);
-
-    // 🔥 MOVE TEXT DOWN (was 120, changed to 160)
-    const startY = 160;
-
-    ctx.fillText(lines.join("\n"), 50, startY);
-
-    // Save final
-    fs.writeFileSync(pathImg, canvasImg.toBuffer());
-
+    ctx.fillText(lines.join("\n"), 50, 120); //comment
+    ctx.beginPath();
+    const imageBuffer = canvas.toBuffer();
+    fs.writeFileSync(pathImg, imageBuffer);
     return api.sendMessage(
       { attachment: fs.createReadStream(pathImg) },
       threadID,
