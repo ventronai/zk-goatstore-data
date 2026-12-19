@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 6417,
+  "nextId": 6506,
   "entries": [
     {
       "id": 1229,
@@ -6134,15 +6134,15 @@
       "author": "EryXenX",
       "version": "1.7",
       "category": "owner",
-      "desc": "[object Object]",
+      "desc": "Manage whitelist mode and allowed users",
       "aliases": [
         "wl"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "7b6074e41daa59144976a6faa29800f879bca293e59ee79cc1a3375269bf2752",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "ec21a1c373af46511839a31c09164a4a2c5d3835524d4f5822a275a1eaf93c9f",
       "createdAt": "2026-12-19T17:05:52.665Z",
-      "updatedAt": "2026-12-19T18:20:28.629Z"
+      "updatedAt": "2026-12-19T19:02:57.830Z"
     },
     {
       "id": 4042,
@@ -6151,15 +6151,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "EryXenX",
-      "version": "1.1.2",
+      "version": "1.0.1",
       "category": "media",
-      "desc": "Upload files to Catbox and get direct links",
+      "desc": "Upload file to Catbox",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "6beff500a373c69bf557bdf89cbd0957a6d3a26a0428da2cecb8613869a881fe",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "e96d0f217b3deb4fb3a480d3abb5c7a83d4ac63d6f17a654ff2f157b1622ea68",
       "createdAt": "2026-12-19T17:06:14.076Z",
-      "updatedAt": "2026-12-19T18:18:36.527Z"
+      "updatedAt": "2026-12-19T19:03:21.219Z"
     },
     {
       "id": 4072,
@@ -6175,10 +6175,10 @@
         "nanobanana"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "342a31aa6ff9af8c4492a45b4427545007ee219ddbf2820a1ef37f8faa471064",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "fc98c26ae5c641f5ef52e7392578ca41e7d9de8c11b7babb406d9bd24658d5be",
       "createdAt": "2026-12-19T17:07:02.449Z",
-      "updatedAt": "2026-12-19T18:18:44.570Z"
+      "updatedAt": "2026-12-19T19:04:12.169Z"
     },
     {
       "id": 4073,
@@ -6187,17 +6187,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "EryXenX",
-      "version": "1.4.1",
+      "version": "1.4",
       "category": "fun",
-      "desc": "Put someone's avatar into the meme template",
+      "desc": "No description",
       "aliases": [
         "12vatari"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "a437b83e2e7288c6fc32424464d15e29aebb803aeaed747d886bf92032faae00",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "d211efa3678a390bebde01ed1101d5d77bdb02c54167c4f526cb686214a29ecd",
       "createdAt": "2026-12-19T17:07:03.908Z",
-      "updatedAt": "2026-12-19T18:18:17.966Z"
+      "updatedAt": "2026-12-19T19:04:14.129Z"
     }
   ]
 }
