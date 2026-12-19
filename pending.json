@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 9709,
+  "nextId": 9799,
   "entries": [
     {
       "id": 1229,
@@ -6037,16 +6037,19 @@
       "name": "wifey",
       "kind": "command",
       "framework": "goat",
-      "author": "kshitiz",
+      "author": "Kshitiz",
       "version": "1.0",
       "category": "fun",
-      "desc": "[object Object]",
-      "aliases": [],
+      "desc": "Get random wifey video",
+      "aliases": [
+        "hot",
+        "wife"
+      ],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "60b872bc71e567e88d70e97244ff7fbdb0902716774ff603e1682b85454bf791",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "c3f594c3fec49d96c2e461783a8e59f7af7dc30ab1dd0d699df922f8c8ca21ed",
       "createdAt": "2026-12-19T17:03:32.973Z",
-      "updatedAt": "2026-12-19T20:30:08.570Z"
+      "updatedAt": "2026-12-19T21:44:36.323Z"
     },
     {
       "id": 3945,
@@ -6056,17 +6059,17 @@
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
       "version": "2.0",
-      "category": "fun",
-      "desc": "[object Object]",
+      "category": "tag fun",
+      "desc": "🔮 ব্যক্তিগত ভাগ্য গণনা সিস্টেম",
       "aliases": [
         "bhobisshot",
         "fate"
       ],
       "uploaderID": "",
-      "source": "github:rocky-bot-320/Messenger-goat-bot",
-      "codeHash": "a9b2b88cff75686849b07beedfb55cf243b2da19770e85db41873ae70d4d9306",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "0300af2e871c9b9457d41356edfb4b0dc6c83843f83163c3f832c35a09cff8f4",
       "createdAt": "2026-12-19T17:03:41.417Z",
-      "updatedAt": "2026-12-19T20:15:18.022Z"
+      "updatedAt": "2026-12-19T21:44:45.000Z"
     },
     {
       "id": 3962,
@@ -6075,15 +6078,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "4.1",
+      "version": "3.0",
       "category": "love",
       "desc": "Propose someone with gender-based images",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "facde1278a80d82d2b443acccfee51c58f8163a01b9fd3b18dfec6bce5ab229b",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "2c8b4077811555c2735382d15be067d7d74470321d22e9c1549c8b905c208944",
       "createdAt": "2026-12-19T17:04:08.241Z",
-      "updatedAt": "2026-12-19T20:13:25.996Z"
+      "updatedAt": "2026-12-19T21:45:11.986Z"
     },
     {
       "id": 3963,
@@ -6092,18 +6095,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "5.1",
+      "version": "4.0",
       "category": "economy",
-      "desc": "[object Object]",
+      "desc": "Buy and check premium membership status",
       "aliases": [
         "premiumbuy",
         "prebuy"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "7beffe6f425df1fd3542024239ae33197b62ada133ecbf79f60c22c89adf7d38",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "6ab9790aa9be3eee46e520ea71ead3ea83aca4eba1abe1e56209245eb71faa88",
       "createdAt": "2026-12-19T17:04:09.781Z",
-      "updatedAt": "2026-12-19T20:13:22.973Z"
+      "updatedAt": "2026-12-19T21:45:13.882Z"
     },
     {
       "id": 3964,
@@ -6112,15 +6115,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "nexo",
-      "version": "1.0",
-      "category": "fun",
+      "version": "1.1",
+      "category": "tag fun",
       "desc": "Pet a user",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "a264eaf2949b46194ea93c7ad4a5a931b9395c089f6c52acd6a368ff7d265f6e",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "5aeae21a10c28f1ac20963a7c5f59cdee3adc69895a14f04410838e78d2cbcf9",
       "createdAt": "2026-12-19T17:04:11.305Z",
-      "updatedAt": "2026-12-19T21:19:05.682Z"
+      "updatedAt": "2026-12-19T21:45:15.877Z"
     },
     {
       "id": 4028,
