@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "nextId": 7058,
+  "nextId": 7059,
   "meta": {
-    "upstreamOffset:miraistore:store.cloudrx.cyou:command": 1500
+    "upstreamOffset:miraistore:store.cloudrx.cyou:command": 1600
   },
   "entries": [
     {
@@ -2806,7 +2806,7 @@
       "desc": "",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:44:36.618Z",
       "featured": false,
@@ -2825,7 +2825,7 @@
       "desc": "",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:44:37.589Z",
       "featured": false,
@@ -2844,7 +2844,7 @@
       "desc": "trunks Video",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T17:44:38.599Z",
       "featured": false,
@@ -57521,6 +57521,27 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T19:21:30.091Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 7058,
+      "name": "gushi",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Converted by ariyan",
+      "version": "2.0",
+      "category": "fun",
+      "desc": "🥊 Punch someone",
+      "aliases": [
+        "punch"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "05b6878094caeaf985f43adaf03e8bc0abdb6b894303c7c52d6fa2d3558a4d48",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T19:21:33.641Z",
       "featured": false,
       "likedBy": []
     }
