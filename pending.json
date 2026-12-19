@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8790,
+  "nextId": 8798,
   "entries": [
     {
       "id": 1229,
@@ -3041,10 +3041,10 @@
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "024f34bb2cd73ef922f77d3b7ebd507e32228815cd5ee22a8654c15f5a609e2d",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "cd5dea3759d631c7c883ef2c96d979e09bff36169bc183d687ae16aeca1e112c",
       "createdAt": "2026-12-19T16:35:36.629Z",
-      "updatedAt": "2026-12-19T18:35:00.281Z"
+      "updatedAt": "2026-12-19T20:30:44.330Z"
     },
     {
       "id": 2899,
