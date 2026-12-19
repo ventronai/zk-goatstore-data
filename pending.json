@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7373,
+  "nextId": 7455,
   "entries": [
     {
       "id": 1229,
@@ -1713,13 +1713,13 @@
       "author": "NTKhang",
       "version": "1.4",
       "category": "info",
-      "desc": "Edit role of command (commands with role < 2)",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:FX-SIF4T/GOATBOT-V2",
-      "codeHash": "223eddf7567b18ba44871acd39e67cca2592bc13de5fdb52f2401c4bfc1fe8b9",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "3558aa00e20b1b9e5320afe36121b23b8a5ab54a3d023a4f360aedecc4c15231",
       "createdAt": "2026-12-19T16:15:09.927Z",
-      "updatedAt": "2026-12-19T18:36:15.257Z"
+      "updatedAt": "2026-12-19T19:33:02.509Z"
     },
     {
       "id": 1753,
@@ -3109,17 +3109,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "Otineeeeyyyy",
-      "version": "1.0.0",
+      "version": "N/A",
       "category": "fun",
-      "desc": "",
+      "desc": "No description",
       "aliases": [
         "mia khalifa"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "f8f3938829f7bb2115376142227d56f4c76c0e86a4409acfa761b2b5343a3a5a",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "79a2b49a1809a9c7caa7541b390fd580f6bcb8b561b0ef69a732e95f54cd8e78",
       "createdAt": "2026-12-19T16:38:50.667Z",
-      "updatedAt": "2026-12-19T18:35:43.328Z"
+      "updatedAt": "2026-12-19T19:33:06.458Z"
     },
     {
       "id": 3041,
@@ -8811,6 +8811,42 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T19:26:01.057Z",
       "updatedAt": "2026-12-19T19:26:01.057Z"
+    },
+    {
+      "id": 7438,
+      "targetId": 4210,
+      "name": "tiksr",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Arafat",
+      "version": "1.4",
+      "category": "media",
+      "desc": "No description",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "d0ce95e10465f83cb5e1c753a2f0594093ae5c4dc3885d5d7882e9b7e3b9f974",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:33:18.302Z",
+      "updatedAt": "2026-12-19T19:33:18.302Z"
+    },
+    {
+      "id": 7451,
+      "targetId": 5432,
+      "name": "lyrics",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Nazrul",
+      "version": "1.0",
+      "category": "song lyrics",
+      "desc": "No description",
+      "aliases": [
+        "lr"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "4a3e908d9872a5ad1501b3c2d68dc78f1ac6455a2f7ef670c9c9867f0c4d6f60",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:33:40.022Z",
+      "updatedAt": "2026-12-19T19:33:40.022Z"
     }
   ]
 }
