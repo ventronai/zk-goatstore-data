@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 11180,
+  "nextId": 11229,
   "entries": [
     {
       "id": 1229,
@@ -118,10 +118,10 @@
       "desc": "send report, feedback, bug,... to admin bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "1966ed1c6793fd3a9e0123187a53e43ff21ca5050faa384e8071b55652287399",
+      "source": "github:FX-SIF4T/GOATBOT-V2",
+      "codeHash": "bfd9ec25b7e91e7d18e10b2a715e58ed06cd8d60bbd002a65476b31767e6b12b",
       "createdAt": "2026-12-19T16:07:27.023Z",
-      "updatedAt": "2026-12-19T22:36:56.890Z"
+      "updatedAt": "2026-12-19T22:44:29.800Z"
     },
     {
       "id": 1340,
