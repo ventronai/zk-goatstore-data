@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const { config } = global.GoatBot;
 const { writeFileSync } = require("fs-extra");
 
