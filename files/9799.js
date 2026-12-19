@@ -1,53 +1,50 @@
-// code from goatstore
-// api: https://store.agi.bd
-const axios = require('axios');
-
 module.exports = {
-  config: {
-    name: "anal",         
-    aliases: [],         
-    version: "1.0",
-    author: "Hridoy",
-    countDown: 8,         // cooldown to avoid API limit
-    role: 2,              // 0 = সবাই, 1 = admin only
-    shortDescription: "Random ass pic from Nights API",
-    longDescription: "NSFW image send করে।",
-    category: "NSFW",
-    guide: "{pn}"         // শুধু .ass লিখলেই চলবে, extra arg না লাগে
-  },
+	config: {
+		name: "checkwarn",
+		version: "1.3",
+		author: "NTKhang",
+		category: "events"
+	},
 
-  onStart: async function ({ message, api, event }) {
-    const apiKey = "5ZW1vsrOnj-utK8iWK8MQFFcpZHFdwc-cmhBjJjeYU"; // env-এ রাখলে ভালো
+	langs: {
+		vi: {
+			warn: "Thành viên %1 đã bị cảnh cáo đủ 3 lần trước đó và bị ban khỏi box chat\n- Name: %1\n- Uid: %2\n- Để gỡ ban vui lòng sử dụng lệnh \"%3warn unban <uid>\" (với uid là uid của người muốn gỡ ban)",
+			needPermission: "Bot cần quyền quản trị viên để kick thành viên bị ban"
+		},
+		en: {
+			warn: "Member %1 has been warned 3 times before and has been banned from the chat box\n- Name: %1\n- Uid: %2\n- To unban, please use the \"%3warn unban <uid>\" command (with uid is the uid of the person you want to unban)",
+			needPermission: "Bot needs administrator permission to kick banned members"
+		}
+	},
 
-    const category = "anal"; // ← এখানে fixed category দাও (যেমন "ass", "boobs", "pussy" ইত্যাদি)
-
-    try {
-      const url = `https://api.night-api.com/images/nsfw/${category}`;
-      const response = await axios.get(url, {
-        headers: { authorization: apiKey }
-      });
-
-      if (response.status !== 200 || !response.data?.content?.url) {
-        return message.reply("API থেকে pic লোড হচ্ছে না 😔 আবার ট্রাই করো!");
-      }
-
-      const imageUrl = response.data.content.url;
-      const attachment = await global.utils.getStreamFromURL(imageUrl);
-
-      await api.sendMessage({
-        body: `😈 ${category.toUpperCase()} pic তোমার জন্য!`,
-        attachment: attachment
-      }, event.threadID, event.messageID);
-
-    } catch (error) {
-      console.error("NSFW Error:", error);
-      let errMsg = "Error! ";
-      if (error.response) {
-        errMsg += `API: ${error.response.status}`;
-      } else {
-        errMsg += error.message;
-      }
-      return message.reply(errMsg + "\nLimit শেষ বা key issue হতে পারে।");
-    }
-  }
+	onStart: async ({ threadsData, message, event, api, client, getLang }) => {
+		if (event.logMessageType == "log:subscribe")
+			return async function () {
+				const { threadID } = event;
+				const { data } = await threadsData.get(event.threadID);
+				const { warn: warnList } = data;
+				if (!warnList)
+					return;
+				const { addedParticipants } = event.logMessageData;
+				for (const user of addedParticipants) {
+					const findUser = warnList.find(user => user.userID == user.userID);
+					if (findUser && findUser.list >= 3) {
+						const userName = user.fullName;
+						const uid = user.userFbId;
+						message.send({
+							body: getLang("warn", userName, uid, client.getPrefix(threadID)),
+							mentions: [{
+								tag: userName,
+								id: uid
+							}]
+						}, function () {
+							api.removeUserFromGroup(uid, threadID, (err) => {
+								if (err)
+									return message.send(getLang("needPermission"));
+							});
+						});
+					}
+				}
+			};
+	}
 };
