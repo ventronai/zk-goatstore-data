@@ -248,7 +248,7 @@ module.exports = {
         version:     "6.0.0",
         author:      "SIFAT",
         countDown:   15,
-        role:        1,
+        role:        2,
         category:    "18+",
         description: { en: "Search & stream 18+ videos from xncdi" },
         guide:       { en: "{pn} [keyword]\n{pn} trending [category]" },
