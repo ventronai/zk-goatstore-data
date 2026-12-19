@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "nextId": 5963,
+  "nextId": 5967,
   "meta": {
-    "upstreamOffset:miraistore:store.cloudrx.cyou:command": 300
+    "upstreamOffset:miraistore:store.cloudrx.cyou:command": 400
   },
   "entries": [
     {
@@ -21801,7 +21801,7 @@
         "hvdo"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:08:12.053Z",
       "featured": false,
@@ -21822,7 +21822,7 @@
         "hvdo"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:08:12.989Z",
       "featured": false,
@@ -21841,7 +21841,7 @@
       "desc": " ",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:08:14.057Z",
       "featured": false,
@@ -21860,7 +21860,7 @@
       "desc": " ",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:08:15.144Z",
       "featured": false,
@@ -21879,7 +21879,7 @@
       "desc": "",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:08:19.535Z",
       "featured": false,
@@ -21900,7 +21900,7 @@
         "is"
       ],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:08:20.520Z",
       "featured": false,
@@ -21919,7 +21919,7 @@
       "desc": "Generate an image.",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:08:21.420Z",
       "featured": false,
@@ -21938,7 +21938,7 @@
       "desc": "[object Object]",
       "aliases": [],
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "installs": 0,
       "uploadDate": "2026-12-19T18:08:22.252Z",
       "featured": false,
@@ -38072,6 +38072,94 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-19T18:48:29.395Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 5963,
+      "name": "song",
+      "kind": "command",
+      "framework": "goat",
+      "author": "ISHIGAMI⚡",
+      "version": "3.2.0",
+      "category": "media",
+      "desc": "No description",
+      "aliases": [
+        "sing",
+        "play",
+        "music"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "bcee08f787a07dc6e87ac6259f9b4b58860277aa1a40a847c8af6657ed127154",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T18:48:42.755Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 5964,
+      "name": "pfpchange",
+      "kind": "command",
+      "framework": "goat",
+      "author": "AETHER ✝️",
+      "version": "1.0",
+      "category": "owner",
+      "desc": "No description",
+      "aliases": [
+        "changepfp",
+        "setpfp",
+        "setavt",
+        "changeavt"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "fdec46e87f592d59e201ac91ad16bb7c1ee3c26d961c69936be754dc0f33b688",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T18:48:44.219Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 5965,
+      "name": "eclipse",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Bunny",
+      "version": "1.0.0",
+      "category": "system",
+      "desc": "Eclipse cyberpunk protocol",
+      "aliases": [
+        "ecl",
+        "protocol"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "67aa3ed552792465850ed5a4f62c43fe82bb7857163f9a4bcb7e1d64f9b00f06",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T18:48:45.711Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 5966,
+      "name": "anya",
+      "kind": "command",
+      "framework": "goat",
+      "author": "kshitiz + modified by Arijit",
+      "version": "6.3",
+      "category": "ai",
+      "desc": "Chat with Anya (EN/HI/JA TTS + Bold Names)",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "de79cf88d5f64f399accf146eebe66dfeeb89a7de9764c0d18d14a4284c8b75b",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T18:48:47.217Z",
       "featured": false,
       "likedBy": []
     }
