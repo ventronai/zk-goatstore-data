@@ -1,98 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
-const moment = require("moment-timezone");
+
+const axios = require("axios");
 
 module.exports = {
- config: {
- name: "active",
- aliases: ["act", "activity", "today"],
- version: "3.0",
- author: "Sakib",
- countDown: 3,
- role: 0,
- description: { en: "Today active list" },
- category: "group",
- guide: { en: "{pn}" }
- },
+  config: {
+    name: "bakugo",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
+    role: 0,
+    shortDescription: "bakugo Video",
+    longDescription: "bakugo Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
+  },
 
- onStart: async function ({ api, event, usersData, threadsData }) {
- const { threadID, messageID } = event;
- const today = moment.tz("Asia/Dhaka").format("YYYY-MM-DD");
- const threadData = await threadsData.get(threadID);
- let activeData = threadData.data?.activeToday;
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
- // যদি ডেটা না থাকে বা তারিখ পুরানো হয়
- if (!activeData || activeData.date!== today) {
- return api.sendMessage(
- `📊 𝗧𝗢𝗗𝗔𝗬 𝗔𝗖𝗧𝗜𝗩𝗘\n\n📅 তারিখ: ${today}\n\n❥ আজকে এখনো কেউ মেসেজ করেনি!\nএকটা মেসেজ দিয়ে আবার active লিখো।`,
- threadID,
- messageID
- );
- }
+    const TEXT = {
+      title: `${EMOJI}Bakugo 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
 
- const users = activeData.users;
- if (Object.keys(users).length === 0) {
- return api.sendMessage(`📊 আজকে এখনো কেউ active না\n📅 ${today}`, threadID, messageID);
- }
+    let keyword = "bakugo";
+    if (args.length) keyword = `bakugo ${args.join(" ")}`;
 
- const sorted = Object.entries(users).sort((a, b) => b[1] - a[1]);
+    try {
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
- let msg = `╭─❍ 📊 𝗧𝗢𝗗𝗔𝗬 𝗔𝗖𝗧𝗜𝗩𝗘 ❍─╮\n`;
- msg += `│ 📅 ${today}\n`;
- msg += `│ 👥 Total Active: ${sorted.length} জন\n`;
- msg += `│ 💬 Total Msg: ${Object.values(users).reduce((a,b)=>a+b,0)} টা\n`;
- msg += `│\n`;
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
 
- for (let i = 0; i < sorted.length; i++) {
- if (i >= 25) break; // Top 25
- const [uid, count] = sorted[i];
- let name;
- try {
- name = await usersData.getName(uid);
- } catch {
- name = uid;
- }
- const medal = i==0? "🥇" : i==1? "🥈" : i==2? "🥉" : ` ${i+1}.`;
- msg += `│ ${medal} ${name} » ${count} টা\n`;
- }
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
 
- msg += `╰─❍─❍─❍─❍─❍─❍─❍─╯`;
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
+        );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+      }
 
- return api.sendMessage(msg, threadID, messageID);
- },
-
- onChat: async function ({ event, threadsData, api }) {
- const { threadID, senderID } = event;
- if (!threadID ||!senderID) return;
- if (senderID === api.getCurrentUserID()) return; // Bot ignore
-
- const today = moment.tz("Asia/Dhaka").format("YYYY-MM-DD");
-
- try {
- const threadData = await threadsData.get(threadID);
- let activeData = threadData.data?.activeToday;
-
- // নতুন দিন হলে রিসেট
- if (!activeData || activeData.date!== today) {
- activeData = {
- date: today,
- users: {}
- };
- }
-
- if (!activeData.users) activeData.users = {};
-
- // Count +1
- activeData.users[senderID] = (activeData.users[senderID] || 0) + 1;
-
- await threadsData.set(threadID, {
- data: {
- ...(threadData.data || {}),
- activeToday: activeData
- }
- });
- } catch (e) {
- console.log("Active Error: " + e.message);
- }
- }
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+    }
+  }
 };
