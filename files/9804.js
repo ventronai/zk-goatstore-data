@@ -1,151 +1,132 @@
-// code from goatstore
-// api: https://store.agi.bd
-const { createCanvas, loadImage } = require("canvas");
-const fs = require("fs-extra");
-const path = require("path");
-const axios = require("axios");
-
-const TEMPLATE = "https://i.ibb.co/d4t3zFX1/9ecb1f5f3a79.jpg";
-
-const SLOTS = {
-  male: {
-    sender: { x: 177, y: 78, size: 90 },
-    target: { x: 430, y: 172, size: 90 }
-  },
-  female: {
-    sender: { x: 177, y: 78, size: 90 },
-    target: { x: 430, y: 172, size: 90 }
-  }
-};
-
-const FALLBACK_AVATAR = uid =>
-  `https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
-
-function react(api, emoji, messageID) {
-  return new Promise(resolve => {
-    try {
-      api.setMessageReaction(emoji, messageID, () => resolve(), true);
-    } catch (e) {
-      resolve();
-    }
-  });
-}
-
-async function getBuffer(url) {
-  const res = await axios.get(url, { responseType: "arraybuffer", timeout: 30000 });
-  return Buffer.from(res.data);
-}
-
-async function loadAvatar(uid, usersData) {
-  let url;
-  try {
-    url = await usersData.getAvatarUrl(uid);
-  } catch (e) {
-    url = FALLBACK_AVATAR(uid);
-  }
-  let buffer;
-  try {
-    buffer = await getBuffer(url);
-  } catch (e) {
-    buffer = await getBuffer(FALLBACK_AVATAR(uid));
-  }
-  return loadImage(buffer);
-}
-
-function resolveTarget(event, args) {
-  const mentionIds = Object.keys(event.mentions || {});
-  if (mentionIds.length > 0) return mentionIds[0];
-
-  if (event.messageReply && event.messageReply.senderID) {
-    return event.messageReply.senderID;
-  }
-
-  const idArg = args.find(a => /^\d{6,}$/.test(String(a)));
-  if (idArg) return String(idArg);
-
-  return event.senderID;
-}
-
-function drawCircle(ctx, img, slot) {
-  const cx = slot.x + slot.size / 2;
-  const cy = slot.y + slot.size / 2;
-  const r = slot.size / 2;
-
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.closePath();
-  ctx.clip();
-  ctx.drawImage(img, slot.x, slot.y, slot.size, slot.size);
-  ctx.restore();
-
-  ctx.beginPath();
-  ctx.arc(cx, cy, r - 1.5, 0, Math.PI * 2);
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "#ffffff";
-  ctx.stroke();
-}
+const moment = require("moment-timezone");
 
 module.exports = {
   config: {
-    name: "lathi",
-    version: "2.2",
-    author: "Anik Islam Sadik",
-    countDown: 5,
-    role: 0,
-    category: "fun"
+    name: "accept",
+    aliases: ['acp'],
+    version: "1.0",
+    author: "Arafat",
+    countDown: 8,
+    role: 2,
+    shortDescription: "accept users",
+    longDescription: "accept users",
+    category: "system",
   },
 
-  onStart: async function ({ api, event, args, message, usersData }) {
-    const cacheDir = path.join(__dirname, "cache");
-    fs.ensureDirSync(cacheDir);
+  onReply: async function ({ message, Reply, event, api, commandName }) {
+    const { author, listRequest, messageID } = Reply;
+    if (author !== event.senderID) return;
+    const args = event.body.replace(/ +/g, " ").toLowerCase().split(" ");
 
-    const senderID = event.senderID;
-    const targetID = resolveTarget(event, args);
-    const outPath = path.join(cacheDir, `lathi_${targetID}_${Date.now()}.png`);
+    clearTimeout(Reply.unsendTimeout); // Clear the timeout if the user responds within the countdown duration
 
-    await react(api, "⏳", event.messageID);
+    const form = {
+      av: api.getCurrentUserID(),
+      fb_api_caller_class: "RelayModern",
+      variables: {
+        input: {
+          source: "friends_tab",
+          actor_id: api.getCurrentUserID(),
+          client_mutation_id: Math.round(Math.random() * 19).toString()
+        },
+        scale: 3,
+        refresh_num: 0
+      }
+    };
 
-    try {
-      let gender = null;
-      const lowered = args.map(a => String(a).toLowerCase());
-      if (lowered.includes("male")) gender = "male";
-      else if (lowered.includes("female")) gender = "female";
+    const success = [];
+    const failed = [];
 
-      if (!gender) {
-        try {
-          const info = await api.getUserInfo(targetID);
-          gender = info[targetID] && info[targetID].gender === 1 ? "female" : "male";
-        } catch (e) {
-          gender = "male";
+    if (args[0] === "add") {
+      form.fb_api_req_friendly_name = "FriendingCometFriendRequestConfirmMutation";
+      form.doc_id = "3147613905362928";
+    }
+    else if (args[0] === "del") {
+      form.fb_api_req_friendly_name = "FriendingCometFriendRequestDeleteMutation";
+      form.doc_id = "4108254489275063";
+    }
+    else {
+      return api.sendMessage("Please select <add | del > <target number | or \"all\">", event.threadID, event.messageID);
+    }
+
+    let targetIDs = args.slice(1);
+
+    if (args[1] === "all") {
+      targetIDs = [];
+      const lengthList = listRequest.length;
+      for (let i = 1; i <= lengthList; i++) targetIDs.push(i);
+    }
+
+    const newTargetIDs = [];
+    const promiseFriends = [];
+
+    for (const stt of targetIDs) {
+      const u = listRequest[parseInt(stt) - 1];
+      if (!u) {
+        failed.push(`Can't find stt ${stt} in the list`);
+        continue;
+      }
+      form.variables.input.friend_requester_id = u.node.id;
+      form.variables = JSON.stringify(form.variables);
+      newTargetIDs.push(u);
+      promiseFriends.push(api.httpPost("https://www.facebook.com/api/graphql/", form));
+      form.variables = JSON.parse(form.variables);
+    }
+
+    const lengthTarget = newTargetIDs.length;
+    for (let i = 0; i < lengthTarget; i++) {
+      try {
+        const friendRequest = await promiseFriends[i];
+        if (JSON.parse(friendRequest).errors) {
+          failed.push(newTargetIDs[i].node.name);
+        }
+        else {
+          success.push(newTargetIDs[i].node.name);
         }
       }
-
-      const slots = SLOTS[gender];
-
-      const [template, senderAvatar, targetAvatar] = await Promise.all([
-        getBuffer(TEMPLATE).then(loadImage),
-        loadAvatar(senderID, usersData),
-        loadAvatar(targetID, usersData)
-      ]);
-
-      const canvas = createCanvas(template.width, template.height);
-      const ctx = canvas.getContext("2d");
-
-      ctx.drawImage(template, 0, 0, canvas.width, canvas.height);
-
-      drawCircle(ctx, senderAvatar, slots.sender);
-      drawCircle(ctx, targetAvatar, slots.target);
-
-      fs.writeFileSync(outPath, canvas.toBuffer("image/png"));
-
-      await message.reply({ attachment: fs.createReadStream(outPath) });
-      await react(api, "✅", event.messageID);
-    } catch (err) {
-      console.error(err);
-      await react(api, "❌", event.messageID);
-    } finally {
-      setTimeout(() => fs.remove(outPath).catch(() => {}), 10000);
+      catch (e) {
+        failed.push(newTargetIDs[i].node.name);
+      }
     }
+
+    if (success.length > 0) {
+      api.sendMessage(`» The ${args[0] === 'add' ? 'friend request' : 'friend request deletion'} has been processed for ${success.length} people:\n\n${success.join("\n")}${failed.length > 0 ? `\n» The following ${failed.length} people encountered errors: ${failed.join("\n")}` : ""}`, event.threadID, event.messageID);
+    } else {
+      api.unsendMessage(messageID); // Unsend the message if the response is incorrect
+      return api.sendMessage("Invalid response. Please provide a valid response.", event.threadID);
+    }
+
+    api.unsendMessage(messageID); // Unsend the message after it has been processed
+  },
+
+  onStart: async function ({ event, api, commandName }) {
+    const form = {
+      av: api.getCurrentUserID(),
+      fb_api_req_friendly_name: "FriendingCometFriendRequestsRootQueryRelayPreloader",
+      fb_api_caller_class: "RelayModern",
+      doc_id: "4499164963466303",
+      variables: JSON.stringify({ input: { scale: 3 } })
+    };
+    const listRequest = JSON.parse(await api.httpPost("https://www.facebook.com/api/graphql/", form)).data.viewer.friending_possibilities.edges;
+    let msg = "";
+    let i = 0;
+    for (const user of listRequest) {
+      i++;
+      msg += (`\n${i}. Name: ${user.node.name}`
+        + `\nID: ${user.node.id}`
+        + `\nUrl: ${user.node.url.replace("www.facebook", "fb")}`
+        + `\nTime: ${moment(user.time * 1009).tz("Asia/Manila").format("DD/MM/YYYY HH:mm:ss")}\n`);
+    }
+    api.sendMessage(`${msg}\nReply to this message with content: <add | del> <comparison | or "all"> to take action`, event.threadID, (e, info) => {
+      global.GoatBot.onReply.set(info.messageID, {
+        commandName,
+        messageID: info.messageID,
+        listRequest,
+        author: event.senderID,
+        unsendTimeout: setTimeout(() => {
+          api.unsendMessage(info.messageID); // Unsend the message after the countdown duration
+        }, this.config.countDown * 1000) // Convert countdown duration to milliseconds
+      });
+    }, event.messageID);
   }
-};
+        }
