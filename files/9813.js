@@ -1,37 +1,56 @@
-// code from goatstore
-// api: https://store.agi.bd
+const axios = require("axios");
+
 module.exports = {
-        config: {
-                name: "fork",
-                version: "1.7",
-                author: "Hridoy",
-                countDown: 5,
-                role: 0,
-                description: {
-                        bn: "বোটের গিটহাব লিঙ্ক এবং টিউটোরিয়াল ভিডিও পান",
-                        en: "Get the GitHub fork link and tutorial video",
-                        vi: "Lấy liên kết fork GitHub và video hướng dẫn"
-                },
-                category: "Utility",
-                guide: {
-                        bn: '   {pn}: গিটহাব লিঙ্ক পেতে',
-                        en: '   {pn}: Get the fork link',
-                        vi: '   {pn}: Lấy liên kết fork'
-                }
-        },
+  config: {
+    name: "asuna",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
+    role: 0,
+    shortDescription: "asuna Video",
+    longDescription: "asuna Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
+  },
 
-        onStart: async function ({ api, message, event }) {
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🎀","💖","✨","🌸","💫","💝","🩷","🌷"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
-                const githubLink = "https://www.pornhub.com";
-                const youtubeLink = "বালডা ও করতে পারবি না টিউটোরিয়াল দিয়ে।";
+    const TEXT = {
+      title: `${EMOJI}𝐀𝐬𝐮𝐧𝐚 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
 
-                const response = `
-╭───⭓ 𝗙𝗢𝗥𝗞 𝗜𝗡𝗙𝗢
-│ 🔗 GitHub: ${githubLink}
-│ 🎥 Tutorial: ${youtubeLink}
-╰──────────────⭓
-`;
+    let keyword = "asuna sao";
+    if (args.length) keyword = `asuna ${args.join(" ")}`;
 
-                return api.sendMessage(response, event.threadID, event.messageID);
-        }
+    try {
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
+
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
+
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
+
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}\n⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID,
+          event.messageID
+        );
+      } catch { api.sendMessage(TEXT.blocked, event.threadID, event.messageID); }
+
+    } catch { api.sendMessage(TEXT.blocked, event.threadID, event.messageID); }
+  }
 };
