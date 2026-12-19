@@ -1,7 +1,7 @@
 module.exports = {
   config: {
     name: "antiout",
-    version: "1.0",
+    version: "2.0",
     author: "AceGun",
     countDown: 5,
     role: 0,
