@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 9619,
+  "nextId": 9709,
   "entries": [
     {
       "id": 1229,
@@ -1889,17 +1889,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.5",
+      "version": "1.5",
       "category": "admin",
-      "desc": "Add, remove, edit whiteListThreadIds role",
+      "desc": "No description",
       "aliases": [
         "wlt"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "5b72b6ecc160f2783ddb34ced7c7e281ca09247c8d9265b90919b2ed51e2a2f7",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "929b10bbfc4932427cd06d59debe26d1dff43c8e9809f17b738145b31a67198e",
       "createdAt": "2026-12-19T16:15:56.869Z",
-      "updatedAt": "2026-12-19T21:10:15.498Z"
+      "updatedAt": "2026-12-19T21:41:43.355Z"
     },
     {
       "id": 1799,
@@ -5967,15 +5967,15 @@
       "author": "Shaon Ahmed",
       "version": "1.0.1",
       "category": "fun",
-      "desc": "[object Object]",
+      "desc": "Mix two emojis",
       "aliases": [
         "mix"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "0362204a2cfd24818d8b4630562f1fee8dbaf8ce14ec3eaba74c6f200aff4a48",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f0ac6aef9dc9256f64ede3849808588828e206434a06d050b22d8c0693d19303",
       "createdAt": "2026-12-19T17:00:54.982Z",
-      "updatedAt": "2026-12-19T21:18:09.328Z"
+      "updatedAt": "2026-12-19T21:41:54.599Z"
     },
     {
       "id": 3887,
@@ -5984,15 +5984,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "5.1",
+      "version": "4.0",
       "category": "economy",
-      "desc": "[object Object]",
+      "desc": "Modify user money or exp",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "b8b1f2d6ed32ff058fd5feb2ed0c4808af0f868b66d6fd8781e777b645eb926b",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "6d6aa71d0489f1543a5f8f81e83f0fb6770998d3f64067c2fc5934bf6fbe020d",
       "createdAt": "2026-12-19T17:02:08.135Z",
-      "updatedAt": "2026-12-19T20:13:49.291Z"
+      "updatedAt": "2026-12-19T21:43:03.986Z"
     },
     {
       "id": 3905,
@@ -6001,7 +6001,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "2.1.0",
+      "version": "1.0.0",
       "category": "tools",
       "desc": "Get TikTok user profile information",
       "aliases": [
@@ -6009,10 +6009,10 @@
         "tikuser"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "17dfaf4f301d1a4dc6c6d101668ec53db843a194f083522009f3cd54df4e204d",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "7ab6ee77f3b44b2e3965392c4308ce726303754eb54ab0f3c118fe1aecdbdfc5",
       "createdAt": "2026-12-19T17:02:36.515Z",
-      "updatedAt": "2026-12-19T20:14:28.047Z"
+      "updatedAt": "2026-12-19T21:43:34.100Z"
     },
     {
       "id": 3917,
@@ -6021,15 +6021,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "5.6.0",
+      "version": "4.5.0",
       "category": "love",
       "desc": "Get 150+ Bangla/English pickuplines with emojis",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "38030d660ccd10a203856a1f9e0503078dbdea199118c68ce9a5d17274064d9f",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "be78a4cb09ee1824605be774a0f1531cbfd7b335467ce9a467d2a5b3154fd0ee",
       "createdAt": "2026-12-19T17:02:54.737Z",
-      "updatedAt": "2026-12-19T20:13:15.933Z"
+      "updatedAt": "2026-12-19T21:43:52.687Z"
     },
     {
       "id": 3940,
