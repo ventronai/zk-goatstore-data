@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const fs = require('fs');
 const path = require('path');
 const { drive, getStreamFromURL } = global.utils;
@@ -32,7 +34,7 @@ module.exports = {
 		longDescription: {
 			en: 'Add and send t videos'
 		},
-		category: 'custom',
+		category: 'CUSTOM',
 		guide: {
 			en: '   {pn} add: Reply to a video to add it to the video collection'
 				+ '\n   {pn} send: Send a random video from the video collection'
