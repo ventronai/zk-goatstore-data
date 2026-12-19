@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const axios = require("axios");
 const fs = require("fs");
 const path = require("path");
