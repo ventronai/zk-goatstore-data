@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7512,
+  "nextId": 7557,
   "entries": [
     {
       "id": 1229,
@@ -62,13 +62,13 @@
       "author": "NTKhang",
       "version": "1.6",
       "category": "image",
-      "desc": "create anime avatar with signature",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "f6ae992b25539cf8be416551cc80a38210a4ee5da2da29068ff9db90beb1041f",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "ff079a80bd9df6d561eec1be78185d987f6eac35b52ee2bb889d3d6b8f56520a",
       "createdAt": "2026-12-19T16:07:11.997Z",
-      "updatedAt": "2026-12-19T18:33:07.758Z"
+      "updatedAt": "2026-12-19T19:37:14.415Z"
     },
     {
       "id": 1305,
@@ -921,13 +921,13 @@
       "author": "NTKhang",
       "version": "1.2",
       "category": "game",
-      "desc": "Receive daily gift",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "9dcbac4d94e7a1f139db1fcffec8b921fdb34ae05ea188bbd9b91fed08c26e83",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "c3e1f28c91cd66241fc7355b37ccf8336e18006f3b580761e875bb9cb7ea5633",
       "createdAt": "2026-12-19T16:13:04.328Z",
-      "updatedAt": "2026-12-19T18:33:23.725Z"
+      "updatedAt": "2026-12-19T19:36:55.119Z"
     },
     {
       "id": 1647,
@@ -8870,6 +8870,46 @@
       "uploaderID": "",
       "createdAt": "2026-12-19T19:34:54.299Z",
       "updatedAt": "2026-12-19T19:34:54.299Z"
+    },
+    {
+      "id": 7516,
+      "targetId": 5723,
+      "name": "xncdi",
+      "kind": "command",
+      "framework": "goat",
+      "author": "SIFAT",
+      "version": "6.0.0",
+      "category": "18+",
+      "desc": "No description",
+      "aliases": [
+        "xvideo",
+        "xnxx",
+        "xv"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "7656d482a04dc3df6ac45fc506f143fcdbbb2569bb77b237f883770229422030",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:36:10.675Z",
+      "updatedAt": "2026-12-19T19:36:10.675Z"
+    },
+    {
+      "id": 7546,
+      "targetId": 4123,
+      "name": "anisearch",
+      "kind": "command",
+      "framework": "goat",
+      "author": "Arafat",
+      "version": "1.3.2",
+      "category": "media",
+      "desc": "Anime edits from TikTok",
+      "aliases": [
+        "anisr"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "5caf207d78f36f113b3297cca3b706572c38ab0107242f127018288d7262ed39",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T19:37:27.743Z",
+      "updatedAt": "2026-12-19T19:37:27.743Z"
     }
   ]
 }
