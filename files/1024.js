@@ -1,0 +1,135 @@
+"use strict";
+
+/**
+ * Prefix — ZK Bot (by ZK Zihad)
+ * Bot er prefix dekha / change kora.
+ *
+ *   _prefix              → prefix info card
+ *   prefix (bare word)   → same card
+ *   _prefix <new>        → react diye confirm korle group prefix change
+ *   _prefix <new> -g     → global prefix change (bot admin only)
+ *   _prefix reset        → group prefix default e fire
+ *
+ * Prefix set/reset korle oi thread er no-prefix mode off
+ * hoye jay (noprefix command er sathe conflict na hote).
+ */
+
+const fs = require("fs-extra");
+
+const ONCE_GUARD_MS = 30 * 1000;
+const seenBarePrefix = new Map(); // messageID -> timestamp
+
+function globalPrefix() {
+  return global.GoatBot?.config?.prefix || "_";
+}
+
+function threadPrefix(threadID, utilsImpl) {
+  const utils = utilsImpl || global.utils;
+  let prefix = "";
+  try {
+    prefix = typeof utils?.getPrefix === "function" ? utils.getPrefix(threadID) : globalPrefix();
+  } catch (_) {
+    prefix = globalPrefix();
+  }
+  return prefix === "" ? "(no prefix)" : prefix;
+}
+
+function prefixCard(threadID, utilsImpl) {
+  return [
+    "╭───「 ᴘʀᴇғɪx ɪɴғᴏ 」♨︎",
+    `│ 🪩 ɢʟᴏʙᴀʟ ᴘʀᴇғɪx : ${globalPrefix()}`,
+    `│ 🪄 ɢʀᴏᴜᴘ ᴘʀᴇғɪx  : ${threadPrefix(threadID, utilsImpl)}`,
+    "╰───────────────"
+  ].join("\n");
+}
+
+function seenRecently(messageID, now = Date.now()) {
+  if (!messageID) return false;
+  const last = seenBarePrefix.get(String(messageID)) || 0;
+  if (now - last < ONCE_GUARD_MS) return true;
+  seenBarePrefix.set(String(messageID), now);
+  if (seenBarePrefix.size > 200) {
+    for (const [id, ts] of seenBarePrefix) {
+      if (now - ts >= ONCE_GUARD_MS) seenBarePrefix.delete(id);
+    }
+  }
+  return false;
+}
+
+async function clearNoPrefix(threadsData, threadID) {
+  await threadsData.set(threadID, false, "data.noPrefix");
+  await threadsData.set(threadID, null, "data.prefixBeforeNoPrefix");
+}
+
+async function onStart({ message, role, args = [], commandName, event, threadsData }) {
+  if (!args[0]) {
+    return message.reply(prefixCard(event.threadID));
+  }
+
+  if (String(args[0]).toLowerCase() === "reset") {
+    await threadsData.set(event.threadID, null, "data.prefix");
+    await clearNoPrefix(threadsData, event.threadID);
+    return message.reply(prefixCard(event.threadID));
+  }
+
+  const newPrefix = args[0];
+  const setGlobal = args[1] === "-g";
+
+  if (setGlobal) {
+    if (role < 2) {
+      return message.reply("❌ Only a bot admin can change the global prefix.");
+    }
+    global.GoatBot.config.prefix = newPrefix;
+    fs.writeFileSync(global.client.dirConfig, JSON.stringify(global.GoatBot.config, null, 2));
+    return message.reply(prefixCard(event.threadID));
+  }
+
+  const info = await message.reply("React to this message to confirm the group prefix change.");
+  if (info?.messageID && global.GoatBot?.onReaction) {
+    global.GoatBot.onReaction.set(info.messageID, {
+      commandName,
+      messageID: info.messageID,
+      author: event.senderID,
+      newPrefix,
+      setGlobal: false
+    });
+  }
+  return info;
+}
+
+async function onReaction({ message, threadsData, event, Reaction }) {
+  const { author, newPrefix } = Reaction;
+  if (String(event.userID) !== String(author)) return;
+  await threadsData.set(event.threadID, newPrefix, "data.prefix");
+  await clearNoPrefix(threadsData, event.threadID);
+  return message.reply(prefixCard(event.threadID));
+}
+
+async function onChat({ event, message }) {
+  if (!event?.body || String(event.body).trim().toLowerCase() !== "prefix") return;
+  if (seenRecently(event.messageID)) return;
+  return () => message.reply(prefixCard(event.threadID));
+}
+
+module.exports = {
+  config: {
+    name: "prefix",
+    version: "2.0",
+    author: "ZK Zihad",
+    countDown: 5,
+    role: 0,
+    description: {
+      en: "Show or change the bot prefix for this group or globally (bot admin)"
+    },
+    category: "config",
+    guide: {
+      en: "{pn} — prefix info card\n{pn} <new prefix> — group prefix change (react to confirm)\n{pn} <new prefix> -g — global prefix change (bot admin)\n{pn} reset — group prefix default"
+    }
+  },
+
+  onStart,
+  onReaction,
+  onChat,
+
+  _test: { prefixCard, threadPrefix, seenRecently, onStart, onReaction, onChat, seenBarePrefix, ONCE_GUARD_MS }
+};
