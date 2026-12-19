@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8405,
+  "nextId": 8419,
   "entries": [
     {
       "id": 1229,
@@ -2287,13 +2287,13 @@
       "author": "Chitron Bhattacharjee",
       "version": "1.0",
       "category": "admin",
-      "desc": "",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
       "source": "github:rocky-bot-320/Messenger-goat-bot",
-      "codeHash": "9ab0c3be29fe9ad34992abdeb8d70957fe38c1f498e95608bbf973a3a7d9e3c6",
+      "codeHash": "0c94175094f4a6f5ce1435b3c22745f84fd380fff14922e1648060850a0e3000",
       "createdAt": "2026-12-19T16:24:06.079Z",
-      "updatedAt": "2026-12-19T20:19:44.230Z"
+      "updatedAt": "2026-12-19T20:19:48.573Z"
     },
     {
       "id": 2266,
@@ -7879,13 +7879,13 @@
       "author": "Chitron Bhattacharjee",
       "version": "1.0",
       "category": "fun",
-      "desc": "Zen quote",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "d1b6cc7d35b82e4ab175bbaddbe2085107c82b0b41b4ec0aa1d044fc1243f265",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "5e326e4947498f1ad0d70391aaf8b4ac7ab179bbb986b06da2bc1a79e6939d6e",
       "createdAt": "2026-12-19T19:12:42.195Z",
-      "updatedAt": "2026-12-19T19:12:42.195Z"
+      "updatedAt": "2026-12-19T20:20:03.410Z"
     },
     {
       "id": 6806,
