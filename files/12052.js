@@ -1,230 +1,64 @@
-// code from goatstore
-// api: https://store.agi.bd
-module.exports.config = {
-  name: "network",
-  version: "1.0.0",
-  author: "Zihad",
-  countDown: 5,
-  role: 0,
-  shortDescription: "Server network information",
-  longDescription: "Shows server network status, IP, traffic and latency.",
-  category: "system",
-  guide: {
-    en: "{pn}"
-  }
-};
+const Jimp = require("jimp");
+const fs = require("fs");
+const path = require("path");
 
-const os = require("os");
-const https = require("https");
+// 🔑 Facebook App Token (required)
+const FB_TOKEN = "6628568379|c1e620fa708a1d5696fb991c1bde5662";
 
-function getNetworkInfo() {
-  const interfaces = os.networkInterfaces();
+module.exports = {
+  config: {
+    name: "affect",
+    version: "1.0",
+    author: "Arafat",
+    role: 0,
+    category: "fun",
+    guide: "{pn} @mention / reply"
+  },
 
-  let ipv4 = "Not Found";
-  let interfaceName = "Unknown";
+  onStart: async function ({ api, event, message }) {
+    try {
+      const mention = Object.keys(event.mentions);
+      const replyID = event.messageReply?.senderID;
 
-  for (const name of Object.keys(interfaces)) {
-    for (const info of interfaces[name] || []) {
-      if (
-        info.family === "IPv4" &&
-        !info.internal
-      ) {
-        ipv4 = info.address;
-        interfaceName = name;
-        break;
-      }
+      // target user (mention > reply > self)
+      const targetID = mention[0] || replyID || event.senderID;
+
+      // Facebook Graph avatar
+      const avatarURL =
+        `https://graph.facebook.com/${targetID}/picture?width=720&height=720&access_token=${FB_TOKEN}`;
+
+      // Load base template
+      const base = await Jimp.read(
+        "https://raw.githubusercontent.com/Arafat-Core/Arafat-Temp/refs/heads/main/affect.png"
+      );
+
+      // Load avatar
+      const img = await Jimp.read(avatarURL);
+
+      // Resize avatar (same as your class)
+      img.resize(200, 157);
+
+      // Composite avatar onto template
+      base.composite(img, 180, 383);
+
+      // Save
+      const cacheDir = path.join(__dirname, "cache");
+      if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
+
+      const imgPath = path.join(cacheDir, `affect_${targetID}.png`);
+      await base.writeAsync(imgPath);
+
+      message.reply(
+        {
+          body: "😈 Affected successfully!",
+          attachment: fs.createReadStream(imgPath)
+        },
+        () => fs.unlinkSync(imgPath)
+      );
+
+    } catch (err) {
+      console.error("AFFECT CMD ERROR:", err);
+      message.reply("❌ Failed to generate affect image.");
     }
-
-    if (ipv4 !== "Not Found") break;
-  }
-
-  return {
-    ipv4,
-    interfaceName
-  };
-}
-
-function getTraffic() {
-  return new Promise((resolve) => {
-    const fs = require("fs");
-
-    if (process.platform !== "linux") {
-      return resolve({
-        rx: 0,
-        tx: 0
-      });
-    }
-
-    fs.readFile("/proc/net/dev", "utf8", (err, data) => {
-      if (err) {
-        return resolve({
-          rx: 0,
-          tx: 0
-        });
-      }
-
-      let rx = 0;
-      let tx = 0;
-
-      const lines = data.split("\n");
-
-      for (const line of lines) {
-        if (!line.includes(":")) continue;
-
-        const parts = line
-          .split(":")[1]
-          .trim()
-          .split(/\s+/);
-
-        if (parts.length >= 9) {
-          rx += Number(parts[0]) || 0;
-          tx += Number(parts[8]) || 0;
-        }
-      }
-
-      resolve({ rx, tx });
-    });
-  });
-}
-
-function formatBytes(bytes) {
-  if (!bytes || bytes < 0) return "0 B";
-
-  const units = [
-    "B",
-    "KB",
-    "MB",
-    "GB",
-    "TB"
-  ];
-
-  let i = 0;
-  let value = bytes;
-
-  while (
-    value >= 1024 &&
-    i < units.length - 1
-  ) {
-    value /= 1024;
-    i++;
-  }
-
-  return `${value.toFixed(2)} ${units[i]}`;
-}
-
-function checkInternet() {
-  return new Promise((resolve) => {
-    const start = Date.now();
-
-    const req = https.get(
-      "https://www.google.com/generate_204",
-      {
-        timeout: 7000
-      },
-      (res) => {
-        const latency = Date.now() - start;
-
-        res.resume();
-
-        resolve({
-          online: true,
-          latency
-        });
-      }
-    );
-
-    req.on("error", () => {
-      resolve({
-        online: false,
-        latency: null
-      });
-    });
-
-    req.on("timeout", () => {
-      req.destroy();
-
-      resolve({
-        online: false,
-        latency: null
-      });
-    });
-  });
-}
-
-function getUptime() {
-  const total = Math.floor(process.uptime());
-
-  const days = Math.floor(total / 86400);
-  const hours = Math.floor(
-    (total % 86400) / 3600
-  );
-  const minutes = Math.floor(
-    (total % 3600) / 60
-  );
-  const seconds = total % 60;
-
-  return `${days}d ${hours}h ${minutes}m ${seconds}s`;
-}
-
-module.exports.onStart = async function ({
-  api,
-  event
-}) {
-  try {
-    const network = getNetworkInfo();
-    const traffic = await getTraffic();
-    const internet = await checkInternet();
-
-    const hostname = os.hostname();
-
-    const status = internet.online
-      ? "🟢 ONLINE"
-      : "🔴 OFFLINE";
-
-    const latency = internet.latency !== null
-      ? `${internet.latency} ms`
-      : "N/A";
-
-    const message =
-`╭━━〔 📡 NETWORK STATUS 〕━━╮
-┃
-┃ ${status}
-┃
-┃ 🌐 Interface : ${network.interfaceName}
-┃ 📍 IPv4     : ${network.ipv4}
-┃ 🖥️ Host     : ${hostname}
-┃
-┃ 📥 Download : ${formatBytes(traffic.rx)}
-┃ 📤 Upload   : ${formatBytes(traffic.tx)}
-┃ 📶 Latency  : ${latency}
-┃
-┃ ⏱️ Bot Uptime
-┃ ${getUptime()}
-┃
-┃ 🔄 Network : ${internet.online
-      ? "Connected"
-      : "Disconnected"}
-┃
-┃ 👤 Author : Zihad
-┃
-╰━━━━━━━━━━━━━━━━━━━━━━╯`;
-
-    return api.sendMessage(
-      message,
-      event.threadID
-    );
-
-  } catch (error) {
-    return api.sendMessage(
-`╭━━〔 ❌ NETWORK ERROR 〕━━╮
-┃
-┃ Network information
-┃ পাওয়া যাচ্ছে না।
-┃
-┃ 🔄 আবার চেষ্টা করুন।
-┃
-╰━━━━━━━━━━━━━━━━━━━━━━╯`,
-      event.threadID
-    );
   }
 };
