@@ -1,4 +1,46 @@
 const axios = require("axios");
+
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+
+  return apiConfigRequest;
+}
 const fs = require("fs-extra");
 const path = require("path");
 
@@ -6,13 +48,13 @@ module.exports = {
   config: {
     name: "lyricsvideo",
     aliases: ["lyricsvid", "lvid"],
-    version: "1.0",
+    version: "2.1",
     author: "xalman",
     countDown: 5,
     role: 0,
     shortDescription: { en: "Get a lyrics video from TikTok" },
     longDescription: { en: "Search for a song and get a lyrics video from TikTok" },
-    category: "ANIME & MEDIA",
+    category: "MEDIA",
     guide: { en: "{pn} <query> \nExample: /lyricsvideo Happy Nation" }
   },
 
@@ -30,7 +72,7 @@ module.exports = {
     if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
 
     try {
-      const searchUrl = `https://xalman-apis.vercel.app/api/tik?q=${encodeURIComponent(query + " lyrics video")}`;
+      const searchUrl = `${await getApiBaseUrl()}/api/tik?q=${encodeURIComponent(query + " lyrics video")}`;
       const searchRes = await axios.get(searchUrl, { timeout: 15000 });
 
       if (!searchRes.data.results || searchRes.data.results.length === 0) {
