@@ -4,12 +4,12 @@ module.exports = {
 		version: "1.4",
 		author: "Chitron Bhattacharjee",
 		countDown: 5,
-		role: 1,
+		role: 2,
 		description: {
 			vi: "Chỉnh sửa role của lệnh (những lệnh có role < 2)",
 			en: "Edit role of command (commands with role < 2)"
 		},
-		category: "info",
+		category: "OWNER",
 		guide: {
 			vi: "   {pn} <commandName> <new role>: set role mới cho lệnh"
 				+ "\n   Với:"
