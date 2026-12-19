@@ -1,126 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
+
 const axios = require("axios");
-const fs = require("fs-extra");
-const path = require("path");
-const https = require("https");
-
-const API_URL = Buffer.from(
-  "aHR0cHM6Ly9yYXNpbi1hcGlzLm9ucmVuZGVyLmNvbQ==",
-  "base64"
-).toString("utf8");
-
-const API_KEY = Buffer.from(
-  "cnNfaGVpNTJjbTgtbzRvai11Y2ZjLTR2N2MtZzE=",
-  "base64"
-).toString("utf8");
-
-const http = axios.create({
-  timeout: 15000,
-  maxRedirects: 5,
-  httpsAgent: new https.Agent({
-    keepAlive: true
-  })
-});
-
-async function downloadImage(url, filePath) {
-  const response = await http.get(url, {
-    responseType: "stream",
-    timeout: 15000
-  });
-
-  await new Promise((resolve, reject) => {
-    const writer = fs.createWriteStream(filePath);
-
-    response.data.pipe(writer);
-
-    writer.on("finish", () => {
-      writer.close(resolve);
-    });
-
-    writer.on("error", reject);
-
-    response.data.on("error", reject);
-  });
-}
 
 module.exports = {
   config: {
-    name: "needgf",
-    version: "3.1.0",
-    author: "Mûñtåsîr Asif ✦",
+    name: "aizen",
+    version: "1.0",
+    author: "Arafat",
     countDown: 10,
     role: 0,
-    shortDescription: "তোর Gf এর প্রোফাইল পিক দেখায় 😍",
-    longDescription:
-      "সিঙ্গেলদের জন্য মজার কমান্ড 💔 প্রতি বার API থেকে একটি নতুন প্রোফাইল ছবি দেখায়।",
-    category: "fun"
+    shortDescription: "aizen Video",
+    longDescription: "aizen Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
   },
 
-  onStart: async function ({ message, event }) {
-    const tmpDir = path.join(__dirname, "tmp");
-    const filePath = path.join(
-      tmpDir,
-      `${event.senderID}_${Date.now()}_gf.jpg`
-    );
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+
+    const TEXT = {
+      title: `${EMOJI}Aizen 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
+
+    let keyword = "aizen";
+    if (args.length) keyword = `aizen ${args.join(" ")}`;
 
     try {
-      // Make sure tmp folder exists
-      await fs.ensureDir(tmpDir);
-
-      // Get image URL from API
-      const response = await http.get(
-        `${API_URL}/api/rasin/gf`,
-        {
-          params: {
-            apikey: API_KEY
-          }
-        }
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
       );
 
-      const imgUrl = response.data?.data?.url;
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
 
-      if (!imgUrl) {
-        return message.reply(
-          "⚠️ ছবি পাওয়া যায়নি ভাই 😭\nকিছুক্ষণ পর আবার চেষ্টা করো!"
-        );
-      }
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
 
-      // Download image
-      await downloadImage(imgUrl, filePath);
-
-      // Send image
-      await message.reply({
-        body:
-          "🌸✨ আপনার ভাগ্য জেগেছে ভাই!\n" +
-          "এমন সুন্দরী গফ সবাই পায় না 💕\n" +
-          "👇 নিচে দেখুন আপনার গফের প্রোফাইল 😚",
-        attachment: fs.createReadStream(filePath)
-      });
-
-    } catch (error) {
-      console.error(
-        "[NEEDGF ERROR]",
-        error?.response?.data || error?.message || error
-      );
-
-      await message.reply(
-        "⚠️ সার্ভারে একটু সমস্যা হয়েছে ভাই 😭\n" +
-        "কিছুক্ষণ পর আবার চেষ্টা করো!"
-      );
-
-    } finally {
-      // Always remove temporary image
       try {
-        if (await fs.pathExists(filePath)) {
-          await fs.remove(filePath);
-        }
-      } catch (cleanupError) {
-        console.error(
-          "[NEEDGF CLEANUP ERROR]",
-          cleanupError.message
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
         );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
       }
+
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
     }
   }
 };
