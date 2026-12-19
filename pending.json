@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7788,
+  "nextId": 7831,
   "entries": [
     {
       "id": 1229,
@@ -138,10 +138,10 @@
         "customrank"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "aff4752051963aeeadca6f6ace59d28829d3be73c299e899f76ac0273f9d64ae",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "7cf6b6d5ad830705e75668ced704b145e43500cf1100c34c0cfb601cf0ed44e2",
       "createdAt": "2026-12-19T16:07:49.744Z",
-      "updatedAt": "2026-12-19T18:33:22.729Z"
+      "updatedAt": "2026-12-19T20:01:28.198Z"
     },
     {
       "id": 1349,
@@ -155,10 +155,10 @@
       "desc": "play game catch the word",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "3e576e1cabdca6d6d6d4e434efb51b4ac39d2b0d15178ae98ebfa67dc26398c0",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "445d387146b651c80c621721c2d992ac93879f62c2b2a336f127714f1da0c818",
       "createdAt": "2026-12-19T16:07:58.928Z",
-      "updatedAt": "2026-12-19T18:35:11.680Z"
+      "updatedAt": "2026-12-19T20:01:38.459Z"
     },
     {
       "id": 1364,
@@ -168,7 +168,7 @@
       "framework": "goat",
       "author": "MahMUD",
       "version": "1.7",
-      "category": "fun",
+      "category": "fun & social",
       "desc": "Generate fake chat via reply, mention, or user uid",
       "aliases": [
         "fc",
@@ -176,10 +176,10 @@
         "fake"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "cd229fe076b1599d1edd1c1fe7079e57f614f94a5d6eb80159c2896fe9e7c4f0",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "1c161dc0698f929365c69472375becdb1623448d35e8c2b58a9e53f9ab3fd21a",
       "createdAt": "2026-12-19T16:08:14.223Z",
-      "updatedAt": "2026-12-19T19:57:42.365Z"
+      "updatedAt": "2026-12-19T20:01:54.563Z"
     },
     {
       "id": 1368,
@@ -188,15 +188,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.6",
+      "version": "2.2",
       "category": "box chat",
       "desc": "filter group members by number of messages or locked account",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "70c21c87975d588f67015b1feca6ed6bac7b75af9db51d728b4aea19cf567aa7",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "e72280e8379bcef371b7b2677145f9a5689d7d50b21875524d9a8a59ff025aa1",
       "createdAt": "2026-12-19T16:08:18.349Z",
-      "updatedAt": "2026-12-19T19:56:02.261Z"
+      "updatedAt": "2026-12-19T20:01:59.051Z"
     },
     {
       "id": 1395,
@@ -2059,18 +2059,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "2.5",
-      "category": "ai",
+      "version": "1.4",
+      "category": "ai & image generation",
       "desc": "Generate image using DALL-E 3",
       "aliases": [
         "dalle3",
         "dall-e"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "2333345b82dcadeb11ca3bb284a0ba0e83edd956427c23cc947d75a952192aa0",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "17bdd257ee7977b4b4c6ed54eb94ccb779472f8d2ee5830f8b6210f2fbfa5430",
       "createdAt": "2026-12-19T16:16:55.872Z",
-      "updatedAt": "2026-12-19T18:40:07.928Z"
+      "updatedAt": "2026-12-19T20:01:30.685Z"
     },
     {
       "id": 1860,
@@ -2698,10 +2698,10 @@
         "flaggame"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "18e6d89581e0816fd5147e5d95320dd9e301bacc7f749e1d8d7cd1da3e6f5833",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "cce9d5eebddc52465b169f1667cfa9f4147320ac8e2c2f05c26e3081c1745d67",
       "createdAt": "2026-12-19T16:34:23.929Z",
-      "updatedAt": "2026-12-19T18:33:32.885Z"
+      "updatedAt": "2026-12-19T20:02:01.030Z"
     },
     {
       "id": 2801,
@@ -4726,17 +4726,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "Azadx69x",
-      "version": "1.0.7",
+      "version": "0.0.7",
       "category": "games",
       "desc": "🎮 Free Fire Quiz",
       "aliases": [
         "ffqz"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "1d17c1377ddc9cd07800d76ef3cd9068c859b5c1f87f611d616675a230d3a97f",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "9a5ce2841587058b9ff1064c40322c19e574f32cd60608aa874c5f5d82ca705e",
       "createdAt": "2026-12-19T16:44:23.832Z",
-      "updatedAt": "2026-12-19T18:39:40.752Z"
+      "updatedAt": "2026-12-19T20:01:56.805Z"
     },
     {
       "id": 3266,
