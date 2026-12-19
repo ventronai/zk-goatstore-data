@@ -1,227 +1,132 @@
-// code from goatstore
-// api: https://store.agi.bd
-const axios = require("axios");
-const fs = require("fs-extra");
-const path = require("path");
+const { getTime, drive } = global.utils;
+if (!global.temp.welcomeEvent)
+	global.temp.welcomeEvent = {};
 
 module.exports = {
-  config: {
-    name: "6mui",
-    version: "3.0.0",
-    author: "BLACK → Goat Bot V2",
-    countDown: 2,
-    role: 0,
+	config: {
+		name: "welcome",
+		version: "1.7",
+		author: "NTKhang",
+		category: "events"
+	},
 
-    shortDescription: {
-      en: "Random six-pack photos"
-    },
+	langs: {
+		vi: {
+			session1: "sáng",
+			session2: "trưa",
+			session3: "chiều",
+			session4: "tối",
+			welcomeMessage: "Cảm ơn bạn đã mời tôi vào nhóm!\nPrefix bot: %1\nĐể xem danh sách lệnh hãy nhập: %1help",
+			multiple1: "bạn",
+			multiple2: "các bạn",
+			defaultWelcomeMessage: "Xin chào {userName}.\nChào mừng bạn đến với {boxName}.\nChúc bạn có buổi {session} vui vẻ!"
+		},
+		en: {
+			session1: "morning",
+			session2: "noon",
+			session3: "afternoon",
+			session4: "evening",
+			welcomeMessage: "Thank you for inviting me to the group!\nBot prefix: %1\nTo view the list of commands, please enter: %1help",
+			multiple1: "you",
+			multiple2: "you guys",
+			defaultWelcomeMessage: `Hello {userName}.\nWelcome {multiple} to the chat group: {boxName}\nHave a nice {session} 😊`
+		}
+	},
 
-    longDescription: {
-      en: "Send a random six-pack / fitness photo"
-    },
+	onStart: async ({ threadsData, message, event, api, getLang }) => {
+		if (event.logMessageType == "log:subscribe")
+			return async function () {
+				const hours = getTime("HH");
+				const { threadID } = event;
+				const { nickNameBot } = global.GoatBot.config;
+				const prefix = global.utils.getPrefix(threadID);
+				const dataAddedParticipants = event.logMessageData.addedParticipants;
+				// if new member is bot
+				if (dataAddedParticipants.some((item) => item.userFbId == api.getCurrentUserID())) {
+					if (nickNameBot)
+						api.changeNickname(nickNameBot, threadID, api.getCurrentUserID());
+					return message.send(getLang("welcomeMessage", prefix));
+				}
+				// if new member:
+				if (!global.temp.welcomeEvent[threadID])
+					global.temp.welcomeEvent[threadID] = {
+						joinTimeout: null,
+						dataAddedParticipants: []
+					};
 
-    category: "image",
+				// push new member to array
+				global.temp.welcomeEvent[threadID].dataAddedParticipants.push(...dataAddedParticipants);
+				// if timeout is set, clear it
+				clearTimeout(global.temp.welcomeEvent[threadID].joinTimeout);
 
-    guide: {
-      en: "{pn}"
-    }
-  },
+				// set new timeout
+				global.temp.welcomeEvent[threadID].joinTimeout = setTimeout(async function () {
+					const threadData = await threadsData.get(threadID);
+					if (threadData.settings.sendWelcomeMessage == false)
+						return;
+					const dataAddedParticipants = global.temp.welcomeEvent[threadID].dataAddedParticipants;
+					const dataBanned = threadData.data.banned_ban || [];
+					const threadName = threadData.threadName;
+					const userName = [],
+						mentions = [];
+					let multiple = false;
 
-  onStart: async function ({ message }) {
+					if (dataAddedParticipants.length > 1)
+						multiple = true;
 
-    // তোমার আগের সব image URL এখানে রাখবে
-    const links = [
-      "https://i.imgur.com/R9mb2d6.jpg",
-      "https://i.imgur.com/HmDpGbJ.jpg",
-      "https://i.imgur.com/8QT9gp6.jpg",
-      "https://i.imgur.com/gggc27P.jpg",
-      "https://i.imgur.com/fEUM8lM.jpg",
-      "https://i.imgur.com/56Sreb3.jpg",
-      "https://i.imgur.com/z8UA5Um.jpg",
-      "https://i.imgur.com/8GVBIW6.jpg",
-      "https://i.imgur.com/7Htu5DT.jpg",
-      "https://i.imgur.com/9SLPUKV.jpg",
-      "https://i.imgur.com/e4U5Vn4.jpg",
-      "https://i.imgur.com/vPbQ2Ht.jpg",
-      "https://i.imgur.com/yAjSU15.jpg",
-      "https://i.imgur.com/YLPpZez.jpg",
-      "https://i.imgur.com/37oxZsG.jpg",
-      "https://i.imgur.com/9KEdMAS.jpg",
-      "https://i.imgur.com/Aa1mLCK.jpg",
-      "https://i.imgur.com/noUwCUD.jpg",
-      "https://i.imgur/LfLGFf9.jpg",
-      "https://i.imgur.com/xQUyXYV.jpg",
-      "https://i.imgur.com/jPnWf94.jpg",
-      "https://i.imgur.com/iopMHOA.jpg",
-      "https://i.imgur.com/z5qp5tf.jpg",
-      "https://i.imgur.com/SRnN7T7.jpg",
-      "https://i.imgur.com/ThQ03aI.jpg",
-      "https://i.imgur.com/BfZVzDD.jpg",
-      "https://i.imgur.com/iXeO5nt.jpg",
-      "https://i.imgur.com/91qzXZo.jpg",
-      "https://i.imgur.com/rTDXMzw.jpg",
-      "https://i.imgur.com/plgVWrd.jpg",
-      "https://i.imgur.com/Ujdiy4M.jpg",
-      "https://i.imgur.com/OGsxRQC.jpg",
-      "https://i.imgur.com/g0JzxG5.jpg",
-      "https://i.imgur.com/8a2fLTJ.jpg",
-      "https://i.imgur.com/LRrXmx3.jpg",
-      "https://i.imgur.com/W8IhD4v.jpg",
-      "https://i.imgur.com/XlKZtTH.jpg",
-      "https://i.imgur.com/cuectq9.jpg",
-      "https://i.imgur.com/EsyfaJp.jpg",
-      "https://i.imgur.com/2dAnNgt.jpg",
-      "https://i.imgur.com/3k2gIq2.jpg",
-      "https://i.imgur.com/YCEtQxA.jpg",
-      "https://i.imgur.com/xBLLlqJ.jpg",
-      "https://i.imgur.com/PqMLIma.jpg",
-      "https://i.imgur.com/hBF2IN5.jpg",
-      "https://i.imgur.com/gsqbZn9.jpg",
-      "https://i.imgur.com/ehsuk0m.jpg",
-      "https://i.imgur.com/IaTBOdr.jpg",
-      "https://i.imgur.com/rvClvOK.jpg",
-      "https://i.imgur.com/noGcAGr.jpg",
-      "https://i.imgur.com/J6KXb93.jpg",
-      "https://i.imgur.com/Ru3YTVQ.jpg",
-      "https://i.imgur.com/flnxBSo.jpg",
-      "https://i.imgur.com/fyFcuy2.jpg",
-      "https://i.imgur.com/0ABaNW8.jpg",
-      "https://i.imgur.com/tFLsUrB.jpg",
-      "https://i.imgur.com/DwUTmUc.jpg",
-      "https://i.imgur.com/jt8Sq1k.jpg",
-      "https://i.imgur.com/fJdrgSM.jpg",
-      "https://i.imgur.com/gNqCvBe.jpg",
-      "https://i.imgur.com/qmMqH8g.jpg",
-      "https://i.imgur.com/zUml2RB.jpg",
-      "https://i.imgur.com/RJRB3qH.jpg",
-      "https://i.imgur.com/HZMIvcc.jpg",
-      "https://i.imgur.com/9q8XZHJ.jpg",
-      "https://i.imgur.com/F9ElhsA.jpg",
-      "https://i.imgur.com/uVdX2BA.jpg",
-      "https://i.imgur.com/dnRTvSk.jpg",
-      "https://i.imgur.com/CMZ9Pfc.jpg",
-      "https://i.imgur.com/yy4Fs7x.jpg",
-      "https://i.imgur.com/yWeAWA2.jpg",
-      "https://i.imgur.com/dXNkZA3.jpg",
-      "https://i.imgur.com/E9m93sQ.jpg",
-      "https://i.imgur.com/kTU2KZH.jpg",
-      "https://i.imgur.com/dAvulPk.jpg",
-      "https://i.imgur.com/SCU0Nhk.jpg",
-      "https://i.imgur.com/4nqZymL.jpg",
-      "https://i.imgur.com/LUfTN1s.jpg",
-      "https://i.imgur.com/15LMEKv.jpg",
-      "https://i.imgur.com/t7urpcr.jpg",
-      "https://i.imgur.com/tmj9zFk.jpg",
-      "https://i.imgur.com/Ev46eaK.jpg",
-      "https://i.imgur.com/tbiCrBl.jpg",
-      "https://i.imgur.com/wUdMFK0.jpg",
-      "https://i.imgur.com/KzZDRNm.jpg",
-      "https://i.imgur.com/5WPneSm.jpg",
-      "https://i.imgur.com/rzEdDnJ.jpg",
-      "https://i.imgur.com/o79KFAX.jpg",
-      "https://i.imgur.com/Q41cf5H.jpg",
-      "https://i.imgur.com/fJnc4iZ.jpg",
-      "https://i.imgur.com/NyPaQ7t.jpg",
-      "https://i.imgur.com/7T2L2my.jpg",
-      "https://i.imgur.com/4QK9Qy2.jpg",
-      "https://i.imgur.com/SI8d4TU.jpg",
-      "https://i.imgur.com/o25oZ16.jpg",
-      "https://i.imgur.com/U4BrgSK.jpg",
-      "https://i.imgur.com/i8cMBW2.jpg",
-      "https://i.imgur.com/cmb6ubS.jpg",
-      "https://i.imgur.com/Dqpui42.jpg",
-      "https://i.imgur.com/Y90BLzr.jpg",
-      "https://i.imgur.com/VjuUbba.jpg",
-      "https://i.imgur.com/QT7uKiy.jpg",
-      "https://i.imgur.com/CVQdxAX.jpg",
-      "https://i.imgur.com/QKQYUsx.jpg",
-      "https://i.imgur.com/IB29l19.jpg",
-      "https://i.imgur.com/k5dNPhc.jpg",
-      "https://i.imgur.com/haa1XJ7.jpg",
-      "https://i.imgur.com/AVeISTj.jpg",
-      "https://i.imgur.com/KDkkxVP.jpg",
-      "https://i.imgur.com/hLVgS6l.jpg",
-      "https://i.imgur.com/hXNJatS.jpg",
-      "https://i.imgur.com/UzXsSSp.jpg",
-      "https://i.imgur.com/we2iAQ7.jpg",
-      "https://i.imgur.com/JuqU7AS.jpg",
-      "https://i.imgur.com/vn3vNsi.jpg",
-      "https://i.imgur.com/aV4WVsq.jpg"
-    ];
+					for (const user of dataAddedParticipants) {
+						if (dataBanned.some((item) => item.id == user.userFbId))
+							continue;
+						userName.push(user.fullName);
+						mentions.push({
+							tag: user.fullName,
+							id: user.userFbId
+						});
+					}
+					// {userName}:   name of new member
+					// {multiple}:
+					// {boxName}:    name of group
+					// {threadName}: name of group
+					// {session}:    session of day
+					if (userName.length == 0) return;
+					let { welcomeMessage = getLang("defaultWelcomeMessage") } =
+						threadData.data;
+					const form = {
+						mentions: welcomeMessage.match(/\{userNameTag\}/g) ? mentions : null
+					};
+					welcomeMessage = welcomeMessage
+						.replace(/\{userName\}|\{userNameTag\}/g, userName.join(", "))
+						.replace(/\{boxName\}|\{threadName\}/g, threadName)
+						.replace(
+							/\{multiple\}/g,
+							multiple ? getLang("multiple2") : getLang("multiple1")
+						)
+						.replace(
+							/\{session\}/g,
+							hours <= 10
+								? getLang("session1")
+								: hours <= 12
+									? getLang("session2")
+									: hours <= 18
+										? getLang("session3")
+										: getLang("session4")
+						);
 
-    const cacheDir = path.join(__dirname, "cache");
-    const filePath = path.join(
-      cacheDir,
-      `6mui_${Date.now()}.jpg`
-    );
+					form.body = welcomeMessage;
 
-    try {
-      await fs.ensureDir(cacheDir);
-
-      // Random image
-      const randomIndex = Math.floor(Math.random() * links.length);
-      const imageUrl = links[randomIndex];
-
-      console.log("6mui image:", imageUrl);
-
-      // Download image
-      const response = await axios({
-        method: "GET",
-        url: imageUrl,
-        responseType: "stream",
-        timeout: 30000,
-        headers: {
-          "User-Agent": "Mozilla/5.0"
-        }
-      });
-
-      // Save image
-      const writer = fs.createWriteStream(filePath);
-
-      response.data.pipe(writer);
-
-      await new Promise((resolve, reject) => {
-        writer.on("finish", resolve);
-        writer.on("error", reject);
-        response.data.on("error", reject);
-      });
-
-      // Send image
-      await message.reply({
-        body:
-          `💪 𝐒𝐈𝐗 𝐏𝐀𝐂𝐊 💪\n\n` +
-          `🔥 Random fitness photo\n` +
-          `📸 Total: ${links.length} photos\n\n` +
-          `🏋️ Stay fit, stay strong!`,
-        attachment: fs.createReadStream(filePath)
-      });
-
-      // Delete cache after sending
-      setTimeout(async () => {
-        try {
-          if (await fs.pathExists(filePath)) {
-            await fs.unlink(filePath);
-          }
-        } catch (err) {
-          console.error("Cache delete error:", err);
-        }
-      }, 3000);
-
-    } catch (error) {
-
-      console.error("❌ 6mui ERROR:", error.message);
-
-      // Delete broken cache
-      try {
-        if (await fs.pathExists(filePath)) {
-          await fs.unlink(filePath);
-        }
-      } catch (_) {}
-
-      return message.reply(
-        "❌ ছবি আনতে সমস্যা হয়েছে!\n\n" +
-        "🔄 আবার `6mui` লিখে চেষ্টা করুন।"
-      );
-    }
-  }
+					if (threadData.data.welcomeAttachment) {
+						const files = threadData.data.welcomeAttachment;
+						const attachments = files.reduce((acc, file) => {
+							acc.push(drive.getFile(file, "stream"));
+							return acc;
+						}, []);
+						form.attachment = (await Promise.allSettled(attachments))
+							.filter(({ status }) => status == "fulfilled")
+							.map(({ value }) => value);
+					}
+					message.send(form);
+					delete global.temp.welcomeEvent[threadID];
+				}, 1500);
+			};
+	}
 };
