@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 const { get } = require("axios");
 const { createCanvas, loadImage } = require("canvas");
 const { existsSync, mkdirSync, writeFileSync, unlinkSync, readFileSync } = require("fs-extra");
