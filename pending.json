@@ -305,10 +305,10 @@
       "desc": "Restart bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "23cd4a7ce46e8a105194bbe94986aa347673c1793272b61aa546e61947ea98fd",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "6b2806d33ab6b767c7e13a7e1389bc1e77109a334283f213ed75ed57d4439d00",
       "createdAt": "2026-12-19T16:10:21.721Z",
-      "updatedAt": "2026-12-19T20:36:07.452Z"
+      "updatedAt": "2026-12-19T21:05:39.968Z"
     },
     {
       "id": 1500,
@@ -898,15 +898,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
+      "version": "1.3",
       "category": "box chat",
-      "desc": "[object Object]",
+      "desc": "View the number of messages of all members or yourself (since the bot joined the group)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "930aa3fc4d64092110275e84032d51d143b1e1ed5045ba4f545799a88cc28914",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "84e6fb080c747484db08a89443a463c5b16b4fdfa4bf695b3f0718981b5f3fcf",
       "createdAt": "2026-12-19T16:12:58.395Z",
-      "updatedAt": "2026-12-19T20:23:19.503Z"
+      "updatedAt": "2026-12-19T21:05:33.743Z"
     },
     {
       "id": 1637,
@@ -1460,10 +1460,10 @@
         "noti"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "ca3133f8e86118e795d2e6153f59c6628268d22fd50751bccf65bd43da155dcc",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "5d8b4ece6d0276969da56d8680844fc1d52b08a796f15ceabaa016a78816c788",
       "createdAt": "2026-12-19T16:14:26.741Z",
-      "updatedAt": "2026-12-19T20:32:58.853Z"
+      "updatedAt": "2026-12-19T21:05:38.601Z"
     },
     {
       "id": 1719,
@@ -1765,10 +1765,10 @@
       "desc": "Manage group chat in bot system",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "c9ea754aadcb0d41ca5254abd46a4bb2bba7d7e7234f1851443fa5433742d882",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "317ebc30fd49b5d61ebb1adc527f317eda6e5cf9185ab0a62a2b4dace41642b5",
       "createdAt": "2026-12-19T16:15:28.024Z",
-      "updatedAt": "2026-12-19T20:33:52.251Z"
+      "updatedAt": "2026-12-19T21:05:41.685Z"
     },
     {
       "id": 1777,
@@ -1784,10 +1784,10 @@
         "trans"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "a5f079c012f75e844559dccf7d2ed89bd404c4b021a4287bda8a809e1eeb9303",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "c1e81ba60836edb120b70be51ed7b18f99aaa0371ebbeeb3ecccd3249bc4d908",
       "createdAt": "2026-12-19T16:15:39.259Z",
-      "updatedAt": "2026-12-19T20:33:55.643Z"
+      "updatedAt": "2026-12-19T21:05:43.100Z"
     },
     {
       "id": 1783,
@@ -1837,10 +1837,10 @@
       "desc": "Manage users in bot system",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "27fb247d58aaa508228ed0835aa897cba65d46a6b520021399be7048b1b6f859",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "fdfe3df2e5fa7dd57fd9052f67cfadf3ff03c488045348cf7b435086d8aa00cb",
       "createdAt": "2026-12-19T16:15:49.076Z",
-      "updatedAt": "2026-12-19T20:34:01.642Z"
+      "updatedAt": "2026-12-19T21:05:44.341Z"
     },
     {
       "id": 1791,
@@ -2297,15 +2297,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.17",
+      "version": "1.21",
       "category": "info",
-      "desc": "[object Object]",
+      "desc": "View command usage",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "89fdb75cb819d5e1b0bca549c3df9a2e901f2b0e3f7daab67773767cf4232509",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "c8c08ea8f904708d4dc3c5431db44442adeb52b9db9acf033a46494d5a62cc1e",
       "createdAt": "2026-12-19T16:24:34.522Z",
-      "updatedAt": "2026-12-19T20:20:19.193Z"
+      "updatedAt": "2026-12-19T21:05:36.989Z"
     },
     {
       "id": 2304,
@@ -2314,15 +2314,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.2",
-      "category": "𝗔𝗜",
+      "version": "1.4",
+      "category": "box chat",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "8aca49f5e829f500ba3949d5e7d85105a5c152ea4773a390453d3d984f745e10",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "6b909b3e88c4973d4447f37c574994b13d099dd0f18788325b243f2a3d401d6a",
       "createdAt": "2026-12-19T16:25:12.417Z",
-      "updatedAt": "2026-12-19T20:24:57.331Z"
+      "updatedAt": "2026-12-19T21:05:35.580Z"
     },
     {
       "id": 2316,
@@ -2336,10 +2336,10 @@
       "desc": "Add, remove, edit admin role",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "33ecb3bed8c2fd08b825a78929def29f919d7e3618fcaf24f1c309167681f4a6",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "50660df9ef781e5167914d27320bdf6ccdf86c59e3a6bc00edc9f0410335edf7",
       "createdAt": "2026-12-19T16:25:26.216Z",
-      "updatedAt": "2026-12-19T20:34:28.194Z"
+      "updatedAt": "2026-12-19T21:05:30.383Z"
     },
     {
       "id": 2350,
@@ -2348,17 +2348,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.3",
+      "version": "1.2",
       "category": "economy",
       "desc": "view your money or the money of the tagged person",
       "aliases": [
         "bal"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "ea43a09946c173853638c3f9dd21329233a19900618f0fb0fe83211c129496b1",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "abdc344c169f721b713305427d297361b62e19f140955f4ea59b3b62db10e678",
       "createdAt": "2026-12-19T16:26:07.549Z",
-      "updatedAt": "2026-12-19T20:31:33.548Z"
+      "updatedAt": "2026-12-19T21:05:32.129Z"
     },
     {
       "id": 2441,
@@ -2503,15 +2503,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.15",
+      "version": "1.16",
       "category": "media",
-      "desc": "YouTube",
+      "desc": "Download video, audio or view video information on YouTube",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "95d46d96329208bc74d4f9e5df0bf708dd8a4c781a87a217c85a095134cdcdfe",
+      "source": "github:ntkhang03/Goat-Bot-V2",
+      "codeHash": "834e071b4cc7272355a36599691e7d16f0fd7177645206f009a26d50d4e193ef",
       "createdAt": "2026-12-19T16:33:12.060Z",
-      "updatedAt": "2026-12-19T20:34:11.058Z"
+      "updatedAt": "2026-12-19T21:05:45.784Z"
     },
     {
       "id": 2763,
