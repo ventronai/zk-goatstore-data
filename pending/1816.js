@@ -6,7 +6,7 @@ module.exports = {
 	config: {
 		name: "arrest",
 		aliases: ["ar"],
-		version: "1.0",
+		version: "2.0",
 		author: "milan-says",
 		countDown: 5,
 		role: 0,
