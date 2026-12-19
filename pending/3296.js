@@ -1,12 +1,9 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const axios = require("axios");
 
 const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
 
-const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-caption`;
-
-const FALLBACK = () => "";
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
 
 let apiBaseUrl = null;
 let apiConfigRequest = null;
@@ -47,7 +44,7 @@ async function getApiBaseUrl() {
 module.exports = {
   config: {
     name: "caption",
-    version: "2.6",
+    version: "2.7",
     author: "xalman",
     countDown: 2,
     role: 0,
@@ -74,19 +71,38 @@ module.exports = {
       for (const key in categories) {
         msg += `${categories[key].icon} ${categories[key].font}\n`;
       }
-      msg += "\nUsage: !caption <category>";
+      msg += "\nUsage: /caption <category>";
       return api.sendMessage(msg, threadID, messageID);
     }
 
     try {
       api.setMessageReaction("🔍", messageID, () => {}, true);
-      const res = await axios.get(`${await getApiBaseUrl()}/caption?category=${category}`);
-      const caption = res.data.caption;
+      
+      const base = await getApiBaseUrl();
+      const apiUrl = `${base}/api/caption?category=${encodeURIComponent(category)}`;
+      
+      const res = await axios.get(apiUrl, { 
+        timeout: 15000,
+        validateStatus: () => true 
+      });
+      
+      let json = res.data;
+      if (typeof json === "string") {
+        try { json = JSON.parse(json); } catch (e) {}
+      }
+
+      if (!json?.status || !json?.caption) {
+        throw new Error(json?.message || "Failed to get caption");
+      }
+
+      const caption = json.caption;
 
       const responseMsg = `『 ${category.toUpperCase()} CAPTION 』\n\n${caption}\n\n${categories[category].icon}━━━━━━━✨━━━━━━━${categories[category].icon}`;
       
+      api.setMessageReaction("✅", messageID, () => {}, true);
       return api.sendMessage(responseMsg, threadID, messageID);
     } catch (error) {
+      api.setMessageReaction("❌", messageID, () => {}, true);
       return api.sendMessage("❌ Error fetching caption. Please try again.", threadID, messageID);
     }
   }
