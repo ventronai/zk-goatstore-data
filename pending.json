@@ -2507,15 +2507,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.16",
+      "version": "1.14",
       "category": "media",
-      "desc": "Download video, audio or view video information on YouTube",
+      "desc": "YouTube",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "834e071b4cc7272355a36599691e7d16f0fd7177645206f009a26d50d4e193ef",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "8c28f921d539e3b2163c1221f8cc7d6743c33372414072923228290d35716931",
       "createdAt": "2026-12-19T16:33:12.060Z",
-      "updatedAt": "2026-12-19T18:24:09.894Z"
+      "updatedAt": "2026-12-19T18:32:47.273Z"
     },
     {
       "id": 2763,
@@ -3042,10 +3042,10 @@
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "024f34bb2cd73ef922f77d3b7ebd507e32228815cd5ee22a8654c15f5a609e2d",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "cd5dea3759d631c7c883ef2c96d979e09bff36169bc183d687ae16aeca1e112c",
       "createdAt": "2026-12-19T16:35:36.629Z",
-      "updatedAt": "2026-12-19T18:15:53.938Z"
+      "updatedAt": "2026-12-19T18:32:49.186Z"
     },
     {
       "id": 2899,
