@@ -5,7 +5,7 @@ module.exports = {
 	config: {
 		name: "translate",
 		aliases: ["trans"],
-		version: "1.5",
+		version: "5.5",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
