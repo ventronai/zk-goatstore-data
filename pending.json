@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 7753,
+  "nextId": 7788,
   "entries": [
     {
       "id": 1229,
@@ -26,15 +26,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "1.4",
       "category": "box chat",
-      "desc": "Add user to box chat of you",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "a0b9c003e82be366186170470eb4ebdce691dbb097e5214a7a40bb0257b275f7",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "4e8e6c328fd1f0d2370969204ed72efd10090bf32c19bfc344a8617dc2f66f99",
       "createdAt": "2026-12-19T16:06:47.886Z",
-      "updatedAt": "2026-12-19T19:55:42.206Z"
+      "updatedAt": "2026-12-19T20:00:18.082Z"
     },
     {
       "id": 1301,
@@ -48,10 +48,10 @@
       "desc": "Auto change nickname of new member",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "ab8d89862978ff9baf1c87d7a4b8a45994e87baf6c76f5424ae22ff5c8345eaf",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "8181d060cd24cdc2bc0b190c09b2e699f372bd56d55d67e157e5b489ace67db6",
       "createdAt": "2026-12-19T16:07:09.936Z",
-      "updatedAt": "2026-12-19T19:55:50.062Z"
+      "updatedAt": "2026-12-19T20:00:42.038Z"
     },
     {
       "id": 1303,
@@ -65,10 +65,10 @@
       "desc": "create anime avatar with signature",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "f6ae992b25539cf8be416551cc80a38210a4ee5da2da29068ff9db90beb1041f",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "ff079a80bd9df6d561eec1be78185d987f6eac35b52ee2bb889d3d6b8f56520a",
       "createdAt": "2026-12-19T16:07:11.997Z",
-      "updatedAt": "2026-12-19T19:55:51.333Z"
+      "updatedAt": "2026-12-19T20:00:44.345Z"
     },
     {
       "id": 1305,
@@ -84,10 +84,10 @@
         "badword"
       ],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "83515727f70f68d9f94687aa53963806e245a441f6a6012df15da0eea8778660",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "4ebfa7dfc974b2df36ae84f8ef7bd24bb59da2761e5f835e1e93d1289892c1d9",
       "createdAt": "2026-12-19T16:07:14.150Z",
-      "updatedAt": "2026-12-19T18:35:09.090Z"
+      "updatedAt": "2026-12-19T20:00:46.379Z"
     },
     {
       "id": 1307,
@@ -101,10 +101,10 @@
       "desc": "Ban user from box chat",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "6257f2597a07e727770bd57613a4b6a084d4847e5a72647660942bef1035451d",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "3b50e065635be6bfe288067104ae2a109a916fde8a1755dbb17933eb1c34d39d",
       "createdAt": "2026-12-19T16:07:16.059Z",
-      "updatedAt": "2026-12-19T19:55:54.267Z"
+      "updatedAt": "2026-12-19T20:00:49.112Z"
     },
     {
       "id": 1318,
@@ -114,14 +114,14 @@
       "framework": "goat",
       "author": "NTKhang",
       "version": "1.7",
-      "category": "contacts admin",
+      "category": "box chat",
       "desc": "send report, feedback, bug,... to admin bot",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "1966ed1c6793fd3a9e0123187a53e43ff21ca5050faa384e8071b55652287399",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "68761fba669c7ee1814d589d3805dc48add4c443ec3468bf4c7f4294d06aa0b3",
       "createdAt": "2026-12-19T16:07:27.023Z",
-      "updatedAt": "2026-12-19T19:55:56.949Z"
+      "updatedAt": "2026-12-19T20:01:02.192Z"
     },
     {
       "id": 1340,
@@ -1929,17 +1929,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "Loid Butter",
-      "version": "2.0",
+      "version": "1.0",
       "category": "utility",
       "desc": "accept users",
       "aliases": [
         "acp"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "76e853cf969e1d3999cf234aa160daacbfc45d2075daa52805ab234782e8ae37",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "a7d9b1cc1d62d51469f2a20343c77cc127a2dddd2eed61741f769b26eac1d486",
       "createdAt": "2026-12-19T16:16:09.487Z",
-      "updatedAt": "2026-12-19T18:40:28.246Z"
+      "updatedAt": "2026-12-19T20:00:13.444Z"
     },
     {
       "id": 1811,
@@ -1947,18 +1947,19 @@
       "name": "guess",
       "kind": "command",
       "framework": "goat",
-      "author": "mahu",
+      "author": "Mahu",
       "version": "1.2",
-      "category": "game",
+      "category": "games",
       "desc": "Guess the anime character",
       "aliases": [
-        "animeguess"
+        "enemy",
+        "anime"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "676983279553797429cb42a9afe51c44c8720f88f6b78347b722c66f043e6450",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "19edd6ba22dde7d123ae7cb66113cc97b0d304764d600b21c3748a34b37e5ed1",
       "createdAt": "2026-12-19T16:16:20.746Z",
-      "updatedAt": "2026-12-19T19:21:35.101Z"
+      "updatedAt": "2026-12-19T20:00:31.472Z"
     },
     {
       "id": 1813,
@@ -1968,14 +1969,14 @@
       "framework": "goat",
       "author": "AceGun",
       "version": "1.0",
-      "category": "boxchat",
+      "category": "box chat",
       "desc": "Enable or disable antiout",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "e53cfde5afa234272075d8e5366e415ec1ac76c199a4e0432f24a84517e4299e",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "d0705655e9e32b7ff8e8b060b4caa3ac2ea7d70622634c4c5c90daf2b9f92ac9",
       "createdAt": "2026-12-19T16:16:23.690Z",
-      "updatedAt": "2026-12-19T19:23:42.756Z"
+      "updatedAt": "2026-12-19T20:00:33.963Z"
     },
     {
       "id": 1816,
@@ -1985,16 +1986,16 @@
       "framework": "goat",
       "author": "milan-says",
       "version": "1.0",
-      "category": "image",
+      "category": "fun & social",
       "desc": "arret the rapist",
       "aliases": [
         "ar"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "7ad1664afbc48be973ff870ed73c7f74e04c465cf30632c88a1037b648bf1bc9",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "531c52756c1884c57eac595ca32145024509164f3693d6091c2838dc08c3fd87",
       "createdAt": "2026-12-19T16:16:27.014Z",
-      "updatedAt": "2026-12-19T19:23:41.309Z"
+      "updatedAt": "2026-12-19T20:00:37.551Z"
     },
     {
       "id": 1823,
@@ -2003,15 +2004,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Azadx69x",
-      "version": "1.0.7",
+      "version": "0.0.7",
       "category": "economy",
       "desc": "𝐔𝐥𝐭𝐢𝐦𝐚𝐭𝐞 𝐁𝐚𝐧𝐤𝐢𝐧𝐠 𝐒𝐲𝐬𝐭𝐞𝐦",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "10221d508e5e06422f44702ba68e7f2090d2b74b23b279a1b00db18d387a11de",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "dbf5f87f6ee6efdb67e9f49ea115c2aeb3a2243ffc3010574904beb7b90b4e7d",
       "createdAt": "2026-12-19T16:16:36.457Z",
-      "updatedAt": "2026-12-19T18:29:04.516Z"
+      "updatedAt": "2026-12-19T20:00:49.995Z"
     },
     {
       "id": 1826,
@@ -2020,17 +2021,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "xemon",
-      "version": "2.0",
+      "version": "1.0",
       "category": "box chat",
       "desc": "See Box info",
       "aliases": [
         "boxinfo"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "661ca855d893e8f285427848fae138efbe02d3dbb6adc889523861e1a0d46ad3",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "4ef6edd6e863abdbcc267ed29d33a58e3ba44213a050ffdabd1b9bb7d46fd445",
       "createdAt": "2026-12-19T16:16:39.561Z",
-      "updatedAt": "2026-12-19T18:40:56.370Z"
+      "updatedAt": "2026-12-19T20:00:56.456Z"
     },
     {
       "id": 1836,
@@ -6353,10 +6354,10 @@
       "desc": "Buttslap image",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "3351fe4b370941f261e82bdc2c44c784d206dd80880fcbcb961355e13c9d2cf9",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "05cd11459ea4d663ad45383f3aa8039da1e43b877a6c1bec4927ce751bdbbf24",
       "createdAt": "2026-12-19T19:06:38.032Z",
-      "updatedAt": "2026-12-19T19:06:38.032Z"
+      "updatedAt": "2026-12-19T20:01:00.791Z"
     },
     {
       "id": 6553,
@@ -6373,10 +6374,10 @@
         "bleachbro"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "ed25be1c9e5dec5efb3a4d14eab89238badcaab150c867973def453cdc52312a",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "0981e0f34414917b557d029f7f8fbbd059cc5e7732bd3f1688ba8f90177faab3",
       "createdAt": "2026-12-19T19:06:39.545Z",
-      "updatedAt": "2026-12-19T19:06:39.545Z"
+      "updatedAt": "2026-12-19T20:00:59.417Z"
     },
     {
       "id": 6554,
@@ -6393,10 +6394,10 @@
         "nakama"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "f94522570cad2c137dad920e6c8864df028227a252533728113794ff861c4349",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "6aad7c3baab6bdedad745c287610a4d212d3f610b7a32bc3a0255e9fef80c669",
       "createdAt": "2026-12-19T19:06:41.091Z",
-      "updatedAt": "2026-12-19T19:06:41.091Z"
+      "updatedAt": "2026-12-19T20:00:58.107Z"
     },
     {
       "id": 6570,
