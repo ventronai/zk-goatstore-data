@@ -1,11 +1,9 @@
+// code from goatstore
+// api: https://store.agi.bd
 const axios = require("axios");
 
-const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
-
-const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
-
-const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
-
+const API_CONFIG_URL = "https://raw.githubusercontent.com/goatbotnx/xalmanx210/refs/heads/main/apis.json";
+const API_KEY = "xalman-hub";
 let apiBaseUrl = null;
 let apiConfigRequest = null;
 
@@ -16,23 +14,14 @@ async function getApiBaseUrl() {
     apiConfigRequest = axios
       .get(API_CONFIG_URL, { timeout: 15000 })
       .then(({ data }) => {
-        const key = apiKey();
-        const baseUrl = data?.[key];
+        const baseUrl = data?.[API_KEY];
 
         if (typeof baseUrl !== "string" || !baseUrl.trim()) {
-          throw new Error(`Missing API key in apis.json: ${key}`);
+          throw new Error(`Missing API key in apis.json: ${API_KEY}`);
         }
 
         apiBaseUrl = baseUrl.replace(/\/+$/, "");
         return apiBaseUrl;
-      })
-      .catch((error) => {
-        const fallback = FALLBACK();
-        if (fallback && fallback.trim()) {
-          apiBaseUrl = fallback.replace(/\/+$/, "");
-          return apiBaseUrl;
-        }
-        throw error;
       })
       .finally(() => {
         apiConfigRequest = null;
@@ -69,7 +58,7 @@ module.exports = {
   config: {
     name: "quiz",
     aliases: ["qz"],
-    version: "9.1",
+    version: "9.0",
     author: "xalman",
     countDown: 5,
     role: 0,
@@ -140,13 +129,18 @@ module.exports = {
 
       const categoryLabel = CATEGORY_LABELS[quiz.category] || quiz.category;
 
-      const labels = ["A", "B", "C", "D"];
+      const labels = ["𝗔", "𝗕", "𝗖", "𝗗"];
       let optionsText = "";
       quiz.options.forEach((opt, index) => {
-        optionsText += `🔠 [ ${labels[index]} ] : ${opt}\n`;
+        optionsText += `◈ [ ${labels[index]} ]  ${opt}\n`;
       });
 
-      const msgText = `🧠 𝗤𝗨𝗜𝗭 𝗖𝗛𝗔𝗟𝗟𝗘𝗡𝗚𝗘 (${categoryLabel})\n━━━━━━━━━━━━━━━━━━━━━━\n❓ 𝗤𝗨𝗘𝗦𝗧𝗜𝗢𝗡:\n${quiz.question}\n\n📝 𝗢𝗣𝗧𝗜𝗢𝗡𝗦:\n${optionsText}\n━━━━━━━━━━━━━━━━━━━━━━\n⏳ You have 60 seconds to reply with the correct letter (A, B, C, or D).\n`;
+      const msgText =
+        `╭─「 ⚡ 𝗤𝗨𝗜𝗭 𝗧𝗜𝗠𝗘 ${categoryLabel} 」─╮\n\n` +
+        `❔ 𝗤𝗨𝗘𝗦𝗧\n${quiz.question}\n\n` +
+        `${optionsText}\n` +
+        `⏱️ 𝟲𝟬𝘀  ┃ 𝗥𝗘𝗣𝗟𝗬 ➜ A / B / C / D\n` +
+        `╰────────────────────╯`;
 
       return message.reply(msgText, (err, info) => {
         if (err) return;
