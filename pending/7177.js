@@ -31,17 +31,17 @@ module.exports = {
       if (!query) return message.reply("⚠️ Please enter a search keyword!");
 
       await message.reply(`🔍 Searching for "${query}"...`);
-
+      
       const apiUrl = `https://azadx69x-all-apis-top.vercel.app/api/tiktok?query=${encodeURIComponent(query)}`;
       const { data } = await axios.get(apiUrl);
 
       if (!data?.data || !data.data.length) {
         return message.reply("❌ No video found!");
       }
-
+      
       const videos = data.data.slice(0, 10);
       const video = videos[Math.floor(Math.random() * videos.length)];
-
+      
       const videoUrl = video.video_url.replace(/^\[|\]$/g, "");
       const filePath = path.join(__dirname, `tiktok_${Date.now()}.mp4`);
       const writer = fs.createWriteStream(filePath);
@@ -50,7 +50,7 @@ module.exports = {
 
       writer.on("finish", async () => {
         const hashtags = video.title.match(/#[\w]+/g)?.join(" ") || "None";
-
+        
         await message.reply({
           body:
 `🎞️ Title: ${video.title}
