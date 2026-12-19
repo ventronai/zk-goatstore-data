@@ -2,7 +2,7 @@
   config: {
     name: "uptime",
     aliases: ["upt"],
-    version: "1.7",
+    version: "5.7",
     author: "MahMUD",
     role: 0,
     category: "general",
