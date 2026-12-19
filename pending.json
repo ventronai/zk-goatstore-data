@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 10468,
+  "nextId": 10516,
   "entries": [
     {
       "id": 1229,
@@ -2440,15 +2440,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Unknown",
-      "version": "N/A",
+      "version": "1.0",
       "category": "love",
-      "desc": "Get to know your partner",
+      "desc": " ",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "ca1a79c5c0a7b7111bf1a98cd07565a4626b24966775e5aa1cdb2b5d254912fe",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "43172b26a483dcf8b0ee576f4fb3af9509d5b8f4a5fcb0b2cbc0bdf691b8c864",
       "createdAt": "2026-12-19T16:30:28.645Z",
-      "updatedAt": "2026-12-19T21:39:43.806Z"
+      "updatedAt": "2026-12-19T22:25:31.021Z"
     },
     {
       "id": 2650,
@@ -2462,10 +2462,10 @@
       "desc": "Play rock-paper-scissors game with the bot using emoji.",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "f4cde062eda45f2c54c3a5b55f0e05705117409499e98d3f2b38c37adf79e2e3",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "591cfb758839f3b6fe7023aef402f5328c226f7cd9dfffe045709e12a7e48360",
       "createdAt": "2026-12-19T16:31:30.270Z",
-      "updatedAt": "2026-12-19T21:13:17.237Z"
+      "updatedAt": "2026-12-19T22:25:57.910Z"
     },
     {
       "id": 2697,
