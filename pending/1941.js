@@ -1,7 +1,7 @@
 module.exports = {
 	config: {
 		name: "setrole",
-		version: "1.4",
+		version: "2.4",
 		author: "Chitron Bhattacharjee",
 		countDown: 5,
 		role: 2,
