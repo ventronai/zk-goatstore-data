@@ -21,7 +21,7 @@ module.exports = {
 
 onStart: async function ({ api, event }) {
   try {
-    const response = await axios.get('⁦https://karmaquotes.august-api.repl.co/quotes⁩');
+    const response = await axios.get('https://karmaquotes.august-api.repl.co/quotes');
     const karmaQuotes = response.data;
 
     if (karmaQuotes.length === 0) {
