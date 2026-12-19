@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 12546,
+  "nextId": 12547,
   "meta": {},
   "entries": [
     {
@@ -10905,6 +10905,27 @@
       "featured": false,
       "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
       "codeHash": "c7035b59f57f97cc6382e3938c354e56337d0f9ba2077a0595985fbfe6642899",
+      "likedBy": []
+    },
+    {
+      "id": 12546,
+      "name": "flux",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "4.6",
+      "category": "ai",
+      "desc": "Generate High-Quality AI Images",
+      "aliases": [
+        "flux-schnell"
+      ],
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "2434abeb17039ec66ea81f965b9510c7a1fe67d2754188f6cbade7de17c63232",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-19T23:55:40.748Z",
+      "featured": false,
       "likedBy": []
     }
   ]
