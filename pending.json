@@ -1,5 +1,23 @@
 {
   "version": 1,
-  "nextId": 1109,
-  "entries": []
+  "nextId": 1271,
+  "entries": [
+    {
+      "id": 1229,
+      "targetId": 1076,
+      "name": "rank",
+      "kind": "command",
+      "framework": "goat",
+      "author": "NTKhang",
+      "version": "1.7",
+      "category": "rank",
+      "desc": "View your level or the level of the tagged person. You can tag many people",
+      "aliases": [],
+      "source": "github:Arafat-Core/Goat-bot-V2",
+      "codeHash": "f4cef91f8aa746794a5931b78764780f53487ab939705856944dbb512b8736af",
+      "uploaderID": "",
+      "createdAt": "2026-12-19T16:05:52.960Z",
+      "updatedAt": "2026-12-19T16:05:52.960Z"
+    }
+  ]
 }
