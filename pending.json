@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 8167,
+  "nextId": 8216,
   "entries": [
     {
       "id": 1229,
@@ -6060,17 +6060,17 @@
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
       "version": "2.0",
-      "category": "tag fun",
-      "desc": "🔮 ব্যক্তিগত ভাগ্য গণনা সিস্টেম",
+      "category": "fun",
+      "desc": "[object Object]",
       "aliases": [
         "bhobisshot",
         "fate"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "0300af2e871c9b9457d41356edfb4b0dc6c83843f83163c3f832c35a09cff8f4",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "a9b2b88cff75686849b07beedfb55cf243b2da19770e85db41873ae70d4d9306",
       "createdAt": "2026-12-19T17:03:41.417Z",
-      "updatedAt": "2026-12-19T19:00:32.163Z"
+      "updatedAt": "2026-12-19T20:15:18.022Z"
     },
     {
       "id": 3962,
