@@ -7,13 +7,13 @@ const cacheDir = path.join(__dirname, 'cache');
 module.exports = {
   config: {
     name: "guess",
-    aliases: ["enemy","anime"],
-    version: "2.2",
-    author: "Mahu",
+    aliases: ["animeguess"],
+    version: "1.2",
+    author: "mahu",
     role: 0,
     shortDescription: "Guess the anime character",
     longDescription: "Guess the name of the anime character based on traits and tags with random images.",
-    category: "GAMES",
+    category: "game",
     guide: {
       en: "{p}guess"
     }
@@ -73,13 +73,11 @@ module.exports = {
         await usersData.set(event.senderID, { money: newBalance });
 
         await message.reply(
-          `✨____________________✨
-
-✨Your answer right 👍🏻 
-
-✨Your balance: ${newBalance}$
-
-✨_____________________✨`
+          `✅ Correct Answer!\n\n` +
+          `💰 | 𝚈𝚘𝚞'𝚜 𝚆𝚊𝚕𝚕𝚎𝚝:\n` +
+          `━━━━━━━━━━━━━━\n` +
+          `💵 𝗕𝗮𝗹𝗮𝗻𝗰𝗲: ${newBalance}$\n` +
+          `━━━━━━━━━━━━━━`
         );
       } else {
         await message.reply(`❌ Wrong! The correct answer was: ${Reply.correctAnswer.join(" or ")}`);
