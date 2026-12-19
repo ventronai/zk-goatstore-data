@@ -12,7 +12,7 @@ function getDomain(url) {
 module.exports = {
 	config: {
 		name: "event",
-		version: "5.9",
+		version: "1.9",
 		author: "NTKhang",
 		countDown: 5,
 		role: 2,
