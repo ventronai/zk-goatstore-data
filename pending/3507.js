@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 "use strict";
 
 const fs = require("fs");
@@ -47,21 +45,21 @@ const DEFAULT_REPLIES = {
   "good night": ["Sweet Dream babu… তবে আগে বস কে GN বলে নিও 😏💤"],
   "tor bal": ["~ এখনো বাল উঠে নাই নাকি তোমার?? 🤖"],
   "nirzon": ["উনি এখন কাজে বিজি আছে কি বলবেন আমাকে বলতে পারেন..!😘"],
-  "tumi ke": ["আমি RiyA ভাবির কিউট বট 🥰 সবাই তাকে ভাবি বলবা 😎 নির্জন বস থ্যাংক ইউ আমাকে বানানোর জন্য 🥺🫰"],
-  "nirzon kar": ["NirZon sudhu matro RiyA'r 😏🔪😘"],
-  "riya ke": ["My boss NirZon er BoU se👀🫶"],
-  "riya": ["Vabi re dakish keno 😤🔪\nVabi Cartoon dekhte besto 😎"],
-  "nirzon ke": ["NirZon Amr boss ar se RiyA'r Husband 👀"],
+  "tmi ke": ["Ami OmegA-র কিউট AI bot..! 🤖✨ প্রশ্ন থাকলে করে ফেলো, উত্তর দিতে প্রস্তুত..! 😎"],
+  "nirzon kar": ["NirZon নিজের রাজ্যের Boss..! 😎👑"],
+  "omega ke": ["OmegA হলো এই বটের নাম..! 💜🤖"],
+  "bot ke": ["আমি OmegA..! নাম মনে রাখবা, পরে কিন্তু ভুলে গেলে চলবে না..! 😼💜"],
+  "nirzon ke": ["NirZon হলো আমার Owner ও Boss..! 👑🫡"],
   "tumi ke": ["Ami Owner er cutie 🥰 ᥫ᭡ 𝐎ᴍᴇɢ𝐀 💜"],
   "baby": ["Ami ᥫ᭡ 𝐎ᴍᴇɢ𝐀 💜🫩\nKichu bolben..?😒🔪"],
   "omega": ["OmegA হাজির Kichu bolben🤨🔪"],
-  "omi": ["RiyA Vabi chara keu amke Omi bole dakbi na😒🔪"],
-  "riya intro": ["💜 Nᴀᴍᴇ       : 𝐑ɪ𝐲𝐀 𝐈sʟᴀᴍ🐣✨\n🧸 Nɪᴄᴋ       : 𝐇ɪɴᴀᴛᴀ\n🎂 Aɢᴇ        : 17+\n🏡 Lᴏᴄᴀᴛɪᴏɴ : Sᴀʀɪsʜᴀʙᴀʀɪ - Pɪɴɢɴᴀ\n💍 𝐑ᴇʟᴀᴛɪᴏɴsʜɪᴘ : 𝐌ᴀʀʀɪᴇᴅ✨\n\nAr kichu janar thakle\nbolte paren⚡"], 
-  "nirzon intro": ["💜 Nᴀᴍᴇ       : 𝐍ɪʀ𝐙ᴏɴ 🐣✨\n🧸 Nɪᴄᴋ       : 𝐍ɪʀ𝐙ᴏɴ 🦋\n🎂 Aɢᴇ        : 𝟐𝟐+ 🎀\n🏡 Lᴏᴄᴀᴛɪᴏɴ : Sᴀʀɪsʜᴀʙᴀʀɪ - Pɪɴɢɴᴀ 🌸\n💍 𝐑ᴇʟᴀᴛɪᴏɴsʜɪᴘ : 𝐌ᴀʀʀɪᴇᴅ✨\n\nAr kichu janar thakle\nbolte paren⚡"],
-  "intro den": ["𝐍𝐚𝐦𝐞: 𝐎ᴍᴇɢ𝐀\n𝐂𝐥𝐚𝐬𝐬: 𝗔𝗺𝗶 𝘁𝗼 𝗯𝗼𝘁..🥺\n𝐁𝐚𝐬𝐚: 𝗠𝗮𝗶𝗻𝗸𝗮𝗿 𝗰𝗵𝗶𝗽𝗮𝘆😘🫶"],
+  "omi": ["Omi ডাকলেই হাজির..! বলো কী দরকার..? 😼✨"],
+  "omega intro": [".     💜 OᴍᴇɢA Iɴᴛʀᴏ 💜\n🤖 Nᴀᴍᴇ : OmegA\n✨ Tʏᴘᴇ : AI Assistant\n🎯 Wᴏʀᴋ : Chat, fun & helpful replies\n\nKichu janar thakle\nmessage korte paro..! ⚡"],
+  "nirzon intro": [".     👑 NɪʀZᴏɴ's Iɴᴛʀᴏ 👑 \n👤 Nᴀᴍᴇ       : NɪʀZᴏɴ Isʟᴀᴍ🐣✨\n🧸 Nɪᴄᴋ       : Nɪʀᴏᴏ\n🎂 Aɢᴇ        : 22+\n💼 Pʀᴏғᴇssɪᴏɴ : Jᴏʙ & Sɪɴɢɪɴɢ\n🏡 Lᴏᴄᴀᴛɪᴏɴ : PɪɴɢɴA, Sᴀʀɪsʜᴀʙᴀʀɪ✨\n\nAr kichu janar thakle\nbolte paren⚡"],
+  "omi intro dao": ["𝐍𝐚𝐦𝐞: 𝐎ᴍᴇɢ𝐀\n𝐂𝐥𝐚𝐬𝐬: 𝗔𝗺𝗶 𝘁𝗼 𝗯𝗼𝘁..🥺\n𝐁𝐚𝐬𝐚: 𝗠𝗮𝗶𝗻𝗸𝗮𝗿 𝗰𝗵𝗶𝗽𝗮𝘆😘🫶"],
   "owner": ["𝐁𝐎𝐓 𝐎𝐖𝐍𝐄𝐑: ☞ 𝗡𝗶𝗿𝗭𝗼𝗻 ☜\nFacebook: https://www.facebook.com/profile.php?id=61561645647195"],
   "admin": ["He is NirZon Islam\nতাকে সবাই Admin NirZon হিসেবে চিনে😘☺️"],
-  "vabi": ["এ তো হাছিনা হে মেরে দিলকি দারকান হে মেরি জান হে😍."],
+  "vabi": ["ভাবি-টাবি বাদ দাও, আগে চা-নাস্তার ব্যবস্থা করো..! ☕😂"],
   "chup": ["তুই চুপ\nচুপ কর পাগল ছাগল"],
   "assalamualaikum": ["Walaikumassalam✨❤️‍🩹"],
   "kiss me": ["তুমি পঁচা তোমাকে কিস দিবো না 🤭\nআমি শুধু বস কে দিবো 😘"],
@@ -85,7 +83,6 @@ const DEFAULT_REPLIES = {
   "breakup": ["চিন্তা করিস না… বস তো আছেই তোকে নতুন জন দিয়া দিবে 😎🔥"],
   "tui ke": ["আমি নির্জন বসের নিযুক্ত পাগলি..! 😎💅"],
   "umm": ["এতো Umm কেনো জানু… কিছু বলবা? 😉"],
-  "hmm": ["Hmmm কিসের হুমম জানু 🥵"],
   "lovely": ["Love করলে সরাসরি বস কে বল জানু 😻🔥"]
 };
 
@@ -174,6 +171,19 @@ function setReply(api, messageID, data) {
   });
 }
 
+function sendAutoReply(api, event, answer) {
+  if (!answer) return;
+
+  api.sendMessage(answer, event.threadID, (err, info) => {
+    if (err || !info?.messageID) return;
+
+    setReply(api, info.messageID, {
+      mode: "autoreply_response",
+      threadID: String(event.threadID)
+    });
+  });
+}
+
 function sendUsage(api, event, message = "") {
   const usage =
     (message ? message + "\n\n" : "") +
@@ -231,18 +241,19 @@ async function getBabyReply(api, event, query) {
   }
 }
 
-module.exports.config = {
-  name: "autoreply",
-  version: "3.4.0",
-  author: "NirZon",
-  countDown: 1,
-  role: 0,
-  description: "Group AutoReply with Baby API fallback",
-  category: "system",
-  guide: "Reply to the menu message to manage AutoReply."
-};
+module.exports = {
+  config: {
+    name: "autoreply",
+    version: "3.3.5",
+    author: "NirZon",
+    countDown: 1,
+    role: 0,
+    description: "Keyword AutoReply with reply-only Baby API fallback",
+    category: "system",
+    guide: "Reply to the menu message to manage AutoReply."
+  },
 
-module.exports.onStart = async function ({ api, event, args }) {
+onStart: async function ({ api, event, args }) {
   if (!isBotAdmin(event.senderID)) {
     return api.sendMessage(
       "⛔ এই মেনু শুধু Bot Admin ব্যবহার করতে পারবে।",
@@ -251,9 +262,9 @@ module.exports.onStart = async function ({ api, event, args }) {
   }
 
   sendUsage(api, event);
-};
+},
 
-module.exports.onReply = async function ({ api, event, Reply }) {
+onReply: async function ({ api, event, Reply }) {
   if (!Reply || !event.body) return;
 
   const senderID = String(event.senderID);
@@ -274,14 +285,13 @@ module.exports.onReply = async function ({ api, event, Reply }) {
     const trigger = normalize(input);
     if (Object.prototype.hasOwnProperty.call(data.replies, trigger)) {
       const answer = chooseReply(data.replies[trigger]);
-      if (answer) return api.sendMessage(answer, threadID);
+      if (answer) return sendAutoReply(api, event, answer);
     }
 
-    const babyAnswer = await getBabyReply(api, event, input);
-    if (babyAnswer) {
-      return api.sendMessage(babyAnswer, threadID);
+    const babyCommand = require("./baby");
+    if (typeof babyCommand.autoReplyFallback === "function") {
+      return babyCommand.autoReplyFallback({ api, event, text: input });
     }
-
     return;
   }
 
@@ -401,9 +411,9 @@ module.exports.onReply = async function ({ api, event, Reply }) {
     event,
     "❓ Command বুঝতে পারিনি। Menu থেকে সঠিক format ব্যবহার করো।"
   );
-};
+},
 
-module.exports.onChat = async function ({ api, event }) {
+onChat: async function ({ api, event }) {
   if (!event || !event.body || !event.threadID || !event.senderID) return;
 
   // Group chat only
@@ -414,17 +424,13 @@ module.exports.onChat = async function ({ api, event }) {
 
   const trigger = normalize(event.body);
 
+  // Normal group messages without an exact AutoReply trigger are ignored.
+  // Baby API is only used in onReply, after someone replies to an AutoReply message.
   if (!Object.prototype.hasOwnProperty.call(data.replies, trigger)) return;
 
   const answer = chooseReply(data.replies[trigger]);
   if (!answer) return;
 
-  api.sendMessage(answer, event.threadID, (err, info) => {
-    if (err || !info?.messageID) return;
-
-    setReply(api, info.messageID, {
-      mode: "autoreply_response",
-      threadID: String(event.threadID)
-    });
-  });
+  sendAutoReply(api, event, answer);
+}
 };
