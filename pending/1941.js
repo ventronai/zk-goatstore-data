@@ -1,9 +1,7 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 module.exports = {
 	config: {
 		name: "setrole",
-		version: "2.4",
+		version: "1.4",
 		author: "Chitron Bhattacharjee",
 		countDown: 5,
 		role: 2,
