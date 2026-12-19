@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 5793,
+  "nextId": 5881,
   "entries": [
     {
       "id": 1229,
@@ -5364,16 +5364,16 @@
       "author": "NirZon",
       "version": "1.0.0",
       "category": "system",
-      "desc": "[object Object]",
+      "desc": "states",
       "aliases": [
         "state",
         "time"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "38ff90eadd3504a4b36c03107ec02a98640214314466d3dcc9303cf7e28267bc",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "3793a5c095568446290a511701bcb9165610cf1747b2f8c933d3605b7ccf6f4a",
       "createdAt": "2026-12-19T16:47:21.123Z",
-      "updatedAt": "2026-12-19T18:20:02.219Z"
+      "updatedAt": "2026-12-19T18:43:09.968Z"
     },
     {
       "id": 3353,
@@ -5384,16 +5384,16 @@
       "author": "NirZon",
       "version": "1.0.1",
       "category": "system",
-      "desc": "Show bot runtime.",
+      "desc": "Show system bot runtime",
       "aliases": [
         "rtm",
         "rt"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "11fff5ff23ee7ff274dfea634138e7da89e218923c30d4902ffa717f685017a5",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "18cbd2135af2edfe1871b2766b4362e93160e51e1f3f3764bb31c36637e84c1e",
       "createdAt": "2026-12-19T16:47:22.696Z",
-      "updatedAt": "2026-12-19T18:19:47.428Z"
+      "updatedAt": "2026-12-19T18:43:12.309Z"
     },
     {
       "id": 3354,
@@ -5411,10 +5411,10 @@
         "paste"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "e81477679cbf2eedc6b54caa914a69aabc551e441e8b59fda01bc39193b79940",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "9d022ed1e64d5b319cd8b11f9bb7134107a317154e7770a7d699251b37bbeb29",
       "createdAt": "2026-12-19T16:47:24.165Z",
-      "updatedAt": "2026-12-19T18:19:28.380Z"
+      "updatedAt": "2026-12-19T18:43:14.628Z"
     },
     {
       "id": 3355,
@@ -5428,10 +5428,10 @@
       "desc": "বটকে গ্রুপ থেকে বের করে দেওয়া",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "ae01498099137fea8f5cdd25e4f8bf6947a9f8dde7f0312dfce35a71269056d2",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "53f48189ab7639be7f4318cb95a601be49b7277054aa8ca70cd4f73592301eb4",
       "createdAt": "2026-12-19T16:47:25.912Z",
-      "updatedAt": "2026-12-19T18:19:25.005Z"
+      "updatedAt": "2026-12-19T18:43:16.632Z"
     },
     {
       "id": 3356,
@@ -5442,16 +5442,16 @@
       "author": "NirZon",
       "version": "1.0.0",
       "category": "game",
-      "desc": "🎲 Full Ludo game with Canvas board, multiplayer, bots and betting.",
+      "desc": "No description",
       "aliases": [
         "ludoking",
         "ludogame"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "b204fedde432c782a3dbb0225dd65ff2947153b73b1d478b25eb343c6b4cedd8",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "0b43a2cccf5ed421ac6ff8274d44a914d6b8319a32392eb99d07b02b5b3a0891",
       "createdAt": "2026-12-19T16:47:27.964Z",
-      "updatedAt": "2026-12-19T18:19:16.393Z"
+      "updatedAt": "2026-12-19T18:43:19.585Z"
     },
     {
       "id": 3357,
@@ -5465,10 +5465,10 @@
       "desc": "Play a random song 🎶",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "a8c7f476bb48a8232d7d5a39c88935939f2a8493397f6082730aa463915ad07a",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "37dbaca4446bdeba4eef509fcb8a975e462981a5209de2bec25b7dd413326794",
       "createdAt": "2026-12-19T16:47:29.767Z",
-      "updatedAt": "2026-12-19T18:18:56.342Z"
+      "updatedAt": "2026-12-19T18:43:21.977Z"
     },
     {
       "id": 3358,
@@ -5482,10 +5482,10 @@
       "desc": "Sender name diye flirting messages pathabe",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "6cf13c2b6b6e357d2408063af34ab5a33ffea7aa71c393de4a95c8bf16d7ffc4",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "d300527f96858ba281ee14d4917f30ed01341f2edcbda4a452d9f60aae80d003",
       "createdAt": "2026-12-19T16:47:31.415Z",
-      "updatedAt": "2026-12-19T18:18:52.814Z"
+      "updatedAt": "2026-12-19T18:43:24.015Z"
     },
     {
       "id": 3359,
@@ -5501,10 +5501,10 @@
         "bal"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "0fe59aa8306ea92d64afa0c6671cf1936d427e7cc4dad316e900309b977ca104",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f0d66c4ea4b43f37ba29cad9cce7f3bcf1990c0b45a62fc798b450dcba9b5d8f",
       "createdAt": "2026-12-19T16:47:32.903Z",
-      "updatedAt": "2026-12-19T18:18:27.797Z"
+      "updatedAt": "2026-12-19T18:43:26.067Z"
     },
     {
       "id": 3361,
@@ -5521,10 +5521,10 @@
         "givemoney"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "2814e8b3e0eb052419e2c5e85eef2992acf883e8a196cf25faa3dabee78104be",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "989ac205f6bac4e76c3a4178360502b0b67d15368426b8b9b22f11b574cf3759",
       "createdAt": "2026-12-19T16:47:36.060Z",
-      "updatedAt": "2026-12-19T18:18:08.403Z"
+      "updatedAt": "2026-12-19T18:43:29.737Z"
     },
     {
       "id": 3454,
