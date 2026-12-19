@@ -1,7 +1,7 @@
 module.exports = {
   config: {
     name: "gcadmin",
-    version: "2.1",
+    version: "1.1",
     author: "〲T A N J I L ツ | Edited by ChatGPT",
     role: 1,
     shortDescription: {
