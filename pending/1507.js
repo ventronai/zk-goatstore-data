@@ -4,7 +4,7 @@ module.exports = {
 	config: {
 		name: "setwelcome",
 		aliases: ["setwc"],
-		version: "5.7",
+		version: "1.7",
 		author: "NTKhang",
 		countDown: 5,
 		role: 1,
