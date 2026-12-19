@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 10768,
+  "nextId": 10807,
   "entries": [
     {
       "id": 1229,
@@ -263,18 +263,18 @@
       "name": "jsontomongodb",
       "kind": "command",
       "framework": "goat",
-      "author": "NtKhang",
-      "version": "2.5",
+      "author": "NTKhang",
+      "version": "1.4",
       "category": "owner",
-      "desc": "Synchronize data from json to mongodb",
+      "desc": "[object Object]",
       "aliases": [
         "jsontomongo"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "48a6e3c3bb722e89aa8d29a10555a22519d9b788250e8283a2559914d8fc3662",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "4c4acdd9d15896ee34227a481d07295ba3a2e7a2ffd51a916fc45692fb0db97d",
       "createdAt": "2026-12-19T16:09:05.209Z",
-      "updatedAt": "2026-12-19T22:19:52.624Z"
+      "updatedAt": "2026-12-19T22:32:13.888Z"
     },
     {
       "id": 1484,
@@ -1203,18 +1203,18 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.2",
+      "version": "1.1",
       "category": "owner",
-      "desc": "Ignore command in adminonly (when turn on adminonly, user can use command added from this command)",
+      "desc": "[object Object]",
       "aliases": [
         "ignoreadboxonly",
         "ignoreadminboxonly"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "48471e19cf7d930cdc9f54230c8830b5c44ce9a9349cb532e74e1bf3d83a8286",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "f540fc1efb622c1283c6261a0cced1403459e0ea37ee52ae8817285184df97ca",
       "createdAt": "2026-12-19T16:13:52.378Z",
-      "updatedAt": "2026-12-19T22:19:43.694Z"
+      "updatedAt": "2026-12-19T22:31:57.041Z"
     },
     {
       "id": 1684,
@@ -1243,15 +1243,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.4",
+      "version": "1.3",
       "category": "owner",
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "d721572685a27764b104ddcd34b3ab0f43c2d455c5a0d184e8ee26a9a422583d",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "72e6bd1b7bd221d349bba0d55a9b443f911f83eb2516bf41161e9886a1a7ecbd",
       "createdAt": "2026-12-19T16:14:00.791Z",
-      "updatedAt": "2026-12-19T22:16:04.007Z"
+      "updatedAt": "2026-12-19T22:32:14.752Z"
     },
     {
       "id": 1691,
@@ -1260,15 +1260,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.3",
+      "version": "1.2",
       "category": "box chat",
-      "desc": "Kick member out of chat box",
+      "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "ff6f08e09150cba26083c707efe0e395861b79b2db125daf46df1bb2a78cda38",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "5d13f5c4600b43868a3eefac4affa6393a1bb2edd029bc7ad0279243c4c673ef",
       "createdAt": "2026-12-19T16:14:02.758Z",
-      "updatedAt": "2026-12-19T22:16:06.110Z"
+      "updatedAt": "2026-12-19T22:32:20.032Z"
     },
     {
       "id": 1696,
@@ -1277,17 +1277,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "2.4",
+      "version": "1.3",
       "category": "owner",
-      "desc": "Reload config of bot",
+      "desc": "[object Object]",
       "aliases": [
         "loadcf"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "d419124c059af092e4ec8f8c80b5dd489a27debe8728f91974a9c91dcf5af2ea",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "fed5ab55098714fe8261a4b679e215d9f980817f468762be184def507eaa013c",
       "createdAt": "2026-12-19T16:14:08.007Z",
-      "updatedAt": "2026-12-19T22:20:03.408Z"
+      "updatedAt": "2026-12-19T22:32:29.868Z"
     },
     {
       "id": 1699,
@@ -2795,14 +2795,12 @@
       "version": "4.0",
       "category": "utility",
       "desc": "Search for images using Unsplash API",
-      "aliases": [
-        "img"
-      ],
+      "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "d47532e8b803e1a4ae8966857ddc773dea95c8f70778f7e631f22c98d08a4cb4",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "1f053a8074d62995719c67939adc1f83f0e8618ab9e509fa565b69e835ea998a",
       "createdAt": "2026-12-19T16:34:36.489Z",
-      "updatedAt": "2026-12-19T21:15:44.463Z"
+      "updatedAt": "2026-12-19T22:31:57.912Z"
     },
     {
       "id": 2815,
@@ -2816,10 +2814,10 @@
       "desc": "Get machine IP address",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "2e213ffaed0c77e52a9ed5dcccc9505d78451736b35f76935afe42397e5efcb2",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "cfd9082120985536bf5dd8aad10b443faee2afad55d1f4b5cbdc3108375c0a0b",
       "createdAt": "2026-12-19T16:34:41.330Z",
-      "updatedAt": "2026-12-19T21:15:46.709Z"
+      "updatedAt": "2026-12-19T22:32:05.158Z"
     },
     {
       "id": 2818,
@@ -2850,10 +2848,10 @@
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "4264a624bdb1a3c6f9bdc759c6ba4abfe63dfc4ba26c082945dd2255f5b8423c",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "b3c3b5c1eaa15abc62366956327094619e10215a454f59090fe25d3ea741c91a",
       "createdAt": "2026-12-19T16:34:45.385Z",
-      "updatedAt": "2026-12-19T21:15:57.556Z"
+      "updatedAt": "2026-12-19T22:32:17.713Z"
     },
     {
       "id": 2828,
@@ -3075,16 +3073,16 @@
       "framework": "goat",
       "author": "Sandy",
       "version": "1.0",
-      "category": "owner",
+      "category": "admin",
       "desc": "bot will leave gc",
       "aliases": [
-        "out"
+        "l"
       ],
       "uploaderID": "",
-      "source": "github:voldigo-anos/CHRISTUS-GOATBOT-PUBLIC",
-      "codeHash": "db05fc9817bdd0f60976b571316714508630593e82a979f15792737ee693ba34",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "cb519ef355529772a23d65d9b089413aefbe6fe4d1c342c6a6dfcd452c170e48",
       "createdAt": "2026-12-19T16:36:30.236Z",
-      "updatedAt": "2026-12-19T21:16:57.482Z"
+      "updatedAt": "2026-12-19T22:32:27.704Z"
     },
     {
       "id": 3023,
@@ -3113,17 +3111,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "Otineeeeyyyy",
-      "version": "1.0.0",
-      "category": "fun",
-      "desc": "",
+      "version": "1.0",
+      "category": "write",
+      "desc": "[object Object]",
       "aliases": [
         "mia khalifa"
       ],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "f8f3938829f7bb2115376142227d56f4c76c0e86a4409acfa761b2b5343a3a5a",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "275655fb03c610990e351efcc7b5936357c08a8ce21d0674b664d0dac99f9c19",
       "createdAt": "2026-12-19T16:38:50.667Z",
-      "updatedAt": "2026-12-19T21:18:52.740Z"
+      "updatedAt": "2026-12-19T22:32:45.923Z"
     },
     {
       "id": 3041,
@@ -5753,12 +5751,14 @@
       "version": "1.0",
       "category": "funny",
       "desc": "KISS",
-      "aliases": [],
+      "aliases": [
+        "kiss"
+      ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "033f358ebacfd63b8ac162ed4109769f46f02b2b401281dcd7c060805a58bc9a",
+      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
+      "codeHash": "48c79b6f4f9987182859baf02c1eea99012d16f8dcb2c164a5cb1f24825f6629",
       "createdAt": "2026-12-19T16:54:46.699Z",
-      "updatedAt": "2026-12-19T21:35:31.071Z"
+      "updatedAt": "2026-12-19T22:32:22.037Z"
     },
     {
       "id": 3626,
