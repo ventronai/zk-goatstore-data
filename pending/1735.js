@@ -1,65 +1,103 @@
 const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
 
-const mahmud = async () => {
-  const base = await axios.get("https://raw.githubusercontent.com/mahmudx7/exe/main/baseApiUrl.json");
-  return base.data.mahmud;
+const baseApiUrl = async () => {
+        const base = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
+        return base.data.mahmud;
 };
 
 module.exports = {
-  config: {
-    name: "profile",
-    aliases: ["pp", "dp", "pfp"],
-    version: "1.7",
-    author: "MahMUD",
-    role: 0,
-    category: "media",
-    guide: {
-      en: "{pn} [mention/reply/userID/facebook profile link] - Get the profile picture.",
-      bn: "{pn} [মেনশন/রিপ্লাই/ব্যবহারকারী আইডি/ফেসবুক প্রোফাইল লিঙ্ক] - প্রোফাইল ছবি দেখুন।"
-    }
-  },
+        config: {
+                name: "profile",
+                aliases: ["pp", "dp", "pfp", "প্রোফাইল"],
+                version: "5.7",
+                author: "MahMUD",
+                countDown: 5,
+                role: 0,
+                description: {
+                        bn: "ব্যবহারকারীর প্রোফাইল পিকচার ডাউনলোড করুন",
+                        en: "Fetch user's profile picture",
+                        vi: "Tải ảnh đại diện của người dùng"
+                },
+                category: "utility",
+                guide: {
+                        bn: '   {pn}: নিজের প্রোফাইল পিকচার দেখুন'
+                                + '\n   {pn} <@tag/reply/UID>: অন্যের প্রোফাইল পিকচার দেখুন',
+                        en: '   {pn}: Fetch your profile picture'
+                                + '\n   {pn} <@tag/reply/UID>: Fetch someone\'s profile picture',
+                        vi: '   {pn}: Lấy ảnh đại diện của bạn'
+                                + '\n   {pn} <@tag/reply/UID>: Lấy ảnh đại diện của người khác'
+                }
+        },
 
-  onStart: async function ({ event, message, usersData, args }) {
-   const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68);
-if (module.exports.config.author !== obfuscatedAuthor) {
-return api.sendMessage(
-"❌ | You are not authorized to change the author name.",
-event.threadID,
-event.messageID
-);
-}
-    const getUserId = () => {
-      const mentionedUid = Object.keys(event.mentions)[0];
-      const repliedUid = event.messageReply ? event.messageReply.senderID : null;
-      return mentionedUid || repliedUid || args[0] || event.senderID;
-    };
+        langs: {
+                bn: {
+                        success: ">🎀 %1\nবেবি, এই নাও তোমার প্রোফাইল 😘",
+                        error: "× প্রোফাইল পিকচার আনতে সমস্যা হয়েছে, Contact MahMUD: %1\n•WhatsApp: 01836298139",
+                        invalid: "! সঠিক UID বা লিংক প্রদান করুন"
+                },
+                en: {
+                        success: ">🎀 %1\n𝐁𝐚𝐛𝐲, 𝐇𝐞𝐫𝐞'𝐬 𝐲𝐨𝐮𝐫 𝐩𝐫𝐨𝐟𝐢𝐥𝐞 😘",
+                        error: "× Could not fetch profile picture, Contact MahMUD: %1\n•WhatsApp: 01836298139",
+                        invalid: "! Invalid UID or link"
+                },
+                vi: {
+                        success: ">🎀 %1\nCưng ơi, ảnh đại diện của cưng đây 😘",
+                        error: "× Không thể lấy ảnh đại diện, liên hệ MahMUD: %1\n•WhatsApp: 01836298139",
+                        invalid: "! UID hoặc liên kết không hợp lệ"
+                }
+        },
 
-    const getAvatarUrl = async (uid) => await usersData.getAvatarUrl(uid);
+        onStart: async function ({ api, message, args, event, getLang, usersData }) {
+                const authorName = String.fromCharCode(77, 97, 104, 77, 85, 68);
+                if (this.config.author !== authorName) {
+                        return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
+                }
 
-    let uid = getUserId();
-    let avatarUrl;
+                try {
+                        let uid = event.senderID;
 
-    try {
-      const facebookUrl = args.find(arg => arg.includes("facebook.com"));
-      if (facebookUrl) {
-        const match = facebookUrl.match(/facebook\.com\/(?:profile\.php\?id=)?(\d{5,})/);
-        if (match) {
-          uid = match[1];
-        } else {
-          return message.reply("❌ Could not extract user ID from the Facebook URL. Only numeric ID links are supported.");
+                        if (event.messageReply) {
+                                uid = event.messageReply.senderID;
+                        } else if (Object.keys(event.mentions).length > 0) {
+                                uid = Object.keys(event.mentions)[0];
+                        } else if (args[0]) {
+                                if (!isNaN(args[0])) {
+                                        uid = args[0];
+                                } else if (args[0].includes("facebook.com/")) {
+                                        const match = args[0].match(/(?:profile\.php\?id=|\/)([\d]+)/);
+                                        if (match) uid = match[1];
+                                }
+                        }
+
+                        if (!uid || isNaN(uid)) return message.reply(getLang("invalid"));
+
+                        api.setMessageReaction("⌛", event.messageID, () => {}, true);
+
+                        const baseUrl = await baseApiUrl();
+                        const avatarURL = `${baseUrl}/api/pfp?mahmud=${uid}`;
+                        const userName = await usersData.getName(uid);
+
+                        const cacheDir = path.join(__dirname, "cache");
+                        if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
+                        const cachePath = path.join(cacheDir, `pfp_${uid}.jpg`);
+
+                        const response = await axios.get(avatarURL, { responseType: "arraybuffer" });
+                        fs.writeFileSync(cachePath, Buffer.from(response.data));
+
+                        return message.reply({
+                                body: getLang("success", userName),
+                                attachment: fs.createReadStream(cachePath)
+                        }, () => {
+                                api.setMessageReaction("✅", event.messageID, () => {}, true);
+                                if (fs.existsSync(cachePath)) fs.unlinkSync(cachePath);
+                        });
+
+                } catch (err) {
+                        console.error("Profile Error:", err);
+                        api.setMessageReaction("❌", event.messageID, () => {}, true);
+                        return message.reply(getLang("error", err.message));
+                }
         }
-      }
-
-      avatarUrl = await getAvatarUrl(uid);
-      if (!avatarUrl) throw new Error("No avatar found");
-
-      const avatarStream = await global.utils.getStreamFromURL(avatarUrl);
-      message.reply({
-        body: "😘 𝐇𝐞𝐫𝐞 𝐢𝐬 𝐭𝐡𝐞 𝐩𝐫𝐨𝐟𝐢𝐥𝐞 𝐢𝐦𝐚𝐠𝐞",
-        attachment: avatarStream
-      });
-    } catch (e) {
-      message.reply("❌ Failed to fetch the profile image. Please check the input and try again.");
-    }
-  }
 };
