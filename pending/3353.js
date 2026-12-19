@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const os = require("os");
 
 module.exports = {
