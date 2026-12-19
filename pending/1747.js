@@ -3,7 +3,7 @@ const { getStreamsFromAttachment, getTime } = global.utils;
 module.exports = {
 	config: {
 		name: "sendnoti",
-		version: "5.5",
+		version: "1.5",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
