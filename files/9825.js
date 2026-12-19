@@ -1,517 +1,175 @@
-// code from goatstore
-// api: https://store.agi.bd
+const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
-
-const DB_PATH = path.join(__dirname, "../database/settheme.json");
-
-function loadDB() {
-  try {
-    fs.ensureFileSync(DB_PATH);
-
-    if (!fs.readFileSync(DB_PATH, "utf8").trim()) {
-      fs.writeJsonSync(DB_PATH, {});
-    }
-
-    const data = fs.readJsonSync(DB_PATH);
-    return data && typeof data === "object" ? data : {};
-  } catch (e) {
-    return {};
-  }
-}
-
-function saveDB(data) {
-  fs.ensureDirSync(path.dirname(DB_PATH));
-  fs.writeJsonSync(DB_PATH, data, { spaces: 2 });
-}
-
-// ======================================================
-// THEME PRESETS
-// ======================================================
-
-const THEMES = {
-  black: {
-    color: "#000000",
-    emoji: "🖤",
-    name: "Black"
-  },
-
-  dark: {
-    color: "#18191A",
-    emoji: "🌑",
-    name: "Dark"
-  },
-
-  blue: {
-    color: "#0084FF",
-    emoji: "💙",
-    name: "Blue"
-  },
-
-  red: {
-    color: "#FF0000",
-    emoji: "❤️",
-    name: "Red"
-  },
-
-  green: {
-    color: "#00C851",
-    emoji: "💚",
-    name: "Green"
-  },
-
-  purple: {
-    color: "#8E44AD",
-    emoji: "💜",
-    name: "Purple"
-  },
-
-  pink: {
-    color: "#FF69B4",
-    emoji: "💗",
-    name: "Pink"
-  },
-
-  orange: {
-    color: "#FF8800",
-    emoji: "🧡",
-    name: "Orange"
-  },
-
-  yellow: {
-    color: "#FFD600",
-    emoji: "💛",
-    name: "Yellow"
-  },
-
-  cyber: {
-    color: "#00FFFF",
-    emoji: "🤖",
-    name: "Cyber"
-  },
-
-  neon: {
-    color: "#39FF14",
-    emoji: "⚡",
-    name: "Neon"
-  },
-
-  galaxy: {
-    color: "#5B2C83",
-    emoji: "🌌",
-    name: "Galaxy"
-  },
-
-  fire: {
-    color: "#FF4500",
-    emoji: "🔥",
-    name: "Fire"
-  },
-
-  ocean: {
-    color: "#006994",
-    emoji: "🌊",
-    name: "Ocean"
-  },
-
-  love: {
-    color: "#FF4D6D",
-    emoji: "💕",
-    name: "Love"
-  },
-
-  gaming: {
-    color: "#7B2CFF",
-    emoji: "🎮",
-    name: "Gaming"
-  },
-
-  horror: {
-    color: "#2B0000",
-    emoji: "💀",
-    name: "Horror"
-  }
-};
-
-// ======================================================
-// DESCRIPTION ANALYZER
-// ======================================================
-
-function detectTheme(text) {
-  const input = text.toLowerCase();
-
-  let theme = {
-    color: "#0084FF",
-    emoji: "✨",
-    name: "Custom"
-  };
-
-  // Black / Dark
-  if (
-    input.includes("black") ||
-    input.includes("কালো") ||
-    input.includes("dark") ||
-    input.includes("ডার্ক")
-  ) {
-    theme = THEMES.black;
-  }
-
-  // Blue
-  if (
-    input.includes("blue") ||
-    input.includes("নীল")
-  ) {
-    theme = THEMES.blue;
-  }
-
-  // Red
-  if (
-    input.includes("red") ||
-    input.includes("লাল")
-  ) {
-    theme = THEMES.red;
-  }
-
-  // Green
-  if (
-    input.includes("green") ||
-    input.includes("সবুজ")
-  ) {
-    theme = THEMES.green;
-  }
-
-  // Purple
-  if (
-    input.includes("purple") ||
-    input.includes("বেগুনি")
-  ) {
-    theme = THEMES.purple;
-  }
-
-  // Pink
-  if (
-    input.includes("pink") ||
-    input.includes("গোলাপি")
-  ) {
-    theme = THEMES.pink;
-  }
-
-  // Orange
-  if (
-    input.includes("orange") ||
-    input.includes("কমলা")
-  ) {
-    theme = THEMES.orange;
-  }
-
-  // Yellow
-  if (
-    input.includes("yellow") ||
-    input.includes("হলুদ")
-  ) {
-    theme = THEMES.yellow;
-  }
-
-  // Cyber
-  if (
-    input.includes("cyber") ||
-    input.includes("সাইবার") ||
-    input.includes("cyberpunk")
-  ) {
-    theme = THEMES.cyber;
-  }
-
-  // Neon
-  if (
-    input.includes("neon") ||
-    input.includes("নিয়ন") ||
-    input.includes("নিয়ন")
-  ) {
-    theme = THEMES.neon;
-  }
-
-  // Galaxy
-  if (
-    input.includes("galaxy") ||
-    input.includes("space") ||
-    input.includes("মহাকাশ") ||
-    input.includes("গ্যালাক্সি")
-  ) {
-    theme = THEMES.galaxy;
-  }
-
-  // Fire
-  if (
-    input.includes("fire") ||
-    input.includes("আগুন") ||
-    input.includes("fiery")
-  ) {
-    theme = THEMES.fire;
-  }
-
-  // Ocean
-  if (
-    input.includes("ocean") ||
-    input.includes("sea") ||
-    input.includes("সমুদ্র")
-  ) {
-    theme = THEMES.ocean;
-  }
-
-  // Love
-  if (
-    input.includes("love") ||
-    input.includes("romantic") ||
-    input.includes("ভালোবাসা") ||
-    input.includes("রোমান্টিক")
-  ) {
-    theme = THEMES.love;
-  }
-
-  // Gaming
-  if (
-    input.includes("gaming") ||
-    input.includes("game") ||
-    input.includes("গেমিং")
-  ) {
-    theme = THEMES.gaming;
-  }
-
-  // Horror
-  if (
-    input.includes("horror") ||
-    input.includes("ভূত") ||
-    input.includes("ভয়") ||
-    input.includes("ভয়") ||
-    input.includes("scary")
-  ) {
-    theme = THEMES.horror;
-  }
-
-  // ====================================================
-  // EMOJI OVERRIDE
-  // ====================================================
-
-  if (input.includes("🔥") || input.includes("fire")) {
-    theme.emoji = "🔥";
-  }
-
-  if (input.includes("❤️") || input.includes("heart")) {
-    theme.emoji = "❤️";
-  }
-
-  if (input.includes("💀") || input.includes("skull")) {
-    theme.emoji = "💀";
-  }
-
-  if (input.includes("🤖") || input.includes("robot")) {
-    theme.emoji = "🤖";
-  }
-
-  if (input.includes("🎮") || input.includes("gaming")) {
-    theme.emoji = "🎮";
-  }
-
-  if (input.includes("🌌") || input.includes("galaxy")) {
-    theme.emoji = "🌌";
-  }
-
-  if (input.includes("🌊") || input.includes("ocean")) {
-    theme.emoji = "🌊";
-  }
-
-  if (input.includes("💜")) {
-    theme.emoji = "💜";
-  }
-
-  if (input.includes("💙")) {
-    theme.emoji = "💙";
-  }
-
-  if (input.includes("💚")) {
-    theme.emoji = "💚";
-  }
-
-  if (input.includes("💗")) {
-    theme.emoji = "💗";
-  }
-
-  return theme;
-}
-
-// ======================================================
-// COMMAND
-// ======================================================
+const sharp = require("sharp");
 
 module.exports = {
   config: {
-    name: "settheme",
-    aliases: ["theme", "aitheme"],
-    version: "3.0.0",
-    author: "Zihad",
-    countDown: 3,
-    role: 1,
+    name: "edit",
+    aliases: ["e"],
+    version: "2.0.0",
+    author: "Arafat Sarder",
+    countDown: 10,
+    role: 0,
     shortDescription: {
-      en: "Set Messenger group theme from description"
+      en: "AI Image Editor"
     },
-    longDescription: {
-      en: "Understand a theme description and change group color and emoji."
-    },
-    category: "group"
+    category: "image"
   },
 
-  onStart: async function ({ api, event, args, message }) {
-    const threadID = event.threadID;
-
-    // ================================================
-    // HELP
-    // ================================================
-
-    if (!args.length) {
-      return message.reply(
-        "╭────── 🤖 𝗚𝗢𝗔𝗧 𝗔𝗜 𝗧𝗛𝗘𝗠𝗘 ──────╮\n\n" +
-        "🎨 আমাকে theme-এর description দাও।\n\n" +
-
-        "Examples:\n\n" +
-
-        "• settheme black cyberpunk neon blue\n" +
-        "• settheme কালো horror আগুনের মতো\n" +
-        "• settheme pink romantic love heart\n" +
-        "• settheme purple galaxy space\n" +
-        "• settheme dark gaming theme\n" +
-        "• settheme blue ocean theme\n\n" +
-
-        "✨ Bot description বুঝে group color + emoji change করবে।\n\n" +
-
-        "╰────────────────────────╯"
-      );
-    }
-
-    // ================================================
-    // RESET
-    // ================================================
-
-    if (args[0].toLowerCase() === "reset") {
-      try {
-        await api.changeThreadColor("#0084FF", threadID);
-        await api.changeThreadEmoji("👍", threadID);
-
-        const db = loadDB();
-
-        if (db[threadID]) {
-          delete db[threadID];
-          saveDB(db);
-        }
-
-        return message.reply(
-          "╭────── 🤖 𝗚𝗢𝗔𝗧 𝗧𝗛𝗘𝗠𝗘 ──────╮\n\n" +
-          "✅ Theme reset successfully!\n\n" +
-          "🎨 Color: Default Blue\n" +
-          "😀 Emoji: 👍\n\n" +
-          "╰────────────────────────╯"
-        );
-      } catch (error) {
-        return message.reply(
-          "❌ Theme reset failed!\n\n" +
-          `› ${error.message}`
-        );
-      }
-    }
-
-    // ================================================
-    // SHOW
-    // ================================================
-
-    if (args[0].toLowerCase() === "show") {
-      const db = loadDB();
-      const saved = db[threadID];
-
-      if (!saved) {
-        return message.reply(
-          "❌ এই group-এ কোনো saved AI theme নেই।"
-        );
-      }
-
-      return message.reply(
-        "╭────── 🤖 𝗚𝗢𝗔𝗧 𝗧𝗛𝗘𝗠𝗘 ──────╮\n\n" +
-        `🎨 Name: ${saved.name}\n` +
-        `🎯 Color: ${saved.color}\n` +
-        `😀 Emoji: ${saved.emoji}\n\n` +
-        `📝 Description:\n${saved.description}\n\n` +
-        "╰────────────────────────╯"
-      );
-    }
-
-    // ================================================
-    // ANALYZE DESCRIPTION
-    // ================================================
-
-    const description = args.join(" ");
-    const theme = detectTheme(description);
+  onStart: async function ({ message, event, args, api }) {
+    const { messageReply, messageID, threadID, senderID } = event;
+    const username = "Public";
+    const apiBase = "https://arafatas.vercel.app/edit6";
 
     try {
-      await message.reply(
-        "╭────── 🤖 𝗚𝗢𝗔𝗧 𝗔𝗜 ──────╮\n\n" +
-        "🧠 Description বুঝছি...\n" +
-        "🎨 Theme তৈরি করছি...\n" +
-        "⏳ Applying...\n\n" +
-        "╰────────────────────────╯"
-      );
+      if (args[0] === "-balance" || args[0] === "-bal") {
+        try {
+          const res = await axios.get(`${apiBase}/credit?username=${username}`, { timeout: 10000 });
+          const data = res.data;
+          
+          let msg = `• Hᴇᴀʀ ɪs ʏᴏᴜʀ ʙᴀʟᴀɴᴄᴇ sᴛᴀᴛᴜs ʙᴀʙᴀʏ <'3\n\n`;
+          msg += `• Tᴏᴛᴀʟ: ${data.credits} CR\n`;
+          msg += `• Tᴏᴛᴀʟ Usᴇ: ${data.status === "active" ? "Aᴄᴛɪᴠᴇ" : "Iɴsᴜғғɪᴄɪᴇɴᴛ"}`;
+          
+          return message.reply(msg);
+        } catch (error) {
+          return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ʙᴀʟᴀɴᴄᴇ sᴛᴀᴛᴜs ʙᴀʙᴀʏ <'3\n\n❌ Fᴀɪʟᴇᴅ`);
+        }
+      }
 
-      // ==============================================
-      // REAL MESSENGER GROUP COLOR
-      // ==============================================
+      if (!messageReply || !messageReply.attachments || messageReply.attachments[0].type !== "photo") {
+        let msg = `• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n`;
+        msg += `📸 Rᴇᴘʟʏ ᴛᴏ ᴀɴ ɪᴍᴀɢᴇ\n`;
+        msg += `edit -g2 ᴇɴʜᴀɴᴄᴇ\n\n`;
+        msg += `🎯 Mᴏᴅᴇʟs:\n`;
+        msg += `-n  Nᴀɴᴏʙᴀɴᴀɴᴀ 2.5\n`;
+        msg += `-n2 Nᴀɴᴏʙᴀɴᴀɴᴀ 3.1\n`;
+        msg += `-s  Sᴇᴇᴅʀᴇᴀᴍ 4.0\n`;
+        msg += `-s2 Sᴇᴇᴅʀᴇᴀᴍ 4.5\n`;
+        msg += `-s3 Sᴇᴇᴅʀᴇᴀᴍ 5.0\n`;
+        msg += `-g  GPT 1.5\n`;
+        msg += `-g2 GPT 2.0\n`;
+        msg += `-q  Qᴡᴇɴ Pʟᴜs\n`;
+        msg += `-q2 Wᴀɴ 2.7\n`;
+        msg += `-q3 Wᴀɴ 2.7 Pʀᴏ\n\n`;
+        msg += `📌 Dᴜᴀʟ Iᴍᴀɢᴇ: 2x Cʀᴇᴅɪᴛ\n`;
+        msg += `📌 Usᴇ -ʙᴀʟᴀɴᴄᴇ ᴛᴏ ᴄʜᴇᴄᴋ`;
+        
+        return message.reply(msg);
+      }
 
-      await api.changeThreadColor(
-        theme.color,
-        threadID
-      );
+      if (args.length === 0) {
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n⚠️ Pʀᴏᴠɪᴅᴇ ᴘʀᴏᴍᴘᴛ`);
+      }
 
-      // ==============================================
-      // REAL MESSENGER GROUP EMOJI
-      // ==============================================
-
-      await api.changeThreadEmoji(
-        theme.emoji,
-        threadID
-      );
-
-      // ==============================================
-      // SAVE
-      // ==============================================
-
-      const db = loadDB();
-
-      db[threadID] = {
-        name: theme.name,
-        color: theme.color,
-        emoji: theme.emoji,
-        description: description,
-        updatedAt: new Date().toISOString()
+      const modelMap = {
+        "-n":   { path: "nanobanana",  name: "Nᴀɴᴏʙᴀɴᴀɴᴀ 2.5", cost: 5 },
+        "-n2":  { path: "nanobanana2", name: "Nᴀɴᴏʙᴀɴᴀɴᴀ 3.1", cost: 5 },
+        "-s":   { path: "seedream",    name: "Sᴇᴇᴅʀᴇᴀᴍ 4.0",   cost: 5 },
+        "-s2":  { path: "seedream2",   name: "Sᴇᴇᴅʀᴇᴀᴍ 4.5",   cost: 10 },
+        "-s3":  { path: "seedream3",   name: "Sᴇᴇᴅʀᴇᴀᴍ 5.0",   cost: 5 },
+        "-g":   { path: "gpt",         name: "GPT 1.5",        cost: 5 },
+        "-g2":  { path: "gpt2",        name: "GPT 2.0",        cost: 10 },
+        "-q":   { path: "qwen",        name: "Qᴡᴇɴ Pʟᴜs",      cost: 5 },
+        "-q2":  { path: "qwen2",       name: "Wᴀɴ 2.7",        cost: 5 },
+        "-q3":  { path: "qwen3",       name: "Wᴀɴ 2.7 Pʀᴏ",    cost: 5 }
       };
 
-      saveDB(db);
+      let modelPath = "nanobanana2";
+      let modelName = "Nᴀɴᴏʙᴀɴᴀɴᴀ 3.1";
+      let modelCost = 5;
+      let prompt = args.join(" ");
 
-      return message.reply(
-        "╭────── 🤖 𝗚𝗢𝗔𝗧 𝗔𝗜 𝗧𝗛𝗘𝗠𝗘 ──────╮\n\n" +
-        "✅ Theme applied successfully!\n\n" +
-        `🎨 Theme: ${theme.name}\n` +
-        `🎯 Color: ${theme.color}\n` +
-        `😀 Emoji: ${theme.emoji}\n\n` +
-        `📝 ${description}\n\n` +
-        "💾 Theme saved.\n\n" +
-        "╰────────────────────────╯"
-      );
+      const firstArg = args[0]?.toLowerCase();
+      if (modelMap[firstArg]) {
+        const target = modelMap[firstArg];
+        modelPath = target.path;
+        modelName = target.name;
+        modelCost = target.cost;
+        prompt = args.slice(1).join(" ");
+      }
+
+      if (!prompt || prompt.trim().length === 0) {
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n⚠️ Pʀᴏᴠɪᴅᴇ ᴘʀᴏᴍᴘᴛ`);
+      }
+
+      const hasUrl2 = messageReply.attachments.length > 1 && 
+                     messageReply.attachments[1].type === "photo";
+      const totalCost = hasUrl2 ? modelCost * 2 : modelCost;
+
+      try {
+        const creditCheck = await axios.get(`${apiBase}/credit?username=${username}`, { timeout: 10000 });
+        const available = creditCheck.data.credits || 0;
+
+        if (available < totalCost) {
+          return message.reply(
+`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3
+
+❌ Iɴsᴜғғɪᴄɪᴇɴᴛ Cʀᴇᴅɪᴛs
+💰 Rᴇǫᴜɪʀᴇᴅ: ${totalCost} CR
+📊 Aᴠᴀɪʟᴀʙʟᴇ: ${available} CR`
+          );
+        }
+      } catch (error) {
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n❌ Cʀᴇᴅɪᴛ Eʀʀᴏʀ`);
+      }
+
+      const url1 = messageReply.attachments[0].url;
+      let url2 = "";
+      
+      if (hasUrl2) {
+        url2 = messageReply.attachments[1].url;
+      }
+
+      message.reaction("⏳", messageID);
+
+      let finalUrl = `${apiBase}/${modelPath}?url=${encodeURIComponent(url1)}&prompt=${encodeURIComponent(prompt)}&user=${username}`;
+      if (url2) {
+        finalUrl += `&url2=${encodeURIComponent(url2)}`;
+      }
+
+      const response = await axios({
+        method: "GET",
+        url: finalUrl,
+        responseType: "json",
+        timeout: 300000
+      });
+
+      const imageUrl = response.data?.data?.imageUrl;
+
+      if (!imageUrl) {
+        message.reaction("❌", messageID);
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n❌ Nᴏ ɪᴍᴀɢᴇ URL`);
+      }
+
+      try {
+        const imageResponse = await axios({
+          method: "GET",
+          url: imageUrl,
+          responseType: "stream",
+          timeout: 60000,
+          headers: {
+            "User-Agent": "Mozilla/5.0"
+          }
+        });
+
+        await message.reply({
+          body: `• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n• Pʀᴏᴍᴘᴛ: ${prompt}`,
+          attachment: imageResponse.data
+        }, threadID);
+
+        message.reaction("✅", messageID);
+
+      } catch (imageError) {
+        message.reaction("❌", messageID);
+        return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n❌ Fᴀɪʟᴇᴅ ᴛᴏ ᴅᴏᴡɴʟᴏᴀᴅ`);
+      }
 
     } catch (error) {
-      console.error("settheme error:", error);
-
-      return message.reply(
-        "╭────── ❌ 𝗧𝗛𝗘𝗠𝗘 𝗘𝗥𝗥𝗢𝗥 ──────╮\n\n" +
-        "Theme apply করা যায়নি।\n\n" +
-        `› ${error.message}\n\n` +
-        "╰────────────────────────╯"
-      );
+      console.error("Edit Error:", error);
+      message.reaction("💔", messageID);
+      return message.reply(`• Hᴇᴀʀ ɪs ʏᴏᴜʀ ᴇᴅɪᴛ ɪᴍɢ ʙᴀʙᴀʏ <'3\n\n❌ Sʏsᴛᴇᴍ Eʀʀᴏʀ`);
     }
   }
 };
