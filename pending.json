@@ -1890,17 +1890,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.5",
+      "version": "5.5",
       "category": "admin",
       "desc": "Add, remove, edit whiteListThreadIds role",
       "aliases": [
         "wlt"
       ],
       "uploaderID": "",
-      "source": "github:Arafat-Core/Goat-bot-V2",
-      "codeHash": "2069df08e30eee1eeb355c6578e3d154783ec096637195d7d72f6d58722cf4ba",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "5b72b6ecc160f2783ddb34ced7c7e281ca09247c8d9265b90919b2ed51e2a2f7",
       "createdAt": "2026-12-19T16:15:56.869Z",
-      "updatedAt": "2026-12-19T23:52:04.459Z"
+      "updatedAt": "2026-12-19T23:54:31.080Z"
     },
     {
       "id": 1799,
@@ -1914,10 +1914,10 @@
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "032c4a693f4d7db96b27a2ea561000b1f9fc8d99d89fd1529705dd2ce7ad9921",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "12ba881c7b1ac2e901abbb609df2da6b26531e90c108fd956c3011abbdccef1b",
       "createdAt": "2026-12-19T16:16:02.266Z",
-      "updatedAt": "2026-12-19T23:50:54.262Z"
+      "updatedAt": "2026-12-19T23:54:32.737Z"
     },
     {
       "id": 1800,
@@ -1931,10 +1931,10 @@
       "desc": "Loop to all event in global.GoatBot.onEvent and run when have new event",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "658bf23d65486285917c0ac90c4f362192ae30fc6d259cb48fa64ac4d6de229c",
+      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
+      "codeHash": "5ad27a702ae851afaa0b1d4fe57f5ac3a12daa9597f3de8914b55a272ba0fa18",
       "createdAt": "2026-12-19T16:16:03.357Z",
-      "updatedAt": "2026-12-19T23:50:55.732Z"
+      "updatedAt": "2026-12-19T23:54:33.694Z"
     },
     {
       "id": 1803,
