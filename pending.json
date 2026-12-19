@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 9529,
+  "nextId": 9619,
   "entries": [
     {
       "id": 1229,
@@ -2439,15 +2439,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Unknown",
-      "version": "1.0",
+      "version": "N/A",
       "category": "love",
-      "desc": " ",
+      "desc": "Get to know your partner",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "b8061f238cd18168a98fdbd8f68c138986f499ec13843969646620db99f623b4",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "ca1a79c5c0a7b7111bf1a98cd07565a4626b24966775e5aa1cdb2b5d254912fe",
       "createdAt": "2026-12-19T16:30:28.645Z",
-      "updatedAt": "2026-12-19T21:16:06.510Z"
+      "updatedAt": "2026-12-19T21:39:43.806Z"
     },
     {
       "id": 2650,
@@ -2507,15 +2507,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "1.15",
+      "version": "1.16",
       "category": "media",
-      "desc": "YouTube",
+      "desc": "No description",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "95d46d96329208bc74d4f9e5df0bf708dd8a4c781a87a217c85a095134cdcdfe",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f8d7145bb24613c9e7313b6083e8bdec8daa424c5bce0be8ec368d919d8a0bfa",
       "createdAt": "2026-12-19T16:33:12.060Z",
-      "updatedAt": "2026-12-19T21:16:42.014Z"
+      "updatedAt": "2026-12-19T21:39:04.552Z"
     },
     {
       "id": 2763,
@@ -5874,7 +5874,7 @@
       "framework": "goat",
       "author": "Siam Ahmed Saan",
       "version": "1.2",
-      "category": "game",
+      "category": "games",
       "desc": "Play truth or dare",
       "aliases": [
         "tod",
@@ -5882,10 +5882,10 @@
         "tord"
       ],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "601860b05aee19d357e7e8806b79f17eccd5642328bc7517c38115310f459eff",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "9a1dad7cbd571e1410b12a743857ac57e9150dcd13ded28f84b5ca27d8ea22e1",
       "createdAt": "2026-12-19T16:58:34.704Z",
-      "updatedAt": "2026-12-19T20:05:06.998Z"
+      "updatedAt": "2026-12-19T21:39:27.469Z"
     },
     {
       "id": 3773,
@@ -5894,15 +5894,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Unknown",
-      "version": "1.0",
+      "version": "N/A",
       "category": "admin",
       "desc": " ",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:JulioRaven/GOATBOTV2-BY-NTKHANG",
-      "codeHash": "a4e04aebf8fa3d9bb452354fcb2fe9a5df91d8160d7c7b70ec6731795e9dff64",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "82179a70213303175e1b6b6a0f9107b41f3ad2480d90e0f848787855d9657a54",
       "createdAt": "2026-12-19T16:59:02.083Z",
-      "updatedAt": "2026-12-19T20:22:33.252Z"
+      "updatedAt": "2026-12-19T21:39:56.124Z"
     },
     {
       "id": 3798,
@@ -5911,15 +5911,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "ArYAN",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "category": "utility",
-      "desc": "",
+      "desc": "Show the Instagram user id (and profile link) of a user",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "7da4fda8faef2042c5eebd23f71843b399e1ba1a0a8a0e9d3874870f47210de4",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "2a6959ac1f6b10c5878116a434534e655dd71f2e7f701ff691f7c417df1996e5",
       "createdAt": "2026-12-19T16:59:39.998Z",
-      "updatedAt": "2026-12-19T21:19:58.273Z"
+      "updatedAt": "2026-12-19T21:40:35.294Z"
     },
     {
       "id": 3806,
@@ -5928,15 +5928,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "EryXenX",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "category": "media",
-      "desc": "View Facebook profile picture 📸",
+      "desc": "View Instagram profile picture 📸",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:nirzon-islam/OmegA-Goatbot",
-      "codeHash": "37497e45ebd231c5732c872e6bc196d646a3b2aff0e36b19ce1d5757edc8a1da",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "9700745b81889a83d841a5ee798f07fcb53eb6f2625afdf3faf20bd0cde68646",
       "createdAt": "2026-12-19T16:59:52.803Z",
-      "updatedAt": "2026-12-19T21:19:10.424Z"
+      "updatedAt": "2026-12-19T21:40:47.992Z"
     },
     {
       "id": 3823,
@@ -5945,7 +5945,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "11.2",
+      "version": "10.1",
       "category": "media",
       "desc": "get category based video from API",
       "aliases": [
@@ -5953,10 +5953,10 @@
         "alb"
       ],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "158fa8e91eb94ed5be7d95625ff0fdd3c18d584876f22d42e513a51b3d79508d",
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "96c1e04c50116bf4dcbf00782eef752766f2969c4513b9cb353a70798898a2ae",
       "createdAt": "2026-12-19T17:00:18.711Z",
-      "updatedAt": "2026-12-19T20:10:35.213Z"
+      "updatedAt": "2026-12-19T21:41:14.647Z"
     },
     {
       "id": 3844,
