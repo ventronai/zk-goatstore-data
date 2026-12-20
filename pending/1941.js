@@ -1,15 +1,15 @@
 module.exports = {
 	config: {
 		name: "setrole",
-		version: "2.4",
+		version: "1.4",
 		author: "Chitron Bhattacharjee",
 		countDown: 5,
-		role: 2,
+		role: 1,
 		description: {
 			vi: "Chỉnh sửa role của lệnh (những lệnh có role < 2)",
 			en: "Edit role of command (commands with role < 2)"
 		},
-		category: "OWNER",
+		category: "info",
 		guide: {
 			vi: "   {pn} <commandName> <new role>: set role mới cho lệnh"
 				+ "\n   Với:"
