@@ -1,79 +1,76 @@
 // code from goatstore
 // api: https://store.agi.bd
+const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+
 module.exports = {
-config: {
-name: "truthdare",
-version: "1.0.0",
-author: "ariYa'n bb'z 🚩",
-countDown: 3,
-role: 0,
-description: "AI-style Truth or Dare game",
-category: "game",
-guide: "{pn} | {pn} truth | {pn} dare"
-},
+  config: {
+    name: "hot",
+    aliases: ["shakib", "othorevideo", "heppi"],
+    version: "1.0.0",
+    author: "SHAKIB",
+    countDown: 5,
+    role: 0,
+    description: { en: "hot video" },
+    category: "fun",
+    guide: { en: "{pn} hot" }
+  },
+  onStart: async function ({ api, event, message }) {
+    const { messageID, threadID } = event;
+    const CACHE_DIR = path.join(__dirname, "cache");
 
-onStart: async function ({ message, args, event }) {
-const type = (args[0] || "").toLowerCase();
+    const links = [
+      "https://n.uguu.se/WFnXenfp.mp4"
+    ];
 
-const truths = [
-  "😳 তোমার সবচেয়ে বড় গোপন কথা কী?",
-  "❤️ তুমি কি কাউকে গোপনে পছন্দ করো?",
-  "😂 জীবনে সবচেয়ে লজ্জার ঘটনা কী?",
-  "📱 তোমার Crush-এর নামের প্রথম অক্ষর কী?",
-  "🤫 কখনো বন্ধুকে মিথ্যা বলেছ?",
-  "💔 কখনো কারো জন্য কেঁদেছ?",
-  "😈 এখানে থাকা কাউকে Date করতে হলে কাকে করতে?",
-  "🤣 তোমার সবচেয়ে অদ্ভুত অভ্যাস কী?",
-  "💌 শেষ কাকে মেসেজ করেছ?",
-  "🙈 তোমার জীবনের সবচেয়ে বড় ভয় কী?",
-  "😎 নিজের কোন বিষয়টি নিয়ে সবচেয়ে গর্বিত?",
-  "🤭 কখনো কারো Message দেখেও Reply দাওনি?",
-  "💖 তোমার Ideal partner কেমন?",
-  "😅 কখনো ধরা পড়ে গিয়েও মিথ্যা বলেছ?",
-  "🔥 তোমার জীবনের সবচেয়ে সাহসী কাজ কী?"
-];
+    api.setMessageReaction("⏰", messageID, () => {}, true);
 
-const dares = [
-  "😂 পরের ২ মিনিট শুধু Emoji দিয়ে কথা বলো!",
-  "🎤 তোমার পছন্দের গানের ২ লাইন গাও!",
-  "😎 নিজের একটি Funny nickname দাও!",
-  "🤣 একটি Funny joke বলো!",
-  "💃 ১০ সেকেন্ডের জন্য Dance করো!",
-  "🐱 পরের ৩টি Message-এর শেষে 😺 দাও!",
-  "🤖 Bot-কে বলো: তুমি আমার Boss!",
-  "😜 নিজের সম্পর্কে ৩টি মজার তথ্য বলো!",
-  "🎭 একটি সিনেমার ডায়লগ বলো!",
-  "😂 নিজের নাম দিয়ে একটি Meme caption বানাও!",
-  "💌 বন্ধুকে একটি সুন্দর Compliment দাও!",
-  "🗣️ ১ মিনিট নিজের পছন্দের বিষয় নিয়ে কথা বলো!",
-  "🌟 নিজের ৩টি ভালো গুণ বলো!",
-  "🥳 একটি Funny Status লিখো!",
-  "🎶 একটি গানের নাম Emoji দিয়ে বোঝাও!"
-];
+    try {
+      if (!fs.existsSync(CACHE_DIR)) {
+        fs.mkdirSync(CACHE_DIR, { recursive: true });
+      }
 
-if (!["truth", "dare"].includes(type)) {
-  return message.reply(
-    "🎮 ═══ TRUTH OR DARE ═══\n\n" +
-    "😈 Ready for a challenge?\n\n" +
-    "💬 Truth: truthdare truth\n" +
-    "🔥 Dare: truthdare dare\n\n" +
-    "✨ Choose your challenge!"
-  );
-}
+      const videoUrl = links[Math.floor(Math.random() * links.length)];
+      const filePath = path.join(CACHE_DIR, `hot_${Date.now()}.mp4`);
 
-const list = type === "truth" ? truths : dares;
-const challenge = list[Math.floor(Math.random() * list.length)];
+      const response = await axios({
+        method: "GET",
+        url: videoUrl,
+        responseType: "stream",
+        timeout: 120000,
+        headers: {
+          "User-Agent": "Mozilla/5.0"
+        }
+      });
 
-return message.reply(
-  `🎮 ═══ ${type.toUpperCase()} OR DARE ═══\n\n` +
-  `👤 Player: ${event.senderID}\n\n` +
-  `${type === "truth" ? "💬 TRUTH QUESTION" : "🔥 DARE CHALLENGE"}\n\n` +
-  `${challenge}\n\n` +
-  `🔁 Play again:\n` +
-  `• truthdare truth\n` +
-  `• truthdare dare\n\n` +
-  `😈 Challenge accepted?`
-);
+      const writer = fs.createWriteStream(filePath);
+      response.data.pipe(writer);
 
-}
+      await new Promise((resolve, reject) => {
+        writer.on("finish", resolve);
+        writer.on("error", reject);
+      });
+
+      api.setMessageReaction("✅", messageID, () => {}, true);
+
+      await api.sendMessage(
+        {
+          body: "এই নে এবার মজা কর 😁🥵",
+          attachment: fs.createReadStream(filePath)
+        },
+        threadID,
+        () => {
+          try {
+            if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+          } catch {}
+        }
+      );
+
+    } catch (e) {
+      console.log("hot error:", e.message);
+      api.setMessageReaction("❌", messageID, () => {}, true);
+      return message.reply("❌ ভিডিও পাঠানো যায়নি।");
+    }
+  }
 };
