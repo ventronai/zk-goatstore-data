@@ -1,168 +1,227 @@
 // code from goatstore
 // api: https://store.agi.bd
-const { drive } = global.utils;
-const { createCanvas, loadImage } = require("canvas");
+const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
-const axios = require("axios");
 
 module.exports = {
- config: {
- name: "welcome",
- version: "9.0",
- author: "Shakib x EryXenX",
- category: "events"
- },
- langs: {
- en: {
- defaultWelcomeMessage: "🌸 HELLO {userName} 🎀\nWELCOME TO OUR GROUP — CRAZY SQUAD\n📌 YOU'RE THE {memberCount}th MEMBER!\n✨ Added by {inviterName}",
- botAddedMessage: "Thanks for adding me!"
- }
- },
- onStart: async ({ threadsData, message, event, api, usersData, getLang }) => {
- if (event.logMessageType!== "log:subscribe") return;
- const { threadID } = event;
- const threadData = await threadsData.get(threadID);
- if (!threadData.settings.sendWelcomeMessage) return;
+  config: {
+    name: "6mui",
+    version: "3.0.0",
+    author: "BLACK → Goat Bot V2",
+    countDown: 2,
+    role: 0,
 
- const addedMembers = event.logMessageData.addedParticipants;
- const threadName = threadData.threadName || "CRAZY SQUAD";
- const inviterID = event.author;
+    shortDescription: {
+      en: "Random six-pack photos"
+    },
 
- for (const user of addedMembers) {
- const userID = user.userFbId;
- const botID = api.getCurrentUserID();
- if (userID == botID) return;
+    longDescription: {
+      en: "Send a random six-pack / fitness photo"
+    },
 
- const userName = user.fullName;
- const inviterName = await usersData.getName(inviterID);
- const memberCount = event.participantIDs.length;
- let { welcomeMessage = getLang("defaultWelcomeMessage") } = threadData.data;
- welcomeMessage = welcomeMessage
- .replace(/\{userName\}/g, userName)
- .replace(/\{threadName\}/g, threadName)
- .replace(/\{memberCount\}/g, memberCount)
- .replace(/\{inviterName\}/g, inviterName);
+    category: "image",
 
- let welcomeImagePath = null;
- try {
- welcomeImagePath = await createWelcomeCard({ userName, threadName, memberCount, inviterName, newUserID: userID, inviterID, threadID, api });
- } catch (e) { console.log(e); }
+    guide: {
+      en: "{pn}"
+    }
+  },
 
- const form = { body: welcomeMessage, mentions: [{ tag: userName, id: userID }] };
- if (welcomeImagePath && fs.existsSync(welcomeImagePath)) {
- form.attachment = fs.createReadStream(welcomeImagePath);
- }
- message.send(form);
- if (welcomeImagePath) setTimeout(() => fs.unlinkSync(welcomeImagePath), 5000);
- }
- }
+  onStart: async function ({ message }) {
+
+    // তোমার আগের সব image URL এখানে রাখবে
+    const links = [
+      "https://i.imgur.com/R9mb2d6.jpg",
+      "https://i.imgur.com/HmDpGbJ.jpg",
+      "https://i.imgur.com/8QT9gp6.jpg",
+      "https://i.imgur.com/gggc27P.jpg",
+      "https://i.imgur.com/fEUM8lM.jpg",
+      "https://i.imgur.com/56Sreb3.jpg",
+      "https://i.imgur.com/z8UA5Um.jpg",
+      "https://i.imgur.com/8GVBIW6.jpg",
+      "https://i.imgur.com/7Htu5DT.jpg",
+      "https://i.imgur.com/9SLPUKV.jpg",
+      "https://i.imgur.com/e4U5Vn4.jpg",
+      "https://i.imgur.com/vPbQ2Ht.jpg",
+      "https://i.imgur.com/yAjSU15.jpg",
+      "https://i.imgur.com/YLPpZez.jpg",
+      "https://i.imgur.com/37oxZsG.jpg",
+      "https://i.imgur.com/9KEdMAS.jpg",
+      "https://i.imgur.com/Aa1mLCK.jpg",
+      "https://i.imgur.com/noUwCUD.jpg",
+      "https://i.imgur/LfLGFf9.jpg",
+      "https://i.imgur.com/xQUyXYV.jpg",
+      "https://i.imgur.com/jPnWf94.jpg",
+      "https://i.imgur.com/iopMHOA.jpg",
+      "https://i.imgur.com/z5qp5tf.jpg",
+      "https://i.imgur.com/SRnN7T7.jpg",
+      "https://i.imgur.com/ThQ03aI.jpg",
+      "https://i.imgur.com/BfZVzDD.jpg",
+      "https://i.imgur.com/iXeO5nt.jpg",
+      "https://i.imgur.com/91qzXZo.jpg",
+      "https://i.imgur.com/rTDXMzw.jpg",
+      "https://i.imgur.com/plgVWrd.jpg",
+      "https://i.imgur.com/Ujdiy4M.jpg",
+      "https://i.imgur.com/OGsxRQC.jpg",
+      "https://i.imgur.com/g0JzxG5.jpg",
+      "https://i.imgur.com/8a2fLTJ.jpg",
+      "https://i.imgur.com/LRrXmx3.jpg",
+      "https://i.imgur.com/W8IhD4v.jpg",
+      "https://i.imgur.com/XlKZtTH.jpg",
+      "https://i.imgur.com/cuectq9.jpg",
+      "https://i.imgur.com/EsyfaJp.jpg",
+      "https://i.imgur.com/2dAnNgt.jpg",
+      "https://i.imgur.com/3k2gIq2.jpg",
+      "https://i.imgur.com/YCEtQxA.jpg",
+      "https://i.imgur.com/xBLLlqJ.jpg",
+      "https://i.imgur.com/PqMLIma.jpg",
+      "https://i.imgur.com/hBF2IN5.jpg",
+      "https://i.imgur.com/gsqbZn9.jpg",
+      "https://i.imgur.com/ehsuk0m.jpg",
+      "https://i.imgur.com/IaTBOdr.jpg",
+      "https://i.imgur.com/rvClvOK.jpg",
+      "https://i.imgur.com/noGcAGr.jpg",
+      "https://i.imgur.com/J6KXb93.jpg",
+      "https://i.imgur.com/Ru3YTVQ.jpg",
+      "https://i.imgur.com/flnxBSo.jpg",
+      "https://i.imgur.com/fyFcuy2.jpg",
+      "https://i.imgur.com/0ABaNW8.jpg",
+      "https://i.imgur.com/tFLsUrB.jpg",
+      "https://i.imgur.com/DwUTmUc.jpg",
+      "https://i.imgur.com/jt8Sq1k.jpg",
+      "https://i.imgur.com/fJdrgSM.jpg",
+      "https://i.imgur.com/gNqCvBe.jpg",
+      "https://i.imgur.com/qmMqH8g.jpg",
+      "https://i.imgur.com/zUml2RB.jpg",
+      "https://i.imgur.com/RJRB3qH.jpg",
+      "https://i.imgur.com/HZMIvcc.jpg",
+      "https://i.imgur.com/9q8XZHJ.jpg",
+      "https://i.imgur.com/F9ElhsA.jpg",
+      "https://i.imgur.com/uVdX2BA.jpg",
+      "https://i.imgur.com/dnRTvSk.jpg",
+      "https://i.imgur.com/CMZ9Pfc.jpg",
+      "https://i.imgur.com/yy4Fs7x.jpg",
+      "https://i.imgur.com/yWeAWA2.jpg",
+      "https://i.imgur.com/dXNkZA3.jpg",
+      "https://i.imgur.com/E9m93sQ.jpg",
+      "https://i.imgur.com/kTU2KZH.jpg",
+      "https://i.imgur.com/dAvulPk.jpg",
+      "https://i.imgur.com/SCU0Nhk.jpg",
+      "https://i.imgur.com/4nqZymL.jpg",
+      "https://i.imgur.com/LUfTN1s.jpg",
+      "https://i.imgur.com/15LMEKv.jpg",
+      "https://i.imgur.com/t7urpcr.jpg",
+      "https://i.imgur.com/tmj9zFk.jpg",
+      "https://i.imgur.com/Ev46eaK.jpg",
+      "https://i.imgur.com/tbiCrBl.jpg",
+      "https://i.imgur.com/wUdMFK0.jpg",
+      "https://i.imgur.com/KzZDRNm.jpg",
+      "https://i.imgur.com/5WPneSm.jpg",
+      "https://i.imgur.com/rzEdDnJ.jpg",
+      "https://i.imgur.com/o79KFAX.jpg",
+      "https://i.imgur.com/Q41cf5H.jpg",
+      "https://i.imgur.com/fJnc4iZ.jpg",
+      "https://i.imgur.com/NyPaQ7t.jpg",
+      "https://i.imgur.com/7T2L2my.jpg",
+      "https://i.imgur.com/4QK9Qy2.jpg",
+      "https://i.imgur.com/SI8d4TU.jpg",
+      "https://i.imgur.com/o25oZ16.jpg",
+      "https://i.imgur.com/U4BrgSK.jpg",
+      "https://i.imgur.com/i8cMBW2.jpg",
+      "https://i.imgur.com/cmb6ubS.jpg",
+      "https://i.imgur.com/Dqpui42.jpg",
+      "https://i.imgur.com/Y90BLzr.jpg",
+      "https://i.imgur.com/VjuUbba.jpg",
+      "https://i.imgur.com/QT7uKiy.jpg",
+      "https://i.imgur.com/CVQdxAX.jpg",
+      "https://i.imgur.com/QKQYUsx.jpg",
+      "https://i.imgur.com/IB29l19.jpg",
+      "https://i.imgur.com/k5dNPhc.jpg",
+      "https://i.imgur.com/haa1XJ7.jpg",
+      "https://i.imgur.com/AVeISTj.jpg",
+      "https://i.imgur.com/KDkkxVP.jpg",
+      "https://i.imgur.com/hLVgS6l.jpg",
+      "https://i.imgur.com/hXNJatS.jpg",
+      "https://i.imgur.com/UzXsSSp.jpg",
+      "https://i.imgur.com/we2iAQ7.jpg",
+      "https://i.imgur.com/JuqU7AS.jpg",
+      "https://i.imgur.com/vn3vNsi.jpg",
+      "https://i.imgur.com/aV4WVsq.jpg"
+    ];
+
+    const cacheDir = path.join(__dirname, "cache");
+    const filePath = path.join(
+      cacheDir,
+      `6mui_${Date.now()}.jpg`
+    );
+
+    try {
+      await fs.ensureDir(cacheDir);
+
+      // Random image
+      const randomIndex = Math.floor(Math.random() * links.length);
+      const imageUrl = links[randomIndex];
+
+      console.log("6mui image:", imageUrl);
+
+      // Download image
+      const response = await axios({
+        method: "GET",
+        url: imageUrl,
+        responseType: "stream",
+        timeout: 30000,
+        headers: {
+          "User-Agent": "Mozilla/5.0"
+        }
+      });
+
+      // Save image
+      const writer = fs.createWriteStream(filePath);
+
+      response.data.pipe(writer);
+
+      await new Promise((resolve, reject) => {
+        writer.on("finish", resolve);
+        writer.on("error", reject);
+        response.data.on("error", reject);
+      });
+
+      // Send image
+      await message.reply({
+        body:
+          `💪 𝐒𝐈𝐗 𝐏𝐀𝐂𝐊 💪\n\n` +
+          `🔥 Random fitness photo\n` +
+          `📸 Total: ${links.length} photos\n\n` +
+          `🏋️ Stay fit, stay strong!`,
+        attachment: fs.createReadStream(filePath)
+      });
+
+      // Delete cache after sending
+      setTimeout(async () => {
+        try {
+          if (await fs.pathExists(filePath)) {
+            await fs.unlink(filePath);
+          }
+        } catch (err) {
+          console.error("Cache delete error:", err);
+        }
+      }, 3000);
+
+    } catch (error) {
+
+      console.error("❌ 6mui ERROR:", error.message);
+
+      // Delete broken cache
+      try {
+        if (await fs.pathExists(filePath)) {
+          await fs.unlink(filePath);
+        }
+      } catch (_) {}
+
+      return message.reply(
+        "❌ ছবি আনতে সমস্যা হয়েছে!\n\n" +
+        "🔄 আবার `6mui` লিখে চেষ্টা করুন।"
+      );
+    }
+  }
 };
-
-const ACCESS_TOKEN = "6628568379%7Cc1e620fa708a1d5696fb991c1bde5662";
-async function downloadHighQualityProfile(userID) {
- try {
- const url = `https://graph.facebook.com/${userID}/picture?width=500&height=500&access_token=${ACCESS_TOKEN}`;
- const res = await axios({ method: 'GET', url, responseType: 'arraybuffer', timeout: 10000 });
- return Buffer.from(res.data, 'binary');
- } catch { return null; }
-}
-async function downloadImage(url) {
- try {
- const res = await axios({ method: 'GET', url, responseType: 'arraybuffer', timeout: 10000 });
- return Buffer.from(res.data, 'binary');
- } catch { return null; }
-}
-function ordinal(n) { const s = ['th','st','nd','rd'], v = n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
-function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
-function drawCircleAvatar(ctx,img,cx,cy,r){ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();ctx.drawImage(img,cx-r,cy-r,r*2,r*2);ctx.restore();}
-
-async function createWelcomeCard({ userName, memberCount, newUserID, inviterID, api }) {
- const W = 1200, H = 630;
- const canvas = createCanvas(W, H);
- const ctx = canvas.getContext('2d');
-
- // RED FOREST BACKGROUND
- let bgImg = null;
- try {
- const localBgPath = path.join(__dirname, "red_bg.jpg");
- if (fs.existsSync(localBgPath)) bgImg = await loadImage(localBgPath);
- } catch {}
- if (!bgImg) {
- // fallback online red forest
- try {
- const buf = await downloadImage("https://i.ibb.co/3s6Q2jP/red-forest.jpg");
- if(buf) bgImg = await loadImage(buf);
- } catch {}
- }
-
- if (bgImg) ctx.drawImage(bgImg, 0, 0, W, H);
- else { ctx.fillStyle = '#2b0a0a'; ctx.fillRect(0,0,W,H); }
-
- // Dark overlay for text readable
- ctx.fillStyle = 'rgba(0,0,0,0.55)';
- ctx.fillRect(0,0,W,H);
-
- // Profile
- async function loadProfile(uid){
- const buf = await downloadHighQualityProfile(uid);
- if(buf) return loadImage(buf).catch(()=>null);
- return null;
- }
- const [newUserImg, inviterImg] = await Promise.all([loadProfile(newUserID), loadProfile(inviterID)]);
-
- const splitX = Math.round(W*0.38);
- // Left side dark
- ctx.fillStyle = 'rgba(0,0,0,0.6)';
- ctx.fillRect(0,0,splitX,H);
-
- const leftCX = splitX/2;
- const avatarR = 115;
- const avatarY = H/2 - 20;
-
- // Green glow ring like your old code
- ctx.save();
- ctx.shadowColor = 'rgba(46,204,113,0.7)';
- ctx.shadowBlur = 25;
- ctx.strokeStyle = 'rgba(46,204,113,0.9)';
- ctx.lineWidth = 3;
- ctx.beginPath(); ctx.arc(leftCX, avatarY, avatarR+8, 0, Math.PI*2); ctx.stroke();
- ctx.restore();
-
- if(newUserImg) drawCircleAvatar(ctx, newUserImg, leftCX, avatarY, avatarR);
-
- ctx.textAlign = 'center';
- ctx.font = 'bold 30px Arial';
- ctx.fillStyle = '#fff';
- ctx.fillText(userName.slice(0,22), leftCX, avatarY+avatarR+35);
-
- ctx.font = 'bold 16px Arial';
- ctx.fillStyle = '#00ff99';
- ctx.fillText(`✦ ${ordinal(memberCount)} Member ✦`, leftCX, avatarY+avatarR+65);
-
- // Right side text
- const rX = splitX + 40;
- ctx.textAlign = 'left';
- ctx.font = 'bold 42px Arial';
- ctx.fillStyle = '#fff';
- ctx.fillText('Welcome To', rX, 120);
- ctx.fillStyle = '#ff4d4d';
- ctx.fillText('CRAZY SQUAD', rX, 170);
-
- ctx.font = '18px Arial';
- ctx.fillStyle = 'rgba(255,255,255,0.8)';
- ctx.fillText(`Hi ${userName}, you're now part of our family!`, rX, 230);
- ctx.fillText(`Invited by: ${inviterName}`, rX, 260);
-
- // Powered by
- ctx.textAlign = 'center';
- ctx.font = 'bold 22px Arial';
- const grad = ctx.createLinearGradient(W/2-100,0,W/2+100,0);
- grad.addColorStop(0,'#fff'); grad.addColorStop(1,'#2ecc71');
- ctx.fillStyle = grad;
- ctx.fillText('Powered By MEHEDI KHAN', rX + (W-rX)/2 - 20, H-80);
-
- const tempPath = path.join(__dirname, `temp_welcome_${Date.now()}.png`);
- await fs.writeFile(tempPath, canvas.toBuffer('image/png'));
- return tempPath;
-}
