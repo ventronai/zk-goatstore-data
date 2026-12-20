@@ -1,169 +1,216 @@
 // code from goatstore
 // api: https://store.agi.bd
-const { createCanvas, loadImage } = require("canvas");
-const fs = require("fs-extra");
+const fs = require("fs");
 const path = require("path");
+const { createCanvas } = require("canvas");
+
+let games = {};
+
+function renderBoard(board, playerXName, playerOName) {
+  const canvas = createCanvas(400, 460);
+  const ctx = canvas.getContext("2d");
+
+  // Background
+  ctx.fillStyle = "#0a0a1a";
+  ctx.fillRect(0, 0, 400, 460);
+
+  // Title bar
+  ctx.fillStyle = "#00ffff";
+  ctx.fillRect(0, 0, 400, 60);
+  ctx.fillStyle = "#000";
+  ctx.font = "bold 22px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText(`${playerXName} (X) 🆚 ${playerOName} (O)`, 200, 35);
+
+  // Grid lines
+  ctx.strokeStyle = "#00ffff";
+  ctx.shadowColor = "#00ffff";
+  ctx.shadowBlur = 15;
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(133, 70); ctx.lineTo(133, 430);
+  ctx.moveTo(266, 70); ctx.lineTo(266, 430);
+  ctx.moveTo(0, 170); ctx.lineTo(400, 170);
+  ctx.moveTo(0, 300); ctx.lineTo(400, 300);
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+
+  // Draw symbols and numbers
+  ctx.font = "bold 80px Arial";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  for (let i = 0; i < 9; i++) {
+    const centerX = (i % 3) * 133 + 67;
+    const centerY = Math.floor(i / 3) * 130 + 120;
+
+    if (board[i] === "X") {
+      ctx.fillStyle = "#ff0000";
+      ctx.shadowColor = "#cc0000";
+      ctx.shadowBlur = 20;
+      ctx.fillText("X", centerX, centerY);
+      ctx.shadowBlur = 0;
+    } else if (board[i] === "O") {
+      ctx.fillStyle = "#ff8800";
+      ctx.shadowColor = "#ff5500";
+      ctx.shadowBlur = 20;
+      ctx.fillText("O", centerX, centerY);
+      ctx.shadowBlur = 0;
+    } else {
+      // Show small corner number if the cell is empty
+      ctx.fillStyle = "#00ffff";
+      ctx.font = "bold 20px Arial";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "top";
+      const cornerX = (i % 3) * 133 + 125; // right corner of cell
+      const cornerY = Math.floor(i / 3) * 130 + 75; // top corner
+      ctx.fillText((i + 1).toString(), cornerX, cornerY);
+
+      // Reset font for symbols
+      ctx.font = "bold 80px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+    }
+  }
+
+  return canvas.toBuffer();
+}
+
+function checkWinner(board) {
+  const wins = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+  for (let line of wins) {
+    const [a,b,c] = line;
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+      return board[a];
+    }
+  }
+  if (board.every(cell => cell)) return "draw";
+  return null;
+}
+
+// Timer
+function resetTimer(gameId, message) {
+  const game = games[gameId];
+  if (!game) return;
+
+  if (game.timeout) clearTimeout(game.timeout);
+
+  game.timeout = setTimeout(() => {
+    delete games[gameId];
+    message.reply("⏰ Time is up! Game cancelled.");
+  }, 60000);
+}
 
 module.exports = {
   config: {
-    name: "chudle",
-    version: "1.0",
-    author: "Mehedi-saito",
+    name: "ttt",
+    aliases: ["tic-tac-toe"],
+    version: "3.7",
+    author: "Toshiro Editz",
     countDown: 5,
     role: 0,
-    shortDescription: "Chudle meme generator",
-    longDescription: "Generates a chudle meme - sender on happy emoji, target on cry emoji",
-    category: "fun",
+    shortDescription: "Play tic tac toe",
+    longDescription: "Play a neon tic tac toe game with red X, orange O, and corner numbers",
+    category: "Game",
     guide: {
-      en: "{pn} reply to someone's message or mention them\nExample: {pn} @Someone"
+      en: "/ttt @mention → start game\nThen reply with 1-9"
     }
   },
 
-  onStart: async function ({ api, event, usersData, message }) {
-    const { threadID, messageID, senderID, type, messageReply, mentions } = event;
-
-    let targetID;
-
-    if (type === "message_reply") {
-      targetID = messageReply.senderID;
-    } else if (mentions && Object.keys(mentions).length > 0) {
-      targetID = Object.keys(mentions)[0];
+  onStart: async function ({ message, event, usersData }) {
+    const mentions = Object.keys(event.mentions);
+    if (mentions.length === 0) {
+      return message.reply("❌ Please mention someone to start the game!");
     }
 
-    if (!targetID) {
-      return message.reply(
-        "❌ Please reply to someone's message or mention them to use this command."
-      );
+    const playerX = event.senderID;
+    const playerO = mentions[0];
+
+    const playerXName = await usersData.getName(playerX);
+    const playerOName = await usersData.getName(playerO);
+
+    const gameId = `${event.threadID}`;
+    if (games[gameId]) {
+      return message.reply("⚠️ A game is already running in this group!");
     }
 
-    if (targetID === senderID) {
-      return message.reply("❌ You can't use this command on yourself.");
+    games[gameId] = {
+      board: Array(9).fill(null),
+      players: { X: playerX, O: playerO },
+      names: { X: playerXName, O: playerOName },
+      turn: "X",
+      timeout: null
+    };
+
+    resetTimer(gameId, message);
+
+    const img = renderBoard(games[gameId].board, playerXName, playerOName);
+    const filePath = path.join(__dirname, "ttt.png");
+    fs.writeFileSync(filePath, img);
+
+    message.reply({
+      body: `🎮 Tic Tac Toe Started!\n\n👉 ${playerXName} = X (Red)\n👉 ${playerOName} = O (Orange)\n\nFirst turn: X`,
+      attachment: fs.createReadStream(filePath)
+    });
+  },
+
+  onChat: async function ({ message, event }) {
+    const gameId = `${event.threadID}`;
+    const game = games[gameId];
+    if (!game) return;
+
+    const move = parseInt(event.body);
+    if (isNaN(move) || move < 1 || move > 9) return;
+
+    const player = Object.keys(game.players).find(
+      key => game.players[key] === event.senderID
+    );
+
+    if (!player) return;
+    if (game.turn !== player) {
+      return message.reply("⏳ It's not your turn!");
     }
 
-    try {
-      const templateUrl = "https://drive.google.com/uc?export=download&id=15sNWni3nSzQF0033_WBzDhUpJcCta-3o";
+    const index = move - 1;
+    if (game.board[index]) {
+      return message.reply("❌ This cell is already filled!");
+    }
 
-      // Sender (command user) avatar
-      const avatarSenderUrl = `https://graph.facebook.com/${senderID}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+    game.board[index] = player;
+    game.turn = game.turn === "X" ? "O" : "X";
 
-      // Target (replied/mentioned) avatar
-      const avatarTargetUrl = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+    resetTimer(gameId, message);
 
-      const [template, avatarSender, avatarTarget] = await Promise.all([
-        loadImage(templateUrl),
-        loadImage(avatarSenderUrl),
-        loadImage(avatarTargetUrl)
-      ]);
+    const winner = checkWinner(game.board);
+    const img = renderBoard(game.board, game.names.X, game.names.O);
+    const filePath = path.join(__dirname, "ttt.png");
+    fs.writeFileSync(filePath, img);
 
-      // Canvas size matching original image (598 x 480)
-      const canvas = createCanvas(598, 480);
-      const ctx = canvas.getContext("2d");
+    if (winner) {
+      clearTimeout(game.timeout);
+      delete games[gameId];
 
-      // Draw background template
-      ctx.drawImage(template, 0, 0, 598, 480);
-
-      // Draw avatar in circle function
-      const drawAvatarInCircle = (img, cx, cy, radius) => {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.clip();
-        ctx.drawImage(
-          img,
-          cx - radius,
-          cy - radius,
-          radius * 2,
-          radius * 2
-        );
-        ctx.restore();
-      };
-
-      // White border around avatar
-      const drawCircleBorder = (cx, cy, radius) => {
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius + 2, 0, Math.PI * 2);
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = 4;
-        ctx.stroke();
-      };
-
-      // Left smiling emoji → Sender (command user) - higher + more right
-      const senderCx = 190;
-      const senderCy = 85;
-      const senderRadius = 65;
-
-      // Right crying emoji → Target (replied/mentioned) - moved higher
-      const targetCx = 450;
-      const targetCy = 85;
-      const targetRadius = 65;
-
-      // Draw sender on left (happy emoji)
-      drawCircleBorder(senderCx, senderCy, senderRadius);
-      drawAvatarInCircle(avatarSender, senderCx, senderCy, senderRadius);
-
-      // Draw target on right (cry emoji)
-      drawCircleBorder(targetCx, targetCy, targetRadius);
-      drawAvatarInCircle(avatarTarget, targetCx, targetCy, targetRadius);
-
-      // ===== Flowers Effect =====
-      const drawFlower = (x, y, size, color) => {
-        // Petals
-        ctx.fillStyle = color;
-        for (let i = 0; i < 5; i++) {
-          const angle = (i * Math.PI * 2) / 5 - Math.PI / 2;
-          const px = x + Math.cos(angle) * size * 0.6;
-          const py = y + Math.sin(angle) * size * 0.6;
-          ctx.beginPath();
-          ctx.arc(px, py, size * 0.45, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        // Center
-        ctx.fillStyle = "#FFD700";
-        ctx.beginPath();
-        ctx.arc(x, y, size * 0.3, 0, Math.PI * 2);
-        ctx.fill();
-      };
-
-      // Draw flowers around the image (corners & sides)
-      const flowerColors = ["#FF69B4", "#FF1493", "#FFB6C1", "#FF85A2", "#FF6B9D"];
-      
-      // Top left
-      drawFlower(40, 40, 18, flowerColors[0]);
-      drawFlower(80, 25, 14, flowerColors[1]);
-      
-      // Top right
-      drawFlower(558, 40, 18, flowerColors[2]);
-      drawFlower(520, 25, 14, flowerColors[3]);
-      
-      // Bottom left
-      drawFlower(40, 440, 16, flowerColors[4]);
-      drawFlower(75, 455, 13, flowerColors[0]);
-      
-      // Bottom right
-      drawFlower(558, 440, 16, flowerColors[1]);
-      drawFlower(520, 455, 13, flowerColors[2]);
-      
-      // Extra small flowers
-      drawFlower(30, 200, 12, flowerColors[3]);
-      drawFlower(568, 200, 12, flowerColors[4]);
-      drawFlower(30, 320, 11, flowerColors[0]);
-      drawFlower(568, 320, 11, flowerColors[1]);
-
-      const cacheDir = path.join(__dirname, "cache");
-      await fs.ensureDir(cacheDir);
-      const filePath = path.join(cacheDir, `chudle_${senderID}.png`);
-      await fs.writeFile(filePath, canvas.toBuffer("image/png"));
-
-      await message.reply({
-        body: "Chudley Moja 🌚🍼",
+      if (winner === "draw") {
+        return message.reply({
+          body: "🤝 It's a draw!",
+          attachment: fs.createReadStream(filePath)
+        });
+      } else {
+        return message.reply({
+          body: `🏆 Winner: ${game.names[winner]} (${winner})`,
+          attachment: fs.createReadStream(filePath)
+        });
+      }
+    } else {
+      return message.reply({
+        body: `👉 Now it's ${game.names[game.turn]}'s (${game.turn}) turn`,
         attachment: fs.createReadStream(filePath)
       });
-
-      fs.unlink(filePath, () => {});
-    } catch (err) {
-      console.error("[CHUDLE ERROR]", err);
-      return message.reply("❌ Failed to generate the image. Please try again.");
     }
   }
 };
