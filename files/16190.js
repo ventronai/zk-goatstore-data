@@ -1,116 +1,513 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require('axios');
-const { getStreamFromURL } = global.utils;
-const fs = require('fs');
-const path = require('path');
-const { createCanvas, loadImage } = require('canvas');
+const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
 
 module.exports = {
   config: {
-    name: "Bing",
-    version: "1.0",
-    author: "Redwan",
-    countDown: 10,
-    longDescription: {
-      en: "Generate fast AI images using the Bing engine (Redwan's API)."
-    },
-    category: "Image Generation",
+    name: "bow4",
+    version: "2.0",
+    author: "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰",
+    countDown: 5,
     role: 0,
+
+    shortDescription: {
+      en: "Image generate"
+    },
+
+    longDescription: {
+      en: "Generate a bow4 image for a mentioned, replied or specified user."
+    },
+
+    category: "image",
+
     guide: {
-      en: "{pn} <prompt>"
+      en:
+        "{pn} @mention\n" +
+        "{pn} reply to a message\n" +
+        "{pn} UID\n" +
+        "{pn} Facebook profile link"
     }
   },
 
-  onStart: async function ({ api, event, args, message }) {
-    const prompt = args.join(' ').trim();
-    if (!prompt) return message.reply("Please provide a prompt to generate the image.");
+  onStart: async function ({ api, event, args }) {
 
-    api.setMessageReaction("⌛", event.messageID, () => {}, true);
-    message.reply("Bing is generating your images. Please wait...", async (err) => {
-      if (err) return console.error(err);
+    const API_JSON_URL =
+      "https://raw.githubusercontent.com/Rahat-Islam10/-Rahat-Boss-/refs/heads/main/api.json";
+
+    // ==============================
+    // Get UID by full name
+    // ==============================
+    async function getUIDByFullName(threadID, body) {
+      if (!body || !body.includes("@")) {
+        return null;
+      }
+
+      const match = body.match(/@(.+)/);
+
+      if (!match) {
+        return null;
+      }
+
+      const targetName = match[1]
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
 
       try {
-        const apiUrl = `http://65.109.80.126:20511/api/bing?prompt=${encodeURIComponent(prompt)}`;
-        const response = await axios.get(apiUrl);
-        const { status, images } = response.data;
+        const threadInfo =
+          await api.getThreadInfo(threadID);
 
-        if (!status || !images || images.length !== 4) {
-          api.setMessageReaction("❌", event.messageID, () => {}, true);
-          return message.reply("Image generation failed. Please try again.");
-        }
+        const users =
+          threadInfo.userInfo || [];
 
-        const imageUrls = images.map(img => img.data?.[0]?.url).filter(Boolean);
-        const imageObjs = await Promise.all(imageUrls.map(url => loadImage(url)));
+        const user = users.find(u => {
+          if (!u.name) return false;
 
-        const canvas = createCanvas(1024, 1024);
-        const ctx = canvas.getContext('2d');
+          const fullName = u.name
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, " ");
 
-        ctx.drawImage(imageObjs[0], 0, 0, 512, 512);
-        ctx.drawImage(imageObjs[1], 512, 0, 512, 512);
-        ctx.drawImage(imageObjs[2], 0, 512, 512, 512);
-        ctx.drawImage(imageObjs[3], 512, 512, 512, 512);
-
-        const cacheDir = path.join(__dirname, 'cache');
-        if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
-
-        const outputPath = path.join(cacheDir, `fluxpro_collage_${event.senderID}_${Date.now()}.png`);
-        const out = fs.createWriteStream(outputPath);
-        const stream = canvas.createPNGStream();
-        stream.pipe(out);
-
-        out.on("finish", async () => {
-          api.setMessageReaction("✅", event.messageID, () => {}, true);
-          const msg = {
-            body: "Bing has finished generating your images!\n\n❏ Reply with U1, U2, U3, or U4 to select one.",
-            attachment: fs.createReadStream(outputPath)
-          };
-          message.reply(msg, (err, info) => {
-            if (err) return console.error(err);
-            global.GoatBot.onReply.set(info.messageID, {
-              commandName: this.config.name,
-              messageID: info.messageID,
-              author: event.senderID,
-              images: imageUrls
-            });
-          });
-
-          setTimeout(() => fs.unlink(outputPath, () => {}), 60 * 1000);
+          return fullName === targetName;
         });
 
+        return user ? user.id : null;
+
       } catch (error) {
-        api.setMessageReaction("❌", event.messageID, () => {}, true);
-        console.error(error);
-        message.reply("An error occurred while generating the image. Please try again.");
+        return null;
       }
-    });
-  },
-
-  onReply: async function ({ api, event, Reply, message }) {
-    const { author, images } = Reply;
-    if (event.senderID !== author) {
-      return message.reply("Only the user who initiated the command can select an image.");
     }
 
-    const input = event.body.trim().toUpperCase();
-    const match = input.match(/^U([1-4])$/);
+    // ==============================
+    // Get API list
+    // ==============================
+    async function getApiList(commandName) {
 
-    if (!match) {
-      return message.reply("Invalid input. Please reply with U1, U2, U3, or U4 to select an image.");
+      const res = await axios.get(
+        API_JSON_URL,
+        {
+          timeout: 15000
+        }
+      );
+
+      const data =
+        res.data || {};
+
+      const cmdData =
+        data[commandName];
+
+      if (!cmdData || !cmdData.api) {
+        throw new Error(
+          `❌ "${commandName}" API পাওয়া যায়নি`
+        );
+      }
+
+      const apiList = [
+        cmdData.api,
+        ...(cmdData.backupApis || [])
+      ].filter(Boolean);
+
+      if (!apiList.length) {
+        throw new Error(
+          `❌ "${commandName}" API পাওয়া যায়নি`
+        );
+      }
+
+      return apiList;
     }
 
-    const index = parseInt(match[1]) - 1;
-    const selectedImage = images[index];
+    // ==============================
+    // Generate frame
+    // ==============================
+    async function generateFrameWithFallback({
+      senderID,
+      mention,
+      credit,
+      apiList
+    }) {
+
+      let lastError = null;
+
+      for (const baseApi of apiList) {
+
+        try {
+
+          const cleanBase =
+            baseApi.replace(/\/+$/, "");
+
+          const apiUrl =
+            `${cleanBase}/api/frame` +
+            `?type=bow4` +
+            `&senderId=${encodeURIComponent(senderID)}` +
+            `&mentionId=${encodeURIComponent(mention)}` +
+            `&credit=${encodeURIComponent(credit)}`;
+
+          const response =
+            await axios.get(
+              apiUrl,
+              {
+                timeout: 30000,
+                responseType: "json"
+              }
+            );
+
+          const data =
+            response.data;
+
+          if (
+            data?.image &&
+            data?.captionTemplate
+          ) {
+
+            const imageBuffer =
+              Buffer.from(
+                data.image,
+                "base64"
+              );
+
+            return {
+              imageBuffer,
+              captionTemplate:
+                data.captionTemplate
+            };
+          }
+
+          throw new Error(
+            "❌ API থেকে image পাওয়া যায়নি"
+          );
+
+        } catch (error) {
+
+          lastError = error;
+
+          // 401 হলে API error সরাসরি দেখাবে
+          if (
+            error.response?.status === 401 &&
+            error.response?.data?.error
+          ) {
+            throw new Error(
+              error.response.data.error
+            );
+          }
+        }
+      }
+
+      throw (
+        lastError ||
+        new Error(
+          "❌ কোনো API কাজ করছে না"
+        )
+      );
+    }
 
     try {
-      const imageStream = await getStreamFromURL(selectedImage, `fluxpro_selected_U${index + 1}.jpg`);
-      message.reply({
-        body: `Here is your selected image (U${index + 1}) from FluxPro.`,
-        attachment: imageStream
-      });
+
+      let mention;
+
+      // ==============================
+      // 1. Reply
+      // ==============================
+      if (
+        event.type === "message_reply" &&
+        event.messageReply
+      ) {
+
+        mention =
+          event.messageReply.senderID;
+      }
+
+      // ==============================
+      // 2. Mention
+      // ==============================
+      else if (
+        event.mentions &&
+        Object.keys(event.mentions).length > 0
+      ) {
+
+        mention =
+          Object.keys(
+            event.mentions
+          )[0];
+      }
+
+      // ==============================
+      // 3. UID / Link / @name
+      // ==============================
+      else if (
+        args &&
+        args.length > 0
+      ) {
+
+        const input =
+          args[0];
+
+        // Facebook profile link
+        if (
+          input.includes(".com/")
+        ) {
+
+          try {
+
+            mention =
+              await api.getUID(
+                input
+              );
+
+          } catch (e) {
+
+            mention = null;
+          }
+        }
+
+        // @name
+        else if (
+          args.join(" ").includes("@")
+        ) {
+
+          mention =
+            Object.keys(
+              event.mentions || {}
+            )[0];
+
+          if (!mention) {
+
+            mention =
+              await getUIDByFullName(
+                event.threadID,
+                args.join(" ")
+              );
+          }
+        }
+
+        // Direct UID
+        else {
+
+          mention =
+            input;
+        }
+      }
+
+      // ==============================
+      // No target
+      // ==============================
+      else {
+
+        return api.sendMessage(
+          "❌ 𝗣𝗹𝗲𝗮𝘀𝗲 𝗺𝗲𝗻𝘁𝗶𝗼𝗻 𝗮 𝘂𝘀𝗲𝗿\n\n" +
+          "𝗨𝘀𝗮𝗴𝗲:\n" +
+          "• bow4 @mention\n" +
+          "• Reply to a message\n" +
+          "• bow4 UID\n" +
+          "• bow4 Facebook profile link",
+
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      // ==============================
+      // Check user
+      // ==============================
+      if (!mention) {
+
+        return api.sendMessage(
+          "❌ 𝗨𝘀𝗲𝗿 𝗻𝗼𝘁 𝗳𝗼𝘂𝗻𝗱 🐸\n" +
+          "𝗣𝗹𝗲𝗮𝘀𝗲 𝗰𝗵𝗲𝗰𝗸 𝘁𝗵𝗲 𝘂𝘀𝗲𝗿 𝗽𝗿𝗼𝗳𝗶𝗹𝗲.",
+
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      // ==============================
+      // User info
+      // ==============================
+      const userInfo =
+        await api.getUserInfo(
+          mention
+        );
+
+      const mentionName =
+        userInfo?.[mention]?.name ||
+        "Unknown";
+
+      const senderID =
+        event.senderID;
+
+      const credit =
+        "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰";
+
+      // ==============================
+      // Loading
+      // ==============================
+      const waiting =
+        await api.sendMessage(
+          "⏳𝗣𝗹𝗲𝗮𝘀𝗲 𝘄𝗮𝗶𝘁....",
+          event.threadID
+        );
+
+      try {
+
+        // ==============================
+        // API list
+        // ==============================
+        const apiConfigList =
+          await getApiList(
+            "bow4"
+          );
+
+        // ==============================
+        // Generate
+        // ==============================
+        const {
+          imageBuffer,
+          captionTemplate
+        } =
+          await generateFrameWithFallback({
+            senderID,
+            mention,
+            credit,
+            apiList:
+              apiConfigList
+          });
+
+        // ==============================
+        // Caption
+        // ==============================
+        const finalCaption =
+          captionTemplate.replace(
+            /{{name}}/g,
+            mentionName
+          );
+
+        // ==============================
+        // Cache folder
+        // ==============================
+        const cacheDir =
+          path.join(
+            __dirname,
+            "cache"
+          );
+
+        await fs.ensureDir(
+          cacheDir
+        );
+
+        // ==============================
+        // Save image
+        // ==============================
+        const outPath =
+          path.join(
+            cacheDir,
+            `bow4_${Date.now()}.png`
+          );
+
+        await fs.writeFile(
+          outPath,
+          imageBuffer
+        );
+
+        // ==============================
+        // Remove loading
+        // ==============================
+        try {
+
+          await api.unsendMessage(
+            waiting.messageID
+          );
+
+        } catch (e) {}
+
+        // ==============================
+        // Send image
+        // ==============================
+        const messageInfo =
+          await api.sendMessage(
+            {
+              body:
+                finalCaption,
+
+              mentions: [
+                {
+                  tag:
+                    mentionName,
+                  id:
+                    mention
+                }
+              ],
+
+              attachment:
+                fs.createReadStream(
+                  outPath
+                )
+            },
+
+            event.threadID,
+            event.messageID
+          );
+
+        // ==============================
+        // Auto delete after 2 minutes
+        // ==============================
+        setTimeout(
+          async () => {
+
+            try {
+
+              if (
+                messageInfo?.messageID
+              ) {
+
+                await api.unsendMessage(
+                  messageInfo.messageID
+                );
+              }
+
+              if (
+                await fs.pathExists(
+                  outPath
+                )
+              ) {
+
+                await fs.remove(
+                  outPath
+                );
+              }
+
+            } catch (e) {}
+
+          },
+          120000
+        );
+
+      } catch (error) {
+
+        // Remove loading if failed
+        try {
+
+          await api.unsendMessage(
+            waiting.messageID
+          );
+
+        } catch (e) {}
+
+        throw error;
+      }
+
     } catch (error) {
-      console.error(error);
-      message.reply("Unable to retrieve the selected image. Please try again.");
+
+      console.error(
+        "BOW4 ERROR:",
+        error
+      );
+
+      return api.sendMessage(
+        `⚠️ ${error.message || "Unknown error"}`,
+        event.threadID,
+        event.messageID
+      );
     }
   }
 };
