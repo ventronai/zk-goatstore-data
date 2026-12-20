@@ -7,7 +7,7 @@ module.exports = {
     name: "hack",
     author: "jun",
     countDown: 5,
-    role: 0,
+    role: 2,
     category: "fun",
     shortDescription: {
       en: "Generates a 'hacking' image with the user's profile picture.",
