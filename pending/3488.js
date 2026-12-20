@@ -1,6 +1,8 @@
+// code from goatstore
+// api: https://store.agi.bd
 exports.config = {
   name: "fork",
-  version: "2.0.1",
+  version: "2.0.0",
   author: "NirZon",
   countDown: 0,
   role: 0,
@@ -30,10 +32,7 @@ exports.onChat = async function({event: z, api: y}){
   if(fork){
     y.sendMessage(
 `🔗𝗚𝗶𝘁𝗛𝘂𝗯 𝗙𝗼𝗿𝗸 𝗟𝗶𝗻𝗸:
-https://github.com/nirzon-islam/OmegA-Goatbot.git
-
-🎬 𝗦𝗲𝘁𝘂𝗽 𝗧𝘂𝘁𝗼𝗿𝗶𝗮𝗹:
-https://youtu.be/6xo_Huh3oek?si=bpS-6orkbNisQUnp`,
+https://github.com/nirzon-creator/Nirzon-s-new-Bot.git`,
       t,
       z.messageID
     );
