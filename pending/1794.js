@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const { config } = global.GoatBot;
 const { client } = global;
 const { writeFileSync } = require("fs-extra");
@@ -8,14 +6,14 @@ module.exports = {
 	config: {
 		name: "whitelistthread",
 		aliases: ["wlt"],
-		version: "1.5",
+		version: "5.5",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
 		description: {
 			en: "Add, remove, edit whiteListThreadIds role"
 		},
-		category: "Admin",
+		category: "admin",
 		guide: {
 			en: '   {pn} [add | -a | +] [<tid>...]: Add whiteListThreadIds role for the current thread or specified thread IDs'
 				+ '\n   {pn} [remove | -r | -] [<tid>...]: Remove whiteListThreadIds role from the current thread or specified thread IDs'
