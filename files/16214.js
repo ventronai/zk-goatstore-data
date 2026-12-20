@@ -1,136 +1,95 @@
 // code from goatstore
 // api: https://store.agi.bd
+const delay = (ms) => new Promise(res => setTimeout(res, ms));
+
 module.exports = {
   config: {
-    name: "draft",
-    aliases: ["gs", "upload"],
-    version: "2.0",
-    author: "Rocky Chowdhury",
-    countDown: 5,
-    role: 0,
-    shortDescription: "Command কে GoatStore link এ convert করো",
-    longDescription: "Command name দিলে সেই .js file upload করে link দেবে। File না থাকলে reply করে দাও।",
-    category: "utility",
-    guide: {
-      en: "{pn} <cmdname>\n{pn} (reply a .js file attachment)"
-    }
+    name: "buzz",
+    version: "3.2.0",
+    role: 2,
+    author: "Mehedi Edit",
+    description: "১০০+ মেহেদী ভাই স্টাইল ক্যাপশন পাঠায়",
+    category: "fun",
+    usages: "@mention",
+    cooldowns: 5,
   },
 
-  onStart: async function ({ api, event, args, message }) {
-    const fs = require("fs");
-    const path = require("path");
-    const GOATSTORE_URL = "https://goatstore-phi.vercel.app";
-
-    let codeContent = "";
-    let fileName = "";
-
-    // ─── Case 1: .js file attachment reply ───────────────────
-    if (
-      event.type === "message_reply" &&
-      event.messageReply.attachments &&
-      event.messageReply.attachments.length > 0 &&
-      event.messageReply.attachments[0].type === "file"
-    ) {
-      const fileUrl = event.messageReply.attachments[0].url;
-      fileName = event.messageReply.attachments[0].name || "draft.js";
-      try {
-        const res = await fetch(fileUrl);
-        codeContent = await res.text();
-      } catch (e) {
-        return message.reply("❌ File download করতে পারিনি:\n" + e.message);
+  onStart: async function({ message, event, args, api }) {
+    try {
+      const mention = Object.keys(event.mentions)[0];
+      if (!mention) {
+        return message.reply("😅 যার জন্য মেসেজ যাবে তাকে আগে @ম্যানশন করো ভাই!");
       }
-    }
 
-    // ─── Case 2: Command name দিয়েছে ─────────────────────────
-    else if (args.length > 0) {
-      const cmdName = args[0].toLowerCase().replace(/\.js$/, "");
-      fileName = cmdName + ".js";
+      const name = event.mentions[mention];
+      const arraytag = [{ id: mention, tag: name }];
 
-      // GoatBot command folder paths (common structures)
-      const possiblePaths = [
-        path.join(__dirname, `${cmdName}.js`),
-        path.join(process.cwd(), "modules", "commands", `${cmdName}.js`),
-        path.join(process.cwd(), "scripts", "cmds", `${cmdName}.js`),
-        path.join(process.cwd(), "commands", `${cmdName}.js`),
+      const messages = [
+        `মেহেদী ভাই তোমাকে ভালোবাসে ${name} ❤️`,
+        `মেহেদী ভাই সবসময় তোমার পাশে আছে ${name} 🫶`,
+        `মেহেদী ভাই তোমাকে খুব মিস করে ${name} 😘`,
+        `মেহেদী ভাই তোমাকে নিয়ে ভাবে ${name} 🌸`,
+        `মেহেদী ভাই চায় তুমি সবসময় হাসো ${name} 😊`,
+        `মেহেদী ভাইয়ের কাছে তুমি অনেক স্পেশাল ${name} 💝`,
+        `মেহেদী ভাই তোমার জন্য সব করতে রাজি ${name} 💌`,
+        `মেহেদী ভাই তোমার কথা সবসময় ভাবে ${name} 🥰`,
+        `মেহেদী ভাই শুধু তোমাকেই চায় ${name} 💖`,
+        `মেহেদী ভাই তোমাকে ছাড়া কিছু ভাবতে পারে না ${name} 😍`,
+        `মেহেদী ভাই তোমাকে সারাজীবন ভালোবাসবে ${name} 💛`,
+        `মেহেদী ভাই তোমার জন্য অপেক্ষা করছে ${name} 🌹`,
+        `মেহেদী ভাই মনে করে তুমি আজও সুন্দর ${name} 🌸`,
+        `মেহেদী ভাই তোমার হাসি দেখতে পেতে চায় ${name} 😄`,
+        `মেহেদী ভাই তোমাকে কাছে পেতে চায় ${name} 🫶`,
+        `মেহেদী ভাই সবসময় তোমার খোঁজ রাখে ${name} ❤️`,
+        `মেহেদী ভাই তোমাকে নিয়ে স্বপ্ন দেখে ${name} 🌙`,
+        `মেহেদী ভাই তোমার ভালোবাসা চায় ${name} 💖`,
+        `মেহেদী ভাই তোমাকে আজও মনে করছে ${name} 💌`,
+        `মেহেদী ভাই সবসময় তোমার কথা ভাবছে ${name} 🥰`,
+        `মেহেদী ভাই তোমাকে সারাক্ষণ মনে রাখে ${name} 💛`,
+        `মেহেদী ভাই তোমার সঙ্গে সময় কাটাতে চায় ${name} 🌹`,
+        `মেহেদী ভাই তোমাকে প্রিয় মনে করে ${name} 💝`,
+        `মেহেদী ভাই শুধু তোমার জন্য আছে ${name} 🫶`,
+        `মেহেদী ভাই তোমার সাথে হাসতে চায় ${name} 😄`,
+        `মেহেদী ভাই তোমার খুশি চায় ${name} ❤️`,
+        `মেহেদী ভাই তোমাকে সবসময় মিস করছে ${name} 💌`,
+        `মেহেদী ভাই তোমার জন্য দোয়া করছে ${name} 🌸`,
+        `মেহেদী ভাই তোমাকে প্রণয় করে দেখতে চায় ${name} 💖`,
+        `মেহেদী ভাই তোমার কাছে সবসময় ফিরবে ${name} 💛`,
+        `মেহেদী ভাই তোমাকে ভাবতেই ভালো লাগে ${name} 🥰`,
+        `মেহেদী ভাই তোমার সঙ্গে স্বপ্ন ভাগ করতে চায় ${name} 🌙`,
+        `মেহেদী ভাই তোমাকে কখনো ভুলবে না ${name} 💝`,
+        `মেহেদী ভাই তোমার হাসি তার শক্তি ${name} 😄`,
+        `মেহেদী ভাই তোমার জন্য সব সময় অপেক্ষা করবে ${name} 🌹`,
+        `মেহেদী ভাই তোমাকে সান্ত্বনা দিতে চায় ${name} 🫶`,
+        `মেহেদী ভাই তোমার ভালোবাসা চিরকাল চাইবে ${name} ❤️`,
+        `মেহেদী ভাই তোমার কথা মনে পড়ে বারবার ${name} 💌`,
+        `মেহেদী তোমাকে কাছে পেতে চায় সর্বদা ${name} 💖`,
+        `মেহেদী ভাই তোমার জন্য তার হৃদয় খুলে রেখেছে ${name} 💛`,
+        `মেহেদী ভাই তোমাকে চিরকাল মনে রাখবে ${name} 🥰`,
+        `মেহেদী ভাই তোমার ভালোবাসা প্রাপ্য ${name} 🌸`,
+        `মেহেদী ভাই সব সময় তোমার পাশে থাকবে ${name} 🌙`,
+        `মেহেদী ভাই তোমাকে নিয়ে প্রতিদিন চিন্তা করে ${name} 💝`,
+        `মেহেদী ভাই তোমাকে ভালোবাসার শব্দ জানে না ${name} 💌`,
+        `মেহেদী ভাই তোমাকে সব সময় হাসাতে চায় ${name} 😄`,
+        `মেহেদী ভাই তোমার জন্য প্রার্থনা করে ${name} 🌹`,
+        `মেহেদী ভাই তোমার সঙ্গে প্রতিটি মুহূর্ত উপভোগ করতে চায় ${name} 🫶`,
+        `মেহেদী ভাই তোমাকে সবসময় মনে রাখবে ${name} ❤️`,
+        `মেহেদী ভাই তোমার ভালোবাসায় পূর্ণ ${name} 💖`
       ];
 
-      let foundPath = null;
-      for (const p of possiblePaths) {
-        if (fs.existsSync(p)) {
-          foundPath = p;
-          break;
-        }
+      message.reply(`😎 শুরু হচ্ছে "মেহেদী ভাই স্টাইল স্টকিং" ${name}-এর জন্য...`);
+
+      // প্রতিটি মেসেজ 3 সেকেন্ড পর পর পাঠানো হবে
+      for (const msg of messages) {
+        await delay(3000);
+        message.reply({ body: msg, mentions: arraytag });
       }
 
-      if (foundPath) {
-        try {
-          codeContent = fs.readFileSync(foundPath, "utf8");
-        } catch (e) {
-          return message.reply("❌ File পড়তে পারিনি:\n" + e.message);
-        }
-      } else {
-        // File পাওয়া যায়নি — reply করতে বলো
-        return message.reply(
-          `❌ \`${cmdName}.js\` file খুঁজে পাইনি।\n\n` +
-          `📎 ${cmdName}.js file টা এই message এ reply করে পাঠাও, তাহলে upload করে দেব।`
-        );
-      }
-    }
-
-    // ─── Case 3: কিছুই দেয়নি ─────────────────────────────────
-    else {
-      return message.reply(
-        "📋 ব্যবহারের নিয়ম:\n\n" +
-        "• `.draft info` → info.js upload করবে\n" +
-        "• `.draft` (reply করে .js file) → সেই file upload করবে"
-      );
-    }
-
-    // ─── Upload to GoatStore ──────────────────────────────────
-    const waitMsg = await message.reply("⏳ GoatStore এ upload হচ্ছে...");
-
-    try {
-      const response = await fetch(`${GOATSTORE_URL}/upload`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content: codeContent, filename: fileName })
-      });
-
-      if (!response.ok) {
-        const errText = await response.text();
-        return api.editMessage(
-          `❌ Upload failed (${response.status}):\n${errText}`,
-          waitMsg.messageID
-        );
-      }
-
-      const data = await response.json();
-
-      if (!data.url) {
-        return api.editMessage(
-          "❌ Server থেকে URL পাওয়া যায়নি।",
-          waitMsg.messageID
-        );
-      }
-
-      const lines = codeContent.split("\n").length;
-      const kb = (Buffer.byteLength(codeContent, "utf8") / 1024).toFixed(2);
-
-      return api.editMessage(
-        `✅ Upload সফল!\n\n` +
-        `📁 File: ${fileName}\n` +
-        `🔗 Link:\n${data.url}\n\n` +
-        `📄 Lines: ${lines}\n` +
-        `📦 Size: ${kb} KB\n` +
-        `⏱️ Expires: ২৪ ঘণ্টা পর`,
-        waitMsg.messageID
-      );
-
+      message.reply(`💘 শেষ! মেহেদী ভাই ${name}-এর প্রতি ভালোবাসার ডেলিভারি সম্পন্ন 😅`);
     } catch (err) {
-      return api.editMessage(
-        `❌ Error:\n${err.message}`,
-        waitMsg.messageID
-      );
+      console.error(err);
+      message.reply("❌ কিছু একটা সমস্যা হয়েছে ভাই, আবার চেষ্টা করো।");
     }
   }
 };
+  
