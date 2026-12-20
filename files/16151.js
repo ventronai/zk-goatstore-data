@@ -1,86 +1,110 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fs = require("fs");
+const axios = require("axios");
+const fs = require("fs-extra");
 const path = require("path");
 
-const allowedUIDs = ["100094189827824", "100088212594818"];
-const rootDir = path.join(__dirname, "..", "..");
-
-function uidCheck(uid) {
-  return allowedUIDs.includes(uid);
-}
-
-function listDirectory(currentPath) {
-  const items = fs.readdirSync(currentPath, { withFileTypes: true });
-  const folders = [];
-  const files = [];
-
-  items.forEach((item) => {
-    if (item.isDirectory()) folders.push(`📁 ${item.name}`);
-    else files.push(`📄 ${item.name}`);
-  });
-
-  const listed = [...folders, ...files]
-    .map((item, index) => `${index + 1}. ${item}`)
-    .join("\n");
-
-  const currentFolder = path.relative(rootDir, currentPath) || "root";
-
-  return `📂 Repository Browser: ${currentFolder}\n\n${listed}`;
-}
-
-function resolvePath(userInput) {
-  const fullPath = path.join(rootDir, userInput);
-  if (!fullPath.startsWith(rootDir)) throw new Error("Invalid path");
-  return fullPath;
-}
-
 module.exports = {
-  config: {
-    name: "delete",
-    aliases: ["del", "unlink"],
-    version: "1.2",
-    author: "Redwan",
-    countDown: 0,
-    role: 2,
-    shortDescription: "File system browser & deleter",
-    longDescription: "Browse your GoatBot project folders or delete any file/folder by path.",
-    category: "owner",
-    guide: "{pn} [optional path or filename]\n\nExamples:\n- {pn}\n- {pn} scripts\n- {pn} scripts/cmds\n- {pn} package.json",
-  },
+	config: {
+		name: "nobita",
+		aliases: ["doraemon", "nobita video"],
+		version: "1.0.0",
+		author: "Shaon Ahmed",
+		countDown: 5,
+		role: 0,
+		description: {
+			en: "Send random Nobita / Doraemon cartoon video",
+			vi: "Gửi video hoạt hình Nobita / Doraemon ngẫu nhiên"
+		},
+		category: "media",
+		guide: {
+			en: "{pn}",
+			vi: "{pn}"
+		}
+	},
 
-  onStart: async function ({ message, args, event }) {
-    const senderID = event.senderID;
+	langs: {
+		en: {
+			loading: "🎬 Sending Nobita cartoon video...",
+			success: "𝐃𝐎𝐑𝐄𝐌𝐎𝐍 𝐂𝐀𝐑𝐓𝐎𝐎𝐍𝐒 𝐍𝐎𝐁𝐈𝐓𝐀 𝐏𝐀𝐑𝐓 𝐎𝐅 𝐒𝐓𝐎𝐑𝐘 𝐕𝐈𝐃𝐄𝐎",
+			error: "❌ Failed to send video. Please try again."
+		},
+		vi: {
+			loading: "🎬 Đang gửi video Nobita...",
+			success: "𝐃𝐎𝐑𝐄𝐌𝐎𝐍 𝐂𝐀𝐑𝐓𝐎𝐎𝐍𝐒 𝐍𝐎𝐁𝐈𝐓𝐀 𝐏𝐀𝐑𝐓 𝐎𝐅 𝐒𝐓𝐎𝐑𝐘 𝐕𝐈𝐃𝐄𝐎",
+			error: "❌ Gửi video thất bại. Vui lòng thử lại."
+		}
+	},
 
-    if (!uidCheck(senderID)) {
-      return message.reply("❌ You are not authorized to use this command.");
-    }
+	onStart: async function ({ message, getLang }) {
+		const links = [
+			"https://i.imgur.com/u5N7sqe.mp4",
+			"https://i.imgur.com/0u32UXX.mp4",
+			"https://i.imgur.com/sj3Asr2.mp4",
+			"https://i.imgur.com/sJ3iQFR.mp4",
+			"https://i.imgur.com/6IxQjHb.mp4",
+			"https://i.imgur.com/SpQImVm.mp4",
+			"https://i.imgur.com/rsXHTME.mp4",
+			"https://i.imgur.com/bVCNwBl.mp4",
+			"https://i.imgur.com/lpLN8j6.mp4",
+			"https://i.imgur.com/mNekuge.mp4",
+			"https://i.imgur.com/5EXQnUm.mp4",
+			"https://i.imgur.com/sn1nM55.mp4",
+			"https://i.imgur.com/vatwDvn.mp4",
+			"https://i.imgur.com/Is914QQ.mp4",
+			"https://i.imgur.com/4EGKkBr.mp4",
+			"https://i.imgur.com/KMhExnR.mp4",
+			"https://i.imgur.com/2exQMrj.mp4",
+			"https://i.imgur.com/yjDclse.mp4",
+			"https://i.imgur.com/OxkI89B.mp4",
+			"https://i.imgur.com/Ma5IKum.mp4",
+			"https://i.imgur.com/TDx2wE5.mp4",
+			"https://i.imgur.com/xgAoeB9.mp4",
+			"https://i.imgur.com/vKtOrOC.mp4",
+			"https://i.imgur.com/BfeZuuR.mp4",
+			"https://i.imgur.com/8zvYfUL.mp4",
+			"https://i.imgur.com/dUtiu6e.mp4",
+			"https://i.imgur.com/brJkCMN.mp4",
+			"https://i.imgur.com/A7jM45X.mp4",
+			"https://i.imgur.com/g7DH0YU.mp4",
+			"https://i.imgur.com/4aWS06D.mp4",
+			"https://i.imgur.com/pHsTWyQ.mp4"
+		];
 
-    try {
-      const query = args.join(" ").trim();
+		const cacheDir = path.join(__dirname, "cache");
+		await fs.ensureDir(cacheDir);
 
-      if (!query) {
-        const rootListing = listDirectory(rootDir);
-        return message.reply(rootListing);
-      }
+		const filePath = path.join(cacheDir, `nobita_${Date.now()}.mp4`);
+		const randomLink = links[Math.floor(Math.random() * links.length)];
 
-      const targetPath = resolvePath(query);
+		try {
+			await message.reply(getLang("loading"));
 
-      if (!fs.existsSync(targetPath)) {
-        return message.reply(`❌ | Cannot find: ${query}`);
-      }
+			const res = await axios({
+				method: "GET",
+				url: randomLink,
+				responseType: "arraybuffer",
+				timeout: 60000,
+				headers: {
+					"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+				}
+			});
 
-      const stats = fs.statSync(targetPath);
+			await fs.writeFile(filePath, Buffer.from(res.data));
 
-      if (stats.isDirectory()) {
-        const content = listDirectory(targetPath);
-        return message.reply(content);
-      } else {
-        fs.unlinkSync(targetPath);
-        return message.reply(`✅ | Successfully deleted file: ${query}`);
-      }
-    } catch (err) {
-      return message.reply(`❌ Error: ${err.message}`);
-    }
-  }
+			await message.reply({
+				body: getLang("success"),
+				attachment: fs.createReadStream(filePath)
+			});
+
+			// ক্লিনআপ
+			setTimeout(() => {
+				fs.unlink(filePath).catch(() => {});
+			}, 60000);
+
+		} catch (err) {
+			console.error("Nobita Error:", err.message);
+			return message.reply(getLang("error"));
+		}
+	}
 };
