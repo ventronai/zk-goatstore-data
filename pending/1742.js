@@ -45,8 +45,8 @@ module.exports = {
       return message.reply("Baby, Please reply to an image or provide an image URL");
     }
   
-    const waitMsg = await message.reply("Remini images loading...wait baby <😘");
-    message.reaction("😘", event.messageID);
+    const waitMsg = await message.reply("Remini images loading...wait baby <🍓");
+    message.reaction("😘", event.messageID, event.threadID);
 
     try {
       
@@ -55,7 +55,7 @@ module.exports = {
       const res = await axios.get(apiUrl, { responseType: "stream" });
       if (waitMsg?.messageID) message.unsend(waitMsg.messageID);
 
-      message.reaction("✅", event.messageID);
+      message.reaction("✅", event.messageID, event.threadID);
 
       const processTime = ((Date.now() - startTime) / 1000).toFixed(2);
 
@@ -68,7 +68,7 @@ module.exports = {
   
       if (waitMsg?.messageID) message.unsend(waitMsg.messageID);
 
-      message.reaction("❎", event.messageID);
+      message.reaction("❎", event.messageID, event.threadID);
       message.reply(`🥹error baby, contact MahMUD.`);
     }
   }
