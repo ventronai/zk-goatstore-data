@@ -1,117 +1,52 @@
 // code from goatstore
 // api: https://store.agi.bd
-const { GoatWrapper } = require("fca-liane-utils");
+const fs = require("fs");
 const axios = require("axios");
-const fs = require("fs-extra");
-const path = require("path");
 
 module.exports = {
   config: {
-    name: "video",
-    version: "2.2.2",
-    author: "MR_shishir",
-    countDown: 5,
-    role: 0,
-    shortDescription: "Search & download YouTube videos",
-    longDescription: "Search YouTube videos by name and download without prefix",
-    category: "media",
-    guide: {
-      en: "video <video name>"
-    }
+    name: "groupimage",
+    version: "1.1.0",
+    author: "Hridoy",
+    countDown: 0,
+    role: 1, // অ্যাডমিন বা মডারেটরদের জন্য (চাওলে 0 করো)
+    shortDescription: "Change group photo",
+    longDescription: "রিপ্লাই দেওয়া ছবিটাকে গ্রুপ প্রোফাইল ছবিতে সেট করবে",
+    category: "Group",
+    guide: "{pn} (একটা ছবিতে রিপ্লাই দাও)"
   },
 
-  onStart: async function ({ api, event, args }) {
-    const { threadID, messageID, body } = event;
-    const creatorName = "Farhan Khan";
-
-    let query = args.join(" ");
-    
-    // Handling No-prefix input
-    if (!query && body) {
-      query = body.replace(/^video\s+/i, "").trim();
-    }
-
-    // Your requested English error message and example
-    if (!query || query.toLowerCase() === "video") {
-      return api.sendMessage(
-        `❌ Please provide a song name.\n📌 Example: video Let Me Love You`,
-        threadID,
-        messageID
-      );
-    }
-
-    let tempMsgID = null;
-
+  onStart: async function ({ api, event }) {
     try {
-      const searching = await api.sendMessage(
-        `🔍 Searching\n━━━━━━━━━━━━━━━\n📌 Query: ${query}\n⏳ Please wait...`,
-        threadID
-      );
-      tempMsgID = searching.messageID;
+      // ✅ প্রথমে চেক করবো রিপ্লাই আছে কিনা
+      if (event.type !== "message_reply") {
+        return api.sendMessage("❌ দয়া করে একটি ছবিতে রিপ্লাই দাও!", event.threadID, event.messageID);
+      }
 
-      // Searching using BetaDash API
-      const searchRes = await axios.get(
-        `https://betadash-search-download.vercel.app/yt?search=${encodeURIComponent(query)}`
-      );
+      // ✅ অ্যাটাচমেন্ট আছে কিনা
+      const attachments = event.messageReply.attachments;
+      if (!attachments || attachments.length === 0) {
+        return api.sendMessage("❌ রিপ্লাই করা মেসেজে কোনো ছবি পাওয়া যায়নি!", event.threadID, event.messageID);
+      }
 
-      const video = searchRes.data?.[0];
-      if (!video || !video.url) throw new Error("No results found.");
+      // ✅ একাধিক ছবি দেওয়া থাকলে
+      if (attachments.length > 1) {
+        return api.sendMessage("⚠️ শুধু একটি ছবিতে রিপ্লাই দাও!", event.threadID, event.messageID);
+      }
 
-      await api.unsendMessage(tempMsgID).catch(() => {});
+      // ✅ ডাউনলোড ও সেট করা
+      const imageURL = attachments[0].url;
+      const pathImg = __dirname + "/cache/groupimage.png";
+      const getData = (await axios.get(imageURL, { responseType: "arraybuffer" })).data;
 
-      const downloading = await api.sendMessage(
-        `🎬 Video Found\n━━━━━━━━━━━━━━━\n📖 Title: ${video.title}\n⬇️ Downloading...`,
-        threadID
-      );
-      tempMsgID = downloading.messageID;
+      fs.writeFileSync(pathImg, Buffer.from(getData, "utf-8"));
+      await api.changeGroupImage(fs.createReadStream(pathImg), event.threadID);
+      fs.unlinkSync(pathImg);
 
-      // Getting download link using Imran API
-      const dlRes = await axios.get(
-        `https://yt-api-imran.vercel.app/api?url=${video.url}`
-      );
-
-      const downloadUrl = dlRes.data?.downloadUrl;
-      if (!downloadUrl) throw new Error("Download link not available.");
-
-      // Fetching the video buffer
-      const buffer = (
-        await axios.get(downloadUrl, { responseType: "arraybuffer" })
-      ).data;
-
-      const cacheDir = path.join(process.cwd(), "cache");
-      await fs.ensureDir(cacheDir);
-
-      const filePath = path.join(cacheDir, `video_${Date.now()}.mp4`);
-      await fs.writeFile(filePath, buffer);
-
-      const finalMessage = {
-        body:
-          `━━━━━━━━━━━━━━━━━━\n` +
-          `🎬 VIDEO READY\n` +
-          `━━━━━━━━━━━━━━━━━━\n` +
-          `📖 Title: ${video.title}\n` +
-          `⏱ Duration: ${video.time}\n` +
-          `🖌️ Power by: shishir {creatorName}\n` +
-          `━━━━━━━━━━━━━━━━━━`,
-        attachment: fs.createReadStream(filePath)
-      };
-
-      await api.sendMessage(finalMessage, threadID, async () => {
-        if (fs.existsSync(filePath)) await fs.unlink(filePath);
-      }, messageID);
-
-      if (tempMsgID) await api.unsendMessage(tempMsgID).catch(() => {});
-
-    } catch (err) {
-      if (tempMsgID) await api.unsendMessage(tempMsgID).catch(() => {});
-      api.sendMessage(
-        `❌ Failed\n━━━━━━━━━━━━━━━\n${err.message || "An unexpected error occurred."}`,
-        threadID,
-        messageID
-      );
+      return api.sendMessage("✅ | গ্রুপ প্রোফাইল ছবি সফলভাবে পরিবর্তন হয়েছে!", event.threadID, event.messageID);
+    } catch (error) {
+      console.error(error);
+      return api.sendMessage("⚠️ | ছবিটি সেট করা যায়নি, আবার চেষ্টা করো!", event.threadID, event.messageID);
     }
   }
 };
-
-const wrapper = new GoatWrapper(module.exports);
-wrapper.applyNoPrefix({ allowPrefix: true });
