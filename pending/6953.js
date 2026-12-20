@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const axios = require("axios");
 const yts = require("yt-search");
 const fs = require("fs");
