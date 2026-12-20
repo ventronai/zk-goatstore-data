@@ -1,101 +1,56 @@
-// code from goatstore
-// api: https://store.agi.bd
+const axios = require("axios");
+
 module.exports = {
   config: {
-    name: "catbox",
-    version: "1.5",
-    author: "Nirob",
-    countDown: 5,
+    name: "asuna",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
     role: 0,
-    shortDescription: {
-      en: "Upload media to Catbox"
-    },
-    longDescription: {
-      en: "Reply to an image (JPG/PNG) or video (MP4) and get a Catbox direct link"
-    },
-    category: "tools",
-    guide: {
-      en:
-        "┌──⭓ CATBOX Uploader v1.5\n" +
-        "│\n" +
-        "│ 📂 Description:\n" +
-        "│ Reply to a JPG/PNG image or MP4 video\n" +
-        "│ to upload and get a Catbox direct link.\n" +
-        "│\n" +
-        "│ 👨‍💻 Author: Nirob\n" +
-        "│ ⚙️ Version: 1.5\n" +
-        "│ 🧾 Usage: {pn} (reply to media)\n" +
-        "│ 🧑‍🔧 Role: 0 (All users)\n" +
-        "└─────────────────────⭓"
-    }
+    shortDescription: "asuna Video",
+    longDescription: "asuna Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
   },
 
-  onStart: async function ({ api, event }) {
-    const axios = require("axios");
-    const fs = require("fs");
-    const path = require("path");
-    const FormData = require("form-data");
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🎀","💖","✨","🌸","💫","💝","🩷","🌷"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
-    const reply = event.messageReply;
-    if (!reply || !reply.attachments || reply.attachments.length === 0) {
-      return api.sendMessage("❌ Please reply to a JPG/PNG image or MP4 video.", event.threadID, event.messageID);
-    }
+    const TEXT = {
+      title: `${EMOJI}𝐀𝐬𝐮𝐧𝐚 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
 
-    const attachment = reply.attachments[0];
-    const url = attachment.url;
-    const type = attachment.type;
-
-    const extMatch = url.match(/\.(jpg|jpeg|png|mp4)(\?.*)?$/i);
-    const ext = extMatch ? `.${extMatch[1].toLowerCase()}` : (type === "photo" ? ".jpg" : type === "video" ? ".mp4" : "");
-
-    if (![".jpg", ".jpeg", ".png", ".mp4"].includes(ext)) {
-      return api.sendMessage("❌ Only JPG, PNG, or MP4 files are supported.", event.threadID, event.messageID);
-    }
-
-    const fileName = `${Date.now()}${ext}`;
-    const filePath = path.join(__dirname, "cache", fileName);
+    let keyword = "asuna sao";
+    if (args.length) keyword = `asuna ${args.join(" ")}`;
 
     try {
-      const writer = fs.createWriteStream(filePath);
-      const response = await axios.get(url, { responseType: "stream" });
-      response.data.pipe(writer);
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
-      writer.on("finish", async () => {
-        const form = new FormData();
-        form.append("reqtype", "fileupload");
-        form.append("fileToUpload", fs.createReadStream(filePath));
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
 
-        try {
-          const uploadRes = await axios.post("https://catbox.moe/user/api.php", form, {
-            headers: form.getHeaders()
-          });
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
 
-          fs.unlinkSync(filePath);
-          const finalLink = uploadRes.data.trim();
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}\n⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID,
+          event.messageID
+        );
+      } catch { api.sendMessage(TEXT.blocked, event.threadID, event.messageID); }
 
-          api.sendMessage({
-            body:
-              "╭──⭓ Catbox Upload Complete\n" +
-              "│\n" +
-              `│ ✅ File Type: ${ext.replace(".", "").toUpperCase()}\n` +
-              `│ 🔗 Link: ${finalLink}\n` +
-              "│\n" +
-              "│ 🗂️ Uploaded via Nirob's Uploader\n" +
-              "╰────────────────────────────⭓"
-          }, event.threadID, event.messageID);
-
-        } catch (err) {
-          fs.unlinkSync(filePath);
-          api.sendMessage("❌ Failed to upload to Catbox.", event.threadID, event.messageID);
-        }
-      });
-
-      writer.on("error", () => {
-        api.sendMessage("❌ Couldn't save the file.", event.threadID, event.messageID);
-      });
-
-    } catch (err) {
-      api.sendMessage("❌ Error while downloading the file.", event.threadID, event.messageID);
-    }
+    } catch { api.sendMessage(TEXT.blocked, event.threadID, event.messageID); }
   }
 };
