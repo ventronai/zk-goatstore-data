@@ -1,297 +1,146 @@
 // code from goatstore
 // api: https://store.agi.bd
-module.exports = {
-  config: {
-    name: "nickname",
-    aliases: ["nic"],
-    version: "3.0.0",
-    author: "Saju",
-    countDown: 10,
-    role: 1,
-    shortDescription: "Auto girl/boy nicknames",
-    category: "box chat",
-    guide: "{pn}"
-  },
+const axios = require("axios");
 
-  onStart: async function ({ api, event }) {
-    const threadID = event.threadID;
-    const botID = api.getCurrentUserID();
+exports.config = {
+ name: "quiz",
+ version: "2.0",
+ author: "—͞𝐏ʀɪᴍᴇ́",
+ countDown: 10,
+ role: 0,
+ shortDescription: "Quiz with category & balance",
+ longDescription: "Category quiz, Bangla quiz, and money reward",
+ category: "game",
+ guide: {
+ en: "{pn} - random quiz\n{pn} bangla - bangla quiz\n{pn} science / history / geography / anime / general / sports / computer\nExample: {pn} science"
+ }
+};
 
-    // 🎀 Girl names
-    const girlNicknames = [
-  "🌸 মায়াবতী...!!🥹",
-  "👑 রানী সাহেবা...!!💗👑",
-  "🦋 প্রজাপতি আপা...!!🦋💞",
-  "🎀 পিচ্চি রানী...!!🥹🎀",
-  "🌚 চাঁদের বউ...!!🌝",
-  "🧸 তুলতুলে পুতুল...!!💕",
-  "💅 নবাবের নাতনি...!!😌👑",
-  "🐸 ব্যাঙের রানি...!!😂",
-  "🍫 চকলেট আপা...!!🤎",
-  "🌷 গোলাপি পরী...!!🧚‍♀️",
-  "😼 পিচ্চি ডাইনী...!!🧙‍♀️",
-  "🐣 হাসের বাচ্চা...!!😹",
-  "🐱 বিড়াল কন্যা...!!💗",
-  "🐣মুরগির বাচ্চা...!!🖤",
-  "👻 আদরের পেত্নী...!!💞",
-  "🍒 চেরি বেবি...!!🎀",
-  "🧋 জুসের রানী...!!😌",
-  "🐰 তুলতুলে খরগোশ...!!💗",
-  "🦆 হাঁসের বউ...!!😂",
-  "🌙 নিশির রানী...!!🖤",
-  "💞 সবার ক্রাশ...!!😚",
-  "🥀 অভিমানী মেয়ে...!!🥹",
-  "🎭 নাটকের রানী...!!🤣",
-  "🤭 লাজুক সুন্দরী...!!🌸",
-  "🍓 স্ট্রবেরি বেবি...!!💕",
-  "🦚 লোকাল কুইন...!!😎",
-  "🐼 পান্ডা বেবি...!!🫶",
-  "🪷 পদ্মফুল আপা...!!💖",
-  "💤 ঘুমকুমারী...!!😴",
-  "😈 মিষ্টি শয়তান...!!🎀",
-  "🧁 কেকের টুকরা...!!💗",
-  "🌧️ বৃষ্টির পরী...!!🦋",
-  "🦢 রাজহাঁস কন্যা...!!👑",
-  "🤍 সাদা মনের পেত্নী...!!👻",
-  "🍯 মধুর পুতুল...!!🥹",
-  "🫧 বুদবুদ বেবি...!!💞",
-  "📸 ফটো সুন্দরী...!!😎",
-  "🧿 নজরকাড়া মেয়ে...!!💗",
-  "🌻 হাসির ফুল...!!😂",
-  "🎧 গানপাগলি...!!🎶",
-  "🧚‍♀️ ছোট্ট পরী...!!✨",
-  "😹 হাসির রানি...!!👑",
-  "💘 প্রেমের মহারানি...!!😌",
-  "🐥 পিচ্চি মুরগি...!!💛",
-  "🦊 চালাক শিয়ালি...!!😏",
-  "🍬 মিষ্টি বোমা...!!💥",
-  "🌺 ফুলঝুরি আপা...!!✨",
-  "🥹 কান্নার রানী...!!😭",
-  "🖤 ডার্ক কুইন...!!🥀",
-  "💃 নাচের পুতুল...!!🎀",
-  "🩷 পুতুলের আম্মু...!!🧸",
-  "🌹 গোলাপ সুন্দরী...!!",
-  "🍭 ললিপপ বেবি...!!🍬",
-  "🐣 ছোট্ট পাখি...!!💛",
-  "☁️ মেঘবালিকা...!!🌧️",
-  "🌈 রঙিন পরী...!!🦋",
-  "💎 হীরার টুকরা...!!👑",
-  "🦄 ইউনিকর্ন বেবি...!!✨",
-  "🍉 তরমুজ সুন্দরী...!!😂",
-  "🐈‍⬛ কালো বিড়ালি...!!🖤",
-  "💐 ফুলকুমারী...!!🌸",
-  "🎶 সুরের পাখি...!!🎧",
-  "🪞 আয়নার রানী...!!💅",
-  "💖 মায়ার রাজকন্যা...!!👑",
-  "🧸 টেডি বেবি...!!🥹",
-  "🌼 হাসিখুশি পাখি...!!💛",
-  "🫶 কলিজার টুকরা...!!💞",
-  "🌙 চাঁদপাখি...!!🌙",
-  "🍰 কেককন্যা...!!🎀",
-  "🦋 স্বপ্নপরী...!!💫",
-  "😻 বিড়াল সুন্দরী...!!🐾",
-  "🎀 পিংকি পুতুল...!!💕",
-  "🥀 একলা রানী...!!🖤",
-  "🌸 ফুলের বউ...!!😹",
-  "🧋 বাবল টি বেবি...!!🫧",
-  "👸 রাজকন্যা সাহেবা...!!👑",
-  "🍓 মিষ্টি স্ট্রবেরি...!!💗",
-  "😈 শয়তান কুইন...!!🔥",
-  "🕊️ শান্তির পায়রা...!!🤍",
-  "🌺 মায়ার পুতুল...!!🧸"
-    ];
+const categoriesMap = {
+ general: 9,
+ science: 17,
+ computer: 18,
+ history: 23,
+ geography: 22,
+ sports: 21,
+ anime: 31,
+ animals: 27,
+ vehicle: 28
+};
 
-    // 👑 Boy names
-    const boyNicknames = [
-  "😎 এলাকার নবাব...!!👑🔥",
-  "🐸 ব্যাঙের রাজা...!!😂",
-  "🖤 কালা ভাই...!!😎",
-  "🧢 লোকাল হিরো...!!🤣",
-  "👑 পাড়ার কিং...!!💥",
-  "🐒 বান্দর ভাই...!!😂",
-  "🐣 হাসের বাচ্চা...!!🤣",
-  "😴 ঘুমের রাজা...!!💤",
-  "🤓 জ্ঞানী পাগল...!!😂",
-  "🦆 হাঁসের ভাই...!!😹",
-  "💸 পকেট ফাঁকা...!!🥲",
-  "🐐 ছাগলের বস...!!😎",
-  "🗿 পাথর ভাই...!!🖤",
-  "🌚 অন্ধকারের রাজা...!!👑",
-  "🎭 নাটকের হিরো...!!🤣",
-  "🫡 গ্রামের CEO...!!🔥",
-  "🐼 পান্ডা ভাই...!!🤍",
-  "🍔 বার্গার খোর...!!😂",
-  "🦁 সিংহ মামা...!!👑",
-  "🐢 কচ্ছপ ভাই...!!😹",
-  "🥷 লোকাল নিনজা...!!🔥",
-  "💀 জীবন্ত কিংবদন্তি...!!😎",
-  "🧠 আধা পাগল...!!🤣",
-  "🥔 আলুর বস...!!😂",
-  "🐈 বিড়ালের জামাই...!!😹",
-  "👻 রাতের পেত্নী...!!🤣",
-  "🦟 মশার দাদা...!!😂",
-  "📱 অনলাইন নবাব...!!👑",
-  "💤 বিছানার বন্দি...!!😴",
-  "⚡ লোকাল সুপারম্যান...!!🤣",
-  "☕ চা খোর ভাই...!!😎",
-  "🍕 পিজ্জার রাজা...!!👑",
-  "🐍 বিষধর ভাই...!!🔥",
-  "🤡 সার্কাসের বস...!!😂",
-  "🦖 ডাইনোসর ভাই...!!😹",
-  "🎮 গেমের বাদশা...!!👑",
-  "🧅 পেঁয়াজের রাজা...!!🤣",
-  "😏 প্রেমের ওস্তাদ...!!💘",
-  "🚶 হাঁটুরে কিং...!!😎",
-  "🧸 পিচ্চি বস...!!🔥",
-  "🦊 চালাক শিয়াল...!!😏",
-  "🥴 মাথা গরম ভাই...!!💥",
-  "🐻 ভাল্লুক ভাই...!!😂",
-  "🎧 গানপাগল ভাই...!!🎶",
-  "📸 সেলফি মাস্টার...!!😎",
-  "🫠 গলে যাওয়া ভাই...!!🤣",
-  "🍜 নুডলস খোর...!!😂",
-  "💔 প্রেমে ব্যর্থ...!!🥲",
-  "🔥 আগুন ভাই...!!😈",
-  "👽 এলিয়েন মামা...!!🤣",
-  "👑 রাজাবাবু...!!😎",
-  "🕶️ স্টাইলবাজ ভাই...!!🔥",
-  "🐯 বাঘের বাচ্চা...!!🐯",
-  "🦍 গরিলা বস...!!😂",
-  "🍗 চিকেন খোর...!!😋",
-  "🧊 বরফ ভাই...!!🥶",
-  "🌚 কালা জাদুকর...!!🖤",
-  "🦇 রাতের বাদশা...!!🌙",
-  "🚀 রকেট ভাই...!!💨",
-  "🥷 মাস্কওয়ালা...!!😎",
-  "🎤 মাইকওয়ালা হিরো...!!🎶",
-  "🧢 ক্যাপ্টেন পাগলা...!!🤣",
-  "🐊 কুমির ভাই...!!😂",
-  "🦈 হাঙর মামা...!!🔥",
-  "🍟 ফ্রেঞ্চ ফ্রাই...!!🍟",
-  "🥤 কোল্ড ড্রিংকস...!!😎",
-  "📢 প্যাঁচাল মাস্টার...!!🤣",
-  "💪 জিমের নবাব...!!🔥",
-  "🛌 ঘুমের পাগল...!!😴",
-  "🎯 টার্গেট মিস...!!😂",
-  "🧨 চলন্ত বোমা...!!💥",
-  "🐓 মুরগির বাদশা...!!🤣",
-  "🍉 তরমুজ মাথা...!!😹",
-  "🪳 তেলাপোকার CEO...!!😂",
-  "🧄 রসুন ভাই...!!🤣",
-  "🛵 লোকাল রাইডার...!!😎",
-  "🕺 নাচের মাস্টার...!!🔥",
-  "💔 সিঙ্গেল কিং...!!🥲",
-  "🦸 পাড়ার স্পাইডারম্যান...!!🕸️",
-  "🌪️ ঝড়ের ভাই...!!⚡"
+// Bangla Quiz Local Database
+const banglaQuiz = [
+ { q: "বাংলাদেশের জাতীয় ফুল কি?", options: ["গোলাপ", "শাপলা", "জবা", "বেলি"], ans: "B" },
+ { q: "বাংলাদেশের স্বাধীনতা দিবস কবে?", options: ["১৬ ডিসেম্বর", "২৬ মার্চ", "২১ ফেব্রুয়ারি", "৭ মার্চ"], ans: "B" },
+ { q: "পদ্মা সেতুর দৈর্ঘ্য কত?", options: ["৫.৫ কিমি", "৬.১৫ কিমি", "৬.৫ কিমি", "৭ কিমি"], ans: "B" },
+ { q: "বাংলা ভাষার প্রথম উপন্যাস কোনটি?", options: ["দুর্গেশনন্দিনী", "আলালের ঘরের দুলাল", "পথের পাঁচালী", "কপালকুণ্ডলা"], ans: "B" },
+ { q: "কম্পিউটারের মস্তিষ্ক বলা হয় কোনটিকে?", options: ["RAM", "CPU", "Hard Disk", "Motherboard"], ans: "B" },
+ { q: "বাংলাদেশের জাতীয় সংসদ ভবনের স্থপতি কে?", options: ["লুই আই কান", "মাজহারুল ইসলাম", "ফজলুর রহমান খান", "সত্যজিৎ রায়"], ans: "A" },
+ { q: "WiFi এর পূর্ণরূপ কি?", options: ["Wireless Fidelity", "Wired Fidelity", "Wireless Function", "Web Fidelity"], ans: "A" },
+ { q: "ফেসবুক প্রতিষ্ঠিত হয় কত সালে?", options: ["২০০২", "২০০৪", "২০০৬", "২০০৮"], ans: "B" },
 ];
-    // নাম দেখে gender অনুমান করার fallback
-    const girlHints = new Set(girlNames.map(n => n.toLowerCase()));
-    const boyHints = new Set(boyNames.map(n => n.toLowerCase()));
 
-    function detectGender(userInfo) {
-      const gender = String(
-        userInfo?.gender ?? userInfo?.sex ?? ""
-      ).toLowerCase();
+function decode(str) {
+ try { return decodeURIComponent(str); } catch { return str; }
+}
 
-      if (["female", "f", "2"].includes(gender)) return "girl";
-      if (["male", "m", "1"].includes(gender)) return "boy";
+exports.onStart = async function({ api, event, args, message, usersData }) {
+ const input = (args[0] || "random").toLowerCase();
+ let question, options, correctLetter, correctAnswer;
 
-      const name = String(userInfo?.name || "")
-        .toLowerCase()
-        .replace(/[^a-z\s]/g, " ")
-        .split(/\s+/)
-        .filter(Boolean);
+ // === BANGLA QUIZ ===
+ if (input === "bangla" || input === "bn") {
+ const random = banglaQuiz[Math.floor(Math.random() * banglaQuiz.length)];
+ question = random.q;
+ options = random.options;
+ correctLetter = random.ans;
+ correctAnswer = random.options[["A","B","C","D"].indexOf(random.ans)];
 
-      for (const word of name) {
-        if (girlHints.has(word)) return "girl";
-        if (boyHints.has(word)) return "boy";
-      }
+ let optionText = "";
+ ["A","B","C","D"].forEach((l, i) => {
+ optionText += `${l}. ${options[i]}\n`;
+ });
 
-      return null;
-    }
+ const body = `❓ বাংলা কুইজ ❓\n━━━━━━━━━━━━━━━━━━━━\n${question}\n━━━━━━━━━━━━━━━━━━━━\n${optionText}\n━━━━━━━━━━━━━━━━━━━━\nReply A/B/C/D\nReward: 100 coins`;
 
-    const pickRandom = list =>
-      list[Math.floor(Math.random() * list.length)];
+ return message.reply(body, (err, info) => {
+ global.GoatBot.onReply.set(info.messageID, {
+ commandName: "quiz",
+ author: event.senderID,
+ correct: correctLetter,
+ answer: correctAnswer,
+ reward: 100
+ });
+ });
+ }
 
-    api.getThreadInfo(threadID, (err, info) => {
-      if (err || !info?.participantIDs) {
-        return api.sendMessage(
-          "❌ Group member list পাওয়া যায়নি!",
-          threadID,
-          event.messageID
-        );
-      }
+ // === ENGLISH API QUIZ WITH CATEGORY ===
+ let catId = categoriesMap[input] || "";
+ let url = `https://opentdb.com/api.php?amount=1&type=multiple&encode=url3986${catId? `&category=${catId}` : ""}`;
 
-      const members = info.participantIDs.filter(
-        id => id !== botID
-      );
+ try {
+ const res = await axios.get(url, { timeout: 10000 });
+ const data = res.data.results[0];
+ if (!data) throw new Error("no data");
 
-      if (!members.length) {
-        return api.sendMessage(
-          "❌ কোনো member পাওয়া যায়নি!",
-          threadID,
-          event.messageID
-        );
-      }
+ question = decode(data.question);
+ correctAnswer = decode(data.correct_answer);
+ const incorrect = data.incorrect_answers.map(a => decode(a));
 
-      api.sendMessage(
-        `🖤 AUTO NICKNAME STARTED\n\n👥 Members: ${members.length}\n🎀 Girl/Boy name auto set হচ্ছে...`,
-        threadID,
-        event.messageID
-      );
+ let allOptions = [...incorrect, correctAnswer];
+ allOptions.sort(() => Math.random() - 0.5);
 
-      let index = 0;
-      let success = 0;
-      let failed = 0;
-      let skipped = 0;
+ const letters = ["A","B","C","D"];
+ let optionText = "";
+ allOptions.forEach((opt, i) => {
+ optionText += `${letters[i]}. ${opt}\n`;
+ if (opt === correctAnswer) correctLetter = letters[i];
+ });
 
-      function processNext() {
-        if (index >= members.length) {
-          return api.sendMessage(
-            `✅ NICKNAME PROCESS COMPLETE\n\n` +
-            `👥 Total: ${members.length}\n` +
-            `✅ Updated: ${success}\n` +
-            `❌ Failed: ${failed}\n` +
-            `⚪ Skipped: ${skipped}\n\n` +
-            `🖤 Stylish Nickname System`,
-            threadID
-          );
-        }
+ const body = `❓ QUIZ [${input.toUpperCase()}] ❓\n━━━━━━━━━━━━━━━━━━━━\n${question}\n━━━━━━━━━━━━━━━━━━━━\n${optionText}\n━━━━━━━━━━━━━━━━━━━━\nReply A/B/C/D\nReward: 200 coins`;
 
-        const userID = members[index++];
+ return message.reply(body, (err, info) => {
+ global.GoatBot.onReply.set(info.messageID, {
+ commandName: "quiz",
+ author: event.senderID,
+ correct: correctLetter,
+ answer: correctAnswer,
+ reward: 200
+ });
+ });
 
-        api.getUserInfo(userID, (userErr, userData) => {
-          const userInfo =
-            !userErr && userData
-              ? (userData[userID] || userData)
-              : {};
+ } catch (e) {
+ console.log(e);
+ return message.reply("❌ Failed to fetch quiz. Try: quiz bangla");
+ }
+};
 
-          const gender = detectGender(userInfo);
+exports.onReply = async function({ event, Reply, message, usersData, api }) {
+ if (event.senderID!= Reply.author) return;
 
-          if (!gender) {
-            skipped++;
-            return setTimeout(processNext, 250);
-          }
+ const userAns = (event.body || "").trim().toUpperCase();
+ if (!["A","B","C","D"].includes(userAns)) {
+ return message.reply("Please reply with A, B, C or D.");
+ }
 
-          const nickname = pickRandom(
-            gender === "girl" ? girlNames : boyNames
-          );
+ try {
+ if (userAns === Reply.correct) {
+ // add balance
+ if (usersData) {
+ await usersData.addMoney(event.senderID, Reply.reward);
+ const userInfo = await usersData.get(event.senderID);
+ const newBal = userInfo.money || 0;
+ message.reply(`✅ Correct! 🎉\nAnswer: ${Reply.answer} (${Reply.correct})\n💰 You got ${Reply.reward} coins!\nNew Balance: ${newBal}`);
+ } else {
+ message.reply(`✅ Correct! 🎉\nAnswer: ${Reply.answer} (${Reply.correct})\n💰 You got ${Reply.reward} coins!`);
+ }
+ } else {
+ message.reply(`❌ Wrong!\nCorrect was ${Reply.answer} (${Reply.correct})\nBetter luck next time!`);
+ }
+ } catch (e) {
+ console.log(e);
+ message.reply(`Result: ${userAns === Reply.correct? "Correct" : "Wrong"}. Answer: ${Reply.answer}`);
+ }
 
-          api.changeNickname(
-            nickname,
-            threadID,
-            userID,
-            changeErr => {
-              if (changeErr) failed++;
-              else success++;
-
-              setTimeout(processNext, 650);
-            }
-          );
-        });
-      }
-
-      processNext();
-    });
-  }
+ global.GoatBot.onReply.delete(Reply.messageID);
 };
