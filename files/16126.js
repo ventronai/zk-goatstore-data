@@ -1,93 +1,92 @@
 // code from goatstore
 // api: https://store.agi.bd
 const axios = require("axios");
-const jimp = require("jimp");
-const path = require("path");
 const fs = require("fs-extra");
+const path = require("path");
 
 module.exports = {
   config: {
-    name: "hamster",
-    version: "1.0.1",
-    author: "NIROB",
+    name: "wife",
+    version: "1.0",
+    author: "Hridoy",
     countDown: 5,
     role: 0,
-    shortDescription: "Hamster meme 🐹",
-    longDescription: "Replaces hamster face with a user's avatar",
-    category: "fun",
+    shortDescription: "Wife Banner",
+    longDescription: "Generate cute wife banner using mention or reply",
+    category: "Love",
     guide: {
-      en: "{pn} @mention or reply to someone to turn them into a hamster",
-    },
+      en: "{pn} @mention\nor reply someone's message and type {pn}"
+    }
   },
 
-  onStart: async function ({ event, message, api }) {
-    let targetID = Object.keys(event.mentions)[0];
-    if (event.type === "message_reply") {
-      targetID = event.messageReply.senderID;
+  onStart: async function ({ api, event }) {
+    const { senderID, mentions, messageReply, threadID, messageID } = event;
+
+    let targetID;
+
+    if (Object.keys(mentions).length > 0) {
+      targetID = Object.keys(mentions)[0];
+    } else if (messageReply) {
+      targetID = messageReply.senderID;
     }
 
-    if (!targetID) return message.reply("🐹 Tag or reply to someone to make them a hamster!");
-
-    // 🛡️ Owner Protect System (UID List)
-    const ownerUIDs = ["100089049681823", "61572240295227"]; // তোমার/owner UID
-    if (ownerUIDs.includes(targetID)) {
-      return message.reply("আইছে আমার boss রে hamster বানাতে পারব না 🐹🦶।");
+    if (!targetID) {
+      return api.sendMessage(
+        "❌ | Please mention or reply to someone.",
+        threadID,
+        messageID
+      );
     }
-
-    const baseFolder = path.join(__dirname, "NAFIJ_hamster");
-    const bgPath = path.join(baseFolder, "hamster_bg.jpeg");
-    const avatarPath = path.join(baseFolder, `avatar_${targetID}.png`);
-    const outputPath = path.join(baseFolder, `hamster_result_${targetID}.png`);
 
     try {
-      if (!fs.existsSync(baseFolder)) fs.mkdirSync(baseFolder);
+      const apiList = await axios.get(
+        "https://raw.githubusercontent.com/shahadat-sahu/SAHU-API/refs/heads/main/SAHU-API.json"
+      );
 
-      const hamsterImageURL = "https://files.catbox.moe/isl5x5.jpg"; // your custom hamster image
-      if (!fs.existsSync(bgPath)) {
-        const res = await axios.get(hamsterImageURL, { responseType: "arraybuffer" });
-        fs.writeFileSync(bgPath, res.data);
-      }
+      const AVATAR_CANVAS_API = apiList.data.AvatarCanvas;
 
-      const avatarBuffer = (
-        await axios.get(
-          `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`,
-          { responseType: "arraybuffer" }
-        )
-      ).data;
-      fs.writeFileSync(avatarPath, avatarBuffer);
-
-      const bg = await jimp.read(bgPath);
-      const avatar = await jimp.read(avatarPath);
-
-      avatar.resize(100, 100).circle();
-
-      const x = 170;
-      const y = 80;
-
-      bg.composite(avatar, x, y);
-
-      await bg.writeAsync(outputPath);
-
-      const userInfo = await api.getUserInfo(targetID);
-      const name = userInfo[targetID]?.name || "Someone";
-
-      await message.reply(
+      const res = await axios.post(
+        `${AVATAR_CANVAS_API}/api`,
         {
-          body: `🤣 ${name} is now a hamster! 🐹`,
-          mentions: [{ tag: name, id: targetID }],
-          attachment: fs.createReadStream(outputPath),
+          cmd: "love3",
+          senderID,
+          targetID
         },
-        () => {
-          fs.unlinkSync(avatarPath);
-          fs.unlinkSync(outputPath);
+        {
+          responseType: "arraybuffer",
+          timeout: 20000
         }
       );
+
+      const filePath = path.join(
+        __dirname,
+        "cache",
+        `wife_${senderID}_${targetID}.png`
+      );
+
+      fs.ensureDirSync(path.dirname(filePath));
+      fs.writeFileSync(filePath, res.data);
+
+      await api.sendMessage(
+        {
+          body: "❤️ Your Cute Sweet Wife ❤️",
+          attachment: fs.createReadStream(filePath)
+        },
+        threadID,
+        () => {
+          if (fs.existsSync(filePath))
+            fs.unlinkSync(filePath);
+        },
+        messageID
+      );
+
     } catch (err) {
-      console.error("🐹 Hamster command error:", err);
-      if (err.response && err.response.status === 404) {
-        return message.reply("❌ Error: Could not download the hamster background image. Please check the URL.");
-      }
-      return message.reply("❌ Error while turning into hamster.");
+      console.error(err);
+      api.sendMessage(
+        "❌ | API Error! Please try again later.",
+        threadID,
+        messageID
+      );
     }
-  },
+  }
 };
