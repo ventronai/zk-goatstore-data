@@ -1,73 +1,294 @@
 // code from goatstore
 // api: https://store.agi.bd
-// code from goatstore
-// api: https://store.agi.bd
+const fs = require("fs-extra");
+const path = require("path");
+const { createCanvas, loadImage } = require("canvas");
 
 module.exports = {
   config: {
-    name: "top",
-    aliases: ["tp"],
-    version: "7.0.0",
-    author: "ariYa'n",
+    name: "mia",
+    version: "4.0.0",
+    author: "Clarence DK → Goat Bot V2",
+    countDown: 5,
     role: 0,
+
     shortDescription: {
-      en: "Top 15 Rich Users"
+      en: "Create Mia comment image"
     },
+
     longDescription: {
-      en: "Displays the top 15 richest users by money"
+      en: "Add custom text to Mia comment template"
     },
-    category: "group",
+
+    category: "edit-img",
+
     guide: {
-      en: "{pn}"
+      en: "{pn} <text>"
+    },
+
+    dependencies: {
+      canvas: "",
+      "fs-extra": ""
     }
   },
 
-  onStart: async function ({ message, usersData }) {
+  wrapText(ctx, text, maxWidth) {
+    const words = text.split(/\s+/);
+    const lines = [];
+    let line = "";
+
+    for (const word of words) {
+      const test = line
+        ? `${line} ${word}`
+        : word;
+
+      if (ctx.measureText(test).width <= maxWidth) {
+        line = test;
+      } else {
+        if (line) {
+          lines.push(line);
+        }
+
+        line = word;
+      }
+    }
+
+    if (line) {
+      lines.push(line);
+    }
+
+    return lines;
+  },
+
+  onStart: async function ({ api, event, args }) {
+    const { threadID, messageID } = event;
+
+    const text = args.join(" ").trim();
+
+    if (!text) {
+      return api.sendMessage(
+        "❌ | Please enter your text!\n\n" +
+        "Example:\n" +
+        "mia Hello Baby ❤️",
+        threadID,
+        messageID
+      );
+    }
+
+    const cacheDir = path.join(
+      __dirname,
+      "cache"
+    );
+
+    const assetsDir = path.join(
+      __dirname,
+      "assets"
+    );
+
+    await fs.ensureDir(cacheDir);
+    await fs.ensureDir(assetsDir);
+
+    const templatePath = path.join(
+      assetsDir,
+      "mia.png"
+    );
+
+    const outputPath = path.join(
+      cacheDir,
+      `mia_${Date.now()}.png`
+    );
+
     try {
-      function formatMoney(amount) {
-        amount = Number(amount) || 0;
+      let baseImage;
 
-        if (amount >= 1e9) {
-          return (amount / 1e9).toFixed(2) + " B";
-        }
+      // ═══════════════════════════════════
+      // LOAD LOCAL TEMPLATE
+      // ═══════════════════════════════════
 
-        if (amount >= 1e6) {
-          return (amount / 1e6).toFixed(2) + " M";
-        }
+      if (await fs.pathExists(templatePath)) {
+        baseImage = await loadImage(templatePath);
+      } else {
+        // ═══════════════════════════════
+        // FALLBACK TEMPLATE
+        // ═══════════════════════════════
 
-        if (amount >= 1e3) {
-          return (amount / 1e3).toFixed(2) + " K";
-        }
+        const width = 1400;
+        const height = 600;
 
-        return amount.toString();
+        const fallback = createCanvas(
+          width,
+          height
+        );
+
+        const fctx = fallback.getContext("2d");
+
+        fctx.fillStyle = "#ffffff";
+        fctx.fillRect(
+          0,
+          0,
+          width,
+          height
+        );
+
+        fctx.fillStyle = "#f1f1f1";
+        fctx.fillRect(
+          25,
+          25,
+          width - 50,
+          height - 50
+        );
+
+        fctx.fillStyle = "#222222";
+        fctx.font = "bold 45px Arial";
+        fctx.fillText(
+          "MIA",
+          50,
+          85
+        );
+
+        baseImage = await loadImage(
+          fallback.toBuffer("image/png")
+        );
       }
 
-      const allUsers = await usersData.getAll();
+      // ═══════════════════════════════════
+      // CANVAS
+      // ═══════════════════════════════════
 
-      const topUsers = allUsers
-        .sort((a, b) => (Number(b.money) || 0) - (Number(a.money) || 0))
-        .slice(0, 15);
+      const canvas = createCanvas(
+        baseImage.width,
+        baseImage.height
+      );
 
-      if (!topUsers.length) {
-        return message.reply("❌ No user data found!");
+      const ctx = canvas.getContext("2d");
+
+      ctx.drawImage(
+        baseImage,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      // ═══════════════════════════════════
+      // TEXT SETTINGS
+      // ═══════════════════════════════════
+
+      const maxWidth = 1160;
+
+      let fontSize = 220;
+
+      ctx.textAlign = "start";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#000000";
+
+      // ═══════════════════════════════════
+      // AUTO FONT SIZE
+      // ═══════════════════════════════════
+
+      while (fontSize > 25) {
+        ctx.font =
+          `bold ${fontSize}px Arial, sans-serif`;
+
+        if (
+          ctx.measureText(text).width <= 2600
+        ) {
+          break;
+        }
+
+        fontSize -= 2;
       }
 
-      const topUsersList = topUsers.map((user, index) => {
-        const name = user.name || "Unknown User";
-        const money = formatMoney(user.money);
+      // ═══════════════════════════════════
+      // WRAP TEXT
+      // ═══════════════════════════════════
 
-        return `${index + 1}. 🎀 ${name}: 💸 ${money} 💵`;
-      });
+      ctx.font =
+        `bold ${fontSize}px Arial, sans-serif`;
 
-      const messageText =
-        "🎉 TOP 15 RICHEST USERS 🎉\n\n" +
-        topUsersList.join("\n\n") +
-        "\n\n🌟 KEEP EARNING TO CLIMB THE RANKS 🌟";
+      const lines = this.wrapText(
+        ctx,
+        text,
+        maxWidth
+      );
 
-      return message.reply(messageText);
+      // ═══════════════════════════════════
+      // DRAW TEXT
+      // ═══════════════════════════════════
+
+      const x = 40;
+      const y = 120;
+
+      const lineHeight =
+        fontSize * 1.18;
+
+      for (let i = 0; i < lines.length; i++) {
+        ctx.fillText(
+          lines[i],
+          x,
+          y + i * lineHeight
+        );
+      }
+
+      // ═══════════════════════════════════
+      // SAVE IMAGE
+      // ═══════════════════════════════════
+
+      const buffer =
+        canvas.toBuffer("image/png");
+
+      await fs.writeFile(
+        outputPath,
+        buffer
+      );
+
+      // ═══════════════════════════════════
+      // SEND IMAGE
+      // ═══════════════════════════════════
+
+      return api.sendMessage(
+        {
+          attachment:
+            fs.createReadStream(outputPath)
+        },
+        threadID,
+        async () => {
+          try {
+            if (
+              await fs.pathExists(outputPath)
+            ) {
+              await fs.remove(outputPath);
+            }
+          } catch (err) {
+            console.error(
+              "Mia cleanup error:",
+              err
+            );
+          }
+        },
+        messageID
+      );
+
     } catch (error) {
-      console.error("top command error:", error);
-      return message.reply("❌ Failed to load top users. Please try again.");
+      console.error(
+        "MIA ERROR:",
+        error
+      );
+
+      try {
+        if (
+          await fs.pathExists(outputPath)
+        ) {
+          await fs.remove(outputPath);
+        }
+      } catch (err) {}
+
+      return api.sendMessage(
+        "❌ | Image তৈরি করতে সমস্যা হয়েছে!\n\n" +
+        "দয়া করে আবার চেষ্টা করুন।",
+        threadID,
+        messageID
+      );
     }
   }
 };
