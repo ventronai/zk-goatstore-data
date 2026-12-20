@@ -1,109 +1,98 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require("axios");
-
-const API_JSON =
-	"https://raw.githubusercontent.com/MR-MAHABUB-004/MAHABUB-BOT-STORAGE/refs/heads/main/APIURL.json";
-
-let BASE_API = null;
-
-async function getBaseApi(force = false) {
-	if (BASE_API && !force) return BASE_API;
-	const res = await axios.get(API_JSON, { timeout: 15000 });
-	if (!res.data?.api) throw new Error("API URL not found");
-	BASE_API = String(res.data.api).replace(/\/+$/, "");
-	return BASE_API;
-}
-
-async function uploadToImgur(mediaUrl) {
-	const call = async (base) =>
-		axios.get(`${base}/mahabub/imgur`, {
-			params: { url: mediaUrl },
-			timeout: 300000,
-			validateStatus: () => true
-		});
-
-	let res;
-	try {
-		res = await call(await getBaseApi());
-	} catch (e) {
-		// Base API change hoye thakle notun kore niye abar try
-		res = await call(await getBaseApi(true));
-	}
-	return res.data;
-}
-
 module.exports = {
 	config: {
-		name: "imgur",
-		aliases: ["imagegur", "imgbb"],
-		version: "2.0",
-		author: "MR᭄﹅ MAHABUB﹅ メꪜ",
-		countDown: 0,
-		role: 0,
-		shortDescription: "Upload image/video to Imgur",
-		longDescription: "Upload any image, GIF or video to Imgur and receive a direct link.",
-		category: "utility",
-		guide: "{pn} reply to an image, video, or provide a URL"
+		name: "threadLogger",
+		version: "1.2",
+		author: "EryXenX",
+		envConfig: {
+			sendNoti: true,
+			autoUnsend: false,
+			timeToUnsend: 10
+		},
+		category: "events"
 	},
 
-	onStart: async function ({ api, event, args }) {
-		const { threadID, messageID } = event;
+	langs: {
+		en: {
+			addAdmin: "━━━━━━━━━━━━━━━\n👑 ADMIN UPDATE\n━━━━━━━━━━━━━━━\n▸ User   : %1\n▸ Status : Promoted to Admin ✅\n━━━━━━━━━━━━━━━",
+			removeAdmin: "━━━━━━━━━━━━━━━\n👑 ADMIN UPDATE\n━━━━━━━━━━━━━━━\n▸ User   : %1\n▸ Status : Removed from Admin ❌\n━━━━━━━━━━━━━━━",
+			iconUpdate: "━━━━━━━━━━━━━━━\n🖼️ GROUP UPDATE\n━━━━━━━━━━━━━━━\n▸ Icon changed to: %1\n━━━━━━━━━━━━━━━",
+			colorUpdate: "━━━━━━━━━━━━━━━\n🎨 GROUP UPDATE\n━━━━━━━━━━━━━━━\n▸ Theme color has been updated\n━━━━━━━━━━━━━━━",
+			nicknameUpdate: "━━━━━━━━━━━━━━━\n✏️ NICKNAME UPDATE\n━━━━━━━━━━━━━━━\n▸ User    : %1\n▸ New name: %2\n━━━━━━━━━━━━━━━",
+			nameUpdate: "━━━━━━━━━━━━━━━\n📝 GROUP UPDATE\n━━━━━━━━━━━━━━━\n▸ Group name changed to: %1\n━━━━━━━━━━━━━━━",
+			callStarted: "━━━━━━━━━━━━━━━\n📞 CALL UPDATE\n━━━━━━━━━━━━━━━\n▸ Started by: %1\n▸ Type     : %2Call\n━━━━━━━━━━━━━━━",
+			callEnded: "━━━━━━━━━━━━━━━\n📞 CALL UPDATE\n━━━━━━━━━━━━━━━\n▸ Status  : %1Call Ended\n▸ Duration: %2\n━━━━━━━━━━━━━━━",
+			callJoined: "━━━━━━━━━━━━━━━\n📞 CALL UPDATE\n━━━━━━━━━━━━━━━\n▸ %1 joined the %2call\n━━━━━━━━━━━━━━━"
+		}
+	},
 
-		try {
-			let mediaUrl = "";
+	onStart: async ({ event, api, usersData, getLang, envEvents }) => {
+		const types = ["log:thread-admins", "log:thread-name", "log:user-nickname", "log:thread-icon", "log:thread-call", "log:thread-color"];
+		if (!types.includes(event.logMessageType))
+			return;
 
-			if (event.messageReply?.attachments?.length > 0) {
-				mediaUrl = event.messageReply.attachments[0].url;
-			} else if (args.length > 0) {
-				mediaUrl = args.join(" ").trim();
+		const { threadID, logMessageData, logMessageType } = event;
+		const { sendNoti = true, autoUnsend = false, timeToUnsend = 10 } = envEvents || {};
+
+		const pad = (num) => String(num).padStart(2, "0");
+
+		const sendNotice = (text) => {
+			if (!sendNoti) return;
+			api.sendMessage(text, threadID, (err, info) => {
+				if (!err && autoUnsend) {
+					setTimeout(() => api.unsendMessage(info.messageID), timeToUnsend * 1000);
+				}
+			});
+		};
+
+		switch (logMessageType) {
+			case "log:thread-admins": {
+				if (logMessageData.ADMIN_EVENT == "add_admin")
+					sendNotice(getLang("addAdmin", logMessageData.TARGET_ID));
+				else if (logMessageData.ADMIN_EVENT == "remove_admin")
+					sendNotice(getLang("removeAdmin", logMessageData.TARGET_ID));
+				break;
 			}
 
-			if (!mediaUrl) {
-				return api.sendMessage(
-					"❌ Please reply to an image, video, or provide a URL!",
-					threadID,
-					messageID
-				);
+			case "log:thread-icon": {
+				sendNotice(getLang("iconUpdate", logMessageData.thread_icon || "👍"));
+				break;
 			}
 
-			api.setMessageReaction("⏳", messageID, () => {}, true);
-
-			const data = await uploadToImgur(mediaUrl);
-			const result = data?.data?.data;
-
-			if (data?.data?.status === true && result?.link) {
-				let fileType = "Image";
-				if (result.type?.startsWith("video/") || result.link.endsWith(".mp4"))
-					fileType = "Video";
-				else if (result.type === "image/gif" || result.link.endsWith(".gif"))
-					fileType = "GIF";
-
-				api.setMessageReaction("✅", messageID, () => {}, true);
-
-				return api.sendMessage(
-					`✅ ${fileType} uploaded successfully!\n\n🔗 URL: ${result.link}`,
-					threadID,
-					messageID
-				);
+			case "log:thread-color": {
+				sendNotice(getLang("colorUpdate"));
+				break;
 			}
 
-			api.setMessageReaction("❌", messageID, () => {}, true);
+			case "log:user-nickname": {
+				const displayName = logMessageData.nickname && logMessageData.nickname.length > 0 ? logMessageData.nickname : "original name";
+				sendNotice(getLang("nicknameUpdate", logMessageData.participant_id, displayName));
+				break;
+			}
 
-			const reason =
-				data?.data?.message ||
-				data?.data?.error ||
-				"Failed to upload the file.";
+			case "log:thread-name": {
+				sendNotice(getLang("nameUpdate", logMessageData.name || "No name"));
+				break;
+			}
 
-			return api.sendMessage(`❌ ${reason}`, threadID, messageID);
-		} catch (error) {
-			console.error(error);
-			api.setMessageReaction("⚠️", messageID, () => {}, true);
-			return api.sendMessage(
-				"⚠️ An error occurred while uploading the file.",
-				threadID,
-				messageID
-			);
+			case "log:thread-call": {
+				if (logMessageData.event === "group_call_started") {
+					const name = await usersData.getName(logMessageData.caller_id);
+					sendNotice(getLang("callStarted", name, logMessageData.video ? "Video " : "Audio "));
+				} else if (logMessageData.event === "group_call_ended") {
+					const callDuration = logMessageData.call_duration;
+					const hours = Math.floor(callDuration / 3600);
+					const minutes = Math.floor((callDuration - (hours * 3600)) / 60);
+					const seconds = callDuration - (hours * 3600) - (minutes * 60);
+					const timeFormat = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+					sendNotice(getLang("callEnded", logMessageData.video ? "Video " : "Audio ", timeFormat));
+				} else if (logMessageData.joining_user) {
+					const name = await usersData.getName(logMessageData.joining_user);
+					sendNotice(getLang("callJoined", name, logMessageData.group_call_type == "1" ? "video " : ""));
+				}
+				break;
+			}
 		}
 	}
 };
