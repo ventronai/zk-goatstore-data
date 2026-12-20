@@ -1,119 +1,144 @@
 // code from goatstore
 // api: https://store.agi.bd
 const axios = require("axios");
-
-const API_BASE = "https://rocky-alldl-api.onrender.com/alldl";
-
-const AUTHOR_CODE = [82,111,99,107,121,32,67,104,111,119,100,104,117,114,121];
-const AUTHOR = String.fromCharCode.apply(null, AUTHOR_CODE);
-
-function isAuthorIntact() {
-  try {
-    return module.exports.config.author === AUTHOR &&
-      String.fromCharCode.apply(null, AUTHOR_CODE) === "Rocky Chowdhury";
-  } catch (e) {
-    return false;
-  }
-}
+const fs = require("fs-extra");
+const path = require("path");
 
 module.exports = {
   config: {
-    name: "alldl",
-    version: "1.0",
-    author: AUTHOR,
-    countDown: 10,
+    name: "hot2",
+    version: "2.0.0",
+    author: "MR.NAYAN",
     role: 0,
-    category: "media",
+    countDown: 5,
     shortDescription: {
-      en: "Download video from YouTube/Facebook/TikTok/Instagram"
+      en: "Random hot video"
     },
     longDescription: {
-      en: "Send a YouTube, Facebook, TikTok or Instagram link and get the video downloaded"
+      en: "Send a random video from the configured video list."
     },
+    category: "media",
     guide: {
-      en: "{pn} <link>\nExample: {pn} https://www.tiktok.com/@user/video/123"
+      en: "{pn}"
     }
   },
 
-  onStart: async function (obj) {
-    var api = obj.api;
-    var event = obj.event;
-    var args = obj.args;
-    var threadID = event.threadID;
-    var messageID = event.messageID;
+  onStart: async function ({ api, event }) {
+    const cacheDir = path.join(__dirname, "cache");
 
-    if (!isAuthorIntact()) {
+    try {
+      // ─────────────────────────────
+      // 📁 Create cache folder
+      // ─────────────────────────────
+      await fs.ensureDir(cacheDir);
+
+      // ─────────────────────────────
+      // 🎬 Video title
+      // ─────────────────────────────
+      const title = "SHiblu-Bhai-HOT💦-Video-";
+
+      // ─────────────────────────────
+      // 🔗 Video links
+      // ─────────────────────────────
+      const links = [
+        "https://drive.google.com/uc?id=1a7XsNXizFTTlSD_gRQwK4bDA3HPam56W",
+        "https://drive.google.com/uc?id=1aF6H24ILE6wIFGW3M3BGXg8l63ktP8B3",
+        "https://drive.google.com/uc?id=1_ysGMbGZQexheta6tuSBhJQDeAMioXr_",
+        "https://drive.google.com/uc?id=1bTwYfovA2YKCs_kskWyp2GHh7K9XHQN0",
+        "https://drive.google.com/uc?id=1bPdkmq6lKm8BGwxkWaADHe0kutTtEujR",
+        "https://drive.google.com/uc?id=1b_evUu8zmfiPs-CeaZp1DkkArB5zl5x-",
+        "https://drive.google.com/uc?id=1brkBa03NdRCx6lfrjopbWJUCoJupCRYg",
+        "https://drive.google.com/uc?id=1c6SCqToTZamfuiiz5LrckOxDYT9gnJGu",
+        "https://drive.google.com/uc?id=1bv8GL0XDReocf1NfZBMCNoMAsBBwDE1i",
+        "https://drive.google.com/uc?id=1c01XFZFNYRi_harhEbPvf-i25QIo9c0V",
+        "https://drive.google.com/uc?id=1bs5sI8NDRVK_omefR59how1UjZ6TEu91",
+        "https://drive.google.com/uc?id=1bcIoyM9T_wQlaXxar4nVjCXsKHavRmnb",
+        "https://drive.google.com/uc?id=1boVaYpbxIH3RItPY6k0Ld2F98YasHVq9",
+        "https://drive.google.com/uc?id=1c5YXcgK3kOx6bTfVjxNGGMdDYbGmVInC",
+        "https://drive.google.com/uc?id=1c1OHfuq-YBOO-UwO5uybPqO7gOqTwInp",
+        "https://drive.google.com/uc?id=1jsoQ4wuRdN6EP6jOE3C0L6trLZmoPI0L",
+        "https://drive.google.com/uc?id=1jr4YzPNCTOj_lfdOSnauXfTPJkbuqS3f",
+        "https://drive.google.com/uc?id=1tlon-avneE7lQF2rS13GOeiuLWIUEA7J",
+        "https://drive.google.com/uc?id=1tqaCw0vfG2zJDijgsFF2UTlOB-EmI4SZ",
+        "https://drive.google.com/uc?id=1ta1ujBjmcvxSuYVwQ3oEXIJsnPCW2VZO",
+        "https://drive.google.com/uc?id=1svD1h3vEYbwxMeU5v4c2wQPBaU90fcEx",
+        "https://drive.google.com/uc?id=1seUwXvoVFyCzOA5SykF9uxhlwuwLzPn0",
+        "https://drive.google.com/uc?id=1t2oFQmOtw-6V_ahWzYo08v1g2oGnkhPL"
+      ];
+
+      // ─────────────────────────────
+      // 🎲 Pick random video
+      // ─────────────────────────────
+      const videoUrl =
+        links[Math.floor(Math.random() * links.length)];
+
+      // Unique filename
+      const fileName = `hot_${Date.now()}_${Math.random()
+        .toString(36)
+        .slice(2)}.mp4`;
+
+      const filePath = path.join(cacheDir, fileName);
+
+      // ─────────────────────────────
+      // ⬇️ Download video
+      // ─────────────────────────────
+      const response = await axios.get(videoUrl, {
+        responseType: "arraybuffer",
+        timeout: 60000,
+        maxContentLength: Infinity,
+        maxBodyLength: Infinity,
+        headers: {
+          "User-Agent": "Mozilla/5.0"
+        }
+      });
+
+      // Check response
+      if (!response.data || response.data.length === 0) {
+        throw new Error("Empty video response");
+      }
+
+      await fs.writeFile(filePath, response.data);
+
+      // ─────────────────────────────
+      // 📤 Send video
+      // ─────────────────────────────
+      await api.sendMessage(
+        {
+          body: `「 ${title} 」`,
+          attachment: fs.createReadStream(filePath)
+        },
+        event.threadID,
+        event.messageID
+      );
+
+      // ─────────────────────────────
+      // 🧹 Remove cache after sending
+      // ─────────────────────────────
+      await fs.remove(filePath);
+
+    } catch (error) {
+      console.error("HOT command error:", error);
+
+      // Clean cache if download/send fails
+      try {
+        if (fs.existsSync(cacheDir)) {
+          const files = await fs.readdir(cacheDir);
+
+          for (const file of files) {
+            if (file.startsWith("hot_")) {
+              await fs.remove(path.join(cacheDir, file));
+            }
+          }
+        }
+      } catch (cleanupError) {
+        console.error("Cache cleanup error:", cleanupError);
+      }
+
       return api.sendMessage(
-        "This command's credit has been modified without permission. Command disabled.\nOriginal author: Rocky Chowdhury",
-        threadID,
-        messageID
+        "❌ ভিডিও পাঠানো যায়নি।\nসম্ভবত ভিডিও লিংকটি কাজ করছে না অথবা Google Drive থেকে download করা যাচ্ছে না।",
+        event.threadID,
+        event.messageID
       );
     }
-
-    var link = args[0];
-
-    if (!link) {
-      return api.sendMessage("Link den please.\nExample: alldl <video link>", threadID, messageID);
-    }
-
-    api.setMessageReaction("💫", messageID, function () {}, true);
-
-    api.sendMessage("💫 Hold tight, your video is on its way...", threadID, function (err, waitInfo) {
-      var waitMessageID = waitInfo && waitInfo.messageID;
-
-      axios.get(API_BASE, {
-        params: { url: link },
-        timeout: 60000
-      })
-        .then(function (res) {
-          var data = res.data;
-
-          var videoUrl =
-            (data && data.url) ||
-            (data && data.video_url) ||
-            (data && data.download_url) ||
-            (data && data.data && data.data.url) ||
-            (data && data.data && data.data.video) ||
-            (data && data.medias && data.medias[0] && data.medias[0].url) ||
-            (data && data.result && data.result.url);
-
-          // ✅ Fixed: || operators were missing
-          var title =
-            (data && data.title) ||
-            (data && data.data && data.data.title) ||
-            "";
-
-          if (!videoUrl) {
-            console.log("ALLDL_RAW_RESPONSE:", JSON.stringify(data));
-            return api.sendMessage(
-              "Couldn't extract the video link. Check console for raw API response.",
-              threadID,
-              messageID
-            );
-          }
-
-          global.utils.getStreamFromURL(videoUrl).then(function (stream) {
-            var caption = "Rocky Chowdhury\n🕊️ Delivered safe and sound — enjoy the show!";
-            if (title) caption = caption + "\n\n" + title;
-
-            api.sendMessage(
-              {
-                body: caption,
-                attachment: stream
-              },
-              threadID,
-              function () {
-                if (waitMessageID) api.unsendMessage(waitMessageID);
-                api.setMessageReaction("🕊️", messageID, function () {}, true);
-              },
-              messageID
-            );
-          });
-        })
-        .catch(function (e) {
-          console.log("ALLDL_ERROR:", e.message);
-          api.sendMessage("Error: " + e.message, threadID, messageID);
-        });
-    }, messageID);
   }
 };
