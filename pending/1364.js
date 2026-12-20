@@ -11,7 +11,7 @@ module.exports = {
   config: {
     name: "fakechat",
     aliases: ["fc", "F", "fake"],
-    version: "1.7",
+    version: "2.7",
     author: "MahMUD",
     role: 0,
     category: "FUN & SOCIAL",
