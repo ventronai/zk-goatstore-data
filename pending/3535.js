@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
