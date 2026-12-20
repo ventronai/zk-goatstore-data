@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 module.exports = {
 	config: {
 		name: "hvd",
@@ -5,7 +7,7 @@ module.exports = {
 		version: "1.0",
 		author: "kshitiz",
 		countDown: 60,
-		role: 2,
+		role: 0,
 		shortDescription: "get hentai video",
 		longDescription: "it will send hentai  video",
 		category: "𝟭𝟴+",
@@ -18,7 +20,7 @@ module.exports = {
 		const senderID = event.senderID;
 
 		const loadingMessage = await message.reply({
-			body: "Loading random hentai... Please wait! upto 5min 🤡",
+			body: "Loading random fuÇk v1d30... Please wait! upto 5min Neo gmr gob gob video 🌚👌",
 		});
 
 		const link = [
