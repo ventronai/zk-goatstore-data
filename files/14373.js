@@ -1,176 +1,69 @@
-// code from goatstore
-// api: https://store.agi.bd
-const fs = require("fs");
 const axios = require("axios");
-const path = require("path");
+
+function extractAllUrls(obj, result = []) {
+  if (!obj) return result;
+  if (typeof obj === "string") {
+    const urls = obj.match(/(https?:\/\/[^\s]+)/g);
+    if (urls) result.push(...urls);
+  } else if (Array.isArray(obj)) {
+    for (const item of obj) extractAllUrls(item, result);
+  } else if (typeof obj === "object") {
+    for (const key in obj) {
+      extractAllUrls(obj[key], result);
+    }
+  }
+  return result;
+}
 
 module.exports = {
   config: {
-    name: "album",
-    version: "1.7",
+    name: "drive",
+    aliases: [" "],
+    version: "0.2",
+    author: "Arafat",
+    countDown: 5,
     role: 0,
-    author: "Anthony", //**Fixed by Anthony **//
-    category: "media",
+    category: "UTILITY",
     guide: {
-      en: "{p}{n} [cartoon/sad/islamic/funny/anime/...]",
-    },
+      en: "{pn} reply to a message that contains a media file (or a link to one)"
+    }
   },
 
-  onStart: async function ({ api, event, args }) {
-      const obfuscatedAuthor = String.fromCharCode(65, 110, 116, 104, 111, 110, 121); 
-         if (this.config.author !== obfuscatedAuthor) {
-        return api.sendMessage("You are not authorized to change the author name.\n\nPlease fix author name to work with this cmd", event.threadID, event.messageID);
-         }
-      if (!args[0]) {
-      api.setMessageReaction("😽", event.messageID, (err) => {}, true);
+  onStart: async function ({ api, event, args, message }) {
+    try {
+      if (!event.messageReply) {
+        return message.reply("❌ | 𝐏𝐥𝐞𝐚𝐬𝐞 𝐫𝐞𝐩𝐥𝐲 𝐭𝐨 𝐚 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐰𝐢𝐭𝐡 𝐚 𝐦𝐞𝐝𝐢𝐚 𝐟𝐢𝐥𝐞 𝐨𝐫 𝐔𝐑𝐋.");
+      }
 
-      const albumOptions = [
-        "𝐅𝐮𝐧𝐧𝐲 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐈𝐬𝐥𝐚𝐦𝐢𝐜 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐒𝐚𝐝 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐀𝐧𝐢𝐦𝐞 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐂𝐚𝐫𝐭𝐨𝐨𝐧 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐋𝐨𝐅𝐢 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐇𝐨𝐫𝐧𝐲 𝐕𝐢𝐝𝐞𝐨",
-        "𝐂𝐨𝐮𝐩𝐥𝐞 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐅𝐥𝐨𝐰𝐞𝐫 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐀𝐞𝐬𝐭𝐡𝐞𝐭𝐢𝐜 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐒𝐢𝐠𝐦𝐚 𝐑𝐮𝐥𝐞 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐋𝐲𝐫𝐢𝐜𝐬 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐂𝐚𝐭 𝐕𝐢𝐝𝐞𝐨 📔",
-        "18+ 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐅𝐫𝐞𝐞 𝐅𝐢𝐫𝐞 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐅𝐨𝐨𝐭𝐁𝐚𝐥𝐥 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐆𝐢𝐫𝐥 𝐕𝐢𝐝𝐞𝐨 📔",
-        "𝐅𝐫𝐢𝐞𝐧𝐝𝐬 𝐕𝐢𝐝𝐞𝐨 📔",
-      ];
+      const allUrls = extractAllUrls(event.messageReply);
+      const uniqueUrls = [...new Set(allUrls)];
 
-      const message =
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐚𝐯𝐚𝐢𝐥𝐚𝐛𝐥𝐞 𝐚𝐥𝐛𝐮𝐦 𝐯𝐢𝐝𝐞𝐨 𝐥𝐢𝐬𝐭 📔<\n" +
-        "━━━━━━━━━━━━━━━━━━━━━\n" +
-        albumOptions.map((option, index) => `${index + 1}. ${option}`).join("\n") +
-        "\n━━━━━━━━━━━━━━━━━━━━━";
+      if (uniqueUrls.length === 0) {
+        return message.reply("❌ | 𝐍𝐨 𝐔𝐑𝐋 𝐟𝐨𝐮𝐧𝐝 𝐢𝐧 𝐭𝐡𝐞 𝐫𝐞𝐩𝐥𝐢𝐞𝐝 𝐦𝐞𝐬𝐬𝐚𝐠𝐞. 𝐏𝐥𝐞𝐚𝐬𝐞 𝐫𝐞𝐩𝐥𝐲 𝐭𝐨 𝐚 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐰𝐢𝐭𝐡 𝐚 𝐦𝐞𝐝𝐢𝐚 𝐟𝐢𝐥𝐞.");
+      }
 
-      await api.sendMessage(
-        message,
-        event.threadID,
-        (error, info) => {
-          global.GoatBot.onReply.set(info.messageID, {
-            commandName: this.config.name,
-            type: "reply",
-            messageID: info.messageID,
-            author: event.senderID,
-            link: albumOptions,
-          });
-        },
-        event.messageID
+      const fileUrl = uniqueUrls[0];
+
+      const waitMsg = await message.reply("⏳ | 𝐔𝐩𝐥𝐨𝐚𝐝𝐢𝐧𝐠 𝐭𝐨 𝐝𝐫𝐢𝐯𝐞...");
+
+      const res = await axios.post(
+        "https://driver-public-by-arafat.vercel.app/api/upload",
+        { url: fileUrl },
+        { headers: { "Content-Type": "application/json" } }
       );
+
+      if (!res.data || !res.data.downloadUrl) {
+        throw new Error("Upload failed");
+      }
+
+      await api.unsendMessage(waitMsg.messageID);
+
+      return message.reply(
+        `✅ 𝐃𝐫𝐢𝐯𝐞 𝐔𝐩𝐥𝐨𝐚𝐝 𝐒𝐮𝐜𝐜𝐞𝐬𝐬𝐟𝐮𝐥\n\n🔗 𝐃𝐨𝐰𝐧𝐥𝐨𝐚𝐝 𝐋𝐢𝐧𝐤:\n${res.data.downloadUrl}`
+      );
+
+    } catch (err) {
+      return message.reply("❌ | 𝐄𝐫𝐫𝐨𝐫: " + err.message);
     }
-  },
-
-  onReply: async function ({ api, event, Reply }) {
-    api.unsendMessage(Reply.messageID);
-
-    if (event.type == "message_reply") {
-      const reply = parseInt(event.body);
-      if (isNaN(reply) || reply < 1 || reply > 18) {
-        return api.sendMessage(
-          "Please reply with a number between 1 - 18",
-          event.threadID,
-          event.messageID
-        );
-      }
-
-      const categories = [
-        "funny",
-        "islamic",
-        "sad",
-        "anime",
-        "cartoon",
-        "lofi",
-        "horny",
-        "couple",
-        "flower",
-        "aesthetic",
-        "sigma",
-        "lyrics",
-        "cat",
-        "18+",
-        "freefire",
-        "football",
-        "girl",
-        "friends",
-      ];
-
-      const captions = [
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐅𝐮𝐧𝐧𝐲 𝐕𝐢𝐝𝐞𝐨 <😹",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐈𝐬𝐥𝐚𝐦𝐢𝐜 𝐕𝐢𝐝𝐞𝐨 <😘",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐒𝐚𝐝 𝐕𝐢𝐝𝐞𝐨 <😿",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐀𝐧𝐢𝐦𝐞 𝐕𝐢𝐝𝐞𝐨 <👽",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐂𝐚𝐫𝐭𝐨𝐨𝐧 𝐕𝐢𝐝𝐞𝐨 <🐰",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐋𝐨𝐅𝐢 𝐕𝐢𝐝𝐞𝐨 <😘",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐇𝐨𝐫𝐧𝐲 𝐕𝐢𝐝𝐞𝐨 <🔞",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐂𝐨𝐮𝐩𝐥𝐞 𝐕𝐢𝐝𝐞𝐨 <💑",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐅𝐥𝐨𝐰𝐞𝐫 𝐕𝐢𝐝𝐞𝐨 <🌼",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐀𝐞𝐬𝐭𝐡𝐞𝐭𝐢𝐜 𝐕𝐢𝐝𝐞𝐨 <🎨",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐒𝐢𝐠𝐦𝐚 𝐑𝐮𝐥𝐞 𝐕𝐢𝐝𝐞𝐨 <😈",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐋𝐲𝐫𝐢𝐜𝐬  𝐕𝐢𝐝𝐞𝐨 <🎵",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐂𝐚𝐭 𝐕𝐢𝐝𝐞𝐨 <🐱",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 18+ 𝐕𝐢𝐝𝐞𝐨 <🔞 (Admin Only)",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐅𝐫𝐞𝐞 𝐅𝐢𝐫𝐞 𝐕𝐢𝐝𝐞𝐨 <🔥",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐅𝐨𝐨𝐭𝐁𝐚𝐥𝐥 𝐕𝐢𝐝𝐞𝐨 <⚽",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐆𝐢𝐫𝐥 𝐕𝐢𝐝𝐞𝐨 <💃",
-        "𝐇𝐞𝐫𝐞 𝐢𝐬 𝐲𝐨𝐮𝐫 𝐅𝐫𝐢𝐞𝐧𝐝𝐬 𝐕𝐢𝐝𝐞𝐨 <👫🏼",
-      ];
-
-      let query = categories[reply - 1];
-      let cp = captions[reply - 1];
-
-      if (query === "18+" && event.senderID !== "61572240295227") {
-        return api.sendMessage("❌ You don't have permission to access this category.", event.threadID);
-      }
-
-      const albumData = JSON.parse(fs.readFileSync("idoll.json", "utf-8"));
-      const videoUrls = albumData[query];
-
-      if (!videoUrls || videoUrls.length === 0) {
-        return api.sendMessage("❌ No videos found for this category.", event.threadID, event.messageID);
-      }
-
-      const randomVideoUrl = videoUrls[Math.floor(Math.random() * videoUrls.length)];
-      const filePath = path.join(__dirname, "temp_video.mp4");
-
-      async function downloadFile(url, filePath) {
-        const response = await axios({
-          url,
-          method: "GET",
-          responseType: "stream",
-        });
-
-        return new Promise((resolve, reject) => {
-          const writer = fs.createWriteStream(filePath);
-          response.data.pipe(writer);
-          writer.on("finish", resolve);
-          writer.on("error", reject);
-        });
-      }
-
-      try {
-        await downloadFile(randomVideoUrl, filePath);
-
-        api.sendMessage(
-          {
-            body: cp,
-            attachment: fs.createReadStream(filePath),
-          },
-          event.threadID,
-          () => {
-            fs.unlinkSync(filePath); // Delete the file after sending
-          }
-        );
-      } catch (error) {
-        api.sendMessage("❌ Failed to download the video.", event.threadID);
-      }
-    }
-  },
+  }
 };
