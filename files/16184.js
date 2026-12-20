@@ -2,83 +2,273 @@
 // api: https://store.agi.bd
 const axios = require("axios");
 const fs = require("fs-extra");
-const request = require("request");
+const path = require("path");
+
+const API_JSON_URL =
+  "https://raw.githubusercontent.com/Rahat-Islam10/-Rahat-Boss-/refs/heads/main/api.json";
 
 module.exports = {
-	config: {
-		name: "join",
-		version: "2.0",
-		author: "N I R O B",
-		countDown: 5,
-		role: 2,
-		shortDescription: "Join the group that bot is in",
-		longDescription: "",
-		category: "𝐔𝐒𝐄𝐑",
-		guide: {
-			en: "{p}{n}",
-		},
-	},
+  config: {
+    name: "finger",
+    version: "2.0",
+    author: "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰",
+    countDown: 5,
+    role: 2,
+    shortDescription: "image generate",
+    longDescription: "Generate finger image",
+    category: "image",
+    guide: {
+      en: "{pn} @mention"
+    }
+  },
 
-	onStart: async function ({ api, event }) {
-		try {
-			const groupList = await api.getThreadList(20, null, ['INBOX']);
+  onStart: async function ({ api, event, args }) {
+    let waiting;
+    let outPath;
 
-			const filteredList = groupList.filter(group => group.threadName !== null && group.isGroup);
+    try {
+      let mention;
 
-			if (filteredList.length === 0) {
-				api.sendMessage('No group chats found.', event.threadID);
-			} else {
-				const formattedList = filteredList.map((group, index) =>
-					`│${index + 1}. ${group.threadName}\n│𝐓𝐈𝐃: ${group.threadID}`
-				);
-				const message = `╭─╮\n│𝐋𝐢𝐬𝐭 𝐨𝐟 𝐠𝐫𝐨𝐮𝐩 𝐜𝐡𝐚𝐭𝐬:\n${formattedList.map(line => `${line}`).join("\n")}\n╰───────────ꔪ`;
+      // Reply
+      if (event.messageReply) {
+        mention = event.messageReply.senderID;
+      }
 
-				const sentMessage = await api.sendMessage(message, event.threadID);
-				global.GoatBot.onReply.set(sentMessage.messageID, {
-					commandName: 'join',
-					messageID: sentMessage.messageID,
-					author: event.senderID,
-				});
-			}
-		} catch (error) {
-			console.error("Error listing group chats", error);
-			api.sendMessage('An error occurred while fetching group chats.', event.threadID);
-		}
-	},
+      // Mention
+      else if (
+        event.mentions &&
+        Object.keys(event.mentions).length > 0
+      ) {
+        mention = Object.keys(event.mentions)[0];
+      }
 
-	onReply: async function ({ api, event, Reply, args }) {
-		const { author, messageID } = Reply;
+      // UID / Profile link
+      else if (args[0]) {
+        if (args[0].includes(".com/")) {
+          mention = await api.getUID(args[0]);
+        } else {
+          mention = args[0];
+        }
+      }
 
-		if (event.senderID !== author) {
-			return;
-		}
+      // No user
+      else {
+        return api.sendMessage(
+          "❌ Please mention a user.",
+          event.threadID,
+          event.messageID
+        );
+      }
 
-		const groupIndex = parseInt(args[0], 10);
+      if (!mention) {
+        return api.sendMessage(
+          "❌ User not found.",
+          event.threadID,
+          event.messageID
+        );
+      }
 
-		if (isNaN(groupIndex) || groupIndex <= 0) {
-			api.sendMessage('Invalid input.\nPlease provide a valid number.', event.threadID, event.messageID);
-			return;
-		}
+      // User information
+      const userInfo = await api.getUserInfo(mention);
+      const mentionName =
+        userInfo[mention]?.name || "Unknown";
 
-		try {
-			const groupList = await api.getThreadList(20, null, ['INBOX']);
-			const filteredList = groupList.filter(group => group.threadName !== null && group.isGroup);
+      const senderID = event.senderID;
+      const credit = module.exports.config.author;
 
-			if (groupIndex > filteredList.length) {
-				api.sendMessage('Invalid group number.\nPlease choose a number within the range.', event.threadID, event.messageID);
-				return;
-			}
+      // Waiting
+      waiting = await api.sendMessage(
+        "⏳ Please wait....",
+        event.threadID
+      );
 
-			const selectedGroup = filteredList[groupIndex - 1];
-			const groupID = selectedGroup.threadID;
+      // Get api.json
+      const apiResponse = await axios.get(
+        API_JSON_URL,
+        {
+          timeout: 15000
+        }
+      );
 
-			await api.addUserToGroup(event.senderID, groupID);
-			api.sendMessage(`You have joined the group chat: ${selectedGroup.threadName}`, event.threadID, event.messageID);
-		} catch (error) {
-			console.error("Error joining group chat", error);
-			api.sendMessage('An error occurred while joining the group chat.\nPlease try again later.', event.threadID, event.messageID);
-		} finally {
-			global.GoatBot.onReply.delete(messageID);
-		}
-	},
+      const jsonData = apiResponse.data || {};
+      const commandData = jsonData.finger;
+
+      if (!commandData || !commandData.api) {
+        throw new Error(
+          '❌ "finger" API পাওয়া যায়নি api.json-এ।'
+        );
+      }
+
+      // Main + backup API
+      const apiList = [
+        commandData.api,
+        ...(commandData.backupApis || [])
+      ].filter(Boolean);
+
+      let result = null;
+      let lastError = null;
+
+      // Try APIs
+      for (const baseApi of apiList) {
+        const cleanBase = String(baseApi).replace(
+          /\/+$/,
+          ""
+        );
+
+        const apiUrl =
+          cleanBase +
+          "/api/frame" +
+          "?type=finger" +
+          "&senderId=" +
+          encodeURIComponent(senderID) +
+          "&mentionId=" +
+          encodeURIComponent(mention) +
+          "&credit=" +
+          encodeURIComponent(credit);
+
+        try {
+          const response = await axios.get(
+            apiUrl,
+            {
+              timeout: 30000,
+              responseType: "json"
+            }
+          );
+
+          const data = response.data;
+
+          if (
+            data &&
+            data.image &&
+            data.captionTemplate
+          ) {
+            result = {
+              imageBuffer: Buffer.from(
+                data.image,
+                "base64"
+              ),
+              captionTemplate:
+                data.captionTemplate
+            };
+
+            break;
+          }
+
+          lastError = new Error(
+            "API response invalid"
+          );
+        } catch (error) {
+          lastError = error;
+
+          if (
+            error.response &&
+            error.response.status === 401 &&
+            error.response.data &&
+            error.response.data.error
+          ) {
+            throw new Error(
+              error.response.data.error
+            );
+          }
+        }
+      }
+
+      if (!result) {
+        throw (
+          lastError ||
+          new Error("❌ Finger API কাজ করছে না।")
+        );
+      }
+
+      // Caption
+      const finalCaption =
+        result.captionTemplate.replace(
+          /{{name}}/g,
+          mentionName
+        );
+
+      // Save image
+      outPath = path.join(
+        __dirname,
+        "finger_" + Date.now() + ".png"
+      );
+
+      await fs.writeFile(
+        outPath,
+        result.imageBuffer
+      );
+
+      // Remove waiting message
+      try {
+        if (waiting && waiting.messageID) {
+          await api.unsendMessage(
+            waiting.messageID
+          );
+        }
+      } catch (e) {}
+
+      // Send image
+      const sentMessage = await api.sendMessage(
+        {
+          body: finalCaption,
+          mentions: [
+            {
+              tag: mentionName,
+              id: mention
+            }
+          ],
+          attachment: fs.createReadStream(
+            outPath
+          )
+        },
+        event.threadID,
+        event.messageID
+      );
+
+      // Delete after 2 minutes
+      setTimeout(async () => {
+        try {
+          if (
+            sentMessage &&
+            sentMessage.messageID
+          ) {
+            await api.unsendMessage(
+              sentMessage.messageID
+            );
+          }
+        } catch (e) {}
+
+        try {
+          if (
+            outPath &&
+            await fs.pathExists(outPath)
+          ) {
+            await fs.remove(outPath);
+          }
+        } catch (e) {}
+      }, 120000);
+
+    } catch (error) {
+      console.error(
+        "FINGER ERROR:",
+        error
+      );
+
+      try {
+        if (waiting && waiting.messageID) {
+          await api.unsendMessage(
+            waiting.messageID
+          );
+        }
+      } catch (e) {}
+
+      return api.sendMessage(
+        "⚠️ " +
+          (error.message ||
+            "Unknown error"),
+        event.threadID,
+        event.messageID
+      );
+    }
+  }
 };
