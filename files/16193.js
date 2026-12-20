@@ -1,95 +1,246 @@
 // code from goatstore
 // api: https://store.agi.bd
 const axios = require("axios");
-const jimp = require("jimp");
-const path = require("path");
 const fs = require("fs-extra");
-
-// 🛑 Owner UID
-const OWNER_IDS = ["100089049681823", "100043973389696"];
+const path = require("path");
 
 module.exports = {
   config: {
-    name: "tango",
-    version: "2.1.0",
-    author: "Arijit + fixed by NIROB",
+    name: "bow",
+    version: "2.0",
+    author: "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰",
     countDown: 5,
     role: 0,
-    shortDescription: "Turn someone into Tango 🦧",
-    longDescription: "Overlay user's avatar onto the body of Tango the orangutan",
-    category: "FUN",
-    guide: {
-      en: "{pn} reply to someone's message to turn them into Tango",
+    shortDescription: {
+      en: "Generate bow image"
     },
+    longDescription: {
+      en: "Generate a bow image for a mentioned/replied user"
+    },
+    category: "image",
+    guide: {
+      en: "{pn} @mention\n{pn} reply\n{pn} UID\n{pn} Facebook profile link"
+    }
   },
 
-  onStart: async function ({ event, message, api }) {
-    let targetID =
-      event.type === "message_reply"
-        ? event.messageReply.senderID
-        : Object.keys(event.mentions)[0];
+  onStart: async function ({ api, event, args }) {
+    const API_JSON_URL =
+      "https://raw.githubusercontent.com/Rahat-Islam10/-Rahat-Boss-/refs/heads/main/api.json";
 
-    if (!targetID)
-      return message.reply("🦧 Reply to someone's message to turn them into Tango!");
-
-    // 🛑 Owner Protection
-    if (OWNER_IDS.includes(String(targetID))) {
-      return message.reply("ভাগ ভিখারি!! আমার boss কে Tango বানানো যাবে না ❌");
-    }
-
-    const baseFolder = path.join(__dirname, "Arijit_tango");
-    const bgPath = path.join(baseFolder, "tango_bg.jpg");
-    const avatarPath = path.join(baseFolder, `avatar_${targetID}.png`);
-    const outputPath = path.join(baseFolder, `tango_result_${targetID}.png`);
+    let mention;
 
     try {
-      if (!fs.existsSync(baseFolder)) fs.mkdirSync(baseFolder);
-
-      const tangoImageURL = "https://files.catbox.moe/ip8kgf.jpg";
-      if (!fs.existsSync(bgPath)) {
-        const res = await axios.get(tangoImageURL, { responseType: "arraybuffer" });
-        fs.writeFileSync(bgPath, res.data);
+      // ==============================
+      // 1. Reply to a message
+      // ==============================
+      if (event.type === "message_reply") {
+        mention = event.messageReply.senderID;
       }
 
-      const avatarBuffer = (
-        await axios.get(
-          `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`,
-          { responseType: "arraybuffer" }
-        )
-      ).data;
-      fs.writeFileSync(avatarPath, avatarBuffer);
+      // ==============================
+      // 2. Mentioned user
+      // ==============================
+      else if (event.mentions && Object.keys(event.mentions).length > 0) {
+        mention = Object.keys(event.mentions)[0];
+      }
 
-      const bg = await jimp.read(bgPath);
-      const avatar = await jimp.read(avatarPath);
+      // ==============================
+      // 3. UID / Profile link
+      // ==============================
+      else if (args && args.length > 0) {
+        const input = args[0];
 
-      // Resize avatar and make it circular
-      avatar.resize(110, 110).circle();
-
-      // Perfect face placement (based on your example image)
-      const x = 255;
-      const y = 32;
-
-      bg.composite(avatar, x, y);
-
-      await bg.writeAsync(outputPath);
-
-      const userInfo = await api.getUserInfo(targetID);
-      const name = userInfo[targetID]?.name || "Someone";
-
-      await message.reply(
-        {
-          body: `🤣 ${name} has transformed into Tango! 🦧`,
-          mentions: [{ tag: name, id: targetID }],
-          attachment: fs.createReadStream(outputPath),
-        },
-        () => {
-          fs.unlinkSync(avatarPath);
-          fs.unlinkSync(outputPath);
+        if (input.includes("facebook.com")) {
+          mention = await api.getUID(input);
+        } else {
+          mention = input;
         }
+      }
+
+      // ==============================
+      // No target
+      // ==============================
+      else {
+        return api.sendMessage(
+          "❌ 𝗣𝗹𝗲𝗮𝘀𝗲 𝗺𝗲𝗻𝘁𝗶𝗼𝗻 𝗮 𝘂𝘀𝗲𝗿\n\n" +
+          "𝗨𝘀𝗮𝗴𝗲:\n" +
+          "• bow @mention\n" +
+          "• Reply to a message\n" +
+          "• bow UID\n" +
+          "• bow Facebook profile link",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      if (!mention) {
+        return api.sendMessage(
+          "❌ 𝗨𝘀𝗲𝗿 𝗻𝗼𝘁 𝗳𝗼𝘂𝗻𝗱 🐸\n𝗣𝗹𝗲𝗮𝘀𝗲 𝗰𝗵𝗲𝗰𝗸 𝘁𝗵𝗲 𝘂𝘀𝗲𝗿 𝗽𝗿𝗼𝗳𝗶𝗹𝗲.",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      // ==============================
+      // Get user information
+      // ==============================
+      const userInfo = await api.getUserInfo(mention);
+
+      const mentionName =
+        userInfo?.[mention]?.name || "Unknown";
+
+      const senderID = event.senderID;
+
+      const credit = "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰";
+
+      // ==============================
+      // Loading message
+      // ==============================
+      const waiting = await api.sendMessage(
+        "⏳ 𝗣𝗹𝗲𝗮𝘀𝗲 𝘄𝗮𝗶𝘁....",
+        event.threadID
       );
-    } catch (err) {
-      console.error("🦧 Tango command error:", err);
-      return message.reply("❌ Failed to create Tango image.");
+
+      // ==============================
+      // Get API list
+      // ==============================
+      const apiResponse = await axios.get(API_JSON_URL, {
+        timeout: 15000
+      });
+
+      const data = apiResponse.data || {};
+      const commandData = data.bow;
+
+      if (!commandData || !commandData.api) {
+        throw new Error('❌ "bow" API পাওয়া যায়নি');
+      }
+
+      const apiList = [
+        commandData.api,
+        ...(commandData.backupApis || [])
+      ].filter(Boolean);
+
+      // ==============================
+      // Generate image
+      // ==============================
+      let imageBuffer = null;
+      let captionTemplate = null;
+      let lastError = null;
+
+      for (const baseApi of apiList) {
+        try {
+          const cleanBase = baseApi.replace(/\/+$/, "");
+
+          const apiUrl =
+            `${cleanBase}/api/frame` +
+            `?type=bow` +
+            `&senderId=${encodeURIComponent(senderID)}` +
+            `&mentionId=${encodeURIComponent(mention)}` +
+            `&credit=${encodeURIComponent(credit)}`;
+
+          const response = await axios.get(apiUrl, {
+            timeout: 30000,
+            responseType: "json"
+          });
+
+          const result = response.data;
+
+          if (result?.image && result?.captionTemplate) {
+            imageBuffer = Buffer.from(result.image, "base64");
+            captionTemplate = result.captionTemplate;
+            break;
+          }
+
+          throw new Error("❌ API থেকে image পাওয়া যায়নি");
+
+        } catch (error) {
+          lastError = error;
+
+          // Don't try backup API if authentication failed
+          if (
+            error.response?.status === 401 &&
+            error.response?.data?.error
+          ) {
+            throw new Error(error.response.data.error);
+          }
+        }
+      }
+
+      if (!imageBuffer || !captionTemplate) {
+        throw lastError || new Error("❌ কোনো API কাজ করছে না");
+      }
+
+      // ==============================
+      // Replace username
+      // ==============================
+      const finalCaption = captionTemplate.replace(
+        /{{name}}/g,
+        mentionName
+      );
+
+      // ==============================
+      // Save image
+      // ==============================
+      const cacheDir = path.join(__dirname, "cache");
+
+      await fs.ensureDir(cacheDir);
+
+      const outPath = path.join(
+        cacheDir,
+        `bow_${Date.now()}.png`
+      );
+
+      await fs.writeFile(outPath, imageBuffer);
+
+      // ==============================
+      // Remove loading message
+      // ==============================
+      try {
+        await api.unsendMessage(waiting.messageID);
+      } catch (e) {}
+
+      // ==============================
+      // Send result
+      // ==============================
+      const sentMessage = await api.sendMessage(
+        {
+          body: finalCaption,
+          mentions: [
+            {
+              tag: mentionName,
+              id: mention
+            }
+          ],
+          attachment: fs.createReadStream(outPath)
+        },
+        event.threadID,
+        event.messageID
+      );
+
+      // ==============================
+      // Delete cache after 2 minutes
+      // ==============================
+      setTimeout(async () => {
+        try {
+          if (sentMessage?.messageID) {
+            await api.unsendMessage(sentMessage.messageID);
+          }
+
+          if (await fs.pathExists(outPath)) {
+            await fs.remove(outPath);
+          }
+        } catch (e) {}
+      }, 120000);
+
+    } catch (error) {
+
+      console.error("BOW COMMAND ERROR:", error);
+
+      return api.sendMessage(
+        `⚠️ ${error.message || "Unknown error"}`,
+        event.threadID,
+        event.messageID
+      );
     }
-  },
+  }
 };
