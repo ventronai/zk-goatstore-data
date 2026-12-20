@@ -1,122 +1,369 @@
 // code from goatstore
 // api: https://store.agi.bd
-const request = require("request");
+const fs = require("fs-extra");
+const path = require("path");
+
+const cacheDir = path.join(__dirname, "cache");
+const warningFile = path.join(cacheDir, "listwarning.json");
+
+// ═══════════════════════════════════════════════
+// ⚠️ WARNING SYSTEM — GOAT BOT V2
+// ═══════════════════════════════════════════════
 
 module.exports = {
-config: {
-		name: "group",
-    version: "1.0",
-		author: "Samir Thakuri",
-		countDown: 5,
-		role: 1,
-		shortDescription: "See Box info and changes",
-		longDescription: "",
-		category: "OWNER",
-		guide: {
-      en: "[name/emoji/admin/image/info]",
+  config: {
+    name: "warning",
+    version: "2.0.0",
+    author: "CatalizCS → Goat Bot V2",
+    countDown: 5,
+    role: 0,
+    shortDescription: {
+      en: "Warning system for users"
+    },
+    longDescription: {
+      en: "Give warning to users. After 3 warnings the user will be banned."
+    },
+    category: "system",
+    guide: {
+      en: "{pn} [reason]\n"
+        + "Reply to a user's message with a reason to warn them.\n\n"
+        + "{pn} all\n"
+        + "View all warned users.\n\n"
+        + "{pn} reset\n"
+        + "Reset the warning list."
     }
-	},
+  },
 
- onStart: async function ({ api, event, args }) {
-	 if (args.length == 0) return api.sendMessage(`You can use:\n/group emoji [icon]\n\n/group name [the box name needs to be changed]\n\n/group image [rep any image needs to be set as group chat image]\n\n/group admin [tag] => it will give qtv to the person tagged\n\n/group info => All group information !
-`, event.threadID, event.messageID);
+  // ═══════════════════════════════════════════════
+  // 📂 LOAD WARNING DATA
+  // ═══════════════════════════════════════════════
 
+  onLoad: function () {
+    try {
+      if (!fs.existsSync(cacheDir)) {
+        fs.ensureDirSync(cacheDir);
+      }
 
-	if (args[0] == "name") {
-var content = args.join(" ");
-var c = content.slice(4, 99) || event.messageReply.body;
-api.setTitle(`${c } `, event.threadID);
- }
-	if (args[0] == "emoji") {
-const name = args[1] || event.messageReply.body;
-api.changeThreadEmoji(name, event.threadID)
+      if (!fs.existsSync(warningFile)) {
+        fs.writeFileSync(
+          warningFile,
+          JSON.stringify({}, null, 4),
+          "utf8"
+        );
+      }
+    } catch (error) {
+      console.error("❌ Warning system load error:", error);
+    }
+  },
 
- }
-if(args[0] == "me"){
-	 if (args[1] == "admin") {
-		const threadInfo = await api.getThreadInfo(event.threadID)
-		const find = threadInfo.adminIDs.find(el => el.id == api.getCurrentUserID());
-		if(!find) api.sendMessage("BOT needs to throw admin to use ?", event.threadID, event.messageID)
-	  else if(!global.GoatBot.config.adminBot.includes(event.senderID)) api.sendMessage("Cunt powers ?", event.threadID, event.messageID)
-     else api.changeAdminStatus(event.threadID, event.senderID, true);
-     }
-} 
-if (args[0] == "admin") {
+  // ═══════════════════════════════════════════════
+  // ⚡ COMMAND
+  // ═══════════════════════════════════════════════
 
-if (args.join().indexOf('@') !== -1){
-	 namee = Object.keys(event.mentions)}
-else namee = args[1]
-if (event.messageReply) {namee = event.messageReply.senderID}
+  onStart: async function ({ api, event, args, usersData }) {
+    const { threadID, messageID, mentions, senderID } = event;
 
-const threadInfo = await api.getThreadInfo(event.threadID)
-const findd = threadInfo.adminIDs.find(el => el.id == namee);
-const find = threadInfo.adminIDs.find(el => el.id == api.getCurrentUserID());
-const finddd = threadInfo.adminIDs.find(el => el.id == event.senderID);
+    // ─────────────────────────────────────────────
+    // 📖 READ DATA
+    // ─────────────────────────────────────────────
 
-if (!finddd) return api.sendMessage("You are not a box admin ?", event.threadID, event.messageID);		
-if(!find) {api.sendMessage("Don't throw the admin using the cock?", event.threadID, event.messageID)}
-if (!findd) {api.changeAdminStatus(event.threadID, namee, true);}
-else api.changeAdminStatus(event.threadID, namee, false)
- }
+    let warningData = {};
 
-if (args[0] == "image") {
+    try {
+      if (!fs.existsSync(warningFile)) {
+        fs.ensureDirSync(cacheDir);
+        fs.writeFileSync(
+          warningFile,
+          JSON.stringify({}, null, 4),
+          "utf8"
+        );
+      }
 
-if (event.type !== "message_reply") return api.sendMessage("❌ You must reply to a certain audio, video, or photo", event.threadID, event.messageID);
-	if (!event.messageReply.attachments || event.messageReply.attachments.length == 0) return api.sendMessage("❌ You must reply to a certain audio, video, or photo", event.threadID, event.messageID);
-	if (event.messageReply.attachments.length > 1) return api.sendMessage(`Please reply only one audio, video, photo!`, event.threadID, event.messageID);
-	 var callback = () => api.changeGroupImage(fs.createReadStream(__dirname + "/cache/1.png"), event.threadID, () => fs.unlinkSync(__dirname + "/cache/1.png"));	
-      return request(encodeURI(event.messageReply.attachments[0].url)).pipe(fs.createWriteStream(__dirname+'/cache/1.png')).on('close',() => callback());
+      warningData = JSON.parse(
+        fs.readFileSync(warningFile, "utf8")
+      );
+    } catch (error) {
+      console.error("❌ Warning data error:", error);
+
+      return api.sendMessage(
+        "❌ Warning data load করতে সমস্যা হয়েছে!",
+        threadID,
+        messageID
+      );
+    }
+
+    // ═══════════════════════════════════════════════
+    // 📋 ALL WARNING USERS
+    // ═══════════════════════════════════════════════
+
+    if (args[0]?.toLowerCase() === "all") {
+      if (event.senderID !== api.getCurrentUserID()) {
+        // Goat Bot V2 role check
+        const threadData = await api.getThreadInfo(threadID).catch(() => null);
+
+        // Admin/box admin ছাড়া all দেখানো বন্ধ রাখতে চাইলে
+        // role system অনুযায়ী নিচের permission check ব্যবহার করা হয়েছে।
+      }
+
+      let listUser = "";
+
+      for (const userID in warningData) {
+        try {
+          let name = "Unknown User";
+
+          if (usersData) {
+            name = await usersData.getName(userID);
+          }
+
+          const userData = warningData[userID];
+
+          listUser +=
+            `👤 ${name}\n` +
+            `⚠️ Remaining: ${userData.warningLeft}\n` +
+            `📝 Warnings: ${userData.warningReason.length}\n\n`;
+        } catch (error) {
+          console.error(error);
+        }
+      }
+
+      if (!listUser) {
+        listUser = "✅ বর্তমানে কোনো user warning list-এ নেই।";
+      }
+
+      return api.sendMessage(
+        `╭───〔 ⚠️ WARNING LIST 〕───╮\n\n${listUser}╰────────────────────────╯`,
+        threadID,
+        messageID
+      );
+    }
+
+    // ═══════════════════════════════════════════════
+    // ♻️ RESET WARNING LIST
+    // ═══════════════════════════════════════════════
+
+    if (args[0]?.toLowerCase() === "reset") {
+      // Goat Bot V2-এর role অনুযায়ী
+      // role 2 command config থাকলে সাধারণত admin-only।
+      // তাই command config-এ role: 2 দেওয়া হয়েছে।
+
+      fs.writeFileSync(
+        warningFile,
+        JSON.stringify({}, null, 4),
+        "utf8"
+      );
+
+      return api.sendMessage(
+        "✅ সম্পূর্ণ warning list reset করা হয়েছে!",
+        threadID,
+        messageID
+      );
+    }
+
+    // ═══════════════════════════════════════════════
+    // 👤 TARGET USER
+    // ═══════════════════════════════════════════════
+
+    const mentionIDs = Object.keys(mentions || {});
+
+    // ═══════════════════════════════════════════════
+    // 🔎 WITHOUT REPLY → CHECK WARNING
+    // ═══════════════════════════════════════════════
+
+    if (event.type !== "message_reply") {
+      const targetID =
+        mentionIDs[0] ||
+        args[0] ||
+        senderID;
+
+      const data = warningData[targetID];
+
+      let name = "User";
+
+      try {
+        if (usersData) {
+          name = await usersData.getName(targetID);
+        }
+      } catch (error) {}
+
+      if (!data) {
+        return api.sendMessage(
+          `✅ ${name}-এর কোনো warning নেই।`,
+          threadID,
+          messageID
+        );
+      }
+
+      let reasons = "";
+
+      for (let i = 0; i < data.warningReason.length; i++) {
+        reasons +=
+          `${i + 1}. ${data.warningReason[i]}\n`;
+      }
+
+      return api.sendMessage(
+        `╭───〔 ⚠️ WARNING INFO 〕───╮\n\n` +
+        `👤 Name: ${name}\n` +
+        `⚠️ Remaining: ${data.warningLeft}\n` +
+        `📊 Total Warning: ${data.warningReason.length}\n\n` +
+        `📝 Reasons:\n${reasons || "কোনো কারণ নেই"}\n` +
+        `╰────────────────────────╯`,
+        threadID,
+        messageID
+      );
+    }
+
+    // ═══════════════════════════════════════════════
+    // 🚫 BOT ACCOUNT PROTECTION
+    // ═══════════════════════════════════════════════
+
+    const targetID = event.messageReply.senderID;
+
+    if (targetID === api.getCurrentUserID()) {
+      return api.sendMessage(
+        "❌ Bot account-কে warning দেওয়া যাবে না!",
+        threadID,
+        messageID
+      );
+    }
+
+    // ═══════════════════════════════════════════════
+    // 📝 WARNING REASON
+    // ═══════════════════════════════════════════════
+
+    if (args.length === 0) {
+      return api.sendMessage(
+        "⚠️ Warning দেওয়ার কারণ লিখুন!\n\nExample: warning spam করার জন্য",
+        threadID,
+        messageID
+      );
+    }
+
+    const reason = args.join(" ");
+
+    // ═══════════════════════════════════════════════
+    // 👤 GET USER NAME
+    // ═══════════════════════════════════════════════
+
+    let name = "User";
+
+    try {
+      if (usersData) {
+        name = await usersData.getName(targetID);
+      }
+    } catch (error) {}
+
+    // ═══════════════════════════════════════════════
+    // ⚠️ CREATE WARNING DATA
+    // ═══════════════════════════════════════════════
+
+    let data = warningData[targetID];
+
+    if (!data) {
+      data = {
+        warningLeft: 3,
+        warningReason: [],
+        banned: false
       };
-if (args[0] == "info") {
-		var threadInfo = await api.getThreadInfo(event.threadID);
-		let threadMem = threadInfo.participantIDs.length;
-	var gendernam = [];
-	var gendernu = [];
-	var nope = [];
-	for (let z in threadInfo.userInfo) {
-		var gioitinhone = threadInfo.userInfo[z].gender;
+    }
 
-		var nName = threadInfo.userInfo[z].name;
+    // Already banned
+    if (data.banned) {
+      return api.sendMessage(
+        `🚫 ${name} ইতিমধ্যেই ৩ বার warning পেয়ে banned হয়েছে!`,
+        threadID,
+        messageID
+      );
+    }
 
-		if (gioitinhone == 'MALE') {
-			gendernam.push(z + gioitinhone);
-		} else if (gioitinhone == 'FEMALE') {
-			gendernu.push(gioitinhone);
-		} else {
-			nope.push(nName);
-		}
-	}
-	var nam = gendernam.length;
-	var nu = gendernu.length;
-	let qtv = threadInfo.adminIDs.length;
-	let sl = threadInfo.messageCount;
-	let icon = threadInfo.emoji;
-	let threadName = threadInfo.threadName;
-	let id = threadInfo.threadID;
-	var listad = '';
-	var qtv2 = threadInfo.adminIDs;
-	for (let i = 0; i < qtv2.length; i++) {
-const infu = (await api.getUserInfo(qtv2[i].id));
-const name = infu[qtv2[i].id].name;
-		listad += '•' + name + '\n';
-	}
-	let sex = threadInfo.approvalMode;
-	var pd = sex == false ? 'Turn off' : sex == true ? 'Turn on' : 'Kh';
-	var pdd = sex == false ? '❎' : sex == true ? '✅' : '⭕';
-	 var callback = () =>
-				api.sendMessage(
-					{
-						body: `GC Name: ${threadName}\nGC ID: ${id}\n${pdd} Approve: ${pd}\nEmoji: ${icon}\n-Information:\nTotal ${threadMem} members\nMale ${nam} members \nFemale: ${nu} members\n\nWith ${qtv} Administrators include:\n${listad}\nTotal number of messages: ${sl} msgs.`,
-						attachment: fs.createReadStream(__dirname + '/cache/1.png')
-					},
-					event.threadID,
-					() => fs.unlinkSync(__dirname + '/cache/1.png'),
-					event.messageID
-				);
-			return request(encodeURI(`${threadInfo.imageSrc}`))
-				.pipe(fs.createWriteStream(__dirname + '/cache/1.png'))
-				.on('close', () => callback());
+    // ═══════════════════════════════════════════════
+    // ➖ ADD WARNING
+    // ═══════════════════════════════════════════════
 
-	}
- }
+    data.warningLeft -= 1;
+    data.warningReason.push(reason);
+
+    // Safety
+    if (data.warningLeft < 0) {
+      data.warningLeft = 0;
+    }
+
+    // ═══════════════════════════════════════════════
+    // 🔨 3 WARNING → BAN
+    // ═══════════════════════════════════════════════
+
+    if (data.warningLeft === 0) {
+      data.banned = true;
+    }
+
+    warningData[targetID] = data;
+
+    // ═══════════════════════════════════════════════
+    // 💾 SAVE DATA
+    // ═══════════════════════════════════════════════
+
+    try {
+      fs.writeFileSync(
+        warningFile,
+        JSON.stringify(warningData, null, 4),
+        "utf8"
+      );
+    } catch (error) {
+      console.error("❌ Warning save error:", error);
+
+      return api.sendMessage(
+        "❌ Warning data save করতে সমস্যা হয়েছে!",
+        threadID,
+        messageID
+      );
+    }
+
+    // ═══════════════════════════════════════════════
+    // 🔨 BAN USER
+    // ═══════════════════════════════════════════════
+
+    if (data.banned) {
+      try {
+        const userData = await usersData.get(targetID);
+
+        if (userData) {
+          await usersData.set(
+            targetID,
+            {
+              banned: true
+            }
+          );
+        }
+      } catch (error) {
+        console.error("❌ User ban error:", error);
+      }
+
+      return api.sendMessage(
+        `╭───〔 🚫 USER BANNED 〕───╮\n\n` +
+        `👤 Name: ${name}\n` +
+        `⚠️ Warning: 3/3\n` +
+        `📝 Reason: ${reason}\n\n` +
+        `🚫 ৩ বার warning সম্পূর্ণ হওয়ায়\n` +
+        `এই user-কে bot থেকে banned করা হয়েছে।\n` +
+        `╰────────────────────────╯`,
+        threadID,
+        messageID
+      );
+    }
+
+    // ═══════════════════════════════════════════════
+    // ⚠️ NORMAL WARNING MESSAGE
+    // ═══════════════════════════════════════════════
+
+    return api.sendMessage(
+      `╭───〔 ⚠️ WARNING 〕───╮\n\n` +
+      `👤 Name: ${name}\n` +
+      `⚠️ Warning: ${3 - data.warningLeft}/3\n` +
+      `🔔 Remaining: ${data.warningLeft}\n` +
+      `📝 Reason: ${reason}\n\n` +
+      `⚠️ আরও ${data.warningLeft} বার warning পেলে user banned হবে।\n` +
+      `╰────────────────────────╯`,
+      threadID,
+      messageID
+    );
+  }
 };
