@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require('axios');
 
 module.exports = {
@@ -379,7 +377,7 @@ module.exports = {
       "https://drive.google.com/file/d/1-Dmbpnu2R5qEV3Z7c3xafhfTTecE4nQX/view?usp=drive_link",
       "https://drive.google.com/file/d/1-0A6MoP13O1yRPX-Q3_zkqave-wwSrsM/view?usp=drive_link",
       "https://drive.google.com/file/d/1nQomeKrHI7-7vahGQsfijO-5Rt_tGdYG/view?usp=drive_link",
-
+      
     ];
 
     const availableVideos = driveLinks.filter(video => !this.sentVideos.includes(video));
@@ -391,10 +389,10 @@ module.exports = {
     const randomIndex = Math.floor(Math.random() * availableVideos.length);
     const randomDriveLink = availableVideos[randomIndex];
 
-
+   
     const fileId = randomDriveLink.match(/\/d\/(.+?)\//)[1];
 
-
+  
     const downloadLink = `https://drive.google.com/uc?export=download&id=${fileId}`;
 
     this.sentVideos.push(randomDriveLink);
