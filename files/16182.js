@@ -1,86 +1,98 @@
 // code from goatstore
 // api: https://store.agi.bd
 const axios = require("axios");
+const fs = require("fs-extra");
 const path = require("path");
-const fs = require("fs");
 
 module.exports = {
- config: {
- name: "pinterest",
- aliases: ["pin"],
- version: "0.0.1",
- author: "ArYAN",
- role: 0,
- countDown: 20,
- longDescription: {
- en: "This command allows you to search for images on Pinterest based on a given query and fetch a specified number of images (1-100)."
- },
- category: "media",
- guide: {
- en: "{pn} <search query> <number of images>\nExample: {pn} cat - 10"
- }
- },
+  config: {
+    name: "girlanime",
+    version: "1.0.2",
+    author: "Hridoy",
+    countDown: 5,
+    role: 0,
+    shortDescription: "Random Anime Pic",
+    longDescription: "Send random anime picture from list",
+    category: "Image",
+    guide: "{pn}"
+  },
 
- onStart: async function ({ api, event, args }) {
- try {
- const keySearch = args.join(" ");
- if (!keySearch.includes("-")) {
- return api.sendMessage(
- `Please enter the search query and number of images\n\nExample:\n{p}pin cat - 10.`,
- event.threadID,
- event.messageID
- );
- }
+  onStart: async function ({ message }) {
+    const cacheDir = path.join(__dirname, "cache");
+    const filePath = path.join(cacheDir, "randomanime.jpg");
 
- const keySearchs = keySearch.substr(0, keySearch.indexOf('-')).trim();
- let numberSearch = parseInt(keySearch.split("-").pop()) || 6;
- if (numberSearch > 20) {
- numberSearch = 20;
- }
+    try {
+      fs.ensureDirSync(cacheDir); 
 
- const apiUrl = `https://aryan-noobs-apis.onrender.com/pinterest?search=${encodeURIComponent(keySearchs)}&count=${numberSearch}`;
+      const imageLinks = [  
+        "https://i.imgur.com/qHuv5H8.jpg",  
+        "https://i.imgur.com/atYmQt0.jpg",  
+        "https://i.imgur.com/Kuz4Owe.jpg",  
+        "https://i.imgur.com/L9u9Si8.jpg",  
+        "https://i.imgur.com/2oGBtMi.jpg",  
+        "https://i.imgur.com/MWihsUp.jpg",  
+        "https://i.imgur.com/dPDFYxJ.jpg",  
+        "https://i.imgur.com/AiuPHQK.jpg",  
+        "https://i.imgur.com/6jKbMGx.jpg",  
+        "https://i.imgur.com/H0oXAje.jpg",  
+        "https://i.imgur.com/kKKwXkX.jpg",  
+        "https://i.imgur.com/F5CLGkl.jpg",  
+        "https://i.imgur.com/HKm2LKH.jpg",  
+        "https://i.imgur.com/egaTOK5.jpg",  
+        "https://i.imgur.com/vLGyXHX.jpg",  
+        "https://i.imgur.com/HqJuhTj.jpg",  
+        "https://i.imgur.com/VE6KEwT.jpg",  
+        "https://i.imgur.com/JLC36Uu.jpg",  
+        "https://i.imgur.com/qqt3KI1.jpg",  
+        "https://i.imgur.com/yImrkax.jpg",  
+        "https://i.imgur.com/sLzPtky.jpg",  
+        "https://i.imgur.com/vfCigSS.jpg",  
+        "https://i.imgur.com/WYVQRp1.jpg",  
+        "https://i.imgur.com/Y1djOm5.jpg",  
+        "https://i.imgur.com/e0mPXD9.jpg"  
+      ];  
 
- const res = await axios.get(apiUrl);
- const data = res.data.data;
- const imgData = [];
+      const randomLink = imageLinks[Math.floor(Math.random() * imageLinks.length)];  
 
- const cacheDir = path.join(__dirname, "cache");
- if (!fs.existsSync(cacheDir)) {
- fs.mkdirSync(cacheDir);
- }
+      // Added Headers to mimic a real browser request to prevent Imgur from blocking it
+      const response = await axios({  
+        url: randomLink,  
+        method: "GET",  
+        responseType: "stream",
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36',
+          'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8'
+        }
+      });  
 
- for (let i = 0; i < Math.min(numberSearch, data.length); i++) {
- try {
- const imgResponse = await axios.get(data[i], {
- responseType: "arraybuffer",
- headers: {
- 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
- }
- });
- const imgPath = path.join(cacheDir, `${i + 1}.jpg`);
- await fs.promises.writeFile(imgPath, imgResponse.data, 'binary');
- imgData.push(fs.createReadStream(imgPath));
- } catch (error) {
- console.error(`Error downloading image ${data[i]}:`, error.message);
- }
- }
+      const writer = fs.createWriteStream(filePath);  
+      response.data.pipe(writer);  
 
- await api.sendMessage({
- body: ``,
- attachment: imgData,
- }, event.threadID, event.messageID);
+      await new Promise((resolve, reject) => {
+        writer.on("finish", resolve);
+        writer.on("error", reject);
+      });
 
- if (fs.existsSync(cacheDir)) {
- await fs.promises.rm(cacheDir, { recursive: true });
- }
+      await message.reply({  
+        body: "🌸 𝗚𝗶𝗿𝗹 𝗔𝗻𝗶𝗺𝗲 𝗣𝗶𝗰 🌸",  
+        attachment: fs.createReadStream(filePath)  
+      });  
 
- } catch (error) {
- console.error(error);
- return api.sendMessage(
- `An error occurred: ${error.message}`,
- event.threadID,
- event.messageID
- );
- }
- }
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);  
+      }
+
+    } catch (error) {  
+      // This prints the actual system error in your terminal console
+      console.error("--- COMMAND ERROR LOG ---");
+      console.error(error.message || error);
+      console.error("-------------------------");
+      
+      message.reply(`❌ Image process failed! Reason: ${error.message || "Unknown error"}`);  
+      
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+      }
+    }
+  }
 };
