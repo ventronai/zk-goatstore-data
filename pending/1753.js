@@ -4,10 +4,10 @@ module.exports = {
 	config: {
 		name: 'shortcut',
 		aliases: ['short'],
-		version: '1.14',
+		version: '5.14',
 		author: 'NTKhang',
 		countDown: 5,
-		role: 2,
+		role: 0,
 		description: {
 			vi: 'Thêm một phím tắt cho tin nhắn trong nhóm chat của bạn',
 			en: 'Add a shortcut for your message in group chat'
