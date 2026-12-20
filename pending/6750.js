@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const axios = require("axios");
 const fs = require("fs");
 const path = require("path");
@@ -6,7 +8,7 @@ module.exports = {
   config: {
     name: "aniinfo",
     aliases: ["animeinfo", "a-info"],
-    version: "1.0.1",
+    version: "1.0",
     author: "nexo_here",
     countDown: 0,
     role: 0,
