@@ -1,79 +1,55 @@
+const fs = require("fs");
 const axios = require("axios");
-const fs = require("fs-extra");
-const path = require("path");
 
 const baseApiUrl = async () => {
-        const base = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
-        return base.data.mahmud;
+  const base = await axios.get("https://raw.githubusercontent.com/mahmudx7/exe/main/baseApiUrl.json");
+  return base.data.mahmud;
 };
 
-module.exports = {
-        config: {
-                name: "myboy",
-                version: "5.7",
-                author: "MahMUD",
-                role: 0,
-                category: "love",
-                countDown: 5,
-                description: {
-                        bn: "কাউকে আপনার বয় হিসেবে মেনশন করুন",
-                        en: "Tag someone to be your boy",
-                        vi: "Tag ai đó để làm boy của bạn"
-                }
-        },
+/**
+* @author MahMUD
+* @author: do not delete it
+*/
 
-        langs: {
-                bn: {
-                        noMention: "× অনুগ্রহ করে কাউকে ট্যাগ করুন বা রিপ্লাই দিন",
-                        success: "𝐓𝐇𝐀𝐓'𝐒 𝐌𝐀𝐇 𝐁𝐎𝐘 🖤",
-                        error: "× API error: %1. Contact MahMUD for help.\n•WhatsApp: 01836298139"
-                },
-                en: {
-                        noMention: "× Please tag or reply to someone",
-                        success: "𝐓𝐇𝐀𝐓'𝐒 𝐌𝐀𝐇 𝐁𝐎𝐘 🖤",
-                        error: "× API error: %1. Contact MahMUD for help.\n•WhatsApp: 01836298139"
-                },
-                vi: {
-                        noMention: "× Vui lòng tag hoặc trả lời ai đó",
-                        success: "ĐÂY LÀ BOY CỦA TÔI 🖤",
-                        error: "× Lỗi: %1. Liên hệ MahMUD để hỗ trợ.\n•WhatsApp: 01836298139"
-                }
-        },
+module.exports.config = {
+  name: "myboy",
+  version: "1.7",
+  role: 0,
+  author: "MahMUD",
+  category: "love",
+  cooldowns: 5
+};
 
-        onStart: async function ({ api, event, message, getLang }) {
-                const authorName = String.fromCharCode(77, 97, 104, 77, 85, 68);
-                if (this.config.author !== authorName) {
-                        return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
-                }
+module.exports.onStart = async ({ event, api, args }) => {
+  const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); 
+    if (module.exports.config.author !== obfuscatedAuthor) {
+      return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
+    }
+  try {
+    const { threadID, messageID, senderID } = event;
+    const mention = Object.keys(event.mentions)[0] || (event.messageReply && event.messageReply.senderID);
 
-                const outputPath = path.join(__dirname, "cache", `myboy_${event.senderID}_${Date.now()}.png`);
-                if (!fs.existsSync(path.dirname(outputPath))) fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    if (!mention)
+      return api.sendMessage("Please tag or reply to 1 person", threadID, messageID);
 
-                try {
-                        api.setMessageReaction("❤️", event.messageID, () => {}, true);
+    const user1 = mention;
+    const user2 = senderID;
 
-                        const mention = Object.keys(event.mentions)[0] || (event.messageReply && event.messageReply.senderID);
-                        if (!mention) return message.reply(getLang("noMention"));
+    const baseUrl = await baseApiUrl();
+    const apiUrl = `${baseUrl}/api/myboy?user1=${user1}&user2=${user2}`;
 
-                        const apiUrl = await baseApiUrl();
-                        const { data } = await axios.get(`${apiUrl}/api/myboy?user1=${mention}&user2=${event.senderID}&style=1`, { 
-                                responseType: "arraybuffer" 
-                        });
+    const response = await axios.get(apiUrl, { responseType: "arraybuffer" });
 
-                        fs.writeFileSync(outputPath, Buffer.from(data));
+    const imgPath = __dirname + `/cache/myboy_${user1}_${user2}.png`;
+    fs.writeFileSync(imgPath, Buffer.from(response.data, "binary"));
 
-                        return message.reply({
-                                body: getLang("success"),
-                                attachment: fs.createReadStream(outputPath)
-                        }, () => {
-                                api.setMessageReaction("✅", event.messageID, () => {}, true);
-                                if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
-                        });
+    api.sendMessage({
+      body: `𝐓𝐇𝐀𝐓'𝐒 𝐌𝐀𝐇 𝐁𝐎𝐘 🖤`,
+      attachment: fs.createReadStream(imgPath)
+    }, threadID, () => fs.unlinkSync(imgPath), messageID);
 
-                } catch (err) {
-                        api.setMessageReaction("❌", event.messageID, () => {}, true);
-                        if (fs.existsSync(outputPath)) fs.unlinkSync(outputPath);
-                        return message.reply(getLang("error", err.message));
-                }
-        }
+  } catch (error) {
+    console.error(error);
+    api.sendMessage("🥹error, contact MahMUD.", event.threadID, event.messageID);
+  }
 };
