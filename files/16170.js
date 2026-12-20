@@ -2,110 +2,341 @@
 // api: https://store.agi.bd
 const moment = require("moment-timezone");
 
+// ═══════════════════════════════════════════════
+// ⏳ DELAY FUNCTION
+// ═══════════════════════════════════════════════
+
+const sleep = (ms) =>
+  new Promise(resolve => setTimeout(resolve, ms));
+
+
+// ═══════════════════════════════════════════════
+// 🤖 INFO COMMAND
+// ═══════════════════════════════════════════════
+
 module.exports = {
+
   config: {
-    name: "approve",
-    aliases: ["approveall", "aa"],
-    version: "2.0",
-    author: "Eren",
+
+    name: "info",
+
+    version: "3.0.0",
+
+    author: "ST | Sheikh Tamim",
+
     role: 2,
-    category: "group",
-    shortDescription: "Approve pending members in Messenger group",
-    longDescription: "Show pending list, approve single or all members in Messenger group",
+
+    countDown: 20,
+
+    shortDescription: {
+      en: "Owner & bot information"
+    },
+
+    longDescription: {
+      en: "Show detailed information about the bot, owner, uptime and socials"
+    },
+
+    category: "owner",
+
     guide: {
-      en: "{p}approve → Show pending list\nReply with number to approve single\nReply 'all' to approve everyone"
+      en: "{pn}"
     }
   },
 
-  onStart: async function ({ api, event }) {
+
+  // ═══════════════════════════════════════════════
+  // 🚀 ON START
+  // ═══════════════════════════════════════════════
+
+  onStart: async function ({
+    message,
+    event,
+    api
+  }) {
+
+    let loadingMessage = null;
+
     try {
-      const threadID = event.threadID;
-      const botID = api.getCurrentUserID();
-      const threadInfo = await api.getThreadInfo(threadID);
 
-      const isAdmin = threadInfo.adminIDs.some(adm => adm.id == botID);
-      if (!isAdmin) return api.sendMessage("❌ I need to be an admin to approve members.", threadID);
+      // ═══════════════════════════════════════════
+      // 👑 OWNER INFO
+      // ═══════════════════════════════════════════
 
-      const pending = threadInfo.approvalQueue || [];
-      if (!pending.length) return api.sendMessage("✅ No pending requests found.", threadID);
+      const ownerName =
+        "ᴍᴀɪsʜᴀ";
 
-      let msg = "👥 Pending Approval List:\n\n";
-      const userInfos = {};
-      for (let i = 0; i < pending.length; i++) {
-        let name = "Unknown User";
-        try {
-          const info = await api.getUserInfo(pending[i].requesterID);
-          name = info[pending[i].requesterID]?.name || `User${i + 1}`;
-        } catch {}
-        userInfos[pending[i].requesterID] = name;
-        msg += `${i + 1}. ${name} (${pending[i].requesterID})\n`;
+      const ownerAge =
+        "𝟐𝟐";
+
+      const ownerFB =
+        "আ্ঁসো্ঁ ক্ঁট্ঁ খা্ঁই্ঁ🥵⎯⃝💦⎯⃝🤧⎯⃝🤭 ধ্ঁরা্ঁ প্ঁড়্ঁলে্ঁ-)সোনা 🤌(-𝙅𝙖𝙢𝙖𝙞•|•𝘽𝙤𝙬⎯͢⎯⃝🩵☺️🐰";
+
+      const ownerNumber =
+        "𝟎𝟏𝟒𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟑𝟏";
+
+      const status =
+        "𝐒𝐢𝐥𝐞𝐧𝐜𝐞 𝐢𝐬 𝐌𝐲 𝐀𝐭𝐭𝐢𝐭𝐮𝐝𝐞";
+
+
+      // ═══════════════════════════════════════════
+      // 🤖 BOT INFO
+      // ═══════════════════════════════════════════
+
+      const botName =
+        "ᴍᴇʜᴇᴅɪ ᴋʜᴀɴ";
+
+      const prefix =
+        global.GoatBot?.config?.prefix || ".";
+
+      const totalCommands =
+        global.GoatBot?.commands?.size || 0;
+
+
+      // ═══════════════════════════════════════════
+      // 🎬 VIDEO
+      // ═══════════════════════════════════════════
+
+      const image =
+        "https://files.catbox.moe/mdy4f6.mp4";
+
+
+      // ═══════════════════════════════════════════
+      // 🕒 DATE & TIME
+      // ═══════════════════════════════════════════
+
+      const now =
+        moment().tz("Asia/Dhaka");
+
+      const date =
+        now.format("MMMM Do YYYY");
+
+      const time =
+        now.format("h:mm:ss A");
+
+
+      // ═══════════════════════════════════════════
+      // ⚡ UPTIME
+      // ═══════════════════════════════════════════
+
+      const uptime =
+        process.uptime();
+
+      const days =
+        Math.floor(uptime / 86400);
+
+      const hours =
+        Math.floor(
+          (uptime % 86400) / 3600
+        );
+
+      const minutes =
+        Math.floor(
+          (uptime % 3600) / 60
+        );
+
+      const seconds =
+        Math.floor(uptime % 60);
+
+      const uptimeString =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+
+      // ═══════════════════════════════════════════
+      // ✨ LOADING ANIMATION
+      // ═══════════════════════════════════════════
+
+      const loadingFrames = [
+
+        "𝐋𝐨𝐚𝐝𝐢𝐧𝐠 𝐈𝐧𝐟𝐨...\n▰▱▱▱▱▱▱▱▱▱ 10%",
+
+        "𝐋𝐨𝐚𝐝𝐢𝐧𝐠 𝐈𝐧𝐟𝐨...\n▰▰▰▱▱▱▱▱▱▱ 30%",
+
+        "𝐋𝐨𝐚𝐝𝐢𝐧𝐠 𝐈𝐧𝐟𝐨...\n▰▰▰▰▰▱▱▱▱▱ 50%",
+
+        "𝐋𝐨𝐚𝐝𝐢𝐧𝐠 𝐈𝐧𝐟𝐨...\n▰▰▰▰▰▰▰▱▱▱ 70%",
+
+        "𝐋𝐨𝐚𝐝𝐢𝐧𝐠 𝐈𝐧𝐟𝐨...\n▰▰▰▰▰▰▰▰▰▱ 90%",
+
+        "𝐋𝐨𝐚𝐝𝐢𝐧𝐠 𝐈𝐧𝐟𝐨...\n▰▰▰▰▰▰▰▰▰▰ 100%"
+      ];
+
+
+      // ═══════════════════════════════════════════
+      // 📩 SEND LOADING
+      // ═══════════════════════════════════════════
+
+      try {
+
+        loadingMessage =
+          await message.reply(
+            loadingFrames[0]
+          );
+
+      } catch (error) {
+
+        console.error(
+          "[INFO] Loading send error:",
+          error.message
+        );
       }
-      msg += "\n➡ Reply with number to approve.\n➡ Reply 'all' to approve everyone.";
 
-      api.sendMessage(msg, threadID, (err, info) => {
-        if (err) console.error(err);
-        global.GoatBot.onReply.set(info.messageID, {
-          commandName: "approve",
-          author: event.senderID,
-          pending,
-          userInfos,
-          messageID: info.messageID
+
+      // ═══════════════════════════════════════════
+      // 🔄 EDIT LOADING MESSAGE
+      // ═══════════════════════════════════════════
+
+      if (
+        loadingMessage?.messageID
+      ) {
+
+        for (
+          let i = 1;
+          i < loadingFrames.length;
+          i++
+        ) {
+
+          await sleep(700);
+
+          try {
+
+            await api.editMessage(
+              loadingFrames[i],
+              loadingMessage.messageID
+            );
+
+          } catch (error) {
+
+            console.log(
+              "[INFO] Loading edit error:",
+              error.message
+            );
+          }
+        }
+
+
+        // 100% একটু দেখাবে
+        await sleep(500);
+
+
+        // ═════════════════════════════════════════
+        // 🗑️ DELETE ONLY LOADING MESSAGE
+        // ═════════════════════════════════════════
+
+        try {
+
+          await api.unsendMessage(
+            loadingMessage.messageID
+          );
+
+        } catch {}
+
+        loadingMessage = null;
+      }
+
+
+      // ═══════════════════════════════════════════
+      // 💎 FINAL INFO TEXT
+      // ═══════════════════════════════════════════
+
+      const infoText = `
+╔═《 ✨ 𝗢𝗪𝗡𝗘𝗥 & 𝗕𝗢𝗧 𝗜𝗡𝗙𝗢 ✨ 》═╗
+
+⭓ 🤖 𝗕𝗼𝘁 𝗡𝗮𝗺𝗲   : 『 ${botName} 』
+⭓ ☄️ 𝗣𝗿𝗲𝗳𝗶𝘅      : 『 ${prefix} 』
+⭓ 🧠 𝗖𝗼𝗺𝗺𝗮𝗻𝗱𝘀    : 『 ${totalCommands} 』
+⭓ ⚡ 𝗨𝗽𝘁𝗶𝗺𝗲      : 『 ${uptimeString} 』
+⭓ 🗓️ 𝗗𝗮𝘁𝗲        : 『 ${date} 』
+⭓ ⏰ 𝗧𝗶𝗺𝗲        : 『 ${time} 』
+
+⭓ 👑 𝗢𝘄𝗻𝗲𝗿      : 『 ${ownerName} 』
+⭓ 🎂 𝗔𝗴𝗲        : 『 ${ownerAge} 』
+⭓ ❤️ 𝗦𝘁𝗮𝘁𝘂𝘀     : 『 ${status} 』
+⭓ 📱 𝗪𝗵𝗮𝘁𝘀𝗔𝗽𝗽  : 『 ${ownerNumber} 』
+⭓ 🌐 𝗙𝗮𝗰𝗲𝗯𝗼𝗼𝗸  : 『 ${ownerFB} 』
+
+╚══════════════════════════╝
+`;
+
+
+      // ═══════════════════════════════════════════
+      // 📤 TEXT + VIDEO
+      // একই MESSAGE-এ পাঠানো হবে
+      // ═══════════════════════════════════════════
+
+      const finalMessage =
+        await message.reply({
+
+          body: infoText,
+
+          attachment:
+            await global.utils.getStreamFromURL(
+              image
+            )
         });
 
+
+      // ═══════════════════════════════════════════
+      // 🗑️ AUTO DELETE AFTER 30 SECONDS
+      // ═══════════════════════════════════════════
+
+      if (
+        finalMessage?.messageID
+      ) {
+
         setTimeout(() => {
-          if (global.GoatBot.onReply.has(info.messageID)) {
-            global.GoatBot.onReply.delete(info.messageID);
-            api.sendMessage("⌛ Approval session timed out.", threadID);
-          }
-        }, 300000);
-      });
 
-    } catch (err) {
-      console.error(err);
-      return api.sendMessage("⚠️ Failed to fetch pending list.", event.threadID);
-    }
-  },
+          api
+            .unsendMessage(
+              finalMessage.messageID
+            )
+            .catch(() => {});
 
-  onReply: async function ({ api, event, Reply }) {
-    if (event.senderID != Reply.author) return;
+        }, 30000);
+      }
 
-    const body = event.body.trim().toLowerCase();
-    const threadID = event.threadID;
 
-    const approveMember = async (userID) => {
+      return finalMessage;
+
+
+    } catch (error) {
+
+      console.error(
+        "[INFO ERROR]",
+        error.stack ||
+        error.message ||
+        error
+      );
+
+
+      // ═══════════════════════════════════════════
+      // 🗑️ ERROR হলে LOADING MESSAGE DELETE
+      // ═══════════════════════════════════════════
+
+      if (
+        loadingMessage?.messageID
+      ) {
+
+        try {
+
+          await api.unsendMessage(
+            loadingMessage.messageID
+          );
+
+        } catch {}
+      }
+
+
+      // ═══════════════════════════════════════════
+      // ❌ ERROR MESSAGE
+      // ═══════════════════════════════════════════
+
       try {
-        await api.addUserToGroup(userID, threadID);
-        return true;
-      } catch (err) {
-        console.error("Add user error:", err);
-        return false;
-      }
-    };
 
-    if (body === "all") {
-      let success = 0, failed = 0;
-      for (const user of Reply.pending) {
-        const result = await approveMember(user.requesterID);
-        if (result) success++; else failed++;
-        await new Promise(res => setTimeout(res, 500));
-      }
-      global.GoatBot.onReply.delete(Reply.messageID);
-      const time = moment().tz("Asia/Dhaka").format("hh:mm A, DD/MM/YYYY");
-      return api.sendMessage(`✅ Approved: ${success}\n❌ Failed: ${failed}\n🕒 ${time}`, threadID);
+        return await message.reply(
+          "❌ Info command চালাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+        );
+
+      } catch {}
     }
-
-    const number = parseInt(body);
-    if (isNaN(number) || number < 1 || number > Reply.pending.length) {
-      return api.sendMessage("❌ Invalid number. Reply with correct number or 'all'.", threadID);
-    }
-
-    const user = Reply.pending[number - 1];
-    const name = Reply.userInfos[user.requesterID] || `User${number}`;
-    const result = await approveMember(user.requesterID);
-    global.GoatBot.onReply.delete(Reply.messageID);
-
-    const time = moment().tz("Asia/Dhaka").format("hh:mm A, DD/MM/YYYY");
-    if (result) return api.sendMessage(`✅ Approved: ${name}\n🕒 ${time}`, threadID);
-    else return api.sendMessage(`❌ Failed to approve: ${name}\n🕒 ${time}`, threadID);
   }
 };
