@@ -1,159 +1,347 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fs = require("fs");
-const path = require("path");
 const axios = require("axios");
-const { createCanvas, loadImage } = require("canvas");
+const fs = require("fs-extra");
+const path = require("path");
+
+const API_JSON_URL =
+  "https://raw.githubusercontent.com/Rahat-Islam10/-Rahat-Boss-/refs/heads/main/api.json";
+
+async function getUIDByFullName(api, threadID, body) {
+  if (!body.includes("@")) return null;
+
+  const match = body.match(/@(.+)/);
+  if (!match) return null;
+
+  const targetName = match[1]
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+
+  const threadInfo = await api.getThreadInfo(threadID);
+  const users = threadInfo.userInfo || [];
+
+  const user = users.find((u) => {
+    if (!u.name) return false;
+
+    const fullName = u.name
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+
+    return fullName === targetName;
+  });
+
+  return user ? user.id : null;
+}
+
+async function getApiList(commandName) {
+  const res = await axios.get(API_JSON_URL, {
+    timeout: 15000
+  });
+
+  const data = res.data || {};
+  const cmdData = data[commandName];
+
+  if (!cmdData || !cmdData.api) {
+    throw new Error(
+      `❌ "${commandName}" API পাওয়া যায়নি`
+    );
+  }
+
+  const apiList = [
+    cmdData.api,
+    ...(cmdData.backupApis || [])
+  ].filter(Boolean);
+
+  if (!apiList.length) {
+    throw new Error(
+      `❌ "${commandName}" API পাওয়া যায়নি`
+    );
+  }
+
+  return apiList;
+}
+
+async function generateFrameWithFallback({
+  senderID,
+  mention,
+  credit,
+  apiList
+}) {
+  let lastError = null;
+
+  for (const baseApi of apiList) {
+    const cleanBase =
+      String(baseApi).replace(/\/+$/, "");
+
+    const apiUrl =
+      `${cleanBase}/api/frame` +
+      `?type=friend3` +
+      `&senderId=${encodeURIComponent(senderID)}` +
+      `&mentionId=${encodeURIComponent(mention)}` +
+      `&credit=${encodeURIComponent(credit)}`;
+
+    try {
+      const response = await axios.get(apiUrl, {
+        timeout: 30000,
+        responseType: "json"
+      });
+
+      const data = response.data;
+
+      if (data && data.image && data.captionTemplate) {
+        const imageBuffer = Buffer.from(
+          data.image,
+          "base64"
+        );
+
+        return {
+          imageBuffer,
+          captionTemplate: data.captionTemplate
+        };
+      }
+
+      throw new Error("❌ API response invalid");
+
+    } catch (error) {
+      lastError = error;
+
+      if (
+        error.response?.status === 401 &&
+        error.response?.data?.error
+      ) {
+        throw new Error(
+          error.response.data.error
+        );
+      }
+    }
+  }
+
+  throw (
+    lastError ||
+    new Error("❌ friend3 API কাজ করছে না")
+  );
+}
 
 module.exports = {
   config: {
-    name: "nijiv5",
-    aliases: [],
-    author: "Vincenzo",
-    version: "1.0",
-    cooldowns: 5,
+    name: "friend3",
+    version: "2.0",
+    author: "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰",
+    countDown: 5,
     role: 0,
-    shortDescription: "Generate images using Rimon API.",
-    longDescription: "Generates AI images with optional ratio and single image option.",
-    category: "𝗔𝗜",
+
+    shortDescription: "Friend image generate",
+    longDescription: "Generate friend3 image",
+    category: "image",
+
     guide: {
-      en: "{pn} <prompt> [--ar <ratio>] [--1]",
-      ar: "{pn} <الموجه> [--ar <نسبة>] [--1]"
+      en: "{pn} @mention / reply / uid / profile link"
     }
   },
 
-  onStart: async function ({ message, globalData, args, api, event }) {
-    const vipMembers = await globalData.get("vipMembers", "data", []);
-    const senderID = event.senderID;
-    const isAdmin = global.GoatBot.config.adminBot.includes(senderID);
-
-    if (!vipMembers.includes(senderID) && !isAdmin) {
-      return message.reply("❌ | Only admins and VIP members have permission");
-    }
-
-    api.setMessageReaction("⏳", event.messageID, () => {}, true);
+  onStart: async function ({
+    api,
+    event,
+    args
+  }) {
+    let waiting = null;
+    let outPath = null;
 
     try {
-      let prompt = "";
-      let ratio = "1:1";
-      let singleImage = false;
+      let mention;
+      let mentionName;
 
-      for (let i = 0; i < args.length; i++) {
-        const arg = args[i];
-        if (arg === "--ar" && args[i + 1]) {
-          ratio = args[i + 1];
-          i++;
-        } else if (arg === "--1") {
-          singleImage = true;
-        } else {
-          prompt += arg + " ";
+      // Reply
+      if (event.messageReply) {
+        mention = event.messageReply.senderID;
+      }
+
+      // Mention
+      else if (
+        event.mentions &&
+        Object.keys(event.mentions).length > 0
+      ) {
+        mention = Object.keys(event.mentions)[0];
+      }
+
+      // UID / Profile Link / @Name
+      else if (args.length > 0) {
+        const input = args.join(" ").trim();
+
+        // Facebook profile link
+        if (input.includes(".com/")) {
+          try {
+            mention = await api.getUID(input);
+          } catch (e) {
+            return api.sendMessage(
+              "❌ Profile link থেকে User ID পাওয়া যায়নি।",
+              event.threadID,
+              event.messageID
+            );
+          }
+        }
+
+        // @Name
+        else if (input.includes("@")) {
+          mention =
+            Object.keys(event.mentions || {})[0];
+
+          if (!mention) {
+            mention = await getUIDByFullName(
+              api,
+              event.threadID,
+              input
+            );
+          }
+        }
+
+        // Direct UID
+        else {
+          mention = input;
         }
       }
 
-      prompt = prompt.trim();
-      if (!prompt) return message.reply('Missing required parameters: prompt');
-
-      const cacheFolderPath = path.join(__dirname, "/tmp");
-      if (!fs.existsSync(cacheFolderPath)) fs.mkdirSync(cacheFolderPath);
-
-      const apiConfig = await axios.get("https://raw.githubusercontent.com/Savage-Army/extras/refs/heads/main/api.json");
-      const { token: tokenUrl } = apiConfig.data;
-      const tokenResponse = await axios.get(tokenUrl);
-      const token = tokenResponse.data.bearer;
-
-      const params = { prompt, ratio, token };
-      let imageUrls = [];
-
-      if (singleImage) {
-        const res = await axios.get("https://vincenzojin-hub-1.onrender.com/nijiv5/gen", { params });
-        imageUrls = res.data.imageUrls;
-      } else {
-        const firstBatch = await Promise.all([
-          axios.get("https://vincenzojin-hub-1.onrender.com/nijiv5/gen", { params }),
-          axios.get("https://vincenzojin-hub-1.onrender.com/nijiv5/gen", { params })
-        ]);
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        const secondBatch = await Promise.all([
-          axios.get("https://vincenzojin-hub-1.onrender.com/nijiv5/gen", { params }),
-          axios.get("https://vincenzojin-hub-1.onrender.com/nijiv5/gen", { params })
-        ]);
-        imageUrls = [...firstBatch, ...secondBatch].flatMap(res => res.data.imageUrls);
+      // No target
+      else {
+        return api.sendMessage(
+          "❌ 𝗣𝗹𝗲𝗮𝘀𝗲 𝗺𝗲𝗻𝘁𝗶𝗼𝗻 𝗮 𝘂𝘀𝗲𝗿",
+          event.threadID,
+          event.messageID
+        );
       }
 
-      const images = await Promise.all(
-        imageUrls.map(async (imageURL, index) => {
-          const imagePath = path.join(cacheFolderPath, `image_${index + 1}_${Date.now()}.jpg`);
-          const writer = fs.createWriteStream(imagePath);
-          const imageResponse = await axios({ url: imageURL, method: "GET", responseType: "stream" });
-          imageResponse.data.pipe(writer);
-          await new Promise((resolve, reject) => {
-            writer.on("finish", resolve);
-            writer.on("error", reject);
-          });
-          return imagePath;
-        })
+      if (!mention) {
+        return api.sendMessage(
+          "❌ 𝗨𝘀𝗲𝗿 𝗻𝗼𝘁 𝗳𝗼𝘂𝗻𝗱 🐸\n" +
+          "𝗣𝗹𝗲𝗮𝘀𝗲 𝗰𝗵𝗲𝗰𝗸 𝗵𝗲𝗿 𝗽𝗿𝗼𝗳𝗶𝗹𝗲",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      // Get target name
+      const userInfo =
+        await api.getUserInfo(mention);
+
+      mentionName =
+        userInfo?.[mention]?.name || "Unknown";
+
+      const senderID = event.senderID;
+      const credit =
+        module.exports.config.author;
+
+      // Loading
+      waiting = await api.sendMessage(
+        "⏳𝗣𝗹𝗲𝗮𝘀𝗲 𝘄𝗮𝗶𝘁....",
+        event.threadID
       );
 
-      if (singleImage) {
-        api.setMessageReaction("✅", event.messageID, () => {}, true);
-        return message.reply({
-          body: "✅ | Here is your generated image.",
-          attachment: fs.createReadStream(images[0])
-        });
-      }
+      // API list
+      const apiConfigList =
+        await getApiList(
+          module.exports.config.name
+        );
 
-      const loadedImages = await Promise.all(images.map(img => loadImage(img)));
-      const width = loadedImages[0].width;
-      const height = loadedImages[0].height;
-      const canvas = createCanvas(width * 2, height * 2);
-      const ctx = canvas.getContext("2d");
-
-      ctx.drawImage(loadedImages[0], 0, 0, width, height);
-      ctx.drawImage(loadedImages[1], width, 0, width, height);
-      ctx.drawImage(loadedImages[2], 0, height, width, height);
-      ctx.drawImage(loadedImages[3], width, height, width, height);
-
-      const combinedImagePath = path.join(cacheFolderPath, `combined_${Date.now()}.jpg`);
-      const buffer = canvas.toBuffer("image/jpeg");
-      fs.writeFileSync(combinedImagePath, buffer);
-
-      api.setMessageReaction("✅", event.messageID, () => {}, true);
-      const reply = await message.reply({
-        body: "Select an image by replying with 1, 2, 3, or 4.",
-        attachment: fs.createReadStream(combinedImagePath)
+      // Generate image
+      const {
+        imageBuffer,
+        captionTemplate
+      } = await generateFrameWithFallback({
+        senderID,
+        mention,
+        credit,
+        apiList: apiConfigList
       });
 
-      const data = {
-        commandName: this.config.name,
-        messageID: reply.messageID,
-        images,
-        combinedImage: combinedImagePath,
-        author: event.senderID
-      };
+      // Replace name
+      const finalCaption =
+        captionTemplate.replace(
+          /{{name}}/g,
+          mentionName
+        );
 
-      global.GoatBot.onReply.set(reply.messageID, data);
+      // Save image
+      outPath = path.join(
+        __dirname,
+        `friend3_${Date.now()}.png`
+      );
+
+      await fs.writeFile(
+        outPath,
+        imageBuffer
+      );
+
+      // Remove loading
+      try {
+        if (waiting?.messageID) {
+          await api.unsendMessage(
+            waiting.messageID
+          );
+        }
+      } catch (e) {}
+
+      // Send result
+      const messageInfo =
+        await api.sendMessage(
+          {
+            body: finalCaption,
+
+            mentions: [
+              {
+                tag: mentionName,
+                id: mention
+              }
+            ],
+
+            attachment:
+              fs.createReadStream(outPath)
+          },
+          event.threadID,
+          event.messageID
+        );
+
+      // Auto delete after 2 minutes
+      setTimeout(async () => {
+        try {
+          if (messageInfo?.messageID) {
+            await api.unsendMessage(
+              messageInfo.messageID
+            );
+          }
+        } catch (e) {}
+
+        try {
+          if (
+            outPath &&
+            await fs.pathExists(outPath)
+          ) {
+            await fs.remove(outPath);
+          }
+        } catch (e) {}
+      }, 120000);
+
     } catch (error) {
-      api.setMessageReaction("❌", event.messageID, () => {}, true);
-      console.error("Error:", error.response ? error.response.data : error.message);
-      message.reply("❌ | Failed to generate image.");
-    }
-  },
+      console.error(
+        "FRIEND3 ERROR:",
+        error
+      );
 
-  onReply: async function ({ message, event }) {
-    const replyData = global.GoatBot.onReply.get(event.messageReply.messageID);
-    if (!replyData || replyData.author !== event.senderID) return;
+      // Remove loading on error
+      try {
+        if (waiting?.messageID) {
+          await api.unsendMessage(
+            waiting.messageID
+          );
+        }
+      } catch (e) {}
 
-    try {
-      const index = parseInt(event.body.trim());
-      if (isNaN(index) || index < 1 || index > 4) {
-        return message.reply("❌ | Invalid selection. Please reply with a number between 1 and 4.");
-      }
-
-      const selectedImagePath = replyData.images[index - 1];
-      await message.reply({ attachment: fs.createReadStream(selectedImagePath) });
-    } catch (error) {
-      console.error("Error:", error.message);
-      message.reply("❌ | Failed to send selected image.");
+      return api.sendMessage(
+        `⚠️ ${error.message || "Unknown error"}`,
+        event.threadID,
+        event.messageID
+      );
     }
   }
 };
