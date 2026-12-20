@@ -1,124 +1,70 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fs = require("fs-extra");
-const axios = require("axios");
-const path = require("path");
-const { loadImage, createCanvas } = require("canvas");
-
-const TEMPLATE_URL = "https://i.ibb.co/20WJfxgX/21e3e67cae3a.jpg";
-const OUTPUT_WIDTH = 1400;
-const OUTPUT_HEIGHT = 1400;
-const BOTTOM_SLOT = { x: 10, y: 700, w: 680, h: 680 };
-const BLOCKED_UIDS = ["UID_1", "UID_2", "UID_3"];
-const FB_ACCESS_TOKEN = "6628568379|c1e620fa708a1d5696fb991c1bde5662";
-
 module.exports = {
-  config: {
-    name: "bondhu2",
-    aliases: [],
-    version: "1.0.0",
-    author: "shakib",
-    countDown: 5,
-    role: 0,
-    description: {
-      en: "Funny meme with a mentioned or replied user's avatar",
-      bn: "Mention/reply kora user er avatar diye funny meme"
-    },
-    category: "fun",
-    guide: {
-      en: "{pn} @mention or reply to a message"
-    }
-  },
-  langs: {
-    en: {
-      noMention: "❌ | Mention someone or reply to a message!",
-      blocked: "❌ | This command cannot be used for this user.",
-      avatarError: "❌ | Failed to get user's profile picture.",
-      templateError: "❌ | Failed to load the template image.",
-      error: "❌ | Failed to generate. Try again."
-    },
-    bn: {
-      noMention: "❌ | কাউকে mention করুন বা reply করুন!",
-      blocked: "❌ | এই user-এর জন্য command টি কাজ করবে না।",
-      avatarError: "❌ | User-এর profile picture নেওয়া যায়নি।",
-      templateError: "❌ | Template image load করা যায়নি।",
-      error: "❌ | তৈরি করতে সমস্যা হয়েছে।"
-    }
-  },
-  onStart: async function ({ event, message, getLang, args }) {
-    let avtPath = null;
-    let outputPath = null;
-    try {
-      const targetID = Object.keys(event.mentions || {})[0] ||
-        (event.messageReply && event.messageReply.senderID) ||
-        (args[0] && /^\d+$/.test(args[0]) ? args[0] : null);
+	config: {
+		name: "botactive",
+		version: "1.1",
+		author: "Hridoy",
+		countDown: 5,
+		role: 2,
+		description: "Notify all groups when the bot starts",
+		category: "System",
+		guide: {
+			en: "{pn}: manually resend the bot-active notice to all groups"
+		}
+	},
 
-      if (!targetID) {
-        return message.reply(getLang("noMention"));
-      }
-      const target = String(targetID);
-      if (BLOCKED_UIDS.includes(target)) {
-        return message.reply(getLang("blocked"));
-      }
-      const timestamp = Date.now();
-      const cacheDir = path.join(__dirname, "cache");
-      await fs.ensureDir(cacheDir);
-      avtPath = path.join(cacheDir, `bondhu2_avt_${timestamp}.jpg`);
-      outputPath = path.join(cacheDir, `bondhu2_out_${timestamp}.png`);
+	// 🔔 Auto notify all groups when the bot starts
+	onLoad: async function ({ api, threadsData }) {
+		try {
+			setTimeout(async () => {
+				const allThreads = (await threadsData.getAll()).filter(t => t.isGroup);
 
-      const avatarURL = `https://graph.facebook.com/${target}/picture?height=720&width=720&access_token=${FB_ACCESS_TOKEN}`;
+				for (const thread of allThreads) {
+					try {
+						await api.sendMessage(
+							"╭──「 ᴍᴏᴜ sᴛᴀᴛᴜs 」──╮\n\n" +
+							"   ♡ 𝐌𝙴ʜ𝐄ᴅ𝐈 𝐍𝐨𝐰 𝐀𝐜𝐭𝐢𝐯𝐞 ♡\n\n" +
+							"  🤡 𝐓𝐲𝐩𝐞 " + "‹ .𝐇𝐞𝐥𝐩 ›" + " 𝐭𝐨 𝐬𝐞𝐞 💥\n" +
+							"   𝐀𝐥𝐥 𝐀𝐯𝐚𝐢𝐥𝐚𝐛𝐥𝐞 𝐂𝐨𝐦𝐦𝐚𝐧𝐝𝐬\n\n" +
+							"╰───────────────╯",
+							thread.threadID
+						);
+					} catch (err) {
+						console.error(`[BOT ACTIVE] Failed to notify ${thread.threadID}:`, err?.message || err);
+					}
 
-      let avatarResponse;
-      let templateResponse;
-      try {
-        [avatarResponse, templateResponse] = await Promise.all([
-          axios.get(avatarURL, { responseType: "arraybuffer", timeout: 20000 }),
-          axios.get(TEMPLATE_URL, { responseType: "arraybuffer", timeout: 20000 })
-        ]);
-      } catch (error) {
-        console.error("Bondhu2 Download Error:", error.message);
-        return message.reply(getLang("error"));
-      }
+					// Facebook rate limit এড়াতে
+					await new Promise(resolve => setTimeout(resolve, 1000));
+				}
 
-      await fs.writeFile(avtPath, Buffer.from(avatarResponse.data));
-      const avatar = await loadImage(avtPath);
-      const template = await loadImage(Buffer.from(templateResponse.data));
+				console.log("[BOT ACTIVE] Message sent to all groups.");
+			}, 5000);
+		} catch (err) {
+			console.error("[BOT ACTIVE ERROR]", err);
+		}
+	},
 
-      const canvas = createCanvas(OUTPUT_WIDTH, OUTPUT_HEIGHT);
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(template, 0, 0, OUTPUT_WIDTH, OUTPUT_HEIGHT);
+	// 🔁 Manual trigger (admin only): resend the notice on demand
+	onStart: async function ({ api, event, threadsData }) {
+		const allThreads = (await threadsData.getAll()).filter(t => t.isGroup);
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(BOTTOM_SLOT.x, BOTTOM_SLOT.y, BOTTOM_SLOT.w, BOTTOM_SLOT.h);
-      ctx.clip();
-      drawFullImage(ctx, avatar, BOTTOM_SLOT.x, BOTTOM_SLOT.y, BOTTOM_SLOT.w, BOTTOM_SLOT.h);
-      ctx.restore();
+		for (const thread of allThreads) {
+			try {
+				await api.sendMessage(
+					"╭───「 𝐁𝐎𝐓 𝐒𝐓𝐀𝐓𝐔𝐒 」───╮\n\n" +
+					"   🤖 𝑩𝒐𝒕 𝒊𝒔 𝒏𝒐𝒘 𝑨𝒄𝒕𝒊𝒗𝒆 ✅\n\n" +
+					"   📖 𝑻𝒚𝒑𝒆 " + "‹ .help ›" + " 𝒕𝒐 𝒔𝒆𝒆\n" +
+					"   𝒂𝒍𝒍 𝒂𝒗𝒂𝒊𝒍𝒂𝒃𝒍𝒆 𝒄𝒐𝒎𝒎𝒂𝒏𝒅𝒔\n\n" +
+					"╰──────────────╯",
+					thread.threadID
+				);
+			} catch (err) {
+				console.error(`[BOT ACTIVE] Failed to notify ${thread.threadID}:`, err?.message || err);
+			}
+			await new Promise(resolve => setTimeout(resolve, 1000));
+		}
 
-      await fs.writeFile(outputPath, canvas.toBuffer("image/png"));
-      await message.reply({
-        attachment: fs.createReadStream(outputPath)
-      });
-
-    } catch (error) {
-      console.error("Bondhu2 Error:", error);
-      return message.reply(getLang("error"));
-    } finally {
-      if (avtPath) {
-        try { await fs.remove(avtPath); } catch (_) {}
-      }
-      if (outputPath) {
-        try { await fs.remove(outputPath); } catch (_) {}
-      }
-    }
-  }
+		return api.sendMessage(`✨ 𝑵𝒐𝒕𝒊𝒇𝒊𝒆𝒅 ${allThreads.length} 𝒈𝒓𝒐𝒖𝒑(𝒔) ✅`, event.threadID);
+	}
 };
-
-function drawFullImage(ctx, img, x, y, w, h) {
-  const scale = Math.min(w / img.width, h / img.height);
-  const drawWidth = img.width * scale;
-  const drawHeight = img.height * scale;
-  const drawX = x + (w - drawWidth) / 2;
-  const drawY = y + (h - drawHeight) / 2;
-  ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
-}
