@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const mahmud = async () => {
-  const response = await axios.get("https://raw.githubusercontent.com/mahmudx7/HINATA/main/baseApiUrl.json");
+  const response = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
   return response.data.mahmud;
 };
 
@@ -11,7 +11,7 @@ module.exports = {
   config: {
     name: "catvideo",
     aliases: ["catvid"],
-    version: "1.7",
+    version: "5.7",
     role: 0,
     author: "MahMUD",
     category: "media",
