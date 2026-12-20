@@ -1,87 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
- const axios = require("axios");
+const axios = require("axios");
 
 module.exports = {
   config: {
-    name: "dice",
-    aliases: ["roll", "dice"],
-    version: "3.1",
-    author: "Modified ＮＩＲＯＢ ᶻ 𝗓 𐰁",
-    countDown: 5,
+    name: "alya",
+    version: "1.1",
+    author: "Arafat",
+    countDown: 10,
     role: 0,
-    shortDescription: "Bet & compete in a dice roll!",
-    longDescription: "Rolls a dice against a random user with balance. Win double your bet!",
-    category: "game",
-    guide: "{pn} <bet>"
+    shortDescription: "alya Video",
+    longDescription: "alya Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
   },
 
-  onStart: async function ({ api, event, usersData, args }) {
-    const senderID = event.senderID;
-    const { threadID, messageID } = event;
-    const name1 = (await usersData.get(senderID)).name;
+  onStart: async function ({ api, event, args }) {
 
-    const bet = parseInt(args[0]);
-    if (isNaN(bet) || bet < 50) {
-      return api.sendMessage("⚠️ 𝙋𝙡𝙚𝙖𝙨𝙚 𝙚𝙣𝙩𝙚𝙧 𝙖 𝙫𝙖𝙡𝙞𝙙 𝙗𝙚𝙩 (𝙢𝙞𝙣𝙞𝙢𝙪𝙢 𝟓𝟎 𝙘𝙤𝙞𝙣𝙨).\n📌 𝙀𝙭𝙖𝙢𝙥𝙡𝙚: !dice 100", threadID, messageID);
-    }
+    const EMOJIS = ["🎀","💖","✨","🌸","💫","💝","🩷","🌷"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
-    const userBalance = (await usersData.get(senderID)).money || 0;
-    if (userBalance < bet) {
-      return api.sendMessage(`❌ 𝙉𝙤𝙩 𝙚𝙣𝙤𝙪𝙜𝙝 𝙘𝙤𝙞𝙣𝙨.\n💰 𝙔𝙤𝙪𝙧 𝙗𝙖𝙡𝙖𝙣𝙘𝙚: ${userBalance} 𝙘𝙤𝙞𝙣𝙨`, threadID, messageID);
-    }
+    const FONT = {
+      title: `${EMOJI}𝐀𝐥𝐲𝐚 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
 
-    // Filter valid opponents with balance
-    const threadInfo = await api.getThreadInfo(threadID);
-    const allParticipants = threadInfo.participantIDs.filter(id => id !== senderID && id !== api.getCurrentUserID());
+    let keyword = "alya";
+    if (args.length) keyword = `alya ${args.join(" ")}`;
 
-    const validOpponents = [];
+    try {
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
-    for (const id of allParticipants) {
-      const userData = await usersData.get(id);
-      if (userData.money && userData.money > 0) {
-        validOpponents.push(id);
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(FONT.notFound, event.threadID, event.messageID);
+
+      const data = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!data.videoUrl)
+        return api.sendMessage(FONT.error, event.threadID, event.messageID);
+
+      try {
+        await api.sendMessage(
+          {
+            body: `${FONT.title}\n⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${data.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(data.videoUrl)
+          },
+          event.threadID,
+          event.messageID
+        );
+      } catch {
+        api.sendMessage(FONT.blocked, event.threadID, event.messageID);
       }
+
+    } catch {
+      api.sendMessage(FONT.blocked, event.threadID, event.messageID);
     }
-
-    if (validOpponents.length === 0) {
-      return api.sendMessage("⚠️ 𝙉𝙤 𝙫𝙖𝙡𝙞𝙙 𝙤𝙥𝙥𝙤𝙣𝙚𝙣𝙩𝙨 𝙛𝙤𝙪𝙣𝙙 (𝙤𝙣𝙡𝙮 𝙥𝙚𝙤𝙥𝙡𝙚 𝙬𝙞𝙩𝙝 𝙗𝙖𝙡𝙖𝙣𝙘𝙚 𝙘𝙖𝙣 𝙥𝙡𝙖𝙮).", threadID, messageID);
-    }
-
-    const opponentID = validOpponents[Math.floor(Math.random() * validOpponents.length)];
-    const name2 = (await usersData.get(opponentID)).name;
-
-    const roll1 = Math.floor(Math.random() * 6) + 1;
-    const roll2 = Math.floor(Math.random() * 6) + 1;
-    const diceEmoji = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-
-    let result = `🎲 𝑫𝒊𝒄𝒆 𝑩𝒂𝒕𝒕𝒍𝒆 🎲\n\n`;
-    result += `👤 ${name1}: ${diceEmoji[roll1 - 1]} (${roll1})\n`;
-    result += `🆚\n`;
-    result += `👤 ${name2}: ${diceEmoji[roll2 - 1]} (${roll2})\n\n`;
-
-    await usersData.set(senderID, { money: userBalance - bet });
-
-    if (roll1 > roll2) {
-      const reward = bet * 2;
-      const senderCurrent = (await usersData.get(senderID)).money;
-      await usersData.set(senderID, { money: senderCurrent + reward });
-
-      result += `🏆 𝑾𝒊𝒏𝒏𝒆𝒓: ${name1}!\n🎁 𝒀𝒐𝒖 𝒘𝒐𝒏 +${reward} 𝒄𝒐𝒊𝒏𝒔!`;
-    } else if (roll2 > roll1) {
-      const opponentBal = (await usersData.get(opponentID)).money || 0;
-      await usersData.set(opponentID, { money: opponentBal + bet });
-
-      result += `🏆 𝑾𝒊𝒏𝒏𝒆𝒓: ${name2}\n😢 𝒀𝒐𝒖 𝒍𝒐𝒔𝒕 ${bet} 𝒄𝒐𝒊𝒏𝒔.\n💸 𝑻𝒓𝒂𝒏𝒔𝒇𝒆𝒓𝒓𝒆𝒅 𝒕𝒐 ${name2}`;
-    } else {
-      const currentMoney = (await usersData.get(senderID)).money;
-      await usersData.set(senderID, { money: currentMoney + bet });
-      result += `🤝 𝑰𝒕'𝒔 𝒂 𝒕𝒊𝒆!\n💸 𝑩𝒆𝒕 𝒓𝒆𝒇𝒖𝒏𝒅𝒆𝒅.`;
-    }
-
-    const finalBalance = (await usersData.get(senderID)).money;
-    result += `\n\n💰 𝑪𝒖𝒓𝒓𝒆𝒏𝒕 𝒃𝒂𝒍𝒂𝒏𝒄𝒆: ${finalBalance} 𝒄𝒐𝒊𝒏𝒔`;
-
-    return api.sendMessage(result, threadID, messageID);
   }
 };
