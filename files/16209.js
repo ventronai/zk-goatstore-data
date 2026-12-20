@@ -1,193 +1,75 @@
 // code from goatstore
 // api: https://store.agi.bd
-const { getStreamFromURL } = global.utils;
-
-const PAGE_SIZE = 20;
-const REACT_WORKING = "⏳";
-const REACT_DONE = "✅";
-const REACT_FAIL = "❌";
-
-function react(api, emoji, messageID, threadID) {
-	try {
-		const result = api.setMessageReaction(emoji, messageID, threadID);
-		if (result && typeof result.catch === "function")
-			result.catch(() => null);
-		return result;
-	}
-	catch (e) {
-		return null;
-	}
-}
-
-function displayName(thread) {
-	if (thread.name)
-		return thread.name;
-	if (thread.threadName)
-		return thread.threadName;
-	if (thread.isGroup)
-		return "(unnamed group)";
-	return "(unnamed user)";
-}
-
-function snippetOf(thread) {
-	const text = thread.snippet || thread.snippetMessage || "";
-	return String(text).replace(/\s+/g, " ").trim().slice(0, 60);
-}
-
-async function loadPending(api) {
-	const threads = await api.getThreadList(PAGE_SIZE, null, ["PENDING"]);
-	return (threads || []).filter(thread => thread && thread.threadID);
-}
-
-function explainError(err) {
-	const raw = String((err && (err.error || err.message)) || err || "");
-	const text = raw.toLowerCase();
-	if (text.includes("malformed") || text.includes("successful_results") || text.includes("error_results"))
-		return { key: "loadFailed", values: [] };
-	if (text.includes("checkpoint") || text.includes("not logged") || text.includes("login")
-		|| /^13\d{5}$/.test(raw.trim()) || raw.includes("1367036") || raw.includes("1357004"))
-		return { key: "sessionFailed", values: [] };
-	return { key: "error", values: [raw] };
-}
-
-async function buildList({ api, message, threads, prefix, commandName, event, getLang }) {
-	const lines = [getLang("header", threads.length)];
-
-	for (let i = 0; i < threads.length; i++) {
-		const thread = threads[i];
-		const kind = thread.isGroup ? getLang("group") : getLang("user");
-		const snippet = snippetOf(thread);
-		lines.push(getLang("item", i + 1, kind, displayName(thread), snippet || getLang("noMessage")));
-	}
-
-	lines.push(getLang("footer", prefix, commandName));
-
-	const thumbnails = [];
-	for (const thread of threads) {
-		if (!thread.imageSrc)
-			continue;
-		try {
-			thumbnails.push(await getStreamFromURL(thread.imageSrc, `${thread.threadID}.jpg`));
-		}
-		catch (e) {
-			// skip images that fail to load
-		}
-	}
-
-	const body = lines.join("\n");
-	const info = thumbnails.length
-		? await message.reply({ body, attachment: thumbnails })
-		: await message.reply(body);
-
-	global.GoatBot.onReply.set(info.messageID, {
-		commandName,
-		messageID: info.messageID,
-		author: event.senderID,
-		threads
-	});
-}
-
 module.exports = {
-	config: {
-		name: "pending",
-		aliases: ["pendings", "requests", "msgrequest"],
-		version: "1.0",
-		author: "Neoaz 🐊",
-		countDown: 5,
-		role: 2,
-		description: {
-			en: "list and approve or decline pending message requests (users and groups in spam)"
-		},
-		category: "admin",
-		guide: {
-			en: "{pn}: list pending message requests"
-				+ "\n   reply with a number to accept that request"
-				+ "\n   reply with d<number> to decline that request (example: d2)"
-				+ "\n   {pn} all: accept every pending request"
-				+ "\n   {pn} clear: decline every pending request"
-		}
-	},
+  config: {
+    name: "war",
+    version: "2.1",
+    author: "Xemon (Redwan)",
+    role: 2,
+    category: "Admin",
+    shortDescription: "Send offensive messages to tagged users",
+    longDescription: "Send a series of offensive messages to a tagged user. Add 'loop' as an argument to repeat indefinitely.",
+    guide: "{prefix}war @mention [loop]"
+  },
 
-	langs: {
-		en: {
-			header: "Pending requests: %1",
-			item: "%1. [%2] %3\n    %4",
-			group: "group",
-			user: "user",
-			noMessage: "(no message)",
-			footer: "Reply with a number to accept, or d<number> to decline.\n%1%2 all to accept all, %1%2 clear to decline all.",
-			none: "No pending message requests.",
-			loadFailed: "Could not load pending requests: Facebook returned a bad response. Your login/cookie is likely expired or flagged - re-login with fresh cookies and try again.",
-			sessionFailed: "Could not load pending requests: the Facebook session is not valid (checkpoint or logged out). Re-login with fresh cookies and try again.",
-			invalid: "Reply with a number between 1 and %1 (or d<number> to decline).",
-			accepted: "Accepted.",
-			declined: "Declined.",
-			allDone: "Accepted %1 request(s).",
-			clearDone: "Declined %1 request(s).",
-			error: "Something went wrong: %1"
-		}
-	},
+  onStart: async function ({ api, event, args }) {
+    const mention = Object.keys(event.mentions)[0];
+    if (!mention) return api.sendMessage("Tag one person to scold them!", event.threadID);
 
-	onStart: async function ({ api, args, message, event, prefix, commandName, getLang }) {
-		const action = (args[0] || "").toLowerCase();
+    const name = event.mentions[mention];
+    const arraytag = [{ id: mention, tag: name }];
+    const delay = 3000;
 
-		if (action === "all" || action === "clear") {
-			const messageID = event.messageID;
-			const threadID = event.threadID;
-			react(api, REACT_WORKING, messageID, threadID);
-			try {
-				const threads = await loadPending(api);
-				if (!threads.length) {
-					react(api, REACT_FAIL, messageID, threadID);
-					return message.reply(getLang("none"));
-				}
-				const accept = action === "all";
-				await api.handleMessageRequest(threads.map(t => t.threadID), accept);
-				react(api, REACT_DONE, messageID, threadID);
-				return message.reply(getLang(accept ? "allDone" : "clearDone", threads.length));
-			}
-			catch (err) {
-				react(api, REACT_FAIL, messageID, threadID);
-				const info = explainError(err);
-				return message.reply(getLang(info.key, ...info.values));
-			}
-		}
+    const messages = [
+      `তর মার ভোদায় পাব্লিক টয়লেট 🥵তর মায়ের ভুদাতে পোকা 🥵তর বাপের হোল তর বউয়ের ভোদাতেদিমু ${name}`,
+      `আবাল চোদা কান্দে ফালাইয়া তর মায়েরে চুদি🥵🥵 ${name}`,
+      `ভুদার বেটা তর মা এর ভুদায় ধান ছড়াইয়া চড়ুই দিয়া খাওয়ামু❤ ${name}`,
+      `হোগার ভিতরে ভইড়া দিমু…ঠ্যাঁঙ কাইট্টা পুটকি দা ভইরা দুম! হালা ল্যাওড়া চোদা ${name}`,
+      `শুয়োরের বাচ্চা কুত্তার বাচ্ছা হারামির বাচ্চা হারামি হারামজাদা হারামখোর খান্কি মাগির পোলা😭 ${name}`,
+      `কান্দে ফালাইয়া তর মায়েরে চুদি🤠❤ ${name}`,
+      `ধোন কাইট্টা কুত্তা দিয়া খাওয়ামু ${name}`,
+      `তোগোরে ফাসিতে লটকাইয়া চুদমু ${name}`,
+      `তোগোর ধোন টাইনা তোগোর পিছন দিয়া ঢুকামু💋 ${name}`,
+      `জং ধরা লোহা দিয়া পাকিস্তানের মানচিত্র বানাই্য়া তোদের পিছন দিয়া ঢুকামু ${name}`,
+      `তর মায়ের ভোদা শিরিষ কাগজ দিয়া ঘইষা দিমু।😭💋 ${name}`,
+      `তর মায়ের ভোদা বোম্বাই মরিচ দিয়া চুদামু। ${name}`,
+      `তর বাপের পুটকির ফুটা দিয়া কাডল ঢুকামু। ${name}`,
+      `তর বৌয়ের ভোদায় মাগুর মাছ চাষ করুম। ${name}`,
+      `হাতির ল্যাওড়া দিয়া তর মায়েরে চুদুম।🤠❤ ${name}`,
+      `তর মায়ের ভোদা ছিল্লা লবণ লাগায় দিমু। ${name}`,
+      `তোর মা বোন বউ রে একসাথে একটা কনডম দিয়ে চুদি🤠❤ ${name}`,
+      `খাংকির পোলা তোর মা রে গাছ এর সাথে বেধে ভুদার মধ্যে তালগাছ ঢুকিয়ে চুদি🥵 ${name}`,
+      `বেস্যা কনডম ফাটা ভুদা ছিড়া তোর মা রে সোফায় ফালায়া চুদি🤠🫀 ${name}`,
+      `তর মাকে আলমারির সাথে বেঁধে চুদি যাতে আরামে চুদা যায় ${name}`,
+      `বিদুৎ এর কারেন্ট তর মা র ভুদায় প্রবেশ করিয়ে ইলেকট্রনিক সর্ট দিয়ে তর মাকে চুদি🙀❤ ${name}`,
+      `তোর মা রে মাসিক আটকাইয়া মেরে ফেলবো😘 ${name}`,
+      `তর মারে পদ্মা সেতুর ৭নাম্বার পিলারের সাথে হাত পা বেদে কালা কুত্তা দিয়ে চুদাই🤠❤ ${name}`,
+      `উম্মম্মা তর বোন এরকচি ভুদায়💉 ${name}`,
+      `DNA টেষ্ট করা দেখবি আমার চুদা তেই তর জন্ম। ${name}`,
+      `বান্দির পোলা তর কচি বোনের ভুদা ফাক কর থুতু দিয়ে ভুদায় দন ডুকামু 🤟 ${name}`,
+      `উফফফ খাদ্দামা মাগির পোলা তর আম্মুর কালা ভুদায় আমার মাল আউট তর কচি বোন রে উপ্তা করে এবার চুদবো 💉 ${name}`,
+      `তর মুখে হাইগ্যা দিমু। ভুস্কি মাগির পোলা 🤣 ${name}`,
+      `হিজলা মাগির পোলা বালি দিয়া চুদমু তরে খাঙ্কি মাগী!তর মাকে ${name}`,
+      `টুকাই মাগির পোলা মোবাইল ভাইব্রেশন কইরা তুর কচি বোন এর পুকটিতে ভরবো।🤟 ${name}`,
+      `তর আম্মুর পাছায় বরফ লাগায় দিমু। ${name}`,
+      `তর ভাইরে ডোবায় চুবাইয়া মারমু। ${name}`,
+      `তর গার্লফ্রেন্ডের পাছায় আগুন দিয়া পুড়ামু। ${name}`,
+      `তর বাপরে ট্যাংক দিয়া চাপা দিমু। ${name}`,
+      `তর ফ্যামিলি পিকনিকে নিয়া গিয়ে কুত্তা দিয়া চুদামু। ${name}`,
+      `তর বাড়ির দরজায় হাতি দিয়া ধাক্কা মারমু। ${name}`,
+      `তর মাকে ফুটবল বানিয়ে খেলমু। ${name}`
+    ];
 
-		try {
-			const threads = await loadPending(api);
-			if (!threads.length)
-				return message.reply(getLang("none"));
-			return buildList({ api, message, threads, prefix, commandName, event, getLang });
-		}
-		catch (err) {
-			const info = explainError(err);
-			return message.reply(getLang(info.key, ...info.values));
-		}
-	},
+    const sendMessageLoop = async () => {
+      while (true) {
+        for (const message of messages) {
+          await new Promise(resolve => setTimeout(resolve, delay));
+          api.sendMessage({ body: message, mentions: arraytag }, event.threadID);
+        }
+        if (!args.includes("loop")) break;
+      }
+    };
 
-	onReply: async function ({ api, event, message, Reply, getLang }) {
-		global.GoatBot.onReply.delete(Reply.messageID);
-		const { threads, author } = Reply;
-		if (event.senderID !== author)
-			return;
-
-		const body = (event.body || "").trim().toLowerCase();
-		const decline = body.startsWith("d");
-		const number = parseInt(decline ? body.slice(1) : body);
-
-		if (isNaN(number) || number < 1 || number > threads.length)
-			return message.reply(getLang("invalid", threads.length));
-
-		const messageID = event.messageID;
-		const threadID = event.threadID;
-		react(api, REACT_WORKING, messageID, threadID);
-		try {
-			await api.handleMessageRequest(threads[number - 1].threadID, !decline);
-			react(api, REACT_DONE, messageID, threadID);
-		}
-		catch (err) {
-			react(api, REACT_FAIL, messageID, threadID);
-			return message.reply(getLang("error", err.message || String(err)));
-		}
-	}
+    await sendMessageLoop();
+  }
 };
