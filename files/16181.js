@@ -1,170 +1,387 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fs = require("fs");
-const path = require("path");
 const axios = require("axios");
-const { createCanvas, loadImage } = require("canvas");
-
-const requestCache = {};
-const userSelections = {};
+const fs = require("fs-extra");
+const path = require("path");
 
 module.exports = {
   config: {
-    name: "polination",
-    aliases: ["polin", "polinbot", "poli"],
-    author: "Redwan",
-    version: "1.5",
-    cooldowns: 20,
+    name: "girlfriend",
+    version: "2.0",
+    author: "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰",
+    countDown: 5,
     role: 2,
-    shortDescription: "Craft visions with the seeds of imagination.",
-    longDescription: "Let your thoughts bloom into vivid imagery through the power of AI.",
-    category: "Image Generation",
-    guide: "{p}poli <prompt>",
+    shortDescription: {
+      en: "Image generate"
+    },
+    longDescription: {
+      en: "Generate girlfriend image"
+    },
+    category: "Image",
+    guide: {
+      en: "{pn} @mention\n{pn} UID\n{pn} profile link\nReply to a message and use {pn}"
+    }
   },
 
-  onStart: async function ({ message, args, api, event }) {
-    const userId = event.senderID;
-    const prompt = args.join(" ");
+  onStart: async function ({ api, event, args }) {
 
-    if (!prompt) {
-      return api.sendMessage("❌ | Speak your vision, and let the seeds of creation grow.", event.threadID, event.messageID);
+    const API_JSON_URL =
+      "https://raw.githubusercontent.com/Rahat-Islam10/-Rahat-Boss-/refs/heads/main/api.json";
+
+    // Get UID by full name
+    async function getUIDByFullName(threadID, body) {
+      if (!body || !body.includes("@")) return null;
+
+      const match = body.match(/@(.+)/);
+      if (!match) return null;
+
+      const targetName = match[1]
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+
+      const threadInfo = await api.getThreadInfo(threadID);
+      const users = threadInfo.userInfo || [];
+
+      const user = users.find((u) => {
+        if (!u.name) return false;
+
+        const fullName = u.name
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, " ");
+
+        return fullName === targetName;
+      });
+
+      return user ? user.id : null;
     }
 
-    if (!canGenerateImage(userId)) {
-      return api.sendMessage("❌ | You’ve planted two seeds already. Wait a while for new ones to sprout.", event.threadID, event.messageID);
-    }
+    // Get API list
+    async function getApiList(commandName) {
+      const res = await axios.get(API_JSON_URL, {
+        timeout: 15000
+      });
 
-    api.setMessageReaction("⏰", event.messageID, (err) => {}, true);
+      const data = res.data || {};
+      const cmdData = data[commandName];
 
-    api.sendMessage("🌱 | Your creation is being nurtured... please be patient.", event.threadID, async (err, info) => {
-      if (err) return;
-      await generateCollage(prompt, message, api, event, info.messageID, userId);
-    });
-  },
-
-  onReply: async function ({ event, api, replyData }) {
-    const userId = event.senderID;
-    const selection = parseInt(event.body.trim());
-
-    if (!Number.isInteger(selection) || selection < 1 || selection > 4) {
-      return api.sendMessage("❌ | Choose a number between 1 and 4 to select your bloom.", event.threadID, event.messageID);
-    }
-
-    if (!userSelections[userId]) {
-      return api.sendMessage("❌ | You must first plant the seeds. Try generating a new image.", event.threadID, event.messageID);
-    }
-
-    const collagePath = userSelections[userId];
-
-    api.sendMessage("🔍 | Enhancing the image you’ve chosen, nurturing its essence...", event.threadID, async (err, info) => {
-      if (err) return;
-      await upscaleAndSendImage(collagePath, selection, event, api);
-    });
-  },
-};
-
-async function generateCollage(prompt, message, api, event, waitMessageID, userId) {
-  try {
-    const apiUrl = `http://65.109.80.126:20511/api/api/poli?prompt=${encodeURIComponent(prompt)}`;
-    const response = await axios.get(apiUrl, { responseType: "arraybuffer" });
-
-    if (!response || !response.data || response.data.length === 0) {
-      throw new Error("❌ | The garden of creation has failed to bloom. Try again.");
-    }
-
-    const cacheDir = path.resolve(__dirname, "cache");
-    if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
-
-    const collagePath = path.join(cacheDir, `${Date.now()}_poli_collage.png`);
-    await fs.promises.writeFile(collagePath, response.data);
-
-    const stream = fs.createReadStream(collagePath);
-
-    api.unsendMessage(waitMessageID, (err) => {});
-    api.setMessageReaction("✅", event.messageID, (err) => {}, true);
-
-    userSelections[userId] = collagePath;
-
-    message.reply(
-      {
-        body: "🖼️ | Select which part of your vision to refine (1-4):\n\n1️⃣ Top-left\n2️⃣ Top-right\n3️⃣ Bottom-left\n4️⃣ Bottom-right",
-        attachment: stream,
-      },
-      (err, info) => {
-        global.GoatBot.onReply.set(info.messageID, {
-          commandName: "polination",
-          author: userId,
-        });
+      if (!cmdData || !cmdData.api) {
+        throw new Error(
+          `❌ "${commandName}" API পাওয়া যায়নি`
+        );
       }
-    );
 
-    logRequest(userId);
+      const apiList = [
+        cmdData.api,
+        ...(cmdData.backupApis || [])
+      ].filter(Boolean);
 
-    setTimeout(async () => {
-      try {
-        await fs.promises.unlink(collagePath);
-      } catch (err) {
-        console.error("❌ Error deleting file:", err);
+      if (!apiList.length) {
+        throw new Error(
+          `❌ "${commandName}" API পাওয়া যায়নি`
+        );
       }
-    }, 60000);
-  } catch (error) {
-    api.sendMessage("❌ | The winds of creation are not favorable today. Try again.", event.threadID, event.messageID);
-  }
-}
 
-async function upscaleAndSendImage(collagePath, selection, event, api) {
-  try {
-    const image = await loadImage(collagePath);
-    const canvasSize = image.width / 2;
-    const canvas = createCanvas(canvasSize, canvasSize);
-    const ctx = canvas.getContext("2d");
+      return apiList;
+    }
 
-    const positions = {
-      1: { x: 0, y: 0 },
-      2: { x: canvasSize, y: 0 },
-      3: { x: 0, y: canvasSize },
-      4: { x: canvasSize, y: canvasSize },
-    };
+    // Generate image with API fallback
+    async function generateFrameWithFallback({
+      senderID,
+      mention,
+      credit,
+      apiList
+    }) {
+      let lastError = null;
 
-    const { x, y } = positions[selection];
+      for (const baseApi of apiList) {
 
-    ctx.drawImage(image, x, y, canvasSize, canvasSize, 0, 0, canvasSize, canvasSize);
+        const cleanBase = baseApi.replace(/\/+$/, "");
 
-    const upscalePath = collagePath.replace("_collage.png", `_upscaled_${selection}.png`);
-    const buffer = canvas.toBuffer("image/png");
-    await fs.promises.writeFile(upscalePath, buffer);
+        const apiUrl =
+          `${cleanBase}/api/frame` +
+          `?type=girlfriend` +
+          `&senderId=${senderID}` +
+          `&mentionId=${mention}` +
+          `&credit=${encodeURIComponent(credit)}`;
 
-    const stream = fs.createReadStream(upscalePath);
-
-    api.sendMessage(
-      {
-        body: "✨ | Your vision has been nurtured to its fullest bloom.",
-        attachment: stream,
-      },
-      event.threadID,
-      async () => {
         try {
-          await fs.promises.unlink(upscalePath);
-        } catch (err) {
-          console.error("❌ Error deleting file:", err);
+          const response = await axios.get(apiUrl, {
+            timeout: 30000,
+            responseType: "json"
+          });
+
+          const data = response.data;
+
+          if (data.image && data.captionTemplate) {
+
+            const imageBuffer = Buffer.from(
+              data.image,
+              "base64"
+            );
+
+            return {
+              imageBuffer,
+              captionTemplate: data.captionTemplate
+            };
+          }
+
+          throw new Error("❌ API Error");
+
+        } catch (error) {
+
+          lastError = error;
+
+          if (
+            error.response?.status === 401 &&
+            error.response?.data?.error
+          ) {
+            throw new Error(
+              error.response.data.error
+            );
+          }
         }
       }
-    );
-  } catch (error) {
-    api.sendMessage("❌ | The winds could not carry your request. Try again.", event.threadID, event.messageID);
+
+      throw (
+        lastError ||
+        new Error("❌ API কাজ করছে না")
+      );
+    }
+
+    try {
+
+      let mention;
+      let mentionName;
+
+      // =========================
+      // REPLY USER
+      // =========================
+      if (
+        event.messageReply &&
+        event.messageReply.senderID
+      ) {
+
+        mention =
+          event.messageReply.senderID;
+      }
+
+      // =========================
+      // MENTION USER
+      // =========================
+      else if (
+        event.mentions &&
+        Object.keys(event.mentions).length > 0
+      ) {
+
+        mention =
+          Object.keys(event.mentions)[0];
+      }
+
+      // =========================
+      // ARGUMENT
+      // =========================
+      else if (args && args.length > 0) {
+
+        const input =
+          args.join(" ").trim();
+
+        // Facebook profile link
+        if (input.includes(".com/")) {
+
+          mention =
+            await api.getUID(input);
+        }
+
+        // @name
+        else if (input.includes("@")) {
+
+          mention =
+            Object.keys(
+              event.mentions || {}
+            )[0];
+
+          if (!mention) {
+
+            mention =
+              await getUIDByFullName(
+                event.threadID,
+                input
+              );
+          }
+        }
+
+        // UID
+        else {
+
+          mention = args[0];
+        }
+      }
+
+      // =========================
+      // NO USER
+      // =========================
+      else {
+
+        return api.sendMessage(
+          "❌ 𝗣𝗹𝗲𝗮𝘀𝗲 𝗺𝗲𝗻𝘁𝗶𝗼𝗻 𝗮 𝘂𝘀𝗲𝗿",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      // =========================
+      // UID CHECK
+      // =========================
+      if (!mention) {
+
+        return api.sendMessage(
+          "❌ 𝗨𝘀𝗲𝗿 𝗻𝗼𝘁 𝗳𝗼𝘂𝗻𝗱 🐸\n" +
+          "𝗣𝗹𝗲𝗮𝘀𝗲 𝗰𝗵𝗲𝗰𝗸 𝗵𝗲𝗿 𝗽𝗿𝗼𝗳𝗶𝗹𝗲",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      // =========================
+      // USER INFO
+      // =========================
+      const userInfo =
+        await api.getUserInfo(mention);
+
+      mentionName =
+        userInfo?.[mention]?.name ||
+        "Unknown";
+
+      const senderID =
+        event.senderID;
+
+      const credit =
+        "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰";
+
+      // =========================
+      // LOADING
+      // =========================
+      const waiting =
+        await api.sendMessage(
+          "⏳𝗣𝗹𝗲𝗮𝘀𝗲 𝘄𝗮𝗶𝘁....",
+          event.threadID
+        );
+
+      // =========================
+      // API LIST
+      // =========================
+      const apiConfigList =
+        await getApiList("girlfriend");
+
+      // =========================
+      // GENERATE
+      // =========================
+      const {
+        imageBuffer,
+        captionTemplate
+      } =
+        await generateFrameWithFallback({
+          senderID,
+          mention,
+          credit,
+          apiList: apiConfigList
+        });
+
+      // =========================
+      // CAPTION
+      // =========================
+      const finalCaption =
+        captionTemplate.replace(
+          /{{name}}/g,
+          mentionName
+        );
+
+      // =========================
+      // SAVE IMAGE
+      // =========================
+      const outPath =
+        path.join(
+          __dirname,
+          `girlfriend_${Date.now()}.png`
+        );
+
+      await fs.writeFile(
+        outPath,
+        imageBuffer
+      );
+
+      // =========================
+      // DELETE LOADING
+      // =========================
+      if (waiting?.messageID) {
+
+        await api.unsendMessage(
+          waiting.messageID
+        );
+      }
+
+      // =========================
+      // SEND RESULT
+      // =========================
+      const messageInfo =
+        await api.sendMessage(
+          {
+            body: finalCaption,
+
+            mentions: [
+              {
+                tag: mentionName,
+                id: mention
+              }
+            ],
+
+            attachment:
+              fs.createReadStream(outPath)
+          },
+
+          event.threadID,
+          event.messageID
+        );
+
+      // =========================
+      // AUTO DELETE
+      // 2 MINUTES
+      // =========================
+      setTimeout(async () => {
+
+        try {
+
+          if (messageInfo?.messageID) {
+
+            await api.unsendMessage(
+              messageInfo.messageID
+            );
+          }
+
+          if (
+            await fs.pathExists(outPath)
+          ) {
+
+            await fs.remove(outPath);
+          }
+
+        } catch (e) {}
+
+      }, 120000);
+
+    } catch (error) {
+
+      console.error(
+        "[girlfriend]",
+        error
+      );
+
+      return api.sendMessage(
+        `⚠️ ${error.message || "Unknown error"}`,
+        event.threadID
+      );
+    }
   }
-}
-
-function canGenerateImage(userId) {
-  const now = Date.now();
-  if (!requestCache[userId]) requestCache[userId] = [];
-
-  requestCache[userId] = requestCache[userId].filter((timestamp) => now - timestamp < 10 * 60 * 1000);
-
-  return requestCache[userId].length < 2;
-}
-
-function logRequest(userId) {
-  canGenerateImage(userId);
-  requestCache[userId].push(Date.now());
-                                               }
+};
