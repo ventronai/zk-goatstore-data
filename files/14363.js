@@ -1,94 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
-const fs = require("fs");
-const path = require("path");
-const dataPath = path.join(__dirname, "auto_data.json"); // এখানে ঠিক করলাম
 
-// ডাটা লোড
-const loadData = () => {
-  if(!fs.existsSync(dataPath)) return {};
-  return JSON.parse(fs.readFileSync(dataPath));
-};
-const saveData = (data) => fs.writeFileSync(dataPath, JSON.stringify(data, null, 2));
-
-let autoData = loadData();
+const axios = require("axios");
 
 module.exports = {
-config: {
-  name: "auto",
-  aliases: ["autobot", "autoreply"],
-  version: "1.0.1",
-  author: "𝐑𝐀𝐘𝐇𝐀𝐍-𝐍𝐎𝐘𝐎𝐍",
-  countDown: 3,
-  role: 0,
-  category: "group",
-  shortDescription: { en: "গ্রুপে কথা অ্যাড করে অটো রিপ্লাই" },
-  guide: {
-    bn: `.add <শব্দ> | <রিপ্লাই>
-.delauto <শব্দ>
-.autolist
-উদাহরণ:.add রায়হান | রায়হান বস বিজি আছে আমাকে বলেন`
-  }
-},
+  config: {
+    name: "bakugo",
+    version: "1.0",
+    author: "Arafat",
+    countDown: 10,
+    role: 0,
+    shortDescription: "bakugo Video",
+    longDescription: "bakugo Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
+  },
 
-onStart: async function ({ api, event, args, message }) {
-  const cmd = args[0]?.toLowerCase();
-  const threadID = event.threadID;
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
-  if(cmd === "add"){
-    const input = args.slice(1).join(" ").split("|");
-    if(input.length < 2) return message.reply("❌ 𝐁𝐎𝐒 𝐑𝐀𝐘𝐇𝐀𝐍 ফরম্যাট:.add শব্দ | রিপ্লাই");
+    const TEXT = {
+      title: `${EMOJI}Bakugo 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
+    };
 
-    const key = input[0].trim().toLowerCase();
-    const reply = input[1].trim();
+    let keyword = "bakugo";
+    if (args.length) keyword = `bakugo ${args.join(" ")}`;
 
-    if(!autoData[threadID]) autoData[threadID] = {};
-    autoData[threadID][key] = reply;
-    saveData(autoData);
+    try {
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
 
-    return message.reply(`✅ 𝐑𝐀𝐘𝐇𝐀𝐍 𝐁𝐎𝐒 অ্যাড হলো\nশব্দ: ${key}\nরিপ্লাই: ${reply}`);
-  }
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
 
-  if(cmd === "delauto"){
-    const key = args.slice(1).join(" ").trim().toLowerCase();
-    if(!autoData[threadID] ||!autoData[threadID][key]) return message.reply("❌ 𝐑𝐀𝐘𝐇𝐀𝐍 𝐁𝐎𝐒 এই শব্দ পাওয়া যায়নি");
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
 
-    delete autoData[threadID][key];
-    saveData(autoData);
-    return message.reply(`✅ 𝐑𝐀𝐘𝐇𝐀𝐍 𝐁𝐎𝐒 ${key} ডিলেট করা হয়েছে`);
-  }
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
+        );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+      }
 
-  if(cmd === "autolist"){
-    if(!autoData[threadID] || Object.keys(autoData[threadID]).length === 0)
-      return message.reply("❌ 𝐑𝐀𝐘𝐇𝐀𝐍 𝐁𝐎𝐒 এই গ্রুপে কোনো অটো নাই");
-
-    let list = "📝 𝐑𝐀𝐘𝐇𝐀𝐍 𝐁𝐎𝐒 এর অটো লিস্ট:\n━━━━━━━━━━━━━━\n";
-    let i = 1;
-    for(const [k,v] of Object.entries(autoData[threadID])){
-      list += `${i++}. ${k} → ${v}\n`;
-    }
-    return message.reply(list);
-  }
-
-  return message.reply(`💡 ব্যবহার: 𝐑𝐀𝐘𝐇𝐀𝐍 𝐁𝐎𝐒
-.add শব্দ | রিপ্লাই
-.delauto শব্দ
-.autolist`);
-},
-
-// প্রত্যেক মেসেজ চেক করবে
-onChat: async function ({ api, event }) {
-  const { threadID, body } = event;
-  if(!body ||!autoData[threadID]) return;
-
-  const msg = body.toLowerCase();
-
-  // 𝐑𝐀𝐘𝐇𝐀𝐍 𝐁𝐎𝐒 গ্রুপের সব অটো চেক
-  for(const key in autoData[threadID]){
-    if(msg.includes(key)){
-      const reply = autoData[threadID][key];
-      return api.sendMessage(reply, threadID, event.messageID);
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
     }
   }
-}
 };
