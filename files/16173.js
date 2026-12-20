@@ -1,121 +1,87 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fetch = require('node-fetch');
+const axios = require("axios");
 
-module.exports = { 
-  config: { 
-    name: "aninfo", 
-    version: "1.0", 
-    author: "Redwan", 
-    cooldown: 5, 
-    role: 0, 
-    shortDescription: "Search for anime info", 
-    longDescription: "Search for an anime and get detailed information.", 
-    category: "Anime", 
-    guide: "{p}anime <anime name>" 
-  },
+module.exports = {
+	config: {
+		name: "hindi",
+		aliases: ["hi", "tohindi"],
+		version: "1.1.0",
+		author: "nazrul",
+		countDown: 5,
+		role: 0,
+		description: {
+			en: "Translate any text to Hindi",
+			vi: "Dịch văn bản sang tiếng Hindi"
+		},
+		category: "media",
+		guide: {
+			en: "{pn} [text]\n{pn} (reply to a message)\n\nExample:\n{pn} Hello how are you?",
+			vi: "{pn} [văn bản]\n{pn} (reply tin nhắn)"
+		}
+	},
 
-  onStart: async function ({ event, api, args }) { 
-    if (!args.length) { 
-      return api.sendMessage("𝙋𝙡𝙚𝙖𝙨𝙚 𝙚𝙣𝙩𝙚𝙧 𝙖𝙣 𝙖𝙣𝙞𝙢𝙚 𝙣𝙖𝙢𝙚 𝙩𝙤 𝙨𝙚𝙖𝙧𝙘𝙝.", event.threadID, event.messageID); 
-    }
+	langs: {
+		en: {
+			translated: "🍂🍂 %1 → Hindi 🍂🍂\n\n%2",
+			noText: "Please provide text to translate or reply to a message!",
+			error: "❌ Translation failed. Please try again later."
+		},
+		vi: {
+			translated: "🍂🍂 %1 → Hindi 🍂🍂\n\n%2",
+			noText: "Vui lòng nhập văn bản cần dịch hoặc reply tin nhắn!",
+			error: "❌ Dịch thất bại. Vui lòng thử lại sau."
+		}
+	},
 
-    const query = encodeURIComponent(args.join(" "));
-    const searchUrl = `65.109.80.126:20511/api/animesearch?query=${query}`;
+	onStart: async function ({ message, event, args, getLang }) {
+		let text = "";
 
-    try {
-      const res = await fetch(searchUrl);
-      
-      if (!res.ok) {
-        console.error("Failed to fetch anime data. HTTP Status: ", res.status);
-        return api.sendMessage("𝙀𝙧𝙧𝙤𝙧 𝙛𝙚𝙩𝙘𝙝𝙞𝙣𝙜 𝙖𝙣𝙞𝙢𝙚 𝙙𝙖𝙩𝙖.", event.threadID, event.messageID);
-      }
+		// ১. যদি রিপ্লাই করা হয়
+		if (event.messageReply && event.messageReply.body) {
+			text = event.messageReply.body;
+		}
+		// ২. সাধারণভাবে টেক্সট দিলে
+		else if (args.length > 0) {
+			text = args.join(" ");
+		}
+		// ৩. ব্যাকআপ (কিছু বটে args খালি থাকলে)
+		else if (event.body) {
+			// কমান্ড নাম বাদ দিয়ে বাকি অংশ নেয়
+			const body = event.body;
+			const commandName = this.config.name;
+			const prefix = global.GoatBot?.config?.prefix || "";
+			
+			// prefix + command সরিয়ে দেয়
+			text = body
+				.replace(new RegExp(`^\( {prefix} \){commandName}`, "i"), "")
+				.replace(new RegExp(`^${prefix}(hi|tohindi)`, "i"), "")
+				.trim();
+		}
 
-      const data = await res.json();
-      if (!data || data.length === 0) {
-        return api.sendMessage("𝙉𝙤 𝙧𝙚𝙨𝙪𝙡𝙩𝙨 𝙛𝙤𝙪𝙣𝙙.", event.threadID, event.messageID);
-      }
+		if (!text) {
+			return message.reply(getLang("noText"));
+		}
 
-      const selectedAnimes = data.slice(0, 10);
+		try {
+			const res = await axios.get("https://translate.googleapis.com/translate_a/single", {
+				params: {
+					client: "dict-chrome-ex",
+					sl: "auto",
+					tl: "hi",
+					dt: "t",
+					q: text
+				},
+				timeout: 10000
+			});
 
-      let msg = "𝙎𝙚𝙡𝙚𝙘𝙩 𝙖𝙣 𝙖𝙣𝙞𝙢𝙚 𝙗𝙮 𝙧𝙚𝙥𝙡𝙮𝙞𝙣𝙜 𝙬𝙞𝙩𝙝 𝙩𝙝𝙚 𝙣𝙪𝙢𝙗𝙚𝙧:\n";
-      selectedAnimes.forEach((anime, index) => {
-        msg += `${index + 1}. ${anime.title} (⭐ ${anime.score})\n📺 𝙏𝙮𝙥𝙚: ${anime.type} | 🔢 𝙀𝙥𝙞𝙨𝙤𝙙𝙚𝙨: ${anime.episodes}\n📖 𝘿𝙚𝙨𝙘𝙧𝙞𝙥𝙩𝙞𝙤𝙣: ${anime.description}\n\n`;
-      });
+			const translatedText = res.data[0].map(item => item[0]).join("");
+			const fromLang = res.data[2] || "auto";
 
-      api.sendMessage(msg, event.threadID, (err, info) => {
-        global.GoatBot.onReply.set(info.messageID, {
-          commandName: "aninfo",
-          messageID: info.messageID,
-          author: event.senderID,
-          animeList: selectedAnimes
-        });
-      });
-    } catch (error) {
-      console.error("Error fetching anime data: ", error);
-      api.sendMessage("𝙀𝙧𝙧𝙤𝙧 𝙛𝙚𝙩𝙘𝙝𝙞𝙣𝙜 𝙖𝙣𝙞𝙢𝙚 𝙙𝙖𝙩𝙖.", event.threadID, event.messageID);
-    }
-  },
-
-  onReply: async function ({ event, api, Reply }) { 
-    const { author, animeList, messageID } = Reply; 
-    if (event.senderID !== author) return;
-
-    const choice = parseInt(event.body);
-    if (isNaN(choice) || choice < 1 || choice > animeList.length) {
-      return api.sendMessage("𝙄𝙣𝙫𝙖𝙡𝙞𝙙 𝙨𝙚𝙡𝙚𝙘𝙩𝙞𝙤𝙣. 𝙋𝙡𝙚𝙖𝙨𝙚 𝙚𝙣𝙩𝙚𝙧 𝙖 𝙫𝙖𝙡𝙞𝙙 𝙣𝙪𝙢𝙗𝙚𝙧.", event.threadID, event.messageID);
-    }
-
-    const selectedAnime = animeList[choice - 1];
-    const infoUrl = `65.109.80.126:20511/api/animeinfo?url=${encodeURIComponent(selectedAnime.link)}`;
-
-    try {
-      const res = await fetch(infoUrl);
-      
-      if (!res.ok) {
-        console.error("Failed to fetch anime details. HTTP Status: ", res.status);
-        return api.sendMessage("𝙀𝙧𝙧𝙤𝙧 𝙛𝙚𝙩𝙘𝙝𝙞𝙣𝙜 𝙖𝙣𝙞𝙢𝙚 𝙙𝙚𝙩𝙖𝙞𝙡𝙨.", event.threadID, event.messageID);
-      }
-
-      const info = await res.json();
-
-      let details = `🎬 **𝙏𝙞𝙩𝙡𝙚**: ${info.title}\n`;
-      details += `📌 **𝘼𝙡𝙩𝙚𝙧𝙣𝙖𝙩𝙞𝙫𝙚 𝙏𝙞𝙩𝙡𝙚𝙨**:\n- 𝙀𝙣𝙜𝙡𝙞𝙨𝙝: ${info.alternativeTitles.english || "𝙉/𝘼"}\n- 𝙅𝙖𝙥𝙖𝙣𝙚𝙨𝙚: ${info.alternativeTitles.japanese || "𝙉/𝘼"}\n- 𝙎𝙮𝙣𝙤𝙣𝙮𝙢𝙨: ${info.alternativeTitles.synonyms || "𝙉/𝘼"}\n\n`;
-
-      details += `📖 **𝙎𝙮𝙣𝙤𝙥𝙨𝙞𝙨**: ${info.synopsis || "𝙉𝙤 𝙨𝙮𝙣𝙤𝙥𝙨𝙞𝙨 𝙖𝙫𝙖𝙞𝙡𝙖𝙗𝙡𝙚."}\n\n`;
-
-      details += `📺 **𝙏𝙮𝙥𝙚**: ${info.information.type}\n`;
-      details += `🔢 **𝙀𝙥𝙞𝙨𝙤𝙙𝙚𝙨**: ${info.information.episodes}\n`;
-      details += `📅 **𝘼𝙞𝙧𝙚𝙙**: ${info.information.aired}\n`;
-      details += `🎭 **𝙂𝙚𝙣𝙧𝙚𝙨**: ${info.information.genres || "𝙉𝙤𝙣𝙚"}\n`;
-      details += `🏷️ **𝘿𝙚𝙢𝙤𝙜𝙧𝙖𝙥𝙝𝙞𝙘**: ${info.information.demographic || "𝙉𝙤𝙣𝙚"}\n`;
-      details += `⏳ **𝘿𝙪𝙧𝙖𝙩𝙞𝙤𝙣**: ${info.information.duration}\n`;
-      details += `📑 **𝙎𝙤𝙪𝙧𝙘𝙚**: ${info.information.source}\n`;
-      details += `⚠️ **𝙍𝙖𝙩𝙞𝙣𝙜**: ${info.information.rating}\n`;
-
-      details += `⭐ **𝙎𝙘𝙤𝙧𝙚**: ${info.statistics.score} | 📊 **𝙋𝙤𝙥𝙪𝙡𝙖𝙧𝙞𝙩𝙮**: #${info.statistics.popularity} | 👥 **𝙈𝙚𝙢𝙗𝙚𝙧𝙨**: ${info.statistics.members}\n`;
-      details += `❤️ **𝙁𝙖𝙫𝙤𝙧𝙞𝙩𝙚𝙨**: ${info.statistics.favorites}\n`;
-
-      if (info.externalLinks.length > 0) {
-        details += "🔗 **𝙀𝙭𝙩𝙚𝙧𝙣𝙖𝙡 𝙇𝙞𝙣𝙠𝙨**:\n";
-        info.externalLinks.forEach(link => {
-          details += `- [${link.name}](${link.url})\n`;
-        });
-        details += "\n";
-      }
-
-      details += `🔗 [𝙈𝙤𝙧𝙚 𝙄𝙣𝙛𝙤](${info.link})\n`;
-
-      api.unsendMessage(messageID);
-
-      api.sendMessage({
-        body: details,
-        attachment: await global.utils.getStreamFromURL(info.imageUrl)
-      }, event.threadID, event.messageID);
-    } catch (error) {
-      console.error("Error fetching anime details: ", error);
-      api.sendMessage("𝙀𝙧𝙧𝙤𝙧 𝙛𝙚𝙩𝙘𝙝𝙞𝙣𝙜 𝙖𝙣𝙞𝙢𝙚 𝙙𝙚𝙩𝙖𝙞𝙡𝙨.", event.threadID, event.messageID);
-    }
-  } 
+			return message.reply(getLang("translated", fromLang, translatedText));
+		} catch (err) {
+			console.error("Hindi Translate Error:", err.message);
+			return message.reply(getLang("error"));
+		}
+	}
 };
-    
