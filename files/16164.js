@@ -1,99 +1,106 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require("axios");
-const fs = require("fs");
-const path = require("path");
-
-const dataPath = path.join(__dirname, "caiData.json");
-if (!fs.existsSync(dataPath)) fs.writeFileSync(dataPath, JSON.stringify({}));
-
 module.exports = {
   config: {
-    name: "cai",
-    version: "2.0",
-    author: "@RI F AT ",
+    name: "jummah",
+    version: "4.0",
+    author: "Islamick Cyber Chat",
+    category: "events",
     role: 0,
-    category: "ai",
-    shortDescription: {
-      en: "Talk to Character AI with custom style"
-    }
+    description: "Jummah Mubarak Auto Reply"
   },
 
-  onStart: async function ({ message, event, args, commandName }) {
-    const userId = event.senderID;
-    const userData = JSON.parse(fs.readFileSync(dataPath));
-
-    // Handle: /cai set <character>
-    if (args[0] === "set" && args[1]) {
-      const style = args.slice(1).join("_");
-      userData[userId] = style;
-      fs.writeFileSync(dataPath, JSON.stringify(userData, null, 2));
-      return message.reply(`✅Character set to: ${style.replace(/_/g, " ")}`);
-    }
-
-    const prompt = args.join(" ");
-    if (!prompt) {
-      return message.reply("❓ Please enter a message or set a style using:\n/cai set <character>");
-    }
-
-    const style = userData[userId] || "ichigo_kurosakifrom_bleach";
-
+  onStart: async ({ api, event, threadsData, message, args }) => {
     try {
-      const res = await axios.get(
-        `https://character-ai-1.onrender.com/chat?message=${encodeURIComponent(prompt)}&style=${encodeURIComponent(style)}`
+      const threadID = event.threadID;
+      const body = String(event.body || "").trim();
+      const action = String(args[0] || "").toLowerCase();
+
+      // =========================
+      // JUMMAH ON
+      // =========================
+      if (action === "on") {
+        const threadData = await threadsData.get(threadID);
+        const data = threadData.data || {};
+
+        data.jummah = true;
+
+        await threadsData.set(threadID, {
+          data: data
+        });
+
+        return message.send(
+          "🕌🌸 JUMMAH MUBARAK 🌸🕌\n\n" +
+          "✅ Jummah Auto Reply চালু হয়েছে!\n\n" +
+          "এখন কেউ \"জুম্মাহ মুবারক\" লিখলে\n" +
+          "Auto Reply যাবে। 🤲"
+        );
+      }
+
+      // =========================
+      // JUMMAH OFF
+      // =========================
+      if (action === "off") {
+        const threadData = await threadsData.get(threadID);
+        const data = threadData.data || {};
+
+        data.jummah = false;
+
+        await threadsData.set(threadID, {
+          data: data
+        });
+
+        return message.send(
+          "🕌🌸 JUMMAH MUBARAK 🌸🕌\n\n" +
+          "❌ Jummah Auto Reply বন্ধ হয়েছে!"
+        );
+      }
+
+      // =========================
+      // STATUS
+      // =========================
+      if (action === "status") {
+        const threadData = await threadsData.get(threadID);
+        const data = threadData.data || {};
+
+        return message.send(
+          data.jummah === true
+            ? "🕌 Jummah Auto Reply: ✅ ON"
+            : "🕌 Jummah Auto Reply: ❌ OFF"
+        );
+      }
+
+      // =========================
+      // AUTO REPLY
+      // =========================
+      if (
+        body !== "জুম্মাহ মুবারক" &&
+        body !== "জুম্মা মুবারক"
+      ) {
+        return;
+      }
+
+      const threadData = await threadsData.get(threadID);
+      const data = threadData.data || {};
+
+      // OFF থাকলে reply করবে না
+      if (data.jummah !== true) return;
+
+      return message.send(
+        "🕌🌸 𝗝𝗨𝗠𝗠𝗔𝗛 𝗠𝗨𝗕𝗔𝗥𝗔𝗞 🌸🕌\n\n" +
+        "🤍 আসসালামু আলাইকুম 🤍\n\n" +
+        "🤲 আল্লাহ আমাদের সকলের দোয়া কবুল করুন।\n" +
+        "🕋 আল্লাহ আমাদের সবাইকে হেদায়েত দান করুন।\n" +
+        "🌸 জুম্মাহর দিনটি বরকতময় হোক।"
       );
 
-      const reply = res.data?.reply?.replace(/^"|"$/g, "") || "⚠️ No reply.";
-      message.reply(
-        { body: reply },
-        (err, info) => {
-          if (!err) {
-            global.GoatBot.onReply.set(info.messageID, {
-              commandName,
-              messageID: info.messageID,
-              author: userId
-            });
-          }
-        }
-      );
     } catch (error) {
-      console.error(error.message);
-      message.reply("❌ Failed to contact Character AI.");
-    }
-  },
+      console.error("JUMMAH ERROR:", error);
 
-  onReply: async function ({ message, event, Reply, args }) {
-    const { author, commandName } = Reply;
-    if (event.senderID !== author) return;
-
-    const userData = JSON.parse(fs.readFileSync(dataPath));
-    const userId = event.senderID;
-    const style = userData[userId] || "ichigo_kurosakifrom_bleach";
-
-    const prompt = args.join(" ");
-    if (!prompt) return;
-
-    try {
-      const res = await axios.get(
-        `https://character-ai-1.onrender.com/chat?message=${encodeURIComponent(prompt)}&style=${encodeURIComponent(style)}`
+      return message.send(
+        "❌ Jummah command-এ সমস্যা হয়েছে!\n\n" +
+        "⚠️ " + error.message
       );
-
-      const reply = res.data?.reply?.replace(/^"|"$/g, "") || "⚠️ No reply.";
-      message.reply(
-        { body: reply },
-        (err, info) => {
-          if (!err) {
-            global.GoatBot.onReply.set(info.messageID, {
-              commandName,
-              messageID: info.messageID,
-              author: userId
-            });
-          }
-        }
-      );
-    } catch (error) {
-      console.error(error.message);
-      message.reply("❌ Failed to contact Character AI.");
     }
   }
 };
