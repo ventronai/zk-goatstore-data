@@ -1,150 +1,372 @@
 // code from goatstore
 // api: https://store.agi.bd
 const axios = require("axios");
-const fs = require("fs");
-const os = require("os");
+const fs = require("fs-extra");
 const path = require("path");
-
-const API_JSON =
-  "https://raw.githubusercontent.com/MR-MAHABUB-004/MAHABUB-BOT-STORAGE/refs/heads/main/APIURL.json";
-
-let BASE_API = null;
-
-async function getBaseApi() {
-  if (BASE_API) return BASE_API;
-  const res = await axios.get(API_JSON, { timeout: 15000 });
-  if (!res.data?.api) throw new Error("API URL not found");
-  BASE_API = String(res.data.api).replace(/\/+$/, "");
-  return BASE_API;
-}
-
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-// Upscaling takes up to 1-2 minutes, so allow a long timeout.
-// A timeout is NOT retried (retrying would just make the user wait twice as long).
-async function upscale(imageUrl) {
-  const BASE = await getBaseApi();
-  let lastErr = null;
-
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    try {
-      // Fully encode the image link ourselves (same as the manual browser test).
-      // axios `params` leaves ":" unescaped, which the API server can reject with 400.
-      const reqUrl = `${BASE}/mahabub/upscale?url=${encodeURIComponent(imageUrl)}`;
-      console.log("[4k] Request:", reqUrl);
-
-      const res = await axios.get(reqUrl, { timeout: 240000 });
-
-      console.log("[4k] Response:", JSON.stringify(res.data)?.slice(0, 500));
-
-      const d = res.data || {};
-      const out = d.image || (Array.isArray(d.images) ? d.images[0] : null);
-
-      if (d.status !== false && out) return out;
-      lastErr = new Error("API did not return an image");
-    } catch (e) {
-      lastErr = e;
-      const rb = e?.response?.data;
-      console.error(
-        `[4k] API attempt ${attempt} failed:`,
-        e?.response?.status || e?.code || "",
-        e.message,
-        rb ? (typeof rb === "string" ? rb : JSON.stringify(rb)).slice(0, 300) : ""
-      );
-      if (e.code === "ECONNABORTED" || e.code === "ETIMEDOUT") break; // don't wait another 4 minutes
-    }
-    if (attempt < 2) await wait(3000);
-  }
-
-  throw lastErr;
-}
-
-// Download the result ourselves (browser headers) and save it to a temp file.
-// Result hosts can reject the default downloader, which made the command fail.
-async function downloadImage(url, filePath) {
-  const res = await axios.get(url, {
-    responseType: "arraybuffer",
-    timeout: 60000,
-    maxRedirects: 5,
-    headers: {
-      "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
-        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
-      Referer: "https://imglarger.com/",
-      Accept: "image/*,*/*"
-    }
-  });
-
-  const type = String(res.headers["content-type"] || "");
-  if (/text\/html|application\/json/i.test(type)) {
-    throw new Error(`Result host returned ${type} instead of an image`);
-  }
-
-  const buf = Buffer.from(res.data);
-  if (buf.length < 1024) throw new Error("Downloaded image is too small");
-
-  fs.writeFileSync(filePath, buf);
-}
 
 module.exports = {
   config: {
-    name: "4k",
-    aliases: ["upscale"],
-    version: "1.7",
-    role: 0,
-    author: "NIROB TOP",
+    name: "bow2",
+    version: "2.0",
+    author: "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰",
     countDown: 5,
-    longDescription: "𝚄𝚙𝚜𝚌𝚊𝚕𝚎 𝚒𝚖𝚊𝚐𝚎𝚜 𝚝𝚘 𝟺𝙺 𝚛𝚎𝚜𝚘𝚕𝚞𝚝𝚒𝚘𝚗.",
+    role: 0,
+
+    shortDescription: {
+      en: "Image generate"
+    },
+
+    longDescription: {
+      en: "Generate a bow2 image for a mentioned, replied or specified user."
+    },
+
     category: "image",
+
     guide: {
-      en: "{pn} 𝚛𝚎𝚙𝚕𝚢 𝚝𝚘 𝚊𝚗 𝚒𝚖𝚊𝚐𝚎 𝚝𝚘 𝚞𝚙𝚜𝚌𝚊𝚕𝚎 𝚒𝚝 𝚝𝚘 𝟺𝙺 𝚛𝚎𝚜𝚘𝚕𝚞𝚝𝚒𝚘𝚗."
+      en: "{pn} @mention\n{pn} reply to a message\n{pn} UID\n{pn} Facebook profile link"
     }
   },
 
-  onStart: async function ({ message, event }) {
-    // Image can be in the replied message or in the command message itself
-    const att = event.messageReply?.attachments?.[0] || event.attachments?.[0];
+  onStart: async function ({ api, event, args }) {
+    const API_JSON_URL =
+      "https://raw.githubusercontent.com/Rahat-Islam10/-Rahat-Boss-/refs/heads/main/api.json";
 
-    if (!att || !att.url || (att.type && att.type !== "photo")) {
-      return message.reply("⚠️ | 𝙿𝚕𝚎𝚊𝚜𝚎 𝚛𝚎𝚙𝚕𝚢 𝚝𝚘 𝚊𝚗 𝚒𝚖𝚊𝚐𝚎 𝚝𝚘 𝚞𝚙𝚜𝚌𝚊𝚕𝚎 𝚒𝚝, 𝙱𝚘𝚜𝚜!");
+    // ==============================
+    // Get UID by full name
+    // ==============================
+    async function getUIDByFullName(threadID, body) {
+      if (!body || !body.includes("@")) return null;
+
+      const match = body.match(/@(.+)/);
+      if (!match) return null;
+
+      const targetName = match[1]
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+
+      try {
+        const threadInfo = await api.getThreadInfo(threadID);
+        const users = threadInfo.userInfo || [];
+
+        const user = users.find(u => {
+          if (!u.name) return false;
+
+          const fullName = u.name
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, " ");
+
+          return fullName === targetName;
+        });
+
+        return user ? user.id : null;
+      } catch (error) {
+        return null;
+      }
     }
 
-    const waitMsg = await message.reply(
-      "⏳ | 𝙿𝚕𝚜 𝚆𝟾 𝙱𝚘𝚜𝚜, 𝚞𝚙𝚜𝚌𝚊𝚕𝚒𝚗𝚐 𝚢𝚘𝚞𝚛 𝚒𝚖𝚊𝚐𝚎... 😉"
-    ).catch(() => null);
-
-    const removeWait = () => {
-      if (waitMsg?.messageID) {
-        try { message.unsend(waitMsg.messageID); } catch {}
-      }
-    };
-
-    const tmpDir = path.join(os.tmpdir(), "mahabub-bot-4k");
-    if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir, { recursive: true });
-    const filePath = path.join(tmpDir, `upscaled_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.jpg`);
-
-    let stage = "api";
-
-    try {
-      const imageUrl = await upscale(att.url);
-      console.log("[4k] Upscaled:", imageUrl);
-
-      stage = "download";
-      await downloadImage(imageUrl, filePath);
-
-      stage = "send";
-      await message.reply({
-        body: "✅ | 𝙷𝚎𝚛𝚎 𝚒𝚜 𝚢𝚘𝚞𝚛 𝟺𝙺 𝚞𝚙𝚜𝚌𝚊𝚕𝚎𝚍 𝚒𝚖𝚊𝚐𝚎, 𝙱𝚘𝚜𝚜! ✨",
-        attachment: fs.createReadStream(filePath)
+    // ==============================
+    // Get API list
+    // ==============================
+    async function getApiList() {
+      const res = await axios.get(API_JSON_URL, {
+        timeout: 15000
       });
 
-      removeWait();
+      const data = res.data || {};
+      const cmdData = data.bow2;
+
+      if (!cmdData || !cmdData.api) {
+        throw new Error('❌ "bow2" API পাওয়া যায়নি');
+      }
+
+      const apiList = [
+        cmdData.api,
+        ...(cmdData.backupApis || [])
+      ].filter(Boolean);
+
+      if (!apiList.length) {
+        throw new Error('❌ "bow2" API পাওয়া যায়নি');
+      }
+
+      return apiList;
+    }
+
+    // ==============================
+    // Generate image with fallback
+    // ==============================
+    async function generateFrameWithFallback({
+      senderID,
+      mention,
+      credit,
+      apiList
+    }) {
+      let lastError = null;
+
+      for (const baseApi of apiList) {
+        try {
+          const cleanBase = baseApi.replace(/\/+$/, "");
+
+          const apiUrl =
+            `${cleanBase}/api/frame` +
+            `?type=bow2` +
+            `&senderId=${encodeURIComponent(senderID)}` +
+            `&mentionId=${encodeURIComponent(mention)}` +
+            `&credit=${encodeURIComponent(credit)}`;
+
+          const response = await axios.get(apiUrl, {
+            timeout: 30000,
+            responseType: "json"
+          });
+
+          const data = response.data;
+
+          if (data?.image && data?.captionTemplate) {
+            const imageBuffer = Buffer.from(
+              data.image,
+              "base64"
+            );
+
+            return {
+              imageBuffer,
+              captionTemplate: data.captionTemplate
+            };
+          }
+
+          throw new Error("❌ API থেকে image পাওয়া যায়নি");
+
+        } catch (error) {
+          lastError = error;
+
+          // Authentication error হলে backup API try না করে error দেখাবে
+          if (
+            error.response?.status === 401 &&
+            error.response?.data?.error
+          ) {
+            throw new Error(error.response.data.error);
+          }
+        }
+      }
+
+      throw lastError || new Error("❌ কোনো API কাজ করছে না");
+    }
+
+    try {
+      let mention;
+
+      // ==============================
+      // 1. Reply
+      // ==============================
+      if (event.type === "message_reply") {
+        mention = event.messageReply?.senderID;
+      }
+
+      // ==============================
+      // 2. Direct mention
+      // ==============================
+      else if (
+        event.mentions &&
+        Object.keys(event.mentions).length > 0
+      ) {
+        mention = Object.keys(event.mentions)[0];
+      }
+
+      // ==============================
+      // 3. UID / Facebook link
+      // ==============================
+      else if (args && args.length > 0) {
+        const input = args[0];
+
+        if (
+          input.includes("facebook.com") ||
+          input.includes(".com/")
+        ) {
+          try {
+            mention = await api.getUID(input);
+          } catch (e) {
+            mention = null;
+          }
+        } else if (args.join(" ").includes("@")) {
+          mention = await getUIDByFullName(
+            event.threadID,
+            args.join(" ")
+          );
+        } else {
+          mention = input;
+        }
+      }
+
+      // ==============================
+      // No user
+      // ==============================
+      else {
+        return api.sendMessage(
+          "❌ 𝗣𝗹𝗲𝗮𝘀𝗲 𝗺𝗲𝗻𝘁𝗶𝗼𝗻 𝗮 𝘂𝘀𝗲𝗿\n\n" +
+          "𝗨𝘀𝗮𝗴𝗲:\n" +
+          "• bow2 @mention\n" +
+          "• Reply to a message\n" +
+          "• bow2 UID\n" +
+          "• bow2 Facebook profile link",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      // ==============================
+      // UID validation
+      // ==============================
+      if (!mention) {
+        return api.sendMessage(
+          "❌ 𝗨𝘀𝗲𝗿 𝗻𝗼𝘁 𝗳𝗼𝘂𝗻𝗱 🐸\n" +
+          "𝗣𝗹𝗲𝗮𝘀𝗲 𝗰𝗵𝗲𝗰𝗸 𝘁𝗵𝗲 𝘂𝘀𝗲𝗿 𝗽𝗿𝗼𝗳𝗶𝗹𝗲.",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      // ==============================
+      // Get target user info
+      // ==============================
+      const userInfo = await api.getUserInfo(mention);
+
+      const mentionName =
+        userInfo?.[mention]?.name || "Unknown";
+
+      const senderID = event.senderID;
+
+      const credit =
+        "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰";
+
+      // ==============================
+      // Loading message
+      // ==============================
+      const waiting = await api.sendMessage(
+        "⏳ 𝗣𝗹𝗲𝗮𝘀𝗲 𝘄𝗮𝗶𝘁....",
+        event.threadID
+      );
+
+      try {
+        // ==============================
+        // Get API
+        // ==============================
+        const apiConfigList = await getApiList();
+
+        // ==============================
+        // Generate image
+        // ==============================
+        const {
+          imageBuffer,
+          captionTemplate
+        } = await generateFrameWithFallback({
+          senderID,
+          mention,
+          credit,
+          apiList: apiConfigList
+        });
+
+        // ==============================
+        // Caption
+        // ==============================
+        const finalCaption =
+          captionTemplate.replace(
+            /{{name}}/g,
+            mentionName
+          );
+
+        // ==============================
+        // Cache folder
+        // ==============================
+        const cacheDir = path.join(
+          __dirname,
+          "cache"
+        );
+
+        await fs.ensureDir(cacheDir);
+
+        // ==============================
+        // Save image
+        // ==============================
+        const outPath = path.join(
+          cacheDir,
+          `bow2_${Date.now()}.png`
+        );
+
+        await fs.writeFile(
+          outPath,
+          imageBuffer
+        );
+
+        // ==============================
+        // Remove loading
+        // ==============================
+        try {
+          await api.unsendMessage(
+            waiting.messageID
+          );
+        } catch (e) {}
+
+        // ==============================
+        // Send image
+        // ==============================
+        const messageInfo = await api.sendMessage(
+          {
+            body: finalCaption,
+
+            mentions: [
+              {
+                tag: mentionName,
+                id: mention
+              }
+            ],
+
+            attachment:
+              fs.createReadStream(outPath)
+          },
+
+          event.threadID,
+          event.messageID
+        );
+
+        // ==============================
+        // Delete after 2 minutes
+        // ==============================
+        setTimeout(async () => {
+          try {
+            if (messageInfo?.messageID) {
+              await api.unsendMessage(
+                messageInfo.messageID
+              );
+            }
+
+            if (await fs.pathExists(outPath)) {
+              await fs.remove(outPath);
+            }
+          } catch (e) {}
+        }, 120000);
+
+      } catch (error) {
+        // Remove loading if generation failed
+        try {
+          await api.unsendMessage(
+            waiting.messageID
+          );
+        } catch (e) {}
+
+        throw error;
+      }
+
     } catch (error) {
-      console.error(`[4k] failed at "${stage}":`, error?.response?.status || "", error.message);
-      removeWait();
-      message.reply("❌ | 𝚃𝚑𝚎𝚛𝚎 𝚠𝚊𝚜 𝚊𝚗 𝚎𝚛𝚛𝚘𝚛 𝚠𝚑𝚒𝚕𝚎 𝚞𝚙𝚜𝚌𝚊𝚕𝚒𝚗𝚐 𝚢𝚘𝚞𝚛 𝚒𝚖𝚊𝚐𝚎.");
-    } finally {
-      try { if (fs.existsSync(filePath)) fs.unlinkSync(filePath); } catch {}
+      console.error(
+        "BOW2 ERROR:",
+        error
+      );
+
+      return api.sendMessage(
+        `⚠️ ${error.message || "Unknown error"}`,
+        event.threadID,
+        event.messageID
+      );
     }
   }
 };
