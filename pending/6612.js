@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const { getStreamsFromAttachment, checkAndTranslate } = global.utils;
 
 module.exports = {
