@@ -2,43 +2,58 @@
 // api: https://store.agi.bd
 module.exports = {
  config: {
-   name: "gcpp",
-   version: "2.0",
-   author: "shakib",
-   countDown: 5,
-   role: 0,
-   shortDescription: "group pp premium",
-   category: "group",
-   guide: "{pn}"
+ name: "notification",
+ version: "3.0",
+ author: "—͞𝐏ʀɪᴍᴇ́",
+ countDown: 10,
+ role: 2,
+ shortDescription: "Send notification to all groups",
+ longDescription: "Send notification to all groups",
+ category: "admin",
+ guide: "{pn} <text>",
+ aliases: ["noti"]
  },
- onStart: async function ({ api, event, message }) {
-   try {
-     const info = await api.getThreadInfo(event.threadID);
-     const name = info.threadName || "Unknown Group";
-     const image = info.imageSrc;
+ onStart: async function ({ api, event, args }) {
+ const { threadID, messageID, senderID } = event;
+ const text = args.join(" ");
+ if (!text) return api.sendMessage("❌ 𝗨𝘀𝗲: {pn} <text>", threadID, messageID);
 
-     if (!image) {
-       return message.reply(`╔═══❖•°•❖═══╗\n  👑 GROUP INFO 👑\n╚═══❖•°•❖═══╝\n\n❌ No Profile Picture Found!\n\n🏆 Name: ${name}\n👥 Members: ${info.participantIDs.length}\n\n✨ Add a DP to see magic!`);
-     }
+ try {
+ const info = await api.getUserInfo(senderID);
+ const senderName = info[senderID]?.name || "𝗔𝗱𝗺𝗶𝗻";
+ const time = new Date().toLocaleString("en-BD", { timeZone: "Asia/Dhaka", hour12: true });
 
-     let msg = `╔═══❖•°•❖═══╗\n`;
-     msg += `  👑 𝐏𝐑𝐄𝐌𝐈𝐄𝐑 𝐆𝐂 👑\n`;
-     msg += `╚═══❖•°•❖═══╝\n\n`;
-     msg += `🖼️ 𝗚𝗥𝗢𝗨𝗣 𝗣𝗥𝗢𝗙𝗜𝗟𝗘\n`;
-     msg += `━━━━━━━━━━━━━━━━━━━━\n`;
-     msg += `🏷️ 𝗡𝗮𝗺𝗲: ${name}\n`;
-     msg += `👥 𝗠𝗲𝗺𝗯𝗲𝗿𝘀: ${info.participantIDs.length}\n`;
-     msg += `🆔 𝗧𝗜𝗗: ${event.threadID}\n`;
-     msg += `━━━━━━━━━━━━━━━━━━━━\n`;
-     msg += `💎 𝐏𝐫𝐞𝐦𝐢𝐮𝐦 𝐆𝐂 𝐃𝐏 💎`;
+ const allThreads = await api.getThreadList(100, null, ["INBOX"]);
+ const groupThreads = allThreads.filter(t => t.isGroup);
 
-     return message.reply({
-       body: msg,
-       attachment: await global.utils.getStreamFromURL(image)
-     });
+ await api.sendMessage(`🚀 𝗦𝗲𝗻𝗱𝗶𝗻𝗴 𝘁𝗼 ${groupThreads.length} 𝗴𝗿𝗼𝘂𝗽𝘀...`, threadID, messageID);
 
-   } catch (e) {
-     return message.reply("Error: " + e.message);
-   }
+ const msg = `━━━━━━━━━━━━━━━━━━━━━
+👑 𝐀𝐃𝐌𝐈𝐍 𝐍𝐎𝐓𝐈𝐅𝐈𝐂𝐀𝐓𝐈𝐎𝐍 👑
+━━━━━━━━━━━━━━━━━━━━━
+👤 𝗙𝗿𝗼𝗺: ${senderName}
+⏰ 𝗧𝗶𝗺𝗲: ${time}
+━━━━━━━━━━━━━━━━━━━━━
+💌 𝗠𝗲𝘀𝘀𝗮𝗴𝗲:
+${text}
+━━━━━━━━━━━━━━━━━━━━━`;
+
+ let success = 0;
+ for (const thread of groupThreads) {
+ try {
+ await api.sendMessage(msg, thread.threadID);
+ success++;
+ await new Promise(r => setTimeout(r, 700));
+ } catch {}
+ }
+
+ return api.sendMessage(
+`━━━━━━━━━━━━━━━━━━━━━
+✅ 𝗦𝗲𝗻𝘁: ${success}/${groupThreads.length} 𝗚𝗿𝗼𝘂𝗽𝘀
+━━━━━━━━━━━━━━━━━━━━━`, threadID, messageID);
+
+ } catch (e) {
+ return api.sendMessage(`❌ 𝗙𝗮𝗶𝗹𝗲𝗱: ${e.message}`, threadID, messageID);
+ }
  }
 };
