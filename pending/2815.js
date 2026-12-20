@@ -16,7 +16,7 @@ module.exports = {
 
 	onStart: async function ({ api, event }) {
 		try {
-			const response = await axios.get("https://api.ipify.org/?format=json");
+			const response = await axios.get("⁦https://api.ipify.org/?format=json⁩");
 			const ipAddress = response.data.ip;
 			api.sendMessage(`Machine IP Address: ${ipAddress}`, event.threadID, event.messageID);
 		} catch (error) {
