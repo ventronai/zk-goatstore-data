@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const DIG = require("discord-image-generation");
 const fs = require("fs-extra");
 
