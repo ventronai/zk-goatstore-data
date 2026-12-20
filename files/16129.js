@@ -1,56 +1,134 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require("axios");
-
 module.exports = {
   config: {
-    name: "gpt4o",
-    version: "1.0",
-    author: "@RI F AT",
-    countDown: 5,
-    role: 2,
+    name: "virtual",
+    version: "2.1.0",
+    author: "Maisha Project Official",
+    countDown: 2,
+    role: 0,
+
     shortDescription: {
-      en: "Edit image with AI using GPT-4o style"
+      en: "AI Chat Assistant"
     },
+
     longDescription: {
-      en: "Reply to an image with a prompt to edit it using GPT-4o image model"
+      en: "Ask questions and get AI answers"
     },
-    category: "image",
+
+    category: "ai",
+
     guide: {
-      en: "Reply to an image with: gpt4o <your prompt>\nExample: gpt4o make it ghibli style"
+      en: "{pn} <your question>"
     }
   },
 
   onStart: async function ({ api, event, args }) {
-    const prompt = args.join(" ");
-    const { messageReply, threadID, messageID } = event;
+    const axios = require("axios");
 
-    if (!messageReply || !messageReply.attachments[0] || messageReply.attachments[0].type !== "photo") {
-      return api.sendMessage("❌ | Please reply to an image to edit it.", threadID, messageID);
+    const { threadID, messageID } = event;
+
+    // =========================
+    // CHECK QUESTION
+    // =========================
+
+    if (!args || args.length === 0) {
+      return api.sendMessage(
+        "🤖 | আপনার প্রশ্নটি লিখুন।\n\n" +
+        "📌 Example:\n" +
+        "virtual hello\n" +
+        "virtual তুমি কেমন আছো?\n" +
+        "virtual বাংলাদেশের রাজধানী কী?",
+        threadID,
+        messageID
+      );
     }
 
-    if (!prompt) return api.sendMessage("❌ | Please provide a prompt.\nExample: gpt4o make it ghibli style", threadID, messageID);
-
-    const imgUrl = messageReply.attachments[0].url;
-    const apiUrl = `https://refat-api.onrender.com/4o?img=${encodeURIComponent(imgUrl)}&prompt=${encodeURIComponent(prompt)}`;
+    const question = args.join(" ").trim();
 
     try {
-      api.sendMessage("🖼️ | Processing your image, please wait...", threadID, messageID);
+      // =========================
+      // AI REQUEST
+      // =========================
 
-      const res = await axios.get(apiUrl);
-      if (res.data.status !== "done" || !res.data.url) {
-        return api.sendMessage("⚠️ | Failed to generate the edited image.", threadID, messageID);
+      await api.sendMessage(
+        "🤖 | AI চিন্তা করছে... একটু অপেক্ষা করুন।",
+        threadID,
+        messageID
+      );
+
+      const response = await axios.post(
+        "https://vireonix.ai/v1/chat/completions",
+        {
+          model: "auto",
+
+          messages: [
+            {
+              role: "system",
+              content:
+                "You are a helpful AI assistant. " +
+                "Answer clearly and naturally. " +
+                "If the user asks in Bangla, answer in Bangla. " +
+                "If the user asks in English, answer in English."
+            },
+            {
+              role: "user",
+              content: question
+            }
+          ]
+        },
+        {
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          timeout: 60000
+        }
+      );
+
+      // =========================
+      // GET AI ANSWER
+      // =========================
+
+      const data = response.data;
+
+      const answer =
+        data?.choices?.[0]?.message?.content;
+
+      if (!answer || !String(answer).trim()) {
+        return api.sendMessage(
+          "❌ | AI কোনো উত্তর দেয়নি।",
+          threadID,
+          messageID
+        );
       }
 
-      const imgRes = await axios.get(res.data.url, { responseType: "stream" });
-      api.sendMessage({
-        body: `✨ Prompt: ${prompt}`,
-        attachment: imgRes.data
-      }, threadID, messageID);
+      // =========================
+      // SEND ANSWER
+      // =========================
 
-    } catch (e) {
-      console.error(e);
-      api.sendMessage("❌ | An error occurred while generating the image.", threadID, messageID);
+      return api.sendMessage(
+        "🤖 | 𝐕𝐈𝐑𝐓𝐔𝐀𝐋 𝐀𝐈\n\n" +
+        String(answer).trim(),
+        threadID,
+        messageID
+      );
+
+    } catch (error) {
+
+      console.error(
+        "VIRTUAL AI ERROR:",
+        error.response?.data ||
+        error.message ||
+        error
+      );
+
+      return api.sendMessage(
+        "❌ | AI-এর সাথে সংযোগ করা যাচ্ছে না।\n\n" +
+        "🔄 কিছুক্ষণ পরে আবার চেষ্টা করুন।",
+        threadID,
+        messageID
+      );
     }
   }
 };
