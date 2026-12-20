@@ -4,10 +4,10 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 module.exports = {
 	config: {
 		name: "adduser",
-		version: "2.4",
+		version: "1.4",
 		author: "NTKhang",
 		countDown: 5,
-		role: 0,
+		role: 1,
 		shortDescription: {
 			vi: "Thêm thành viên vào box chat",
 			en: "Add user to box chat"
