@@ -1,20 +1,15 @@
 const axios = require("axios");
 
 const mahmud = async () => {
-  const base = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
+  const base = await axios.get("https://raw.githubusercontent.com/mahmudx7/exe/main/baseApiUrl.json");
   return base.data.mahmud;
 };
-
-/**
-* @author MahMUD
-* @author: do not delete it
-*/
 
 module.exports = {
   config: {
     name: "football2",
     aliases: ["fball2", "footqz2", "footballqz2"],
-    version: "5.7",
+    version: "1.7",
     author: "MahMUD",
     countDown: 10,
     role: 0,
