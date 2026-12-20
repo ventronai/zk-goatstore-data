@@ -1,65 +1,86 @@
-// code from goatstore
-// api: https://store.agi.bd
-const axios = require("axios");
+const Jimp = require("jimp");
+const fs = require("fs");
+const path = require("path");
+
+// 🔑 Facebook App Token
+const FB_TOKEN = "6628568379|c1e620fa708a1d5696fb991c1bde5662";
 
 module.exports = {
   config: {
-    name: "anime",
-    aliases: ["ani"],
+    name: "doublestonk",
     version: "1.0",
-    author: "‎MAHABUB + modified by NIROB",
-    countDown: 10,
+    author: "Arafat",
     role: 0,
-    shortDescription: "anime videos",
-    longDescription: "anime videos from mahabub",
-    category: "user",
-    guide: "{p}{n}rv",
+    category: "fun",
+    guide: "{pn} @user1 @user2 | reply"
   },
 
   onStart: async function ({ api, event, message }) {
-    const senderID = event.senderID;
-
-    // লোডিং মেসেজ পাঠানো
-    const loadingMessage = await message.reply({
-      body: `Loading random video... Please wait! (up to 5 sec)...
-𝐍𝐨𝐰 𝐥𝐨𝐚𝐝𝐢𝐧𝐠. . .
-█▒▒▒▒▒▒▒▒▒
-███▒▒▒▒▒▒▒
-█████▒▒▒▒▒
-██████▒▒▒▒
-████████▒▒
-██████████`,
-    });
-
-    // JSON ফাইলের URL
-    const jsonUrl = "https://raw.githubusercontent.com/nirob-kakashi66/anime_json/main/NIROB.json";
-
     try {
-      // JSON ফাইল থেকে ডাটা নিয়ে আসা
-      const response = await axios.get(jsonUrl);
-      const data = response.data;
+      const mentions = Object.keys(event.mentions);
+      const replyID = event.messageReply?.senderID;
 
-      if (!data.videos || data.videos.length === 0) {
-        return message.reply("No videos available.");
+      let id1, id2;
+
+      if (mentions.length >= 2) {
+        id1 = mentions[0];
+        id2 = mentions[1];
+      } else if (mentions.length === 1 && replyID) {
+        id1 = mentions[0];
+        id2 = replyID;
+      } else if (replyID) {
+        id1 = event.senderID;
+        id2 = replyID;
+      } else {
+        return message.reply("❌ Mention two users or reply to someone.");
       }
 
-      // এলোমেলো একটি ভিডিও লিংক নির্বাচন
-      const randomVideo = data.videos[Math.floor(Math.random() * data.videos.length)];
+      // Facebook Graph avatars
+      const avatar1 =
+        `https://graph.facebook.com/${id1}/picture?width=720&height=720&access_token=${FB_TOKEN}`;
+      const avatar2 =
+        `https://graph.facebook.com/${id2}/picture?width=720&height=720&access_token=${FB_TOKEN}`;
 
-      // এলোমেলো একটি মেসেজ নির্বাচন (যদি থাকে)
-      const randomMessage = data.messages && data.messages.length > 0
-        ? data.messages[Math.floor(Math.random() * data.messages.length)]
-        : "❰ ANIME VIDEO ❱"; // ডিফল্ট মেসেজ
+      // Load template
+      const base = await Jimp.read(
+        "https://raw.githubusercontent.com/Arafat-Core/Arafat-Temp/refs/heads/main/doubleStonk.png"
+      );
 
-      // ভিডিও পাঠানো
-      message.reply({
-        body: randomMessage,
-        attachment: await global.utils.getStreamFromURL(randomVideo),
-      });
+      // Load avatars
+      let img1 = await Jimp.read(avatar1);
+      let img2 = await Jimp.read(avatar2);
 
-    } catch (error) {
-      console.error("Error fetching video links:", error);
-      return message.reply("Failed to load video. Please try again later.");
+      // Same logic as your class
+      base.resize(577, 431);
+
+      img1.resize(140, 140).circle();
+      img2.resize(140, 140).circle();
+
+      base.composite(img2, 60, 20);
+      base.composite(img1, 0, 30);
+
+      // Save
+      const cacheDir = path.join(__dirname, "cache");
+      if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
+
+      const imgPath = path.join(
+        cacheDir,
+        `doublestonk_${id1}_${id2}.png`
+      );
+
+      await base.writeAsync(imgPath);
+
+      message.reply(
+        {
+          body: "📈 Double Stonk activated!",
+          attachment: fs.createReadStream(imgPath)
+        },
+        () => fs.unlinkSync(imgPath)
+      );
+
+    } catch (err) {
+      console.error("DOUBLESTONK CMD ERROR:", err);
+      message.reply("❌ Failed to generate image.");
     }
   }
 };
