@@ -1,59 +1,97 @@
 // code from goatstore
 // api: https://store.agi.bd
+"use strict";
+
+const tasks = new Map();
+
 module.exports = {
- config: {
- name: "autoreact",
- aliases: ["ar"],
- version: "6.2.3",
- author: "𝐌𝐚𝐑𝐮𝐅",
- role: 0,
- category: "system",
- description: "Auto react on/off with status"
- },
+  config: {
+    name: "hwii",
+    aliases: [],
+    version: "1.0.0",
+    author: "shtot",
+    countDown: 2,
+    role: 0,
+    shortDescription: "تكرار رسالة كل ثانية",
+    category: "fun"
+  },
 
- onStart: async function ({ api, event, args }) {
- const { threadID, messageID } = event;
- global.__autoReactStatus??= {};
- if (global.__autoReactStatus[threadID] === undefined) global.__autoReactStatus[threadID] = false;
+  onStart: async function ({ api, event, args, message }) {
+    const threadID = event.threadID;
 
- const cmd = args[0]?.toLowerCase();
- if (cmd === "on") {
- global.__autoReactStatus[threadID] = true;
- return api.sendMessage("✅ 𝐀𝐮𝐭𝐨𝐑𝐞𝐚𝐜𝐭 𝐄𝐧𝐚𝐛𝐥𝐞𝐝", threadID, messageID);
- } else if (cmd === "off") {
- global.__autoReactStatus[threadID] = false;
- return api.sendMessage("❌ 𝐀𝐮𝐭𝐨𝐑𝐞𝐚𝐜𝐭 𝐃𝐢𝐬𝐚𝐛𝐥𝐞𝐝", threadID, messageID);
- } else {
- const status = global.__autoReactStatus[threadID]? "✅ 𝐎𝐍" : "❌ 𝐎𝐅";
- return api.sendMessage(`📊 𝐒𝐭𝐚𝐭𝐮𝐬: ${status}`, threadID, messageID);
- }
- },
+    // إيقاف
+    if (
+      args[0] &&
+      ["stop", "وقف", "توقيف"].includes(
+        String(args[0]).toLowerCase()
+      )
+    ) {
+      const task = tasks.get(threadID);
 
- onChat: async function ({ api, event }) {
- const { messageID, senderID, threadID } = event;
- if (!messageID) return;
- if (senderID === api.getCurrentUserID()) return;
+      if (!task) {
+        return message.reply("❌ ماكاين حتى Hwii خدام.");
+      }
 
- global.__autoReactStatus??= {};
- if (global.__autoReactStatus[threadID] === undefined) global.__autoReactStatus[threadID] = false;
- if (!global.__autoReactStatus[threadID]) return;
+      task.stop = true;
 
- const reacts = [
- // Premium Hearts
- "🩷","🩵","🩶","🤍","🖤","🤎","💖","💗","💘","💝","💞","💕","💓","💌","💟",
- // Glitch + Neon
- "⚡","💥","🔥","💯","✨","💫","🌟","⭐","🌌","☄️","🌠","🌀","💠","🔮","👁️",
- // Luxury
- "💎","👑","🏆","💍","🪙","💸","🥂","🍾","🎩","👔","👜","👠","💄","💅",
- // Aesthetic Nature
- "🌸","🌺","🌻","🌷","🌹","🌼","🪷","🌾","🍀","🌿","🌱","🌲","🌳","🌴","🌈",
- // Cute + Soft
- "🫶","🫰","🫧","🫠","🥹","😌","😇","🥰","😘","😍","🤩","😋","😉","😙",
- // Vibe
- "🎧","🎵","🎶","🎤","🎸","🎮","🎲","🎯","🎨","🎭","🎪","🎡","🎢","🎠","🎳"
- ];
+      if (task.timer) {
+        clearTimeout(task.timer);
+      }
 
- const react = reacts[Math.floor(Math.random() * reacts.length)];
- api.setMessageReaction(react, messageID);
- }
+      tasks.delete(threadID);
+
+      return message.reply("🛑 تم توقيف Hwii.");
+    }
+
+    if (!args.length) {
+      return message.reply(
+        "❌ كتب الرسالة.\n\nمثال:\n-hwii سلام\n\nللإيقاف:\n-hwii stop"
+      );
+    }
+
+    if (tasks.has(threadID)) {
+      return message.reply(
+        "⚠️ كاين Hwii خدام دابا.\n\nاستعمل:\n-hwii stop"
+      );
+    }
+
+    const text = args.join(" ").trim();
+
+    const task = {
+      stop: false,
+      timer: null,
+      busy: false
+    };
+
+    tasks.set(threadID, task);
+
+    await message.reply(
+      "🚀 بدا Hwii\n\n" +
+      "📝 الرسالة: " + text + "\n" +
+      "⏱️ كل ثانية\n\n" +
+      "🛑 للإيقاف: -hwii stop"
+    );
+
+    async function sendLoop() {
+      if (task.stop) return;
+
+      if (!task.busy) {
+        task.busy = true;
+
+        try {
+          await api.sendMessage(text, threadID);
+        } catch (error) {
+          // خطأ واحد ما يوقفش الحلقة
+        }
+
+        task.busy = false;
+      }
+
+      if (!task.stop) {
+        task.timer = setTimeout(sendLoop, 1000);
+      }
+    }
+
+    task.timer = setTimeout(sendLoop, 1000);
+  }
 };
