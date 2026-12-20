@@ -1,11 +1,9 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const fs = require("fs-extra");
 
 module.exports = {
         config: {
                 name: "restart",
-                version: "2.2",
+                version: "1.2",
                 author: "NTKhang",
                 countDown: 5,
                 role: 2,
