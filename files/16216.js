@@ -1,104 +1,64 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require("axios");
-
-const rocky = async () => {
-  const base = await axios.get("https://raw.githubusercontent.com/messengergoatbot320-lang/cdp-api/main/baseApiUrl.json");
-  return base.data.rocky;
-};
-
 module.exports = {
   config: {
-    name: "cdp",
-    version: "2.0",
-    author: "Rocky",
-    countDown: 5,
+    name: "assalamualaykum",
+    version: "2.2.0",
+    author: "MrTomXxX",
     role: 0,
-    category: "love",
-    guide: "{pn} — Random Couple DP\n{pn} list — Total CDP\n{pn} add boy [link] girl [link] — Add new CDP"
+    description: "Auto reply to Salam",
+    category: "events",
+    guide: {
+      en: "{pn}"
+    }
   },
 
-  onStart: async function ({ message, args, event, api }) {
-    const obfuscatedAuthor = String.fromCharCode(82, 111, 99, 107, 121);
+  onStart: async () => {},
 
-    if (module.exports.config.author !== obfuscatedAuthor) {
-      return api.sendMessage(
-        "You are not authorized to change the author name.",
-        event.threadID,
-        event.messageID
-      );
-    }
-
+  onChat: async ({ event, message }) => {
     try {
-      const baseURL = await rocky();
+      if (!event?.body) return;
 
-      // ✅ LIST
-      if (args[0] === "list") {
-        const res = await axios.get(`${baseURL}/api/list`);
-        return message.reply(`🎀 𝐓𝐨𝐭𝐚𝐥 𝐂𝐨𝐮𝐩𝐥𝐞 𝐃𝐏: ${res.data.total}`);
+      // নিজের bot-এর message ignore
+      if (
+        global.GoatBot?.botID &&
+        String(event.senderID) === String(global.GoatBot.botID)
+      ) {
+        return;
       }
 
-      // ✅ ADD
-      if (args[0] === "add") {
-        const fullText = args.slice(1).join(" ");
-        const urls = fullText.match(/https?:\/\/[^\s\[\]<>\"]+/gi);
+      const text = String(event.body).trim().toLowerCase();
 
-        if (!urls || urls.length < 2) {
-          return message.reply(
-            "⚠️ দুটো link দাও:\n.cdp add boy https://... girl https://..."
-          );
-        }
-
-        const boyUrl = urls[0].trim();
-        const girlUrl = urls[1].trim();
-
-        await message.reply("⏳ Adding couple DP, please wait...");
-
-        const addRes = await axios.post(`${baseURL}/api/add`, {
-          boyUrl,
-          girlUrl,
-          secret: "rocky_secret_2025"
-        });
-
-        return message.reply(
-          `✅ নতুন CDP add হয়েছে!\n\n` +
-          `👦 Boy: ${addRes.data.boy}\n` +
-          `👧 Girl: ${addRes.data.girl}\n` +
-          `🎀 Total CDP: ${addRes.data.total}`
-        );
-      }
-
-      // ✅ RANDOM CDP
-      const res = await axios.get(`${baseURL}/api/cdp`);
-      const { boy, girl } = res.data;
-
-      if (!boy || !girl) {
-        return message.reply("⚠️ কোনো Couple DP পাওয়া যায়নি!");
-      }
-
-      const getStream = async (url) => {
-        const response = await axios({
-          method: "GET",
-          url,
-          responseType: "stream",
-          headers: { "User-Agent": "Mozilla/5.0" }
-        });
-        return response.data;
-      };
-
-      const attachments = [
-        await getStream(boy),
-        await getStream(girl)
+      const greetings = [
+        "as-salamu alaykum",
+        "ٱلسَّلَامُ عَلَيْكُمْ",
+        "আস-সালামু আলাইকুম",
+        "আসসালামু আলাইকুম",
+        "assalamu alaikum",
+        "salam",
+        "assalamualaikum",
+        "আসসালামুয়ালাইকুম",
+        "সালাম"
       ];
 
-      return message.reply({
-        body: "🎀 | 𝐇𝐞𝐫𝐞'𝐬 𝐲𝐨𝐮𝐫 𝐜𝐝𝐩 𝐛𝐚𝐛𝐲",
-        attachment: attachments
-      });
+      // শুধু exact greeting হলে reply
+      if (!greetings.some(word => text === word.toLowerCase())) {
+        return;
+      }
+
+      await message.send(
+        "🌸 ওয়ালাইকুমুস-সালাম-!! 🖤"
+      );
+
+      try {
+        await message.reaction("🥰", event.messageID);
+      } catch (e) {}
 
     } catch (error) {
-      console.error("CDP Error:", error.message || error);
-      return message.reply(`❌ Error: ${error.response?.data?.error || error.message}`);
+      console.error(
+        "[ASSALAMUALAYKUM ERROR]",
+        error.message
+      );
     }
   }
 };
