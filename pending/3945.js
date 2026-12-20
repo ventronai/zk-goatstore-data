@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 module.exports = {
   config: {
     name: "vaggo",
@@ -7,7 +5,7 @@ module.exports = {
     version: "2.0",
     author: "Chitron Bhattacharjee",
     role: 0,
-    category: "Tag Fun",
+    category: "fun",
     shortDescription: {
       en: "🔮 ব্যক্তিগত ভাগ্য গণনা সিস্টেম"
     },
