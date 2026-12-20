@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 14662,
+  "nextId": 14704,
   "entries": [
     {
       "id": 1229,
@@ -398,10 +398,10 @@
         "text2image"
       ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "c8399ad3e3d28752133b9b0483d630b8230a674047a39a16f898f4f47a6a2fc0",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "d78fae90deb80ee21579755ede255c66ec2b797b641d6ee2d851c3ae614be0d0",
       "createdAt": "2026-12-19T16:11:05.927Z",
-      "updatedAt": "2026-12-20T01:09:06.085Z"
+      "updatedAt": "2026-12-20T02:16:51.986Z"
     },
     {
       "id": 1535,
@@ -411,14 +411,14 @@
       "framework": "goat",
       "author": "NTKhang",
       "version": "1.2",
-      "category": "info",
+      "category": "system",
       "desc": "View threadID of your group chat",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "a093e5eb6f44432cd33ca6710e5398a0dfd53d9ecebde8fcc426238a4517cbfd",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "6921fb88fd108d9dbc46878ef25a03a8c57980d188720839da13c136e455ac3e",
       "createdAt": "2026-12-19T16:11:09.474Z",
-      "updatedAt": "2026-12-20T02:08:01.399Z"
+      "updatedAt": "2026-12-20T02:16:55.601Z"
     },
     {
       "id": 1556,
@@ -430,12 +430,16 @@
       "version": "1.2",
       "category": "box chat",
       "desc": "Unsend bot's message",
-      "aliases": [],
+      "aliases": [
+        "u",
+        "r",
+        "uns"
+      ],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "0656b36f9e64ee3b8a06e1bfe9e2887b402314cf404afe48421fcaed8b639f25",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "e9df3b94c3a44e850d5a0b5b3165e9fb2009b29bac228f886fe1c97ebf12d51a",
       "createdAt": "2026-12-19T16:11:31.436Z",
-      "updatedAt": "2026-12-20T02:08:03.000Z"
+      "updatedAt": "2026-12-20T02:17:19.384Z"
     },
     {
       "id": 1583,
@@ -2187,15 +2191,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Sandip",
-      "version": "4.6.0",
+      "version": "3.6.0",
       "category": "rank",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "f80cedb0b3776db500e467eda2ad850ff82fcf2e4101e6e86e783b2ab0d06cba",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "82b79bdb42502d30008f3b8aeef63429deb0fbf6e2df994e6adecda33d637b51",
       "createdAt": "2026-12-19T16:19:27.937Z",
-      "updatedAt": "2026-12-20T01:03:36.978Z"
+      "updatedAt": "2026-12-20T02:17:04.773Z"
     },
     {
       "id": 1976,
@@ -2204,15 +2208,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "ntkhanki",
-      "version": "4.0",
+      "version": "2.0",
       "category": "utility",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "ca889ff4ca6e7997ead8418a216596285965275cbc7187bcaf88884237576d1c",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "59ace81a8f078c1ba7cc08f986dbde49e18afa18da9816b89dfcdbca3c1ad979",
       "createdAt": "2026-12-19T16:19:36.872Z",
-      "updatedAt": "2026-12-20T01:03:38.176Z"
+      "updatedAt": "2026-12-20T02:17:15.936Z"
     },
     {
       "id": 1983,
@@ -2222,14 +2226,14 @@
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
       "version": "2.1",
-      "category": "admin",
+      "category": "box chat",
       "desc": "📊 Command usage statistics",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:rocky-bot-320/Messenger-goat-bot",
-      "codeHash": "189c79f9f9d7a031ebe92a27ecc6626c788b797f489a4aa964e677ab2c225849",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "8f41ac39ebbb51e06d0bb4e923a347ef4989d3795701eaefc17c76d5102cb7d5",
       "createdAt": "2026-12-19T16:19:44.354Z",
-      "updatedAt": "2026-12-20T01:04:07.873Z"
+      "updatedAt": "2026-12-20T02:17:27.108Z"
     },
     {
       "id": 1988,
@@ -2238,15 +2242,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "T A N J I L",
-      "version": "2.7",
+      "version": "1.7",
       "category": "utility",
       "desc": "Get current weather info with BD time, sunrise and sunset",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
-      "codeHash": "79d316094e58fa5ab5a6f8453ed04bb928a8ff95cfa95dd348f040554a8e0659",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "7682fdafd2cf0f2adb7e0749f65dd56d9c7835475d7a10b10f85d3a627ba3e1b",
       "createdAt": "2026-12-19T16:19:50.035Z",
-      "updatedAt": "2026-12-20T01:03:41.458Z"
+      "updatedAt": "2026-12-20T02:17:36.009Z"
     },
     {
       "id": 2129,
@@ -5862,7 +5866,7 @@
       "framework": "goat",
       "author": "Siam Ahmed Saan",
       "version": "1.2",
-      "category": "games",
+      "category": "game",
       "desc": "Play truth or dare",
       "aliases": [
         "tod",
@@ -5870,10 +5874,10 @@
         "tord"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "9a1dad7cbd571e1410b12a743857ac57e9150dcd13ded28f84b5ca27d8ea22e1",
+      "source": "github:SAAN-GOATBOT/SAAN7",
+      "codeHash": "601860b05aee19d357e7e8806b79f17eccd5642328bc7517c38115310f459eff",
       "createdAt": "2026-12-19T16:58:34.704Z",
-      "updatedAt": "2026-12-20T01:23:08.084Z"
+      "updatedAt": "2026-12-20T02:16:59.737Z"
     },
     {
       "id": 3773,
