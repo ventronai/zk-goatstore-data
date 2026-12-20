@@ -1,70 +1,55 @@
 // code from goatstore
 // api: https://store.agi.bd
- const axios = require("axios");
-const fs = require("fs-extra");
-const path = require("path");
+const axios = require("axios");
 
 module.exports = {
   config: {
-    name: "as",
-    version: "1.0",
-    author: "Arafat",
+    name: "iss",
+    version: "2.0.0",
+    author: "MrTomXxX",
     countDown: 5,
     role: 0,
-    shortDescription: "Generate Luminarium style AI image",
-    longDescription: "Generate an AI image using Oculux Luminarium API.",
-    category: "𝗜𝗠𝗔𝗚𝗘 𝗚𝗘𝗡𝗘𝗥𝗔𝗧𝗢𝗥",
+    shortDescription: "ISS current location",
+    longDescription: "See the current coordinates of the International Space Station.",
+    category: "tools",
     guide: {
-      en: "{pn} <prompt>",
+      en: "{pn}"
     },
+    dependencies: {
+      axios: ""
+    }
   },
 
-  onStart: async function ({ api, event, args }) {
-    const prompt = args.join(" ");
-    if (!prompt)
-      return api.sendMessage(
-        "⚠️ Please provide a prompt.\nExample: lumin 1boy, Tanjiro Kamado, flowering trees",
-        event.threadID,
-        event.messageID
+  onStart: async function ({ message }) {
+    try {
+      const response = await axios.get(
+        "http://api.open-notify.org/iss-now.json",
+        {
+          timeout: 10000
+        }
       );
 
-    // React 🪄
-    api.setMessageReaction("🪄", event.messageID, () => {}, true);
+      const data = response.data;
 
-    // Send wait message
-    api.sendMessage(
-      "Generate your image please wait...🎉",
-      event.threadID,
-      async (info) => {
-        const encodedPrompt = encodeURIComponent(prompt);
-        const url = `https://api.oculux.xyz/api/luminarium?prompt=${encodedPrompt}`;
-        const imgPath = path.join(__dirname, "cache", `lumin_${event.senderID}.png`);
-
-        try {
-          const res = await axios.get(url, { responseType: "arraybuffer" });
-          fs.writeFileSync(imgPath, res.data);
-
-          api.sendMessage(
-            {
-              body: "",
-              attachment: fs.createReadStream(imgPath),
-            },
-            event.threadID,
-            () => {
-              fs.unlinkSync(imgPath);
-              api.unsendMessage(info.messageID);
-            },
-            event.messageID
-          );
-        } catch (err) {
-          console.error("Image generation failed:", err);
-          api.sendMessage(
-            "❌ Failed to generate the image. Please try again later.",
-            event.threadID,
-            event.messageID
-          );
-        }
+      if (!data || !data.iss_position) {
+        return message.reply("❌ | ISS location পাওয়া যায়নি।");
       }
-    );
-  },
+
+      const latitude = data.iss_position.latitude;
+      const longitude = data.iss_position.longitude;
+
+      const msg =
+        `🌌🌠🌃 | International Space Station\n\n` +
+        `📍 Current Location:\n` +
+        `• Latitude: ${latitude}\n` +
+        `• Longitude: ${longitude}`;
+
+      return message.reply(msg);
+    } catch (error) {
+      console.error("ISS Error:", error);
+      return message.reply(
+        "❌ | International Space Station-এর বর্তমান location আনতে সমস্যা হয়েছে।"
+      );
+    }
+  }
 };
