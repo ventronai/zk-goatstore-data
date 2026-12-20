@@ -1,184 +1,131 @@
 // code from goatstore
 // api: https://store.agi.bd
-
 const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
-
-const DATA_DIR = path.join(__dirname, "..", "data");
-const STATUS_FILE = path.join(DATA_DIR, "emojivoice_status.json");
-const CACHE_DIR = path.join(__dirname, "..", "cache", "emojivoice");
-
-// Author: Ariyan
-
-const EMOJI_AUDIO_MAP = {
-  "🥱": ["https://files.catbox.moe/9pou40.mp3", "https://files.catbox.moe/60cwcg.mp3"],
-  "😁": ["https://files.catbox.moe/60cwcg.mp3"],
-  "😌": ["https://files.catbox.moe/epqwbx.mp3"],
-  "🥺": ["https://files.catbox.moe/wc17iq.mp3", "https://files.catbox.moe/dv9why.mp3"],
-  "🤭": ["https://files.catbox.moe/cu0mpy.mp3"],
-  "😅": ["https://files.catbox.moe/jl3pzb.mp3"],
-  "😏": ["https://files.catbox.moe/z9e52r.mp3"],
-  "😞": ["https://files.catbox.moe/tdimtx.mp3"],
-  "🤫": ["https://files.catbox.moe/0uii99.mp3"],
-  "🍼": ["https://files.catbox.moe/p6ht91.mp3"],
-  "🤔": ["https://files.catbox.moe/hy6m6w.mp3"],
-  "🥰": ["https://files.catbox.moe/dv9why.mp3"],
-  "🤦": ["https://files.catbox.moe/ivlvoq.mp3"],
-  "😘": ["https://files.catbox.moe/sbws0w.mp3", "https://files.catbox.moe/37dqpx.mp3"],
-  "😑": ["https://files.catbox.moe/p78xfw.mp3"],
-  "😢": ["https://files.catbox.moe/shxwj1.mp3"],
-  "🙊": ["https://files.catbox.moe/3bejxv.mp3"],
-  "🤨": ["https://files.catbox.moe/4aci0r.mp3"],
-  "😡": ["https://files.catbox.moe/shxwj1.mp3", "https://files.catbox.moe/h9ekli.mp3"],
-  "🤬": ["https://files.catbox.moe/shxwj1.mp3", "https://files.catbox.moe/h9ekli.mp3"],
-  "🙈": ["https://files.catbox.moe/3qc90y.mp3"],
-  "😍": ["https://files.catbox.moe/qjfk1b.mp3"],
-  "😭": ["https://files.catbox.moe/itm4g0.mp3"],
-  "😱": ["https://files.catbox.moe/mu0kka.mp3"],
-  "😻": ["https://files.catbox.moe/y8ul2j.mp3"],
-  "😿": ["https://files.catbox.moe/tqxemm.mp3"],
-  "💔": ["https://files.catbox.moe/6yanv3.mp3"],
-  "🤣": ["https://files.catbox.moe/2sweut.mp3", "https://files.catbox.moe/jl3pzb.mp3"],
-  "🥹": ["https://files.catbox.moe/jf85xe.mp3"],
-  "😩": ["https://files.catbox.moe/b4m5aj.mp3"],
-  "🫣": ["https://files.catbox.moe/ttb6hi.mp3"],
-  "🐸": ["https://files.catbox.moe/utl83s.mp3", "https://files.catbox.moe/sg6ugl.mp3"],
-  "💋": ["https://files.catbox.moe/37dqpx.mp3"],
-  "🫦": ["https://files.catbox.moe/61w3i0.mp3"],
-  "😴": ["https://files.catbox.moe/rm5ozj.mp3"],
-  "🙏": ["https://files.catbox.moe/7avi7u.mp3"],
-  "😼": ["https://files.catbox.moe/4oz916.mp3"],
-  "🖕": ["https://files.catbox.moe/593u3j.mp3", "https://files.catbox.moe/dtua60.mp3"],
-  "🥵": ["https://files.catbox.moe/l90704.mp3"],
-  "🙂": ["https://files.catbox.moe/4oks08.mp3"],
-  "😒": ["https://files.catbox.moe/mt5il0.mp3"],
-  "😓": ["https://files.catbox.moe/zh3mdg.mp3"],
-  "🤧": ["https://files.catbox.moe/zh3mdg.mp3"],
-  "🙄": ["https://files.catbox.moe/vgzkeu.mp3"],
-  "🤪": ["https://files.catbox.moe/ihmbr7.mp3"],
-  "👍": ["https://files.catbox.moe/74bho5.mp3"]
-};
-
-async function readStatus() {
-  await fs.ensureDir(DATA_DIR);
-  return fs.readJson(STATUS_FILE).catch(() => ({}));
-}
+const { createCanvas, loadImage } = require("canvas");
 
 module.exports = {
   config: {
-    name: "emojivoice",
-    aliases: ["ev"],
-    version: "2.0.0",
-    author: "Ariyan",
-    countDown: 2,
+		shortDescription: "Spiderman (Tag Fun)", // auto-added: was missing, caused blank entry in help
+		guide: "{pn}", // auto-added: was missing, caused blank usage in help
+    name: "spiderman",
+    version: "3.2.0",
+    author: "Hridoy",//author cng korle Tor ma re cdmu raja condom lagai 🐍 
     role: 0,
-    shortDescription: "Auto voice reply on emoji",
-    category: "group",
-    guide: {
-      en: "{pn} on\n{pn} off"
-    }
+    category: "Tag Fun"
   },
 
-  onStart: async function ({ event, args, message }) {
-    const threadID = event.threadID;
-    const cmd = (args[0] || "").toLowerCase();
-
-    if (cmd !== "on" && cmd !== "off") {
-      return message.reply(
-        "🎙️ EmojiVoice Commands\n\n" +
-        "ev on  — চালু করতে\n" +
-        "ev off — বন্ধ করতে"
-      );
-    }
-
-    const status = await readStatus();
-    status[threadID] = cmd === "on";
-
-    await fs.writeJson(STATUS_FILE, status, { spaces: 2 });
-
-    return message.reply(
-      cmd === "on"
-        ? "✅ EmojiVoice চালু হয়েছে!\nএখন নির্দিষ্ট emoji দিলে voice আসবে।"
-        : "❌ EmojiVoice বন্ধ হয়েছে।"
-    );
-  },
-
-  onChat: async function ({ api, event }) {
-    const threadID = event.threadID;
-    const messageID = event.messageID;
-    const body = event.body;
-
-    if (!body || !threadID || !messageID) return;
-
-    // Only exact emoji matches from the map are accepted.
-    const emoji = body.trim();
-    const voiceList = EMOJI_AUDIO_MAP[emoji];
-
-    if (!voiceList) return;
-
-    const status = await readStatus();
-    if (status[threadID] !== true) return;
-
-    const voiceUrl =
-      voiceList[Math.floor(Math.random() * voiceList.length)];
-
-    const tempFile = path.join(
-      CACHE_DIR,
-      `voice_${Date.now()}_${Math.random().toString(36).slice(2)}.mp3`
-    );
-
+  onStart: async function ({ message, event }) {
     try {
-      await fs.ensureDir(CACHE_DIR);
+      const mention = Object.keys(event.mentions || []);
+      let user1, user2;
 
-      const response = await axios.get(voiceUrl, {
-        responseType: "arraybuffer",
-        timeout: 30000,
-        maxContentLength: 15 * 1024 * 1024,
-        maxBodyLength: 15 * 1024 * 1024,
-        validateStatus: status => status >= 200 && status < 300
-      });
-
-      if (!response.data || response.data.byteLength === 0) {
-        throw new Error("Empty audio response");
+      if (mention.length === 0) {
+        if (event.type === "message_reply") {
+          user1 = event.senderID;
+          user2 = event.messageReply.senderID;
+        } else {
+          return message.reply("❌ Tag or reply someone.");
+        }
+      } else if (mention.length === 1) {
+        user1 = event.senderID;
+        user2 = mention[0];
+      } else {
+        user1 = mention[0];
+        user2 = mention[1];
       }
 
-      await fs.writeFile(tempFile, response.data);
+      const file = await createMeme(user1, user2);
 
-      // Send audio as a file stream and reply to the emoji.
-      await new Promise((resolve, reject) => {
-        const stream = fs.createReadStream(tempFile);
-        let finished = false;
-
-        const done = error => {
-          if (finished) return;
-          finished = true;
-          stream.destroy();
-
-          if (error) reject(error);
-          else resolve();
-        };
-
-        stream.on("error", done);
-
-        api.sendMessage(
-          {
-            body: "🎙️",
-            attachment: stream
-          },
-          threadID,
-          err => done(err || null),
-          messageID
-        );
-      });
-    } catch (error) {
-      console.error(
-        "[EmojiVoice Error]",
-        error.response?.status || error.message
+      return message.reply(
+        {
+          body: "🕷️ Spiderman meme generated!",
+          attachment: fs.createReadStream(file)
+        },
+        () => fs.removeSync(file)
       );
-    } finally {
-      await fs.remove(tempFile).catch(() => {});
+
+    } catch (err) {
+      console.error("MAIN ERROR:", err);
+      return message.reply("❌ Meme generation failed (check logs).");
     }
   }
 };
-  
+
+// ---------------- SAFE FETCH (NO BLIND FAIL) ----------------
+
+async function safeLoadImage(url, label) {
+  try {
+    const res = await axios.get(url, {
+      responseType: "arraybuffer",
+      timeout: 10000,
+      headers: {
+        "User-Agent": "Mozilla/5.0"
+      }
+    });
+
+    if (!res.data || res.data.length < 1000) {
+      throw new Error(label + " empty/invalid buffer");
+    }
+
+    return await loadImage(Buffer.from(res.data));
+
+  } catch (e) {
+    throw new Error(label + " failed: " + e.message);
+  }
+}
+
+// ---------------- AVATAR ----------------
+
+async function getAvatar(id) {
+  const fb = `https://graph.facebook.com/${id}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+
+  try {
+    return await safeLoadImage(fb, "FB avatar");
+  } catch (e) {
+    const fallback = `https://api.dicebear.com/7.x/avataaars/png?seed=${id}`;
+    return await safeLoadImage(fallback, "Fallback avatar");
+  }
+}
+
+// ---------------- MEME ENGINE ----------------
+
+async function createMeme(one, two) {
+  const cache = path.join(__dirname, "cache");
+  if (!fs.existsSync(cache)) fs.mkdirSync(cache);
+
+  const out = path.join(cache, `spiderman_${Date.now()}.png`);
+
+  const bgUrl = "https://i.imgur.com/68pVeTt.jpeg";
+
+  const [av1, av2, bg] = await Promise.all([
+    getAvatar(one),
+    getAvatar(two),
+    safeLoadImage(bgUrl, "Background")
+  ]);
+
+  const canvas = createCanvas(1440, 1080);
+  const ctx = canvas.getContext("2d");
+
+  ctx.drawImage(bg, 0, 0, 1440, 1080);
+
+  const drawCircle = (img, x, y, size) => {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(img, x, y, size, size);
+    ctx.restore();
+  };
+
+  drawCircle(av1, 325, 110, 170);
+  drawCircle(av2, 1000, 95, 170);
+
+  const buffer = canvas.toBuffer("image/png");
+
+  fs.writeFileSync(out, buffer);
+
+  return out;
+}
