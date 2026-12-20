@@ -1,45 +1,123 @@
 // code from goatstore
 // api: https://store.agi.bd
+const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+
 module.exports = {
   config: {
-    name: "clear",
+    name: "married",
     aliases: [],
-    author: "ariyan",
-    version: "2.1",
-    cooldowns: 5,
+    version: "2.0",
+    author: "Hridoy",
+    countDown: 5,
     role: 0,
-    shortDescription: {
-      en: "𝙐𝙣𝙨𝙚𝙣𝙩 𝙖𝙡𝙡 𝙢𝙚𝙨𝙨𝙖𝙜𝙚𝙨 𝙨𝙚𝙣𝙩 𝙗𝙮 𝙩𝙝𝙚 𝙗𝙤𝙩"
-    },
-    longDescription: {
-      en: "𝙐𝙣𝙨𝙚𝙣𝙩 𝙖𝙡𝙡 𝙢𝙚𝙨𝙨𝙖𝙜𝙚𝙨 𝙨𝙚𝙣𝙩 𝙗𝙮 𝙩𝙝𝙚 𝙗𝙤𝙩 𝙞𝙣 𝙩𝙝𝙚 𝙘𝙪𝙧𝙧𝙚𝙣𝙩 𝙩𝙝𝙧𝙚𝙖𝙙"
-    },
-    category: "𝗕𝗢𝗫",
+    shortDescription: "Generate married banner",
+    longDescription: "Generate a couple banner image using sender and target Facebook UID",
+    category: "Love",
     guide: {
-      en: "{p}{n}"
+      en: "{pn} @mention/reply"
     }
   },
 
   onStart: async function ({ api, event }) {
-    const threadID = event.threadID;
+    const { threadID, messageID, mentions, messageReply, senderID } = event;
+
+    let targetID = null;
+
+    // Mention detect
+    if (mentions && Object.keys(mentions).length > 0) {
+      targetID = Object.keys(mentions)[0];
+    }
+
+    // Reply detect
+    else if (messageReply && messageReply.senderID) {
+      targetID = messageReply.senderID;
+    }
+
+    // No target
+    if (!targetID) {
+      return api.sendMessage(
+        "Please reply or mention someone......",
+        threadID,
+        messageID
+      );
+    }
+
     try {
-      const botID = await api.getCurrentUserID();
-      const messages = await api.getThreadHistory(threadID, 100);
-      
-      const botMessages = messages.filter(m => m.senderID === botID);
-      
-      for (const msg of botMessages) {
-        try {
-          await api.unsendMessage(msg.messageID);
-        } catch (e) {
-          console.error("⚠️ 𝙁𝙖𝙞𝙡𝙚𝙙 𝙩𝙤 𝙪𝙣𝙨𝙚𝙣𝙙 𝙢𝙚𝙨𝙨𝙖𝙜𝙚:", e.message);
+      // API list fetch
+      const apiList = await axios.get(
+        "https://raw.githubusercontent.com/shahadat-sahu/SAHU-API/refs/heads/main/SAHU-API.json"
+      );
+
+      const AVATAR_CANVAS_API = apiList.data.AvatarCanvas;
+
+      // Generate image
+      const res = await axios.post(
+        `${AVATAR_CANVAS_API}/api`,
+        {
+          cmd: "married",
+          senderID,
+          targetID
+        },
+        {
+          responseType: "arraybuffer",
+          timeout: 30000
         }
+      );
+
+      // Cache folder create
+      const cacheDir = path.join(__dirname, "cache");
+
+      if (!fs.existsSync(cacheDir)) {
+        fs.mkdirSync(cacheDir, { recursive: true });
       }
-      
-      await api.sendMessage("✅ 𝘼𝗹𝗹 𝗯𝗼𝘁 𝗺𝗲𝘀𝘀𝗮𝗴𝗲𝘀 𝗵𝗮𝘃𝗲 𝗯𝗲𝗲𝗻 𝘂𝗻𝘀𝗲𝗻𝘁.", threadID);
+
+      const imgPath = path.join(
+        cacheDir,
+        `married_${senderID}_${targetID}.png`
+      );
+
+      fs.writeFileSync(imgPath, res.data);
+
+      // Random captions
+      const captions = [
+        "💟ღــ💘তোমার ভালোবাসা, আমার জীবনের সবথেকে বড় উপহার।💘ღــ💟",
+        "তোমার চোখে তাকালেই আমার যে একটা পৃথিবীর আছে সেটা আমি সবকিছু ভুলে যাই!💚❤️‍🩹💞",
+        "তুমি আমার জীবনের সেই গল্প, যেই গল্প আমি কোন দিন শেষ করতে চাই না!🥰😘🌻",
+        "I am so lucky person! তোমার মতো একজন ভালোবাসায়ী মানুষ আমার জীবন সঙ্গী হিসাবে পেয়ে!❤️‍🩹💞🌺",
+        "I feel complete in my life, যখন ভাবি তোমার মতো একটা লক্ষ্মী মানুষ আমার জীবন সঙ্গী!💝",
+        "তোমাতে শুরু তোমাতেই শেষ, তুমি না থাকলে আমাদের গল্প এখানেই শেষ!🌺",
+        "আমি ছিলাম, আমি আছি আমি থাকবো, শুধু তোমারই জন্য!💞",
+        "❥💙══ღ══❥তোমাকে জড়িয়ে ধরার সুখ এই পৃথিবীর কোনো কিছু দিয়ে কেনা যায় না প্রিয়তমা।══ღ══❥💙❥",
+        "🌻•━এতো ভালোবাসি এতো যারে চাই…মনে হয় নাতো সে যে কাছে নাই!🌻•━",
+        "🌼══ღ══❥চলার পথে আমার হাতে তোমার হাতটা গুঁজে দিও, হাঁটতে গিয়ে হোঁচট খেলে আমায় তুমি সামলে নিও।🌼══ღ══❥",
+        "💠✦💟✦💠আমার মনে হয় আমার মনের মধ্যে একটা নরম জমিটায়, শুধু তোমার বসবাস।💠✦💟✦💠",
+        "আমার জীবনে সুখ-শান্তি লাগবে না, আমি শুধু তোমাকে চাই!🌼"
+      ];
+
+      const caption =
+        captions[Math.floor(Math.random() * captions.length)];
+
+      return api.sendMessage(
+        {
+          body: caption,
+          attachment: fs.createReadStream(imgPath)
+        },
+        threadID,
+        () => {
+          if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
+        },
+        messageID
+      );
     } catch (error) {
-      console.error("❌ 𝙀𝙧𝙧𝙤𝙧 𝙞𝙣 𝙘𝙡𝙚𝙖𝙧 𝙘𝙤𝙢𝙢𝙖𝙣𝙙:", error);
-      await api.sendMessage("❌ 𝙁𝙖𝙞𝙡𝙚𝙙 𝙩𝙤 𝙘𝙡𝙚𝙖𝙧 𝙗𝙤𝙩 𝙢𝙚𝙨𝙨𝙖𝙜𝙚𝙨.", threadID);
+      console.error(error);
+
+      return api.sendMessage(
+        "API Error Call Boss Kakashi",
+        threadID,
+        messageID
+      );
     }
   }
 };
