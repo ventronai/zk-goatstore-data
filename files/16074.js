@@ -3,86 +3,58 @@
 const fs = require("fs-extra");
 const path = require("path");
 
-const LOCK_FILE = path.join(__dirname, "cmdlock.json");
-
-// Read group lock settings
-function readLocks() {
-	try {
-		if (!fs.existsSync(LOCK_FILE)) {
-			fs.writeJsonSync(LOCK_FILE, {}, { spaces: 2 });
-		}
-		return fs.readJsonSync(LOCK_FILE);
-	} catch (err) {
-		return {};
-	}
-}
-
-// Save group lock settings
-function saveLocks(data) {
-	fs.writeJsonSync(LOCK_FILE, data, { spaces: 2 });
-}
-
 module.exports = {
-	config: {
-		name: "cmdlock",
-		aliases: ["lockcmd", "grouplock"],
-		version: "2.0.0",
-		author: "Jihad",
-		countDown: 3,
-		role: 2,
-		description: {
-			en: "Lock or unlock commands for a specific group"
-		},
-		category: "owner",
-		guide: {
-			en: "{pn} on"
-				+ "\n{pn} off"
-		}
-	},
+  config: {
+    name: "heppi2",
+    version: "3.0",
+    author: "SHAKIB",
+    countDown: 5,
+    role: 0,
+    shortDescription: { en: "Random TikTok Hot Video" },
+    category: "media",
+    guide: { en: "{pn}" }
+  },
+  onStart: async function ({ api, event }) {
+    const cacheDir = path.join(__dirname, "cache");
+    if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
 
-	// Lock/unlock current group
-	onStart: async function ({ args, message, event }) {
-		const threadID = event.threadID;
-		const action = (args[0] || "").toLowerCase();
+    const filePath = path.join(cacheDir, `heppi2_${Date.now()}.mp4`);
 
-		if (!threadID) {
-			return message.reply("❌ This command can only be used in a group.");
-		}
+    try {
+      // Random TikTok viral video search - keyword trending
+      const keywords = ["viral", "trending", "hot", "foryou", "fyp"];
+      const randomKeyword = keywords[Math.floor(Math.random() * keywords.length)];
 
-		if (!["on", "off"].includes(action)) {
-			return message.reply(
-				"𝗫 𝗜𝗻𝗰𝗼𝗿𝗿𝗲𝗰𝘁 𝗦𝘆𝗻𝘁𝗮𝘅\n"
-				+ "━━━━━━━━━━━━━━━━━\n"
-				+ "› .cmdlock on\n"
-				+ "› .cmdlock off"
-			);
-		}
+      // TikWM search API দিয়ে random video ID বের করা
+      const searchRes = await axios.get(`https://www.tikwm.com/api/feed/search?keywords=${randomKeyword}&count=20`, {
+        headers: { "User-Agent": "Mozilla/5.0" }
+      });
 
-		const locks = readLocks();
-		locks[threadID] = action === "on";
-		saveLocks(locks);
+      const videos = searchRes.data?.data?.videos;
+      if (!videos || videos.length === 0) throw new Error("TikTok video পাওয়া যায়নি, আবার Try করো");
 
-		if (action === "on") {
-			return message.reply(
-				"ᴏᴋ sɪʀ, ᴘʀɪᴠᴀᴄʏ ᴍᴏᴅᴇ ᴏɴ, ᴏɴʟʏ ᴊɪʜᴀᴅ sɪʀ ᴄᴀɴ ᴜsᴇ ᴀʟʟ ᴄᴏᴍᴍᴀɴᴅ 🖤🔐"
-			);
-		}
+      const randomVideo = videos[Math.floor(Math.random() * videos.length)];
+      const videoUrl = randomVideo.play;
+      const title = randomVideo.title || "Random TikTok Hot Video 🔥";
 
-		return message.reply(
-			"ᴏᴋ sɪʀ, ᴘʀɪᴠᴀᴄʏ ᴍᴏᴅᴇ ᴏғғ, ɴᴏᴡ ᴇᴠᴇʀʏᴏɴᴇ ᴄᴀɴ ᴜsᴇ ᴀʟʟ ᴄᴏᴍᴍᴀɴᴅ 🖤🔓"
-		);
-	},
+      const videoData = await axios.get(videoUrl, {
+        responseType: "arraybuffer",
+        timeout: 120000,
+        headers: { "User-Agent": "Mozilla/5.0" }
+      });
 
-	// Helper: check whether a group is locked
-	onChat: async function ({ event }) {
-		const threadID = event.threadID;
-		if (!threadID) return;
+      fs.writeFileSync(filePath, Buffer.from(videoData.data));
 
-		const locks = readLocks();
+      await api.sendMessage({
+        body: title,
+        attachment: fs.createReadStream(filePath)
+      }, event.threadID, () => {
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+      }, event.messageID);
 
-		// The actual command handler must enforce this setting.
-		if (locks[threadID] === true) {
-			return;
-		}
-	}
+    } catch (e) {
+      console.log(e);
+      return api.sendMessage(`❌ Failed: ${e.message} - আবার heppi2 লিখো`, event.threadID, event.messageID);
+    }
+  }
 };
