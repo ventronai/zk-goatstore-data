@@ -1,111 +1,240 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fs = require("fs-extra");
 const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+const { loadImage, createCanvas } = require("canvas");
 
 module.exports = {
   config: {
-    name: "pair2",
-    aliases: ["love", "couple", "match"],
-    version: "1.0.0",
-    author: "Sami Bhai",
-    countDown: 5,
+    name: "pori",
+    version: "2.0.0",
+    author: "omseks → Goat Bot V2",
+    countDown: 10,
     role: 0,
+
     shortDescription: {
-      en: "Random love pair matching",
-      bn: "গ্রুপ থেকে সেরা লাভ পেয়ার তৈরি করবে"
+      en: "Pori tweet post"
     },
+
     longDescription: {
-      en: "Selects two random group members and calculates their love percentage.",
-      bn: "গ্রুপ থেকে দৈবচয়ন ভিত্তিতে ২ জনকে বেছে নিয়ে ভালোবাসার শতকরা হার দেখাবে।"
+      en: "Create a Pori tweet-style image with custom text."
     },
-    category: "fun",
+
+    category: "edit-img",
+
     guide: {
-      en: "{pref}pair",
-      bn: "{pref}pair"
+      en: "{pn} [text]"
     }
   },
 
-  onStart: async function ({ api, event, threadsData, usersData }) {
-    const { threadID, messageID } = event;
+  // ═════════════════════════════════════════════
+  // 📝 TEXT WRAP FUNCTION
+  // ═════════════════════════════════════════════
+  wrapText(ctx, text, maxWidth) {
+    const words = text.split(/\s+/);
+    const lines = [];
+    let line = "";
+
+    for (const word of words) {
+      const testLine = line
+        ? `${line} ${word}`
+        : word;
+
+      if (ctx.measureText(testLine).width <= maxWidth) {
+        line = testLine;
+      } else {
+        if (line) {
+          lines.push(line);
+        }
+
+        // যদি একটি শব্দই maxWidth-এর চেয়ে বড় হয়
+        if (ctx.measureText(word).width > maxWidth) {
+          let temp = "";
+
+          for (const char of word) {
+            const test = temp + char;
+
+            if (ctx.measureText(test).width <= maxWidth) {
+              temp = test;
+            } else {
+              if (temp) lines.push(temp);
+              temp = char;
+            }
+          }
+
+          line = temp;
+        } else {
+          line = word;
+        }
+      }
+    }
+
+    if (line) {
+      lines.push(line);
+    }
+
+    return lines;
+  },
+
+  // ═════════════════════════════════════════════
+  // 🚀 COMMAND START
+  // ═════════════════════════════════════════════
+  onStart: async function ({ api, event, args }) {
+    const {
+      threadID,
+      messageID
+    } = event;
+
+    const text = args.join(" ").trim();
+
+    if (!text) {
+      return api.sendMessage(
+        "❌ ছবিতে লেখার জন্য কিছু লিখুন!\n\nউদাহরণ:\npori Hello Pori ❤️",
+        threadID,
+        messageID
+      );
+    }
+
+    const cacheDir = path.join(__dirname, "cache");
+    await fs.ensureDir(cacheDir);
+
+    const pathImg = path.join(
+      cacheDir,
+      `pori_${Date.now()}.jpg`
+    );
 
     try {
-      const threadInfo = await threadsData.get(threadID);
-      if (!threadInfo || !threadInfo.members || threadInfo.members.length < 2) {
-        return api.sendMessage("❌ পেয়ার তৈরি করার জন্য গ্রুপে অন্তত ২ জন সদস্য থাকা প্রয়োজন!", threadID, messageID);
+      // ═══════════════════════════════════════════
+      // 🖼️ DOWNLOAD BASE IMAGE
+      // ═══════════════════════════════════════════
+      const imageURL =
+        "https://i.postimg.cc/4yk8DBrh/Pics-Art-08-16-10-20-47.jpg";
+
+      const response = await axios.get(imageURL, {
+        responseType: "arraybuffer",
+        timeout: 30000,
+        headers: {
+          "User-Agent": "Mozilla/5.0"
+        }
+      });
+
+      await fs.writeFile(
+        pathImg,
+        Buffer.from(response.data)
+      );
+
+      // ═══════════════════════════════════════════
+      // 🎨 CREATE CANVAS
+      // ═══════════════════════════════════════════
+      const baseImage = await loadImage(pathImg);
+
+      const canvas = createCanvas(
+        baseImage.width,
+        baseImage.height
+      );
+
+      const ctx = canvas.getContext("2d");
+
+      ctx.drawImage(
+        baseImage,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      // ═══════════════════════════════════════════
+      // ✍️ TEXT SETTINGS
+      // ═══════════════════════════════════════════
+      let fontSize = 250;
+
+      ctx.font = `400 ${fontSize}px Arial, sans-serif`;
+
+      while (
+        ctx.measureText(text).width > 2600 &&
+        fontSize > 20
+      ) {
+        fontSize--;
+
+        ctx.font =
+          `400 ${fontSize}px Arial, sans-serif`;
       }
 
-      // ফিল্টার করে র্যান্ডম ২ জন মেম্বার সিলেক্ট করা
-      const memberIDs = threadInfo.members.map(m => m.userID);
-      const randomIndex1 = Math.floor(Math.random() * memberIDs.length);
-      let randomIndex2 = Math.floor(Math.random() * memberIDs.length);
+      ctx.fillStyle = "#000000";
+      ctx.textAlign = "start";
+      ctx.textBaseline = "alphabetic";
 
-      while (randomIndex1 === randomIndex2) {
-        randomIndex2 = Math.floor(Math.random() * memberIDs.length);
-      }
+      // ═══════════════════════════════════════════
+      // 📝 WRAP TEXT
+      // ═══════════════════════════════════════════
+      const lines = this.wrapText(
+        ctx,
+        text,
+        1160
+      );
 
-      const id1 = memberIDs[randomIndex1];
-      const id2 = memberIDs[randomIndex2];
+      // ═══════════════════════════════════════════
+      // 📌 DRAW EACH LINE
+      // ═══════════════════════════════════════════
+      const x = 60;
+      const startY = 165;
+      const lineHeight = fontSize * 1.15;
 
-      const name1 = await usersData.getName(id1) || "Facebook User";
-      const name2 = await usersData.getName(id2) || "Facebook User";
+      lines.forEach((line, index) => {
+        ctx.fillText(
+          line,
+          x,
+          startY + index * lineHeight
+        );
+      });
 
-      // ৫০% থেকে ১০০% এর মধ্যে র্যান্ডম লাভ পার্সেন্টেজ
-      const lovePercentage = Math.floor(Math.random() * 51) + 50;
+      // ═══════════════════════════════════════════
+      // 💾 SAVE IMAGE
+      // ═══════════════════════════════════════════
+      const imageBuffer = canvas.toBuffer("image/jpeg");
 
-      // বিভিন্ন রোমান্টিক মেসেজ
-      let statusText = "";
-      if (lovePercentage >= 90) statusText = "💖 সেরা জুটি! এদের ভালোবাসা অমর হয়ে থাকবে!";
-      else if (lovePercentage >= 75) statusText = "💕 অসাধারণ মানিয়েছে ২ জনকে!";
-      else statusText = "💌 চেষ্টা চালিয়ে যাও, ভবিষ্যৎ ভালো!";
+      await fs.writeFile(
+        pathImg,
+        imageBuffer
+      );
 
-      const msgText = `✨ 𝗥𝗔𝗡𝗗𝗢𝗠 𝗟𝗢𝗩𝗘 𝗣𝗔𝗜𝗥 ✨\n` +
-        `━━━━━━━━━━━━━━━━━━━\n\n` +
-        `👩‍❤️‍👨 **${name1}**  ❌  **${name2}**\n\n` +
-        `📊 𝗟𝗼𝘃𝗲 𝗣𝗲𝗿𝗰𝗲𝗻𝘁𝗮𝗴𝗲: **${lovePercentage}%**\n` +
-        `📝 **Status:** ${statusText}\n\n` +
-        `━━━━━━━━━━━━━━━━━━━\n` +
-        `👑 Created by: **Sami Bhai**`;
-
-      // দুইজনের প্রোফাইল পিকচার ডাউনলোড করে একসাথে অ্যাটাচ করা (যদি এপিআই সাপোর্ট করে)
-      const path1 = __dirname + `/cache/avatar1.png`;
-      const path2 = __dirname + `/cache/avatar2.png`;
-
-      try {
-        const img1 = (await axios.get(`https://graph.facebook.com/${id1}/picture?height=720&width=720&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`, { responseType: 'arraybuffer' })).data;
-        fs.writeFileSync(path1, Buffer.from(img1, 'utf-8'));
-
-        const img2 = (await axios.get(`https://graph.facebook.com/${id2}/picture?height=720&width=720&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`, { responseType: 'arraybuffer' })).data;
-        fs.writeFileSync(path2, Buffer.from(img2, 'utf-8'));
-
-        const attachments = [fs.createReadStream(path1), fs.createReadStream(path2)];
-
-        return api.sendMessage({
-          body: msgText,
-          attachment: attachments,
-          mentions: [
-            { tag: name1, id: id1 },
-            { tag: name2, id: id2 }
-          ]
-        }, threadID, () => {
-          if (fs.existsSync(path1)) fs.unlinkSync(path1);
-          if (fs.existsSync(path2)) fs.unlinkSync(path2);
-        }, messageID);
-
-      } catch (e) {
-        // ছবি পেতে সমস্যা হলে শুধু টেক্সট মেসেজ পাঠাবে
-        return api.sendMessage({
-          body: msgText,
-          mentions: [
-            { tag: name1, id: id1 },
-            { tag: name2, id: id2 }
-          ]
-        }, threadID, messageID);
-      }
+      // ═══════════════════════════════════════════
+      // 📤 SEND IMAGE
+      // ═══════════════════════════════════════════
+      await api.sendMessage(
+        {
+          attachment: fs.createReadStream(pathImg)
+        },
+        threadID,
+        messageID
+      );
 
     } catch (error) {
-      console.error(error);
-      return api.sendMessage("❌ লাভ পেয়ার তৈরি করতে সমস্যা হয়েছে!", threadID, messageID);
+      console.error("PORI ERROR:", error);
+
+      return api.sendMessage(
+        "❌ ছবি তৈরি করতে সমস্যা হয়েছে!\n\nকিছুক্ষণ পরে আবার চেষ্টা করুন।",
+        threadID,
+        messageID
+      );
+
+    } finally {
+      // ═══════════════════════════════════════════
+      // 🗑️ DELETE CACHE
+      // ═══════════════════════════════════════════
+      setTimeout(async () => {
+        try {
+          if (await fs.pathExists(pathImg)) {
+            await fs.remove(pathImg);
+          }
+        } catch (error) {
+          console.error(
+            "Pori cache delete error:",
+            error
+          );
+        }
+      }, 5000);
     }
   }
 };
