@@ -1,12 +1,10 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const axios = require("axios");
 
 module.exports = {
   config: {
     name: "god",
     aliases: ["210"],
-    version: "2.0",
+    version: "1.0",
     author: "〲T A N J I L ツ",
     role: 2, // Only admin can use
     shortDescription: {
