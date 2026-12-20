@@ -1,56 +1,53 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require('axios');
-const fs = require('fs');
-const path = require('path');
-
 module.exports = {
-  config: {
-    name: "hgen",
-    version: "1.0",
-    author: "@RI F AT ",
-    countDown: 5,
-    role: 0,
-    shortDescription: "Generate image from prompt",
-    longDescription: "Generate an AI image using a prompt",
-    category: "ai",
-    guide: {
-      en: "{pn} <your prompt>"
-    }
-  },
+	config: {
+		name: "groupNoti",
+		version: "1.5",
+		author: "EryXenX",
+		category: "events"
+	},
 
-  onStart: async function ({ message, args, api, event }) {
-    const prompt = args.join(" ");
-    if (!prompt) {
-      return message.reply("❌ Please enter a prompt to generate an image.");
-    }
+	onStart: async function ({ event, message, usersData }) {
+		const type = event.logMessageType;
+		const data = event.logMessageData || {};
 
-    const url = `https://hgen.onrender.com/ai?prompt=${encodeURIComponent(prompt)}`;
+		if (type === "log:thread-name") {
+			return async () => {
+				const name = data.name || data.new_name;
+				if (name) {
+					await message.send(`✨ গ্রুপের নাম পরিবর্তন হয়েছে\n➤ নতুন নাম: ${name}`);
+				} else {
+					await message.send(`✨ গ্রুপের নাম মুছে ফেলা হয়েছে`);
+				}
+			};
+		}
 
-    try {
-      const res = await axios.get(url, { responseType: 'stream' });
-      const ext = res.headers['content-type'].split('/')[1] || 'jpg';
-      const fileName = `hgen_${Date.now()}.${ext}`;
-      const filePath = path.join(__dirname, 'cache', fileName);
+		if (type === "log:thread-icon") {
+			return async () => {
+				const emoji = data.thread_icon || data.icon || "❓";
+				await message.send(`😀 গ্রুপের ইমোজি পরিবর্তন হয়েছে\n➤ নতুন ইমোজি: ${emoji}`);
+			};
+		}
 
-      const writer = fs.createWriteStream(filePath);
-      res.data.pipe(writer);
+		if (type === "log:thread-color") {
+			return async () => {
+				await message.send(`🎨 গ্রুপের থিম পরিবর্তন হয়েছে`);
+			};
+		}
 
-      writer.on('finish', () => {
-        message.reply({
-          body: `🖼️ Prompt: ${prompt}`,
-          attachment: fs.createReadStream(filePath)
-        }, () => fs.unlinkSync(filePath));
-      });
+		if (type === "log:user-nickname") {
+			return async () => {
+				const uid = data.participant_id || data.participantID;
+				const name = await usersData.getName(uid);
+				const nick = data.nickname;
 
-      writer.on('error', (err) => {
-        console.error(err);
-        message.reply("❌ Error saving the image.");
-      });
-
-    } catch (err) {
-      console.error(err.message);
-      message.reply("❌ Failed to generate image. The API might be down.");
-    }
-  }
+				if (nick) {
+					await message.send(`✏️ ${name} এর নিকনেম পরিবর্তন হয়েছে\n➤ নতুন নিকনেম: ${nick}`);
+				} else {
+					await message.send(`✏️ ${name} এর নিকনেম মুছে ফেলা হয়েছে`);
+				}
+			};
+		}
+	}
 };
