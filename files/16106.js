@@ -1,83 +1,84 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fetch = require('node-fetch');
-
-async function g() {
-    try {
-        const r = await fetch('https://onlytik.com/api/new-videos', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ limit: 10 })
-        });
-
-        if (!r.ok) {
-            throw new Error('Network response was not ok');
-        }
-
-        const b = await r.json();
-
-        if (!Array.isArray(b) || b.length === 0) {
-            throw new Error('Unexpected response format or empty array');
-        }
-
-        
-        const i = Math.floor(Math.random() * b.length);
-        const selectedVideo = {
-            url: b[i].url,
-            likes: b[i].likes
-        };
-
-        return selectedVideo;
-
-    } catch (e) {
-        console.error('Error fetching video:', e);
-        throw e;
-    }
-}
-
-function checkAuthor(author) {
-    const allowedAuthors = ["Redwan"];
-    return allowedAuthors.includes(author);
-}
-
 module.exports = {
     config: {
-        name: "onlytik",
-        aliases: ["sexvid"],
+		guide: "{pn}", // auto-added: was missing, caused blank usage in help
+        name: "friendrequest",
+        aliases: ["addfriend", "fr"],
         version: "1.0",
-        author: "Redwan",
-        role: 0,
-        shortDescription: "Get an OnlyTik video",
-        longDescription: "Fetches one OnlyTik video",
-        category: "media",
-        guide: {
-            en: "{pn}"
-        }
+        author: "Hridoy",
+        countDown: 5,
+        role: 2,
+        description: "Send friend request to everyone in all groups bot is in",
+        category: "Admin"
     },
 
-    onStart: async function ({ message }) {
-        if (!checkAuthor(this.config.author)) {
-            return message.reply("Unauthorized author.");
-        }
-
+    onStart: async function ({ message, api, event, threadsData, usersData }) {
         try {
-            const video = await g();
+            const senderID = event.senderID;
+            const delayPerUser = 500;
 
-            const stream = await global.utils.getStreamFromURL(video.url);
-            if (!stream) {
-                return message.reply("Failed to retrieve the video. Please try again.");
+            // Get all groups
+            const allThreads = (await threadsData.getAll()).filter(t => t.isGroup);
+
+            if (allThreads.length === 0) {
+                return message.reply("❌ No groups found");
             }
 
-            await message.reply({
-                body: `Here's an OnlyTik video with ${video.likes} likes:`,
-                attachment: stream
-            });
+            // Collect all unique users
+            const allUsers = new Set();
+
+            for (const thread of allThreads) {
+                if (!thread.members || thread.members.length === 0) continue;
+
+                for (const member of thread.members) {
+                    if (member.userID && member.userID != senderID && member.userID != api.getCurrentUserID()) {
+                        allUsers.add(member.userID);
+                    }
+                }
+            }
+
+            const userList = Array.from(allUsers);
+
+            if (userList.length === 0) {
+                return message.reply("❌ No users found to add");
+            }
+
+            await message.reply(`⏳ Sending friend requests to ${userList.length} users...\n\nThis will take a while...`);
+
+            let successCount = 0;
+            let failedCount = 0;
+
+            for (const userID of userList) {
+                try {
+                    await api.addFriendRequest(userID);
+                    successCount++;
+                    console.log(`✅ Friend request sent to ${userID}`);
+                } catch (e) {
+                    failedCount++;
+                    console.error(`❌ Failed to send request to ${userID}:`, e.message);
+                }
+
+                await new Promise(resolve => setTimeout(resolve, delayPerUser));
+            }
+
+            const resultMsg = `
+✅ FRIEND REQUESTS SENT!
+
+📊 Statistics:
+✅ Sent: ${successCount} users
+❌ Failed: ${failedCount} users
+👥 Total Users: ${userList.length}
+🔍 Groups Scanned: ${allThreads.length}
+
+⏰ Check your friend requests!
+            `;
+
+            message.reply(resultMsg);
 
         } catch (e) {
-            console.error("Error fetching or sending the video:", e);
-            return message.reply("An error occurred while fetching the video. Please try again later.");
+            console.error("Friend request error:", e.message);
+            message.reply("❌ Error: " + e.message);
         }
     }
 };
