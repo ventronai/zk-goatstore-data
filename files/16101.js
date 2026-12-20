@@ -4,82 +4,74 @@ const axios = require("axios");
 
 module.exports = {
   config: {
-    name: "profile2",
-    aliases: ["user", "info", "me"],
-    version: "1.0.0",
-    author: "Sami Bhai",
-    countDown: 5,
+		guide: "{pn}", // auto-added: was missing, caused blank usage in help
+    name: "punch",
+    version: "1.0",
+    author: "Hridoy",
     role: 0,
-    shortDescription: {
-      en: "Shows styled profile information",
-      bn: "ব্যবহারকারীর সুন্দর প্রোফাইল তথ্য দেখায়"
-    },
-    longDescription: {
-      en: "Displays user profile details including message rank and avatar.",
-      bn: "মেসেজ গণনা ও প্রোফাইল ছবিসহ ব্যবহারকারীর বিস্তারিত তথ্য দেখায়।"
-    },
-    category: "user",
-    guide: {
-      en: "{pref}profile [@mention / reply]",
-      bn: "{pref}profile [@মেনশন / রিপ্লাই]"
-    }
+    shortDescription: "Punch a user with gif",
+    category: "Tag Fun"
   },
 
-  onStart: async function ({ api, event, threadsData, usersData }) {
-    const { threadID, messageID, senderID, mentions, type, messageReply } = event;
+  onStart: async function ({ message, event, api }) {
+    let targetID;
+    let targetName;
+
+    const gifs = [
+        "https://i.imgur.com/Vxv2BDm.gif",
+        "https://i.imgur.com/Fp9SYZu.gif",
+        "https://i.imgur.com/clRwTqz.gif",
+        "https://i.imgur.com/8XGM9xb.gif",
+        "https://i.imgur.com/NxTxrnz.gif",
+        "https://i.imgur.com/4skd4Rm.gif" 
+        ];
+
+    // mention system
+    if (Object.keys(event.mentions || {}).length > 0) {
+      targetID = Object.keys(event.mentions)[0];
+      targetName = event.mentions[targetID];
+    }
+
+    // reply system
+    else if (event.type === "message_reply" && event.messageReply) {
+      targetID = event.messageReply.senderID;
+
+      const info = await api.getUserInfo(targetID);
+      targetName = info[targetID]?.name || "User";
+    }
+
+    if (!targetID) {
+      return message.reply("❌ Please mention or reply to someone.");
+    }
+
+    const url = gifs[Math.floor(Math.random() * gifs.length)];
+    const tag = `@${targetName}`;
 
     try {
-      // টার্গেট মেম্বার আইডি বের করা (মেনশন, রিপ্লাই বা নিজের)
-      let targetID = senderID;
-      if (type === "message_reply") {
-        targetID = messageReply.senderID;
-      } else if (Object.keys(mentions).length > 0) {
-        targetID = Object.keys(mentions)[0];
-      }
-
-      // ব্যবহারকারী ও গ্রুপের তথ্য সংগ্রহ
-      const name = await usersData.getName(targetID) || "Facebook User";
-      const threadInfo = await threadsData.get(threadID);
-      
-      let msgCount = 0;
-      let rank = "N/A";
-
-      if (threadInfo && threadInfo.members) {
-        const members = threadInfo.members.filter(m => m.count > 0);
-        members.sort((a, b) => b.count - a.count);
-        
-        const memberIndex = members.findIndex(m => m.userID === targetID);
-        if (memberIndex !== -1) {
-          rank = `#${memberIndex + 1} / ${members.length}`;
-          msgCount = members[memberIndex].count;
+      const res = await axios({
+        method: "GET",
+        url,
+        responseType: "stream",
+        timeout: 15000,
+        headers: {
+          "User-Agent": "Mozilla/5.0"
         }
-      }
+      });
 
-      // সুন্দর সাজানো টেক্সট কার্ড
-      const msgText = `🔥 𝗫𝗢𝗦𝗦 𝗨𝗦𝗘𝗥 𝗣𝗥𝗢𝗙𝗜𝗟𝗘 🔥\n` +
-        `━━━━━━━━━━━━━━━━━━━\n\n` +
-        `👤 **Name:** ${name}\n` +
-        `🆔 **UID:** ${targetID}\n` +
-        `💬 **Total Messages:** ${msgCount}\n` +
-        `🏆 **Group Rank:** ${rank}\n` +
-        `⚡ **Status:** Active Member ✨\n\n` +
-        `━━━━━━━━━━━━━━━━━━━\n` +
-        `👑 Created by: **Sami Bhai**`;
+      return message.reply({
+        body: `${tag} you got punched 👊💥`,
+        mentions: [
+          {
+            id: targetID,
+            tag: tag
+          }
+        ],
+        attachment: res.data
+      });
 
-      // এইচডি প্রোফাইল পিকচার নিয়ে আসা
-      const avatarUrl = `https://graph.facebook.com/${targetID}/picture?height=720&width=720&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
-
-      const imgStream = (await axios.get(avatarUrl, { responseType: 'stream' })).data;
-
-      return api.sendMessage({
-        body: msgText,
-        attachment: imgStream,
-        mentions: [{ tag: name, id: targetID }]
-      }, threadID, messageID);
-
-    } catch (error) {
-      console.error(error);
-      return api.sendMessage("❌ প্রোফাইল ইনফো লোড করতে সমস্যা হয়েছে!", threadID, messageID);
+    } catch (err) {
+      console.error("PUNCH GIF ERROR:", err.message || err);
+      return message.reply("❌ GIF load failed.");
     }
   }
 };
