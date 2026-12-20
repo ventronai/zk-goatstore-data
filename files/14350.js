@@ -1,92 +1,64 @@
-// code from goatstore
-// api: https://store.agi.bd
+const { getTime } = global.utils;
+
 module.exports = {
-  config: {
-    name: "pending",
-    version: "1.0",
-    author: "ArYan 🐔",
-    countDown: 5,
-    role: 2,
-    shortDescription: {
-      vi: "",
-      en: ""
-    },
-    longDescription: {
-      vi: "",
-      en: ""
-    },
-    category: "ArYan"
-  },
+	config: {
+		name: "logsbot",
+		isBot: true,
+		version: "1.4",
+		author: "NTKhang",
+		envConfig: {
+			allow: true
+		},
+		category: "events"
+	},
 
-langs: {
-    en: {
-        invaildNumber: "%1 is not an invalid number",
-        cancelSuccess: "Refused %1 thread!",
-        approveSuccess: "Approved successfully %1 threads!",
+	langs: {
+		vi: {
+			title: "====== Nhật ký bot ======",
+			added: "\n✅\nSự kiện: bot được thêm vào nhóm mới\n- Người thêm: %1",
+			kicked: "\n❌\nSự kiện: bot bị kick\n- Người kick: %1",
+			footer: "\n- User ID: %1\n- Nhóm: %2\n- ID nhóm: %3\n- Thời gian: %4"
+		},
+		en: {
+			title: "====== Bot logs ======",
+			added: "\n✅\nEvent: bot has been added to a new group\n- Added by: %1",
+			kicked: "\n❌\nEvent: bot has been kicked\n- Kicked by: %1",
+			footer: "\n- User ID: %1\n- Group: %2\n- Group ID: %3\n- Time: %4"
+		}
+	},
 
-        cantGetPendingList: "Can't get the pending list!",
-        returnListPending: "»「PENDING」«❮ The whole number of threads to approve is: %1 thread ❯\n\n%2",
-        returnListClean: "「PENDING」There is no thread in the pending list"
-    }
-  },
+	onStart: async ({ usersData, threadsData, event, api, getLang }) => {
+		if (
+			(event.logMessageType == "log:subscribe" && event.logMessageData.addedParticipants.some(item => item.userFbId == api.getCurrentUserID()))
+			|| (event.logMessageType == "log:unsubscribe" && event.logMessageData.leftParticipantFbId == api.getCurrentUserID())
+		) return async function () {
+			let msg = getLang("title");
+			const { author, threadID } = event;
+			if (author == api.getCurrentUserID())
+				return;
+			let threadName;
+			const { config } = global.GoatBot;
 
-onReply: async function({ api, event, Reply, getLang, commandName, prefix }) {
-    if (String(event.senderID) !== String(Reply.author)) return;
-    const { body, threadID, messageID } = event;
-    var count = 0;
+			if (event.logMessageType == "log:subscribe") {
+				if (!event.logMessageData.addedParticipants.some(item => item.userFbId == api.getCurrentUserID()))
+					return;
+				threadName = (await api.getThreadInfo(threadID)).threadName;
+				const authorName = await usersData.getName(author);
+				msg += getLang("added", authorName);
+			}
+			else if (event.logMessageType == "log:unsubscribe") {
+				if (event.logMessageData.leftParticipantFbId != api.getCurrentUserID())
+					return;
+				const authorName = await usersData.getName(author);
+				const threadData = await threadsData.get(threadID);
+				threadName = threadData.threadName;
+				msg += getLang("kicked", authorName);
+			}
+			const time = getTime("DD/MM/YYYY HH:mm:ss");
+			msg += getLang("footer", author, threadName, threadID, time);
 
-    if (isNaN(body) && body.indexOf("c") == 0 || body.indexOf("cancel") == 0) {
-        const index = (body.slice(1, body.length)).split(/\s+/);
-        for (const ArYanIndex of index) {
-            console.log(ArYanIndex);
-            if (isNaN(ArYanIndex) || ArYanIndex <= 0 || ArYanIndex > Reply.pending.length) return api.sendMessage(getLang("invaildNumber", ArYanIndex), threadID, messageID);
-            api.removeUserFromGroup(api.getCurrentUserID(), Reply.pending[ArYanIndex - 1].threadID);
-            count+=1;
-        }
-        return api.sendMessage(getLang("cancelSuccess", count), threadID, messageID);
-    }
-    else {
-        const index = body.split(/\s+/);
-        for (const ArYanIndex of index) {
-            if (isNaN(ArYanIndex) || ArYanIndex <= 0 || ArYanIndex > Reply.pending.length) return api.sendMessage(getLang("invaildNumber", ArYanIndex), threadID, messageID);
-            api.sendMessage(`♦⪼  𝗖óก𝕟૯τ૯𝕕  ⪻♦ 
-╭──────────────⭓
-│‣ 𝐆𝐥𝐨𝐛𝐚𝐥 𝐩𝐫𝐞𝐟𝐢𝐱: . 
-│‣ 𝐘𝐨𝐮𝐫 𝐠𝐫𝐨𝐮𝐩 𝐩𝐫𝐞𝐟𝐢𝐱: . 
-╰──────────────⭓
-╭──────────────⭓
-│➜ 𝐎𝐭𝐡𝐞𝐫 𝐃𝐞𝐭𝐚𝐢𝐥𝐬⚠️
-│Owner : アヤン
-│FB : LaFie AYan
-╰──────────────⭓`, Reply.pending[ArYanIndex - 1].threadID);
-            count+=1;
-        }
-        return api.sendMessage(getLang("approveSuccess", count), threadID, messageID);
-    }
-},
-
-onStart: async function({ api, event, getLang, commandName }) {
-  const { threadID, messageID } = event;
-
-    var msg = "", index = 1;
-
-    try {
-    var spam = await api.getThreadList(100, null, ["OTHER"]) || [];
-    var pending = await api.getThreadList(100, null, ["PENDING"]) || [];
-  } catch (e) { return api.sendMessage(getLang("cantGetPendingList"), threadID, messageID) }
-
-  const list = [...spam, ...pending].filter(group => group.isSubscribed && group.isGroup);
-
-    for (const ArYan of list) msg += `${index++}/ ${ArYan.name}(${ArYan.threadID})\n`;
-
-    if (list.length != 0) return api.sendMessage(getLang("returnListPending", list.length, msg), threadID, (err, info) => {
-    global.GoatBot.onReply.set(info.messageID, {
-            commandName,
-            messageID: info.messageID,
-            author: event.senderID,
-            pending: list
-        })
-  }, messageID);
-    else return api.sendMessage(getLang("returnListClean"), threadID, messageID);
-}
+			for (const adminID of config.adminBot)
+				api.sendMessage(msg, adminID);
+		};
+	}
 };
