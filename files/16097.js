@@ -1,70 +1,67 @@
 // code from goatstore
 // api: https://store.agi.bd
 const axios = require("axios");
+const cheerio = require("cheerio");
+const fs = require("fs");
+const path = require("path");
 
 module.exports = {
   config: {
-    name: "4k",
-    version: "1.0.5",
-    author: "Sami Bhai",
-    countDown: 5,
+		guide: "{pn}", // auto-added: was missing, caused blank usage in help
+    name: "sound",
+    version: "1.0.0",
+    author: "Hridoy",
     role: 0,
-    shortDescription: "4K Image Enhancer",
-    longDescription: "Enhance image resolution to 4K quality",
-    category: "media",
-    guide: { en: "{p}4k [reply to photo]" }
+    category: "AI",
+    shortDescription: "Get MyInstants sound as audio"
   },
 
-  onStart: async function ({ api, event, message }) {
+  onStart: async function ({ args, message }) {
+    const query = args.join(" ");
+    if (!query) return message.reply("❌ Please give a sound name");
+
     try {
-      if (event.type !== "message_reply" || !event.messageReply.attachments || event.messageReply.attachments.length === 0) {
-        return message.reply("⚠️ সামি ভাই বললেন: দয়া করে একটি ছবির রিপ্লাই দিয়ে 4k কমান্ডটি লিখুন।");
-      }
+      // 1. Search MyInstants
+      const searchUrl = `https://www.myinstants.com/en/search/?name=${encodeURIComponent(query)}`;
+      const res = await axios.get(searchUrl);
+      const $ = cheerio.load(res.data);
 
-      const attachment = event.messageReply.attachments[0];
-      if (attachment.type !== "photo") {
-        return message.reply("❌ সামি ভাই বললেন: এটি শুধুমাত্র ছবির জন্য কাজ করবে।");
-      }
+      // 2. Get first result link
+      const firstLink = $(".instant-link").attr("href");
 
-      const imageUrl = attachment.url;
-      message.reply("⏳ সামি ভাইয়ের ৪K এডিট বোট কাজ করছে, একটু অপেক্ষা করুন...");
+      if (!firstLink) return message.reply("❌ No sound found");
 
-      // Multi-API Backup Loop for 100% Reliability
-      const apis = [
-        `https://api.vyturex.com/upscale?url=${encodeURIComponent(imageUrl)}`,
-        `https://kaiz-apis.gleeze.com/api/remini?url=${encodeURIComponent(imageUrl)}`,
-        `https://api.genz-api.xyz/api/upscale?url=${encodeURIComponent(imageUrl)}`
-      ];
+      const soundPage = "https://www.myinstants.com" + firstLink;
 
-      let imgStream = null;
+      // 3. Load sound page
+      const pageRes = await axios.get(soundPage);
+      const $$ = cheerio.load(pageRes.data);
 
-      for (const apiUri of apis) {
-        try {
-          const res = await axios.get(apiUri, { timeout: 20000 });
-          const finalUrl = res.data.url || res.data.result || res.data.image_url || res.data.content;
-          
-          if (finalUrl) {
-            const streamRes = await axios.get(finalUrl, { responseType: "stream" });
-            imgStream = streamRes.data;
-            break;
-          }
-        } catch (err) {
-          continue; // Next API attempt
-        }
-      }
+      // 4. Extract MP3
+      const mp3 =
+        $$("audio source").attr("src") ||
+        $$("meta[property='og:audio']").attr("content");
 
-      if (imgStream) {
-        return message.reply({
-          body: "✨ সামি ভাইয়ের ৪K এডিটিং সম্পূর্ণ হয়েছে! 🔥",
-          attachment: imgStream
-        });
-      } else {
-        return message.reply("❌ সামি ভাই দুঃখিত! অন্য একটি ছবি দিয়ে চেষ্টা করুন।");
-      }
-    } catch (error) {
-      console.error(error);
-      return message.reply("❌ সামি ভাইয়ের প্রসেসিংয়ে সমস্যা হয়েছে।");
+      if (!mp3) return message.reply("❌ Audio not found");
+
+      const audioUrl = mp3.startsWith("http")
+        ? mp3
+        : "https://www.myinstants.com" + mp3;
+
+      // 5. Download file
+      const filePath = path.join(__dirname, "sound.mp3");
+      const audio = await axios.get(audioUrl, { responseType: "arraybuffer" });
+
+      fs.writeFileSync(filePath, audio.data);
+
+      // 6. Send audio
+      return message.reply({
+        attachment: fs.createReadStream(filePath)
+      });
+
+    } catch (err) {
+      console.log(err);
+      message.reply("❌ Error fetching sound");
     }
   }
 };
-          
