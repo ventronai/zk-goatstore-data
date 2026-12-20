@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 module.exports = {
 	config: {
 		name: "ugly",
