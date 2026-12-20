@@ -3,78 +3,274 @@
 const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
-const { getStreamFromURL } = global.utils;
-
-const OWNER_UIDS = ["100089495797706", "61568425442088"];
-const COOLDOWN_FILE = path.join(__dirname, "editpro_cooldown.json");
+const { loadImage, createCanvas } = require("canvas");
 
 module.exports = {
   config: {
-    name: "editpro",
-    version: "5.1",
-    author: "Mahi--",
+    name: "password",
+    version: "2.1.0",
+    author: "tdunguwu → Goat Bot V2",
     countDown: 10,
     role: 0,
-    shortDescription: "Edit an image using AI and a prompt",
-    longDescription: "Reply to an image with a prompt to edit it using AI.",
-    category: "image",
-    guide: "{pn} <prompt> (must reply to an image)"
+
+    shortDescription: {
+      en: "Create password image"
+    },
+
+    longDescription: {
+      en: "Create a password style image using two texts."
+    },
+
+    category: "game",
+
+    guide: {
+      en: "{pn} text 1 | text 2"
+    }
   },
 
-  onStart: async function ({ message, event, args }) {
-    const senderID = event.senderID.toString();
-    const reply = event.messageReply;
-    const prompt = args.join(" ");
+  // ═════════════════════════════════════════════
+  // 📝 TEXT WRAP
+  // ═════════════════════════════════════════════
+  wrapText(ctx, text, maxWidth) {
+    const words = text.split(/\s+/);
+    const lines = [];
+    let line = "";
 
-    if (!prompt) return message.reply("⚠️ You must provide a prompt. Example: /editpro add a cat");
-    if (!reply || !reply.attachments || reply.attachments[0].type !== "photo")
-      return message.reply("⚠️ Please reply to an image.");
+    for (const word of words) {
+      const testLine = line
+        ? `${line} ${word}`
+        : word;
 
-    if (!fs.existsSync(COOLDOWN_FILE)) fs.writeFileSync(COOLDOWN_FILE, JSON.stringify({}), "utf8");
+      if (ctx.measureText(testLine).width <= maxWidth) {
+        line = testLine;
+      } else {
+        if (line) {
+          lines.push(line);
+        }
 
-    const cooldowns = JSON.parse(fs.readFileSync(COOLDOWN_FILE));
-    const now = Date.now();
+        // বড় শব্দ হলে character অনুযায়ী ভাগ
+        if (ctx.measureText(word).width > maxWidth) {
+          let temp = "";
 
-    if (!OWNER_UIDS.includes(senderID)) {
-      const lastUsed = cooldowns[senderID] || 0;
-      const timePassed = now - lastUsed;
+          for (const char of word) {
+            const test = temp + char;
 
-      if (timePassed < 90_000) {
-        const seconds = Math.ceil((90_000 - timePassed) / 1000);
-        return message.reply(`⏳ You must wait ${seconds} seconds before using this command again.`);
+            if (
+              ctx.measureText(test).width <= maxWidth
+            ) {
+              temp = test;
+            } else {
+              if (temp) lines.push(temp);
+              temp = char;
+            }
+          }
+
+          line = temp;
+        } else {
+          line = word;
+        }
       }
-
-      cooldowns[senderID] = now;
-      fs.writeFileSync(COOLDOWN_FILE, JSON.stringify(cooldowns, null, 2));
     }
 
-    const imageUrl = reply.attachments[0].url;
-    const requestUrl = `https://egret-driving-cattle.ngrok-free.app/api/editpro2?prompt=${encodeURIComponent(prompt)}&url=${encodeURIComponent(imageUrl)}`;
+    if (line) {
+      lines.push(line);
+    }
 
-    const loadingMsg = await message.reply(`🎨 Editing image with prompt: "${prompt}"...`);
+    return lines;
+  },
+
+  // ═════════════════════════════════════════════
+  // 🚀 COMMAND
+  // ═════════════════════════════════════════════
+  onStart: async function ({ api, event, args }) {
+    const {
+      threadID,
+      messageID
+    } = event;
+
+    const input = args
+      .join(" ")
+      .trim();
+
+    // ───────────── Check Input ─────────────
+    if (!input.includes("|")) {
+      return api.sendMessage(
+        "❌ সঠিক format ব্যবহার করুন:\n\npassword Text 1 | Text 2\n\nউদাহরণ:\npassword Hello | 123456",
+        threadID,
+        messageID
+      );
+    }
+
+    const parts = input
+      .split("|")
+      .map(text => text.trim());
+
+    const text1 = parts[0];
+    const text2 = parts.slice(1).join(" | ").trim();
+
+    if (!text1 || !text2) {
+      return api.sendMessage(
+        "❌ দুই পাশে text দিতে হবে!\n\nউদাহরণ:\npassword Hello | World",
+        threadID,
+        messageID
+      );
+    }
+
+    const cacheDir = path.join(
+      __dirname,
+      "cache"
+    );
+
+    await fs.ensureDir(cacheDir);
+
+    const filePath = path.join(
+      cacheDir,
+      `password_${Date.now()}.png`
+    );
 
     try {
-      const res = await axios.get(requestUrl);
-      const finalImgUrl = res.data.image_url;
+      // ═══════════════════════════════════════════
+      // 🖼️ DOWNLOAD BASE IMAGE
+      // ═══════════════════════════════════════════
+      const imageURL =
+        "https://i.imgur.com/QkddlpG.png";
 
-      if (!finalImgUrl) throw new Error("No image URL returned from API.");
+      const response = await axios.get(
+        imageURL,
+        {
+          responseType: "arraybuffer",
+          timeout: 30000,
+          headers: {
+            "User-Agent": "Mozilla/5.0"
+          }
+        }
+      );
 
-      const img = await getStreamFromURL(finalImgUrl);
-      await message.reply({
-        body: `✅ Image Edited!\n📌 Prompt: ${prompt}`,
-        attachment: img
+      await fs.writeFile(
+        filePath,
+        Buffer.from(response.data)
+      );
+
+      // ═══════════════════════════════════════════
+      // 🎨 LOAD IMAGE
+      // ═══════════════════════════════════════════
+      const baseImage = await loadImage(
+        filePath
+      );
+
+      const canvas = createCanvas(
+        baseImage.width,
+        baseImage.height
+      );
+
+      const ctx = canvas.getContext("2d");
+
+      ctx.drawImage(
+        baseImage,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      // ═══════════════════════════════════════════
+      // ✍️ FONT
+      // ═══════════════════════════════════════════
+      ctx.font = "30px Arial";
+      ctx.fillStyle = "#000000";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+
+      const lineHeight = 35;
+
+      // ═══════════════════════════════════════════
+      // 📝 FIRST TEXT
+      // ═══════════════════════════════════════════
+      const firstLines = this.wrapText(
+        ctx,
+        text1,
+        464
+      );
+
+      firstLines.forEach((line, index) => {
+        ctx.fillText(
+          line,
+          320,
+          129 + index * lineHeight
+        );
       });
 
-    } catch (err) {
-      console.error("EditPro Error:", err.message || err);
+      // ═══════════════════════════════════════════
+      // 📝 SECOND TEXT
+      // ═══════════════════════════════════════════
+      const secondLines = this.wrapText(
+        ctx,
+        text2,
+        464
+      );
 
-      if (err.response?.data?.error === "rate_limit_exceeded") {
-        await message.reply("⏳ An image is already being processed. Please wait a moment and try again.");
-      } else {
-        await message.reply("❌ Failed to edit image. Please try again later.");
-      }
+      secondLines.forEach((line, index) => {
+        ctx.fillText(
+          line,
+          330,
+          380 + index * lineHeight
+        );
+      });
+
+      // ═══════════════════════════════════════════
+      // 💾 SAVE
+      // ═══════════════════════════════════════════
+      const buffer = canvas.toBuffer("image/png");
+
+      await fs.writeFile(
+        filePath,
+        buffer
+      );
+
+      // ═══════════════════════════════════════════
+      // 📤 SEND
+      // ═══════════════════════════════════════════
+      await api.sendMessage(
+        {
+          attachment: fs.createReadStream(
+            filePath
+          )
+        },
+        threadID,
+        messageID
+      );
+
+    } catch (error) {
+      console.error(
+        "\n========== PASSWORD ERROR ==========\n",
+        error,
+        "\n====================================\n"
+      );
+
+      return api.sendMessage(
+        `❌ Image তৈরি করতে সমস্যা হয়েছে!\n\nError: ${error.message}`,
+        threadID,
+        messageID
+      );
+
+    } finally {
+      // ═══════════════════════════════════════════
+      // 🗑️ DELETE CACHE
+      // ═══════════════════════════════════════════
+      setTimeout(async () => {
+        try {
+          if (
+            await fs.pathExists(filePath)
+          ) {
+            await fs.remove(filePath);
+          }
+        } catch (err) {
+          console.error(
+            "Cache delete error:",
+            err
+          );
+        }
+      }, 5000);
     }
-
-    await message.unsend(loadingMsg.messageID);
   }
 };
