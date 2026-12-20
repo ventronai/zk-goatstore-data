@@ -2,9 +2,9 @@ module.exports = {
  config: {
  name: "rps",
  version: "1.0",
- author: "Chitron Bhattacharjee",
+ author: "Loid",
  shortDescription: "Play rock-paper-scissors game with the bot.",
- category: "𝗙𝗨𝗡 & 𝗚𝗔𝗠𝗘",
+ category: "fun",
  guide: "{prefix}rps <rock|paper|scissors>"
  },
  onStart: async function ({ message, args }) {
