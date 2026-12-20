@@ -1,50 +1,85 @@
 // code from goatstore
 // api: https://store.agi.bd
-const scores = global.diceScores || (global.diceScores = {});
-
 module.exports = {
-  config: {
-    name: "dice",
-    version: "2.0.0",
-    author: "ariYa'n bb'z 🚩",
-    countDown: 2,
-    role: 0,
-    description: "Dice battle game",
-    category: "game",
-    guide: "{pn}"
-  },
+ config: {
+ name: "pending",
+ version: "1.0",
+ author: "—͞𝐏ʀɪᴍᴇ́",
+ countDown: 5,
+ role: 2,
+ shortDescription: "Show pending groups",
+ longDescription: "Show pending groups and approve/delete by reply",
+ category: "admin",
+ guide: "{pn} -> reply <no> or delete <no>"
+ },
 
-  onStart: async function ({ message, event }) {
-    const id = event.senderID;
-    const player = Math.floor(Math.random() * 6) + 1;
-    const bot = Math.floor(Math.random() * 6) + 1;
+ onStart: async function ({ api, event }) {
+ const { threadID } = event;
+ global.GoatBot.pendingCache = global.GoatBot.pendingCache || {};
 
-    scores[id] ??= 0;
+ const list = await api.getThreadList(100, null, ["PENDING"]);
+ const groups = list.filter(g => g.isGroup);
 
-    let result;
-    let points;
+ if (groups.length === 0) {
+ return api.sendMessage("No pending groups found", threadID);
+ }
 
-    if (player > bot) {
-      result = "🎉 YOU WIN!";
-      points = 10;
-    } else if (player < bot) {
-      result = "😢 YOU LOSE!";
-      points = -5;
-    } else {
-      result = "🤝 DRAW!";
-      points = 2;
-    }
+ let msg = `Total Pending: ${groups.length}\n\n`;
+ groups.forEach((g, i) => {
+ msg += `${i + 1}. ${g.name || "Unnamed"}\nID: ${g.threadID}\n\n`;
+ });
+ msg += `Reply this message:\n- <serial> to Approve\n- delete <serial> to Delete`;
 
-    scores[id] += points;
+ api.sendMessage(msg, threadID, (err, info) => {
+ global.GoatBot.pendingCache[info.messageID] = groups;
+ });
+ },
 
-    return message.reply(
-      `🎲 DICE BATTLE\n\n` +
-      `👤 Your Dice: 🎲 ${player}\n` +
-      `🤖 Bot Dice: 🎲 ${bot}\n\n` +
-      `${result}\n` +
-      `⭐ Points: ${points > 0 ? "+" : ""}${points}\n` +
-      `🏆 Total Score: ${scores[id]}\n\n` +
-      `🔁 আবার খেলতে: dice`
-    );
-  }
+ onChat: async function ({ api, event }) {
+ const { threadID, messageID, body, messageReply } = event;
+ if (!messageReply ||!body) return;
+
+ global.GoatBot.pendingCache = global.GoatBot.pendingCache || {};
+ const cache = global.GoatBot.pendingCache[messageReply.messageID];
+ if (!cache) return;
+
+ const args = body.trim().split(/\s+/);
+ let action = "approve";
+ let serials = [];
+
+ if (args[0].toLowerCase() === "delete" || args[0].toLowerCase() === "del" || args[0].toLowerCase() === "remove") {
+ action = "delete";
+ serials = args.slice(1).map(n => parseInt(n)).filter(n =>!isNaN(n));
+ } else {
+ serials = args.map(n => parseInt(n)).filter(n =>!isNaN(n));
+ }
+
+ if (serials.length === 0) return;
+
+ for (let num of serials) {
+ const group = cache[num - 1];
+ if (!group) {
+ await api.sendMessage(`Serial ${num} not found`, threadID, messageID);
+ continue;
+ }
+
+ if (action === "approve") {
+ try {
+ await api.handleMessageRequest(group.threadID, true);
+ await api.sendMessage(`Approved: ${num}. ${group.name || "Unnamed"}`, threadID, messageID);
+ } catch {
+ await api.sendMessage(`Failed to approve ${num}`, threadID, messageID);
+ }
+ }
+
+ if (action === "delete") {
+ try {
+ await api.handleMessageRequest(group.threadID, false);
+ await api.sendMessage(`Deleted: ${num}. ${group.name || "Unnamed"}`, threadID, messageID);
+ } catch {
+ await api.sendMessage(`Failed to delete ${num}`, threadID, messageID);
+ }
+ }
+ }
+ }
 };
