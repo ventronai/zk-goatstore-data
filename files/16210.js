@@ -1,212 +1,101 @@
 // code from goatstore
 // api: https://store.agi.bd
-// GoatBot V2 - Nickname Lock Command
-// Path: scripts/cmds/nicklock.js
-// Credit: Rocky  (author change korle command kaj korbe na)
+ module.exports = {
+  config: {
+    name: "oii",
+    version: "2.0.0",
+    author: "Shaon Ahmed",
+    countDown: 10,
+    role: 0,
+    shortDescription: "Mention করা ব্যক্তিকে ধারাবাহিক মেসেজ",
+    longDescription: "একজনকে mention করে ধারাবাহিকভাবে মেসেজ পাঠাবে",
+    category: "fun",
+    guide: {
+      en: "{pn} @mention"
+    }
+  },
 
-const crypto = require("crypto");
-const fs = require("fs");
+  onStart: async function ({ api, event }) {
 
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const mention = Object.keys(event.mentions)[0];
 
-// ================== AUTHOR PROTECTION ==================
-const _sha = s => crypto.createHash("sha256").update(String(s)).digest("hex");
-const _KEY = "e7f5d4066c9f8195959866aa6915027679384f97ed822a03b8b1b3ce4ecfae5b";
+    if (!mention) {
+      return api.sendMessage(
+        "💌 যাকে মেসেজ পাঠাতে চান তাকে @mention করুন!",
+        event.threadID
+      );
+    }
 
-// Author ta thik ache ki na 2 vabe check kore:
-//  1) runtime config theke  2) file er source code theke
-function authorOK() {
-	try {
-		if (_sha(module.exports.config.author) !== _KEY) return false;
-		const src = fs.readFileSync(__filename, "utf8");
-		const m = src.match(/author:\s*["'`]([^"'`]*)["'`]/);
-		if (!m || _sha(m[1]) !== _KEY) return false;
-		return true;
-	}
-	catch (e) {
-		return false;
-	}
-}
+    const name = event.mentions[mention];
 
-const LOCKED_MSG =
-	"╭───〔 ⛔ ACCESS DENIED 〕───╮"
-	+ "\n│ Author change kora hoyeche."
-	+ "\n│ Command ta kaj korbe na."
-	+ "\n│ Original author: Rocky"
-	+ "\n╰──────────────────────╯";
+    const messages = [
+      "Jan I Love You, মেহেদি ভালোবাসা নাও ❤️",
+      "তোমাকে দেখলে আমার এত ভালো লাগে কেন জানি আমি কিছুই বুঝতে পারি না 💚🥰",
+      "তোমার জন্য একটা লাইন—ডুবেছি আমি তোমার প্রেমের অনন্ত মায়ায় 🙈❤️🌸",
+      "দিন শেষে আমার তোমাকেই লাগবে 😽❤️",
+      "এক আকাশ সমান স্বপ্ন নিয়ে তোমাকে ভালোবাসি প্রিয় 🐰🦋🥰",
+      "ছেড়ে যাওয়ার যুগে সবার একটা থেকে যাওয়ার মানুষ হোক! 💖🌸",
+      "সত্যিকারের ভালোবাসা এমনই হয়—কেউ কাউকে ছেড়ে যায় না ❤️",
+      "ডুবেছি আমি তোমার চোখের অনন্ত মায়ায় 👀❤️‍🩹",
+      "সত্যি বলতে তোমাকে দেখলে মনটা ভালো হয়ে যায় 🙂🌸",
+      "খুব জানতে ইচ্ছে করে—আমাদের গল্পের শেষ পাতায় কী লেখা আছে! 🌸",
+      "দিন শেষে আমি আমার তোমাকেই লাগবে 😊🦋",
+      "হারিয়ে গেলে কেউ খুঁজবে না, অথচ সবাই বলে তুমি হারিয়ে গেলে খুব মিস করবে 🥀",
+      "বিশ্বাস ছাড়া ভালোবাসা অর্থহীন, আর অধিকার ছাড়া সম্পর্ক মূল্যহীন 😌🥀",
+      "নীল আকাশে তারার মেলা, মধ্য রাতে চাঁদের খেলা 🌙✨",
+      "মানসিক শান্তিই বড় শান্তি—আর সেই শান্তি প্রিয় মানুষের কাছেই পাওয়া যায় ❤️",
+      "সমবয়সী সম্পর্কগুলো অনেক সুন্দর হতে পারে 🥰❤️",
+      "আল্লাহর সৃষ্টি সবকিছুই সুন্দর, যেমন তুমি 😊🌸",
+      "খুব জানতে ইচ্ছে করে—তোমার আর আমার জীবনের শেষ পাতায় কী লেখা আছে! 💔",
+      "তুমি তার রূপের কথা বলছো, আমি তোমার হাসিতে মুগ্ধ! 🖤🌸",
+      "অনিয়মে কাছে আসা আর নিয়ম করে দূরত্ব—এভাবে ভালোবাসা টেকে না 😊",
+      "যার জন্য সবকিছু ছেড়ে দিয়েছিলাম, আজ সে অন্য কাউকে নিয়ে পরিপূর্ণ 💔🥀",
+      "আকাশ সুন্দর চাঁদ-তারায়, বাগান সুন্দর ফুলে। আমি সুন্দর তোমার প্রেমে 🦋❤️",
+      "Life is beautiful when you are with the right person 🐰✨",
+      "I love you Jan 😏❤️",
+      "একদিন সব ইচ্ছা পূর্ণতা পাবে, ইনশাআল্লাহ 🤲🌺",
+      "সময় থাকতে ভালোবাসার মানুষকে আপন করে নিতে হয় ❤️",
+      "ভালোবাসা হলো দুটি হৃদয়ের সমন্বয় ❤️",
+      "ভালোবাসা যা দেয়, তার চেয়ে বেশি কেড়ে নেয়।",
+      "ভালোবাসা বাতাসের মতো—দেখা যায় না, কিন্তু অনুভব করা যায় ❤️",
+      "ভালোবাসা পাওয়ার চেয়ে ভালোবাসা দেওয়াতেই বেশি আনন্দ।",
+      "ভালোবাসার মধ্যে কিছু পাগলামি থাকে, আর সেই পাগলামিরও কারণ থাকে 🥰",
+      "নিজেকে ভালোবাসতে শেখো, তাহলেই অন্যের ভালোবাসার মূল্য বুঝবে ❤️",
+      "ভালোবাসা কখনো এমনি এমনি শেষ হয় না; যত্নের অভাবেই দূরত্ব তৈরি হয়।",
+      "ভালোবাসা ভুলে যাওয়া সহজ নয়, সময় লাগে।",
+      "যদি তুমি আমাকে মনে রাখো, তবে অন্য কেউ ভুলে গেলেও আমার কিছু যায় আসে না ❤️",
+      "কাছে যদি না আসো, গোপন কথা বলি কেমন করে—আমার যত ভালোবাসা তোমার তরে।",
+      "সবকিছু বুঝেও তুমি অবুঝ হয়ে থাকো, তোমাকে ছাড়া যে আমি থাকতে পারি না।",
+      "তোমার মিষ্টি হাসি মনে আনন্দ জাগায় ❤️",
+      "তোমার আমার এই গল্প যেন চিরদিন অন্তরে রয় ❤️",
+      "তোমাকে প্রথম দেখার পর থেকেই মনটা কেমন যেন হয়ে গেছে 🦋",
+      "কত রাত জেগেছি তোমার কথা ভেবে ভেবে—কবে বলো তুমি আমার আপন হবে ❤️"
+    ];
 
-// ================== HELPER ==================
-// Retry soho nickname set kora
-async function forceNickname(api, nickname, threadID, uid, tries = 3) {
-	for (let i = 1; i <= tries; i++) {
-		try {
-			await api.changeNickname(nickname, threadID, uid);
-			return true;
-		}
-		catch (e) {
-			if (i === tries) {
-				console.error(`[nicklock] failed (${uid}):`, e && (e.error || e.message || e));
-				return false;
-			}
-			await sleep(800 * i);
-		}
-	}
-	return false;
-}
+    const sendMessage = (text) => {
+      api.sendMessage(
+        {
+          body: text + "\n\n" + name,
+          mentions: [
+            {
+              id: mention,
+              tag: name
+            }
+          ]
+        },
+        event.threadID
+      );
+    };
 
-module.exports = {
-	config: {
-		name: "nicklock",
-		aliases: ["nl", "locknick"],
-		version: "2.1",
-		author: "Rocky",
-		countDown: 3,
-		role: 1, // 1 = group admin (command use korar permission)
-		description: {
-			en: "Set a nickname & lock it. Nobody (even admins) can change it, only the bot"
-		},
-		category: "box chat",
-		guide: {
-			en: "   {pn} set <uid | @mention | reply> <nickname>: nickname set & lock"
-				+ "\n   {pn} off <uid | @mention | reply>: lock remove"
-				+ "\n   {pn} list: locked nickname list"
-				+ "\n   {pn} clear: shob lock remove"
-		}
-	},
+    // প্রথম মেসেজ
+    sendMessage(messages[0]);
 
-	// ================== COMMAND ==================
-	onStart: async function ({ api, event, args, message, threadsData, usersData }) {
-		if (!authorOK()) return message.reply(LOCKED_MSG);
+    // প্রতি 3 সেকেন্ড পরপর পরের মেসেজ
+    messages.slice(1).forEach((text, index) => {
+      setTimeout(() => {
+        sendMessage(text);
+      }, (index + 1) * 3000);
+    });
 
-		const { threadID, messageReply, mentions } = event;
-		const sub = (args[0] || "").toLowerCase();
-		const locks = await threadsData.get(threadID, "data.nicklock", {});
-
-		// Target user + nickname ber kora
-		const getTarget = () => {
-			let uid;
-			let rest = args.slice(1).join(" ");
-
-			if (messageReply) {
-				uid = messageReply.senderID;
-			}
-			else if (Object.keys(mentions || {}).length) {
-				uid = Object.keys(mentions)[0];
-				for (const name of Object.values(mentions))
-					rest = rest.replace(name, "");
-			}
-			else {
-				const first = rest.split(/\s+/)[0] || "";
-				if (/^\d{5,}$/.test(first)) {
-					uid = first;
-					rest = rest.slice(first.length);
-				}
-			}
-			return { uid, nickname: rest.trim() };
-		};
-
-		// ---------- SET ----------
-		if (sub === "set") {
-			const { uid, nickname } = getTarget();
-			if (!uid)
-				return message.reply("⚠️ UID dao, kauke mention koro ba reply koro.");
-			if (!nickname)
-				return message.reply("⚠️ Nickname likho.\nExample: nicklock set 1000123456789 King 👑");
-
-			const ok = await forceNickname(api, nickname, threadID, uid);
-			if (!ok)
-				return message.reply("❌ Nickname set hoyni. Bot ta ei group e ache ki na ar UID thik ki na check koro.");
-
-			locks[uid] = nickname;
-			await threadsData.set(threadID, locks, "data.nicklock");
-			const name = await usersData.getName(uid);
-
-			return message.reply(
-				"╭───〔 🔒 NICKNAME LOCKED 〕───╮"
-				+ `\n│ 👤 User : ${name}`
-				+ `\n│ 🆔 UID  : ${uid}`
-				+ `\n│ 🏷️ Nick : ${nickname}`
-				+ "\n╰──────────────────────╯"
-				+ "\n✅ Ekhon keu (admin soho) ei nickname change korte parbe na."
-			);
-		}
-
-		// ---------- OFF ----------
-		if (sub === "off" || sub === "remove") {
-			const { uid } = getTarget();
-			if (!uid)
-				return message.reply("⚠️ UID dao, kauke mention koro ba reply koro.");
-			if (!locks[uid])
-				return message.reply("⚠️ Ei user er nickname lock kora nai.");
-
-			delete locks[uid];
-			await threadsData.set(threadID, locks, "data.nicklock");
-			const name = await usersData.getName(uid);
-			return message.reply(`🔓 ${name} (${uid}) er nickname unlock hoyeche.`);
-		}
-
-		// ---------- LIST ----------
-		if (sub === "list") {
-			const entries = Object.entries(locks);
-			if (!entries.length)
-				return message.reply("📭 Ei group e kono nickname lock kora nai.");
-
-			let msg = "╭───〔 📋 LOCKED NICKNAMES 〕───╮\n";
-			let i = 1;
-			for (const [uid, nick] of entries) {
-				const name = await usersData.getName(uid);
-				msg += `\n${i++}. 👤 ${name}\n    🆔 ${uid}\n    🏷️ ${nick}\n`;
-			}
-			msg += "\n╰───────────────────────╯";
-			return message.reply(msg);
-		}
-
-		// ---------- CLEAR ----------
-		if (sub === "clear") {
-			await threadsData.set(threadID, {}, "data.nicklock");
-			return message.reply("🧹 Shob nickname lock remove kora hoyeche.");
-		}
-
-		return message.SyntaxError();
-	},
-
-	// ================== EVENTS ==================
-	onEvent: async function ({ api, event, threadsData }) {
-		if (!authorOK()) return;
-
-		const { threadID, logMessageType, logMessageData, author } = event;
-
-		// 1) Keu nickname change korle (admin, member, jei hok) abar ferot
-		if (logMessageType === "log:user-nickname") {
-			// bot nijer change ignore koro (loop bondho)
-			if (author == api.getCurrentUserID()) return;
-
-			const uid = logMessageData.participant_id;
-			const newNick = logMessageData.nickname;
-
-			const locks = await threadsData.get(threadID, "data.nicklock", {});
-			const locked = locks[uid];
-			if (!locked || newNick === locked) return;
-
-			await sleep(500);
-			await forceNickname(api, locked, threadID, uid);
-			return;
-		}
-
-		// 2) Locked member group e abar add hole nickname abar set
-		if (logMessageType === "log:subscribe") {
-			const locks = await threadsData.get(threadID, "data.nicklock", {});
-			const added = logMessageData.addedParticipants || [];
-			for (const p of added) {
-				const uid = String(p.userFbId);
-				if (locks[uid]) {
-					await sleep(1500);
-					await forceNickname(api, locks[uid], threadID, uid);
-				}
-			}
-		}
-	}
+  }
 };
-
-// config ta freeze kora (runtime e change hobe na)
-Object.freeze(module.exports.config);
