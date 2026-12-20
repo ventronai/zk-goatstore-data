@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
@@ -144,7 +142,7 @@ function loadCommand(fileName, configCommands, api, threadModel, userModel, dash
 module.exports = {
 	config: {
 		name: "cmd",
-		version: "4.0",
+		version: "4.1",
 		author: "NTKHANKI || modified by nx",
 		countDown: 5,
 		role: 2,
@@ -163,23 +161,23 @@ module.exports = {
 
 	langs: {
 		en: {
-			missingFileName: "$ module load\n[ERR] ✘ missing argument: <module_name>",
-			loaded: "$ module load %1\n[OK] ✔ status: ACTIVE",
-			loadedError: "$ module load %1\n[ERR] ✘ %2: %3",
-			loadedSuccess: "$ module load --all\n[OK] ✔ %1 module(s) synced",
-			loadedFail: "$ module load --all\n[ERR] ✘ %1 module(s) failed:\n%2",
-			noChanges: "$ module load --all\n[INFO] i no module changes detected",
+			missingFileName: "¢ module load\n[ERR] ✘ missing argument: <module_name>",
+			loaded: "¢ module load %1\n[OK] ✔ status: ACTIVE",
+			loadedError: "¢ module load %1\n[ERR] ✘ %2: %3",
+			loadedSuccess: "¢ module load --all\n[OK] ✔ %1 module(s) synced",
+			loadedFail: "¢ module load --all\n[ERR] ✘ %1 module(s) failed:\n%2",
+			noChanges: "¢ module load --all\n[INFO] i no module changes detected",
 			openConsoleToSeeError: "> run with console open to see full stack trace",
-			missingCommandNameUnload: "$ module unload\n[ERR] ✘ missing argument: <module_name>",
-			unloaded: "$ module unload %1\n[OK] ✔ status: DISABLED",
-			unloadedError: "$ module unload %1\n[ERR] ✘ %2: %3",
-			missingUrlCodeOrFileName: "$ module install\n[ERR] ✘ missing argument: <url|code> <file_name.js>",
-			missingFileNameInstall: "$ module install\n[ERR] ✘ invalid extension — target must end with .js",
-			invalidUrl: "$ module install\n[ERR] ✘ unable to resolve host from URL",
-			invalidUrlOrCode: "$ module install\n[ERR] ✘ source is empty or unreadable",
-			alreadExist: "$ module install\n[WARN] ⚠ file already exists on disk\n> react 👍 to this message to overwrite",
-			installed: "$ module install %1\n[OK] ✔ written to %2\n[OK] ✔ status: ACTIVE",
-			installedError: "$ module install %1\n[ERR] ✘ %2: %3",
+			missingCommandNameUnload: "¢ module unload\n[ERR] ✘ missing argument: <module_name>",
+			unloaded: "¢ module unload %1\n[OK] ✔ status: DISABLED",
+			unloadedError: "¢ module unload %1\n[ERR] ✘ %2: %3",
+			missingUrlCodeOrFileName: "¢ module install\n[ERR] ✘ missing argument: <url|code> <file_name.js>",
+			missingFileNameInstall: "¢ module install\n[ERR] ✘ invalid extension — target must end with .js",
+			invalidUrl: "¢ module install\n[ERR] ✘ unable to resolve host from URL",
+			invalidUrlOrCode: "¢ module install\n[ERR] ✘ source is empty or unreadable",
+			alreadExist: "¢ module install\n[WARN] ⚠ file already exists on disk\n> react 👍 to this message to overwrite",
+			installed: "¢ module install %1\n[OK] ✔ written to %2\n[OK] ✔ status: ACTIVE",
+			installedError: "¢ module install %1\n[ERR] ✘ %2: %3",
 			missingFile: "[ERR] ✘ file not found: %1",
 			invalidFileName: "[ERR] ✘ invalid module — config.name is undefined"
 		}
