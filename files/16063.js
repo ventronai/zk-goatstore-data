@@ -1,47 +1,27 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fs = require("fs")
-const path = require("path")
-
-const FILE_PATH = path.join(__dirname, "sad_caption.txt")
-
-let captions = []
-if(fs.existsSync(FILE_PATH)){
-    let data = fs.readFileSync(FILE_PATH, "utf-8")
-    captions = data.split("\n").filter(line => line.trim() != "")
-}
-
 module.exports = {
     config: {
-        name: "autocaption",
-        version: "1.0.6",
-        role: 0,
-        author: "RAYHAN",
-        description: "Auto sad caption reply",
-        category: "fun",
-        usages: "caption / kosto / sad",
-        cooldowns: 2
+        name: "offbot",
+        version: "1.0.0",
+        author: "𝐌𝙴ʜ𝐄ᴅ𝐈",
+        role: 1, // 1 মানে শুধু Bot Admin ব্যবহার করতে পারবে
+        shortDescription: {
+            en: "turn the bot off"
+        },
+        longDescription: {
+            en: "Turn off the bot execution"
+        },
+        category: "system",
+        guide: {
+            en: "{p}offbot"
+        },
+        countDown: 0
     },
 
-    onStart: async function({ api, message, event }) {
-        return message.reply("✅ Auto Caption ON\nকেউ কষ্ট caption লিখলে আমি অটো রিপ্লাই দিবো 💔")
-    },
-
-    onChat: async function({ api, message, event }) {
-        const { threadID, body } = event
-        if(!body) return
-
-        const msg = body.toLowerCase()
-
-        const keywords = ["caption", "kosto", "sad", "bhalobasha", "broken", "dukkho", "একা", "কষ্ট", "ক্যাপশন", "ভালোবাসা"]
-
-        const found = keywords.some(word => msg.includes(word))
-
-        if(found){
-            if(captions.length == 0) return message.reply("⚠️ sad_caption.txt file khali")
-            
-            const randomCap = captions[Math.floor(Math.random() * captions.length)]
-            return message.reply(randomCap)
-        }
+    onStart: async function ({ api, event, message }) {
+        return message.reply(`[ OK ] ${global.GoatBot.config.nickNameBot || "Bot"} is now turned off.`, () => {
+            process.exit(0);
+        });
     }
-}
+};
