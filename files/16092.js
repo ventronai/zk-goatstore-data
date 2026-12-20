@@ -2,59 +2,59 @@
 // api: https://store.agi.bd
 module.exports = {
   config: {
-    name: "botnick",
-    aliases: ["bn", "setbotnick"],
-    version: "1.3",
-    author: "Grok",
-    countDown: 10,
-    role: 2,
-    description: {
-      en: "Change bot nickname in all groups"
-    },
-    category: "admin",
-    guide: {
-      en: "{pn} <new nickname>"
-    }
+    name: "top2",
+    version: "5.0",
+    author: "Hridoy",
+    category: "Game",
+    shortDescription: { en: "Global money leaderboard (all groups)" },
+    guide: { en: "{pn}" },
+    role: 0,
+    countDown: 5
   },
 
-  onStart: async function ({ api, args, message, threadsData }) {
-    const newNick = args.join(" ").trim();
+  onStart: async function ({ message, usersData }) {
 
-    if (!newNick) {
-      return message.reply("⚠️ Nickname den!\nExample: botnick ❤️ GoatBot");
+    // ✅ সব group এর সব user - live balance সরাসরি real DB (MongoDB) থেকে
+    let allUsers;
+    try {
+      allUsers = await usersData.getAll();
+    } catch (e) {
+      console.error(e);
+      return message.reply("⚠️ ডাটাবেজ এরর।");
     }
 
-    const allThreads = await threadsData.getAll();
-    const groupThreads = allThreads.filter(t => 
-      t.isGroup && 
-      t.members && 
-      t.members.find(m => m.userID == api.getCurrentUserID() && m.inGroup)
-    );
-
-    if (groupThreads.length === 0) {
-      return message.reply("❌ Kon o group pawa jayni.");
+    if (!Array.isArray(allUsers) || allUsers.length === 0) {
+      return message.reply("⚠️ কোনো ইউজার পাওয়া যায়নি।");
     }
 
-    await message.reply(`⏳ Nickname "${newNick}" set hocche ${groupThreads.length} ta group e...\nPlease wait...`);
+    let users = allUsers.map(u => ({
+      uid: String(u.userID),
+      name: u.name || "Unknown User",
+      money: Number(u.money || 0)
+    }));
 
-    let success = 0;
-    let failed = 0;
+    users.sort((a, b) => b.money - a.money);
 
-    for (const thread of groupThreads) {
-      try {
-        await api.changeNickname(newNick, thread.threadID, api.getCurrentUserID());
-        success++;
-        await new Promise(resolve => setTimeout(resolve, 600));
-      } catch (err) {
-        failed++;
-      }
+    let msg = `🏆 GLOBAL MONEY LEADERBOARD 🏆\n━━━━━━━━━━━━━━\n\n`;
+
+    const top = Math.min(10, users.length);
+
+    for (let i = 0; i < top; i++) {
+      const u = users[i];
+
+      let rank =
+        i === 0 ? "🥇 King" :
+        i === 1 ? "🥈 Queen" :
+        i === 2 ? "🥉 Elite" :
+        `${i + 1}. Member`;
+
+      msg += `${rank}: ${u.name}\n`;
+      msg += `🆔 ${u.uid}\n`;
+      msg += `💰 $${u.money.toLocaleString()}\n\n`;
     }
 
-    return message.reply(
-      `✅ Done!\n` +
-      `📌 New Nick: ${newNick}\n` +
-      `✅ Success: ${success} groups\n` +
-      `❌ Failed: ${failed} groups`
-    );
+    msg += `━━━━━━━━━━━━━━\n👥 মোট ইউজার (সব গ্রুপ মিলিয়ে): ${users.length}`;
+
+    return message.reply(msg);
   }
 };
