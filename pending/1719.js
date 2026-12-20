@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const mahmud = async () => {
-  const response = await axios.get("https://raw.githubusercontent.com/mahmudx7/exe/main/baseApiUrl.json");
+  const response = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
   return response.data.mahmud;
 };
 
@@ -11,7 +11,7 @@ module.exports = {
   config: {
     name: "onepiece",
     aliases: ["onepiecevid", "onep", "onepvideo"],
-    version: "1.7",
+    version: "5.7",
     role: 0,
     author: "MahMUD",
     category: "anime",
@@ -28,7 +28,7 @@ module.exports = {
     
     try {
       const apiUrl = await mahmud();
-      const res = await axios.get(`${apiUrl}/api/album/videos/onepiece?userID=${event.senderID}`);
+      const res = await axios.get(`${apiUrl}/api/album/mahmud/videos/onepiece?userID=${event.senderID}`);
       if (!res.data.success || !res.data.videos.length)
         return api.sendMessage("❌ | No onepiece videos found.", event.threadID, event.messageID);
 
