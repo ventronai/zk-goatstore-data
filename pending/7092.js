@@ -5,7 +5,6 @@ const path = require("path");
 module.exports = {
 	config: {
 		name: "anya2",
-		aliases: [],
 		author: "kshitiz",
 		version: "2.0",
 		cooldowns: 5,
