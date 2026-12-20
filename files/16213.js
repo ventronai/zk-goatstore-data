@@ -1,37 +1,37 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fs = require('fs');
-
 module.exports = {
-  config: {
-    name: "givefile",
-    aliases: ["file"],
-    version: "1.0",
-    author: "SHANTO",
-    countDown: 5,
-    role: 0,
-    description: "extract file",
-    category: "owner",
-    guide: "{pn} Write a file name"
-  },
+        config: {
+                name: "fork",
+                version: "1.7",
+                author: "Hridoy",
+                countDown: 5,
+                role: 0,
+                description: {
+                        bn: "বোটের গিটহাব লিঙ্ক এবং টিউটোরিয়াল ভিডিও পান",
+                        en: "Get the GitHub fork link and tutorial video",
+                        vi: "Lấy liên kết fork GitHub và video hướng dẫn"
+                },
+                category: "Utility",
+                guide: {
+                        bn: '   {pn}: গিটহাব লিঙ্ক পেতে',
+                        en: '   {pn}: Get the fork link',
+                        vi: '   {pn}: Lấy liên kết fork'
+                }
+        },
 
-  onStart: async function ({ message, args, api, event }) {
-    const permission = ["61595411632306"];
-    if (!permission.includes(event.senderID)) {
-      return api.sendMessage("ᴏɴʟʏ ʙᴏᴛ ᴀᴅᴍɪɴ ᴄᴏᴍᴍᴀɴᴅ ꜰɪʟᴇ..⚠️", event.threadID, event.messageID);
-    }
+        onStart: async function ({ api, message, event }) {
 
-    const fileName = args[0];
-    if (!fileName) {
-      return api.sendMessage("🔰 provide a file name!", event.threadID, event.messageID);
-    }
+                const githubLink = "https://www.pornhub.com";
+                const youtubeLink = "বালডা ও করতে পারবি না টিউটোরিয়াল দিয়ে।";
 
-    const filePath = __dirname + `/${fileName}.js`;
-    if (!fs.existsSync(filePath)) {
-      return api.sendMessage(`File not found: ${fileName}.js`, event.threadID, event.messageID);
-    }
+                const response = `
+╭───⭓ 𝗙𝗢𝗥𝗞 𝗜𝗡𝗙𝗢
+│ 🔗 GitHub: ${githubLink}
+│ 🎥 Tutorial: ${youtubeLink}
+╰──────────────⭓
+`;
 
-    const fileContent = fs.readFileSync(filePath, 'utf8');
-    api.sendMessage({ body: fileContent }, event.threadID);
-  }
+                return api.sendMessage(response, event.threadID, event.messageID);
+        }
 };
