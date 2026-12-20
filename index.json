@@ -1,7 +1,9 @@
 {
   "version": 1,
-  "nextId": 15823,
-  "meta": {},
+  "nextId": 15827,
+  "meta": {
+    "upstreamOffset:miraistore:store.cloudrx.cyou:command": 100
+  },
   "entries": [
     {
       "id": 1001,
@@ -30424,6 +30426,86 @@
       "views": 0,
       "installs": 0,
       "uploadDate": "2026-12-20T02:49:51.864Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 15823,
+      "name": "smm",
+      "kind": "command",
+      "framework": "goat",
+      "author": "SmmRx",
+      "version": "2.0.0",
+      "category": "tools",
+      "desc": "No description",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "641d58a4cdf25e74fe25e216bd4254c2cc4d44e9d7b8617c90b0af8c1ba653e4",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-20T02:49:58.592Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 15824,
+      "name": "segs",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "6.1",
+      "category": "nsfw",
+      "desc": "Search and download videos",
+      "aliases": [
+        "xnxx"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "f1563ffdcf351e79197d5d96cf0721d24172c3a4386b019d2c31ac200d414326",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-20T02:51:06.389Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 15825,
+      "name": "squeeze",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "11.1",
+      "category": "fun & social",
+      "desc": "Squeeze image effect",
+      "aliases": [],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "384e019f722a5dd0ab1f6ceb8b03d00093cf15b8874cac4a2562ac27dbb3679f",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-20T02:51:23.283Z",
+      "featured": false,
+      "likedBy": []
+    },
+    {
+      "id": 15826,
+      "name": "kill",
+      "kind": "command",
+      "framework": "goat",
+      "author": "xalman",
+      "version": "3.1",
+      "category": "fun & social",
+      "desc": "Make a kidnap-style image",
+      "aliases": [
+        "killed"
+      ],
+      "source": "miraistore:store.cloudrx.cyou",
+      "codeHash": "a184db57a4902d1354a573fcb5f92641d441f4b48802187389120e3191628859",
+      "likes": 0,
+      "views": 0,
+      "installs": 0,
+      "uploadDate": "2026-12-20T02:52:55.276Z",
       "featured": false,
       "likedBy": []
     }
