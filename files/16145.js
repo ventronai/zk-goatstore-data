@@ -1,65 +1,53 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require("axios");
+const axios = require('axios');
 
-module.exports.config = {
-  name: "f",
-  version: "2.0",
-  role: 0,
-  author: "Dipto // Eren",
-  description: "Flux Image Generator",
-  category: "𝗜𝗠𝗔𝗚𝗘 𝗚𝗘𝗡𝗘𝗥𝗔𝗧𝗢𝗥",
-  premium: true,
-  guide: "{pn} [prompt] --ratio 1024x1024\n{pn} [prompt]",
-  countDown: 15,
-  onChat: true,
-  prefix: false
-};
+module.exports = {
+  config: {
+    name: "pussy",         
+    aliases: [],         
+    version: "1.0",
+    author: "Hridoy",
+    countDown: 8,         // cooldown to avoid API limit
+    role: 0,              // 0 = সবাই, 1 = admin only
+    shortDescription: "Random ass pic from Nights API",
+    longDescription: "NSFW image send করে।",
+    category: "NSFW",
+    guide: "{pn}"         // শুধু .ass লিখলেই চলবে, extra arg না লাগে
+  },
 
-async function generateImage({ args, event, api }) {
-  const dipto = "https://www.noobs-api.rf.gd/dipto";
-  try {
-    const prompt = args.join(" ");
-    const [prompt2, ratio = "1:1"] = prompt.includes("--ratio")
-      ? prompt.split("--ratio").map(s => s.trim())
-      : [prompt, "1:1"];
+  onStart: async function ({ message, api, event }) {
+    const apiKey = "5ZW1vsrOnj-utK8iWK8MQFFcpZHFdwc-cmhBjJjeYU"; // env-এ রাখলে ভালো
 
-    const startTime = Date.now();
+    const category = "pussy"; // ← এখানে fixed category দাও (যেমন "ass", "boobs", "pussy" ইত্যাদি)
 
-    const waitMessage = await api.sendMessage("Generating image, please wait... 😘", event.threadID);
-    api.setMessageReaction("⌛", event.messageID, () => {}, true);
+    try {
+      const url = `https://api.night-api.com/images/nsfw/${category}`;
+      const response = await axios.get(url, {
+        headers: { authorization: apiKey }
+      });
 
-    const apiurl = `${dipto}/flux?prompt=${encodeURIComponent(prompt2)}&ratio=${encodeURIComponent(ratio)}`;
-    const response = await axios.get(apiurl, { responseType: "stream" });
+      if (response.status !== 200 || !response.data?.content?.url) {
+        return message.reply("API থেকে pic লোড হচ্ছে না 😔 আবার ট্রাই করো!");
+      }
 
-    const timeTaken = ((Date.now() - startTime) / 1000).toFixed(2);
+      const imageUrl = response.data.content.url;
+      const attachment = await global.utils.getStreamFromURL(imageUrl);
 
-    api.setMessageReaction("✅", event.messageID, () => {}, true);
-    api.unsendMessage(waitMessage.messageID);
+      await api.sendMessage({
+        body: `😈 ${category.toUpperCase()} pic তোমার জন্য!`,
+        attachment: attachment
+      }, event.threadID, event.messageID);
 
-    const sentMessage = await api.sendMessage({
-      body: `✨ Here's your magical image! ✨\n⏱️ Generated in ${timeTaken} seconds.\n\nEnjoy your art, sweetheart!`,
-      attachment: response.data,
-    }, event.threadID, event.messageID);
-
-    api.setMessageReaction("❤️", sentMessage.messageID, () => {}, true);
-
-  } catch (e) {
-    console.error(e);
-    api.sendMessage("Error: " + e.message, event.threadID, event.messageID);
+    } catch (error) {
+      console.error("NSFW Error:", error);
+      let errMsg = "Error! ";
+      if (error.response) {
+        errMsg += `API: ${error.response.status}`;
+      } else {
+        errMsg += error.message;
+      }
+      return message.reply(errMsg + "\nLimit শেষ বা key issue হতে পারে।");
+    }
   }
-}
-
-// Prefix-based
-module.exports.onStart = async function ({ event, args, api }) {
-  if (!args[0]) return api.sendMessage("Please provide a prompt!", event.threadID, event.messageID);
-  return generateImage({ args, event, api });
-};
-
-// No-prefix-based
-module.exports.onChat = async function ({ event, api }) {
-  if (!event.body?.toLowerCase().startsWith("f ")) return;
-  const args = event.body.slice(2).trim().split(" ");
-  if (!args[0]) return;
-  return generateImage({ args, event, api });
 };
