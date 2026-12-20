@@ -1,76 +1,155 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require("axios");
 const fs = require("fs-extra");
-
-const allStyles = [
-  "default", "none", "3d-model", "abstract", "advertising", "alien", "analog-film", "anime",
-  "architectural", "artnouveau", "baroque", "black-white-film-portrait", "cinematic", "collage",
-  "comic-book", "craft-clay", "cubist", "dark-portrait-realism", "dark-realism", "digital-art",
-  "disco", "dreamscape", "dystopian", "enhance", "fairy-tale", "fantasy-art", "fighting-game",
-  "filmnoir", "flat-papercut", "food-photography", "gothic", "graffiti", "grunge", "gta", "hdr",
-  "horror", "hyperrealism", "impressionist", "industrialfashion", "isometric-style",
-  "light-portrait-realism", "light-realism", "line-art", "long-exposure", "minecraft",
-  "minimalist", "monochrome", "nautical", "neon-noir", "neon-punk", "origami", "paper-mache",
-  "papercut-collage", "papercut-shadow-box", "photographic", "pixel-art", "pointillism", "pokémon",
-  "pop-art", "psychedelic", "real-estate", "renaissance", "retro-arcade", "retro-game",
-  "romanticism", "rpg-fantasy-game", "silhouette", "space", "stacked-papercut", "stained-glass",
-  "steampunk", "strategy-game", "street-fighter", "super-mario", "surrealist", "techwear-fashion",
-  "texture", "thick-layered-papercut", "tilt-shift", "tribal", "typography", "vintagetravel",
-  "watercolor"
-];
+const moment = require("moment-timezone");
+const downloader = require("image-downloader");
 
 module.exports = {
   config: {
-    name: "gen",
-    version: "1.2",
-    author: "@RI F AT",
+    name: "time4",
+    version: "2.1.0",
+    author: "𝐒𝐡𝐚𝐨𝐧 𝐏𝐫𝐨𝐣𝐞𝐜𝐭",
+    countDown: 0,
     role: 0,
-    shortDescription: "Generate AI image from prompt",
-    longDescription: "Generate AI image with style using FastURL AI",
-    category: "media",
-    guide: "{pn} <prompt> --s <style>\n{pn} styles — to view all supported styles"
+    shortDescription: {
+      en: "Show Bangladesh date, time and bot uptime"
+    },
+    description: {
+      en: "Shows current Bangladesh date, time, day and bot uptime"
+    },
+    category: "utility",
+    guide: {
+      en: "{pn}"
+    }
   },
 
-  onStart: async function ({ api, event, args }) {
-    const subCommand = args[0]?.toLowerCase();
-
-    if (subCommand === "styles" || subCommand === "models") {
-      const styleList = allStyles.map((s, i) => `${i + 1}. ${s}`).join("\n");
-      return api.sendMessage(`🎨 Available styles:\n\n${styleList}`, event.threadID);
-    }
-
-    if (args.length === 0) return api.sendMessage("❌ | You must enter a prompt.", event.threadID);
-
-    const fullInput = args.join(" ");
-    const styleMatch = fullInput.match(/--s\s+([^\n]+)/);
-    const style = styleMatch ? styleMatch[1].trim() : "default";
-
-    const prompt = fullInput.replace(/--s\s+[^\n]+/, "").trim();
-    const negativePrompt = "low quality";
-    const seed = Math.floor(Math.random() * 999999);
-
-    const url = `https://fastrestapis.fasturl.cloud/aiimage/stablediff/advanced?prompt=${encodeURIComponent(prompt)}&style=${encodeURIComponent(style)}&seed=${seed}&negative_prompt=${encodeURIComponent(negativePrompt)}&size=square`;
+  onStart: async function ({ message, event, usersData }) {
+    let imagePath = null;
 
     try {
-      const response = await axios.get(url, { responseType: "arraybuffer" });
+      // User name
+      let name = "User";
 
-      const contentType = response.headers["content-type"];
-      if (!contentType?.startsWith("image/")) {
-        const errorText = Buffer.from(response.data).toString();
-        return api.sendMessage(`❌ | API didn't return an image:\n${errorText}`, event.threadID);
+      try {
+        if (usersData && typeof usersData.getName === "function") {
+          name = await usersData.getName(event.senderID);
+        }
+      } catch (e) {
+        name = "User";
       }
 
-      const path = __dirname + `/gen-${event.senderID}.png`;
-      fs.writeFileSync(path, Buffer.from(response.data, "binary"));
+      if (!name) {
+        name = "User";
+      }
 
-      api.sendMessage({
-        body: `✅ | Style: ${style}, Seed: ${seed}`,
-        attachment: fs.createReadStream(path)
-      }, event.threadID, () => fs.unlinkSync(path));
-    } catch (e) {
-      console.error("Image generation error:", e);
-      api.sendMessage(`❌ | Failed to generate image.\n${e.message}`, event.threadID);
+      // Bangladesh time
+      const now = moment.tz("Asia/Dhaka");
+
+      const date = now.format("D/MM/YYYY");
+      const time = now.format("hh:mm:ss A");
+      const year = now.format("YYYY");
+
+      const englishDay = now.format("dddd");
+
+      const days = {
+        Sunday: "রবিবার",
+        Monday: "সোমবার",
+        Tuesday: "মঙ্গলবার",
+        Wednesday: "বুধবার",
+        Thursday: "বৃহস্পতিবার",
+        Friday: "শুক্রবার",
+        Saturday: "শনিবার"
+      };
+
+      const day = days[englishDay] || englishDay;
+
+      // Bot uptime
+      const seconds = Math.floor(process.uptime());
+
+      const hours = String(Math.floor(seconds / 3600)).padStart(2, "0");
+      const minutes = String(
+        Math.floor((seconds % 3600) / 60)
+      ).padStart(2, "0");
+      const secs = String(seconds % 60).padStart(2, "0");
+
+      const uptime = `${hours}:${minutes}:${secs}`;
+
+      // Cache directory
+      const cacheDir = `${__dirname}/cache`;
+      await fs.ensureDir(cacheDir);
+
+      // Facebook profile picture
+      const imageUrl =
+        `https://graph.facebook.com/${event.senderID}/picture?height=720&width=720&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+
+      imagePath =
+        `${cacheDir}/time3_${event.senderID}_${Date.now()}.jpg`;
+
+      // Download profile picture
+      try {
+        await downloader.image({
+          url: imageUrl,
+          dest: imagePath
+        });
+      } catch (downloadError) {
+        console.error(
+          "TIME3 PROFILE IMAGE ERROR:",
+          downloadError.message
+        );
+        imagePath = null;
+      }
+
+      const body =
+`🌀 𝐇𝐞𝐥𝐥𝐨: ${name}
+
+🌀 𝐅𝐚𝐜𝐞𝐛𝐨𝐨𝐤: ${name}
+
+🌀 𝐇𝐨𝐮𝐫: ${time}
+
+🌀 𝐃𝐚𝐲: ${date} ${day}
+
+🌀 𝐘𝐞𝐚𝐫: ${year}
+
+🌀 𝐑𝐮𝐧𝐧𝐢𝐧𝐠: ${uptime}
+
+━━━━━━━━━━━━━━━━━━
+🌿ᥫ᭡፝֟፝֟ ϻꫝɪ֟፝ꜱʜꫝ ᥫ᭡፝֟፝֟𓍯_ 𝐌>🌷🌿`;
+
+      // Send with image if available
+      if (imagePath && await fs.pathExists(imagePath)) {
+        await message.reply({
+          body,
+          attachment: fs.createReadStream(imagePath)
+        });
+      } else {
+        await message.reply(body);
+      }
+
+      // Delete image after 1 minute
+      if (imagePath) {
+        setTimeout(async () => {
+          try {
+            await fs.remove(imagePath);
+          } catch (e) {}
+        }, 60000);
+      }
+
+    } catch (error) {
+      console.error(
+        "TIME3 COMMAND ERROR:",
+        error && error.stack ? error.stack : error
+      );
+
+      // Cleanup if an image was created
+      if (imagePath) {
+        try {
+          await fs.remove(imagePath);
+        } catch (e) {}
+      }
+
+      return message.reply(
+        "❌ | Time3 command চালাতে সমস্যা হয়েছে!"
+      );
     }
   }
 };
