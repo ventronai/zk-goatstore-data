@@ -5,14 +5,14 @@ const fs = require("fs")
 module.exports = {
 	config: {
 		name: "arrest",
-		aliases: ["ar"],
-		version: "2.0",
+		aliases: ["arrest"],
+		version: "1.0",
 		author: "milan-says",
 		countDown: 5,
 		role: 0,
 		shortDescription: "arret the rapist",
 		longDescription: "",
-		category: "FUN & SOCIAL",
+		category: "image",
 		guide:  {
 			vi: "{pn} [@tag]",
 			en: "{pn} [@tag]"
@@ -46,4 +46,4 @@ async function bal(one, two) {
 
     await img.writeAsync(pth)
     return pth
-}
+              }
