@@ -1,74 +1,64 @@
-// code from goatstore
-// api: https://store.agi.bd
-const DIG = require("discord-image-generation");
-const fs = require("fs-extra");
+const Jimp = require("jimp");
+const fs = require("fs");
 const path = require("path");
 
-const VIP_FILE = path.join(__dirname, "vip.json"); // VIP system
+// 🔑 Facebook App Token (required)
+const FB_TOKEN = "6628568379|c1e620fa708a1d5696fb991c1bde5662";
 
 module.exports = {
   config: {
-    name: "gay",
-    version: "1.1",
-    author: "@tas33n + VIP Lock by Kakashi",
-    countDown: 1,
+    name: "affect",
+    version: "1.0",
+    author: "Arafat",
     role: 0,
-    shortDescription: "Find gay (VIP Only)",
-    longDescription: "",
-    category: "box chat",
-    guide: "{pn} {{[on | off]}}",
-    envConfig: { deltaNext: 5 },
+    category: "fun",
+    guide: "{pn} @mention / reply"
   },
 
-  langs: {
-    en: {
-      noTag: "You must tag the person you want to use this on",
-      notVip: "❌ | You are not a VIP user. Type !vip to see how to get VIP access."
+  onStart: async function ({ api, event, message }) {
+    try {
+      const mention = Object.keys(event.mentions);
+      const replyID = event.messageReply?.senderID;
+
+      // target user (mention > reply > self)
+      const targetID = mention[0] || replyID || event.senderID;
+
+      // Facebook Graph avatar
+      const avatarURL =
+        `https://graph.facebook.com/${targetID}/picture?width=720&height=720&access_token=${FB_TOKEN}`;
+
+      // Load base template
+      const base = await Jimp.read(
+        "https://raw.githubusercontent.com/Arafat-Core/Arafat-Temp/refs/heads/main/affect.png"
+      );
+
+      // Load avatar
+      const img = await Jimp.read(avatarURL);
+
+      // Resize avatar (same as your class)
+      img.resize(200, 157);
+
+      // Composite avatar onto template
+      base.composite(img, 180, 383);
+
+      // Save
+      const cacheDir = path.join(__dirname, "cache");
+      if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
+
+      const imgPath = path.join(cacheDir, `affect_${targetID}.png`);
+      await base.writeAsync(imgPath);
+
+      message.reply(
+        {
+          body: "😈 Affected successfully!",
+          attachment: fs.createReadStream(imgPath)
+        },
+        () => fs.unlinkSync(imgPath)
+      );
+
+    } catch (err) {
+      console.error("AFFECT CMD ERROR:", err);
+      message.reply("❌ Failed to generate affect image.");
     }
-  },
-
-  onStart: async function ({ event, message, usersData, args, getLang }) {
-    // === VIP check ===
-    let vipDB = [];
-    if (fs.existsSync(VIP_FILE)) {
-      try {
-        vipDB = JSON.parse(fs.readFileSync(VIP_FILE));
-      } catch {
-        vipDB = [];
-      }
-    }
-    const senderID = event.senderID;
-    const isVip = vipDB.some(user => user.uid === senderID && (user.expire === 0 || user.expire > Date.now()));
-    if (!isVip) return message.reply(this.langs.en.notVip);
-    // =================
-
-    let mention = Object.keys(event.mentions);
-    let uid;
-
-    if(event.type == "message_reply") {
-      uid = event.messageReply.senderID;
-    } else {
-      if (mention[0]) {
-        uid = mention[0];
-      } else {
-        uid = event.senderID;
-      }
-    }
-
-    let url = await usersData.getAvatarUrl(uid);
-    let avt = await new DIG.Gay().getImage(url);
-
-    const tmpDir = path.join(__dirname, "tmp");
-    fs.ensureDirSync(tmpDir);
-    const pathSave = path.join(tmpDir, "gay.png");
-    fs.writeFileSync(pathSave, Buffer.from(avt));
-
-    let body = "look.... i found a gay";
-    if(!mention[0] && event.type !== "message_reply") body = "Baka you gay\nforgot to reply or mention someone";
-
-    message.reply({
-      body: body,
-      attachment: fs.createReadStream(pathSave)
-    }, () => fs.unlinkSync(pathSave));
   }
-};// }
+};
