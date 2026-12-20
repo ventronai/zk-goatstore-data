@@ -1,7 +1,7 @@
 module.exports = {
  config: {
  name: "usage",
- version: "2.1",
+ version: "3.1",
  author: "Chitron Bhattacharjee",
  description: "📊 Command usage statistics",
  category: "box chat",
