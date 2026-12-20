@@ -4,7 +4,7 @@ const { getStreamFromURL } = global.utils;
 module.exports = {
 	config: {
 		name: "dhbc",
-		version: "1.3",
+		version: "5.3",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
