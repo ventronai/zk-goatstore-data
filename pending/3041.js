@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const baseApiUrl = async () => {
-  const base = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
+  const base = await axios.get("https://raw.githubusercontent.com/mahmudx7/HINATA/main/baseApiUrl.json");
   return base.data.mahmud;
 };
 
@@ -11,10 +11,10 @@ module.exports = {
   config: {
     name: "poli",
     author: "MahMUD",
-    version: "5.7",
+    version: "1.7",
     cooldowns: 10,
     role: 0,
-    category: "Image gen",
+    category: "ai-image",
     guide: {
       en: "{p}poli <prompt>"
     }
