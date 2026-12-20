@@ -1,12 +1,10 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const { findUid } = global.utils;
 const moment = require("moment-timezone");
 
 module.exports = {
 	config: {
 		name: "ban",
-		version: "2.4",
+		version: "1.4",
 		author: "NTKhang",
 		countDown: 5,
 		role: 1,
