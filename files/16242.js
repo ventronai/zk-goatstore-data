@@ -1,137 +1,178 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require("axios");
-const fs = require("fs-extra");
-const path = require("path");
-
-// 🔒 LOCKED FOR RAYHAN-SABBIR
-const a1 = "𝆠፝";
-const a2 = "𝐑𝐀𝐘";
-const a3 = "𝐇𝐀𝐍-";
-const a4 = "𝐒𝐀𝐁";
-const a5 = "𝐁𝐈𝐑";
-const hiddenOwner = [a1, a2, a3, a4, a5].join("");
-if (hiddenOwner !== "𝆠፝𝐑𝐀𝐘𝐇𝐀𝐍-𝐒𝐀𝐁𝐁𝐈𝐑") {
-  process.exit(0);
-}
+const { config } = global.GoatBot;
+const { writeFileSync } = require("fs-extra");
 
 module.exports = {
-  config: {
-    name: "rayhanpx",
-    aliases: ["rpx", "rayhan"],
-    version: "1.0.0",
-    role: 0,
-    author: hiddenOwner,
-    description: "💬 র্যান্ডম নো-প্রিফিক্স চ্যাট ও ফানি এআই রিপ্লাই সিস্টেম",
-    category: "Fun",
-    countDown: 0,
-  },
+	config: {
+		name: "whitelistthread",
+		aliases: ["wlt", "wt"],
+		version: "1.6",
+		author: "badhon-00 | NoobDevs | Fixed by Md Hamim",
+		countDown: 5,
+		role: 2,
+		description: {
+			en: "Add, remove, edit whiteListThreadIds role"
+		},
+		category: "owner",
+		guide: {
+			en: '   {pn} [add | -a | +] [<tid>...]: Add whiteListThreadIds role for the current thread or specified thread IDs'
+				+ '\n   {pn} [remove | -r | -] [<tid>...]: Remove whiteListThreadIds role from the current thread or specified thread IDs'
+				+ '\n   {pn} [list | -l]: List all whiteListThreadIds'
+				+ '\n   {pn} [mode | -m] <on|off>: Turn on/off whiteListThreadIds mode'
+				+ '\n   {pn} [mode | -m] noti <on|off>: Turn on/off notification for non-whiteListThreadIds'
+		}
+	},
 
-  onStart: async function () {
-    console.log("✅ 𝐑𝐀𝐘𝐇𝐀𝐍 𝐏𝐗™ Chat System Loaded - LOCKED FOR RAYHAN-SABBIR");
-  },
+	langs: {
+		en: {
+			added: `\n╭─✦✅ | 𝙰𝚍𝚍𝚎𝚍 %1 𝚝𝚑𝚛𝚎𝚊𝚍/𝚜\n%2`,
+			alreadyWLT: `╭✦⚠️ | 𝙰𝚕𝚛𝚎𝚊𝚍𝚢 𝚊𝚍𝚍𝚎𝚍 %1 𝚝𝚑𝚛𝚎𝚊𝚍𝚜\n%2\n`,
+			missingTIDAdd: "⚠️ | 𝙿𝚕𝚎𝚊𝚜𝚎 𝚎𝚗𝚝𝚎𝚛 𝚃𝙸𝙳 𝚝𝚘 𝚊𝚍𝚍 𝚠𝚑𝚒𝚝𝚎𝙻𝚒𝚜𝚝𝚃𝚑𝚛𝚎𝚊𝚍 𝚛𝚘𝚕𝚎",
+			removed: `\n╭✦✅ | 𝚁𝚎𝚖𝚘𝚟𝚎𝚍 %1 𝚝𝚑𝚛𝚎𝚊𝚍/𝚜\n%2`,
+			notAdded: `╭✦❎ | 𝙳𝚒𝚍𝚗'𝚝 𝚊𝚍𝚍𝚎𝚍 %1 𝚝𝚑𝚛𝚎𝚊𝚍/𝚜\n%2\n`,
+			missingTIDRemove: "⚠️ | 𝙿𝚕𝚎𝚊𝚜𝚎 𝚎𝚗𝚝𝚎𝚛 𝚃𝙸𝙳 𝚝𝚘 𝚛𝚎𝚖𝚘𝚟𝚎 𝚠𝚑𝚒𝚝𝚎𝙻𝚒𝚜𝚝𝚃𝚑𝚛𝚎𝚊𝚍 𝚛𝚘𝚕𝚎",
+			listWLTs: `╭✦✨ | 𝙻𝚒𝚜𝚝 𝚘𝚏 𝚃𝚑𝚛𝚎𝚊𝚍𝙸𝚍𝚜\n%1\n╰‣ `,
+			turnedOn: "✅ | 𝚃𝚞𝚛𝚗𝚎𝚍 𝚘𝚗 𝚝𝚑𝚎 𝚖𝚘𝚍𝚎 𝚘𝚗𝚕𝚢 𝚠𝚑𝚒𝚝𝚎𝙻𝚒𝚜𝚝𝚃𝚑𝚛𝚎𝚊𝚍𝙸𝚍𝚜 𝚌𝚊𝚗 𝚞𝚜𝚎 𝚋𝚘𝚝",
+			turnedOff: "❎ | 𝚃𝚞𝚛𝚗𝚎𝚍 𝚘𝚏𝚏 𝚝𝚑𝚎 𝚖𝚘𝚍𝚎 𝚘𝚗𝚕𝚢 𝚠𝚑𝚒𝚝𝚎𝙻𝚒𝚜𝚝𝚃𝚑𝚛𝚎𝚊𝚍𝙸𝚍𝚜 𝚌𝚊𝚗 𝚞𝚜𝚎 𝚋𝚘𝚝",
+			turnedOnNoti: "✅ | 𝚃𝚞𝚛𝚗𝚎𝚍 𝚘𝚗 𝚝𝚑𝚎 𝚗𝚘𝚝𝚒𝚏𝚒𝚌𝚊𝚝𝚒𝚘𝚗 𝚠𝚑𝚎𝚗 𝚝𝚑𝚛𝚎𝚊𝚍 𝚒𝚜 𝚗𝚘𝚝 𝚠𝚑𝚒𝚝𝚎𝙻𝚒𝚜𝚝𝚃𝚑𝚛𝚎𝚊𝚍𝙸𝚍𝚜",
+			turnedOffNoti: "❎ | 𝚃𝚞𝚛𝚗𝚎𝚍 𝚘𝚏𝚏 𝚝𝚑𝚎 𝚗𝚘𝚝𝚒𝚏𝚒𝚌𝚊𝚝𝚒𝚘𝚗 𝚠𝚑𝚎𝚗 𝚝𝚑𝚛𝚎𝚊𝚍 𝚒𝚜 𝚗𝚘𝚝 𝚠𝚑𝚒𝚝𝚎𝙻𝚒𝚜𝚝𝚃𝚑𝚛𝚎𝚊𝚍𝙸𝚍𝚜",
+			invalidSyntax: "❌ | Invalid syntax! Use {pn} for guide."
+		}
+	},
 
-  // Goat Bot এর জন্য onChat, Mirai এর জন্য handleEvent দুইটাই রাখলাম
-  onChat: async function ({ api, event, message }) {
-    return this.handleEvent({ api, event, message });
-  },
+	onStart: async function ({ message, args, event, getLang, api, threadsData }) {
+		if (!config.whiteListModeThread) {
+			config.whiteListModeThread = {
+				enable: false,
+				whiteListThreadIds: [],
+				notification: false
+			};
+		}
 
-  handleEvent: async function ({ api, event, message }) {
-    try {
-      const { threadID, messageID, body, type, messageReply, attachments } = event;
-      if (!body) return;
-      const msgText = body.toLowerCase().trim();
+		const type = args[0] ? args[0].toLowerCase() : "";
 
-      const ownerSignature = "👤 𝐑𝐀𝐘𝐇𝐀𝐍 𝐏𝐗™";
-      const makeBox = (title, text) => {
-        return `╭───────────────⭓\n│ 👑 ${title}\n├───────────────⭓\n│ ${text}\n├───────────────⭓\n│ ${ownerSignature}\n╰───────────────⭓`;
-      };
+		switch (type) {
+			case "add":
+			case "-a":
+			case "+": {
+				let tids = args.slice(1).filter(arg => !isNaN(arg));
+				if (tids.length <= 0) {
+					tids.push(event.threadID);
+				}
+				const notWLTIDs = [];
+				const threadIDs = [];
+				for (const tid of tids) {
+					if (config.whiteListModeThread.whiteListThreadIds.includes(tid))
+						threadIDs.push(tid);
+					else
+						notWLTIDs.push(tid);
+				}
+				config.whiteListModeThread.whiteListThreadIds.push(...notWLTIDs);
+				
+				const getNames = await Promise.all(tids.map(async tid => {
+					let threadName = "Not found";
+					try {
+						const info = await threadsData.get(tid);
+						threadName = info.threadName || (await api.getThreadInfo(tid)).threadName || "Group Thread";
+					} catch (e) {
+						threadName = "Unknown/Private";
+					}
+					return { tid, name: threadName };
+				}));
 
-      const randomReplies = [
-        "বেশি 𝗕𝗢𝗧 𝗕𝗢𝗧 করলে 𝗟𝗘𝗔𝗩𝗘 নিবো কিন্তু😒",
-        "শুনবো না😼 তুমি আমাকে প্রেম করাই দাও নাই🥺 পচা তুমি🥺",
-        "আমি আবাল দের সাথে কথা বলি না, 𝗢𝗞😒",
-        "এতো ডেকো না, প্রেম এ পরে যাবো তো🙈",
-        "𝗕𝗼𝗹𝗼 𝗕𝗮𝗯𝘂, তুমি কি আমাকে ভালোবাসো? 🙈💋",
-        "বার বার ডাকলে মাথা গরম হয়ে যায় কিন্তু😑",
-        "হ্যাঁ বলো😒, তোমার জন্য কি করতে পারি😐😑?",
-        "এতো ডাকছিস কেন? গালি শুনবি নাকি? 🤬",
-        "𝗜 𝗹𝗼𝘃𝗲 𝘆𝗼𝘂 𝗷𝗮𝗻𝘂🥰",
-        "আরে 𝗕𝗼𝗹𝗼 আমার জান, কেমন আছো? 😚",
-        "𝗕𝗼𝘁 না, জানু বল জানু 😘",
-        "আমাকে ডাকলে, আমি কিন্তু কিস করে দিবো😘"
-      ];
+				writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
+				return message.reply(
+					(notWLTIDs.length > 0 ? getLang("added", notWLTIDs.length, getNames.filter(({ tid }) => notWLTIDs.includes(tid)).map(({ tid, name }) => `├‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙽𝙰𝙼𝙴: ${name}\n╰‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")) : "")
+					+ (threadIDs.length > 0 ? getLang("alreadyWLT", threadIDs.length, threadIDs.map(tid => `╰‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")) : "")
+				);
+			}
 
-      // 👍 লাইক স্টিকার
-      if (attachments && attachments[0] && attachments[0].type === "sticker" && attachments[0].stickerID == "369239263222822") {
-        const likeMsg = makeBox("𝗟𝗜𝗞𝗘 𝗥𝗘𝗦𝗣𝗢𝗡𝗦𝗘", "কিরে হালা! লাইক মেরে কিবোর্ড দুর্বল করিস না! 😡 পারলে দুকানি চ্যাট কর! 🤪");
-        return api.sendMessage(likeMsg, threadID, messageID);
-      }
+			case "remove":
+			case "rm":
+			case "-r":
+			case "-": {
+				let tids = args.slice(1).filter(arg => !isNaN(arg));
+				if (tids.length <= 0) {
+					tids.push(event.threadID);
+				}
+				const notWLTIDs = [];
+				const threadIDs = [];
+				for (const tid of tids) {
+					if (config.whiteListModeThread.whiteListThreadIds.includes(tid))
+						threadIDs.push(tid);
+					else
+						notWLTIDs.push(tid);
+				}
+				for (const tid of threadIDs) {
+					const index = config.whiteListModeThread.whiteListThreadIds.indexOf(tid);
+					if (index > -1) config.whiteListModeThread.whiteListThreadIds.splice(index, 1);
+				}
 
-      // ১. নাফিসা / Miss You
-      if (msgText === "নাফিসা" || msgText === "miss you") {
-        const text = "আমি তোমাকে রাইতে মিস খাই🥹🤖 খবরদার কেউ নজর দিবি না 🤬 এগুলো আমার বস 𝐑𝐀𝐘𝐇𝐀𝐍 𝐏𝐗™ এর প্রপার্টি!";
-        return api.sendMessage(makeBox("𝗠𝗜𝗦 𝗬𝗢𝗨 𝗧𝗢", text), threadID, messageID);
-      }
+				const getNames = await Promise.all(threadIDs.map(async tid => {
+					let threadName = "Not found";
+					try {
+						const info = await threadsData.get(tid);
+						threadName = info.threadName || (await api.getThreadInfo(tid)).threadName || "Group Thread";
+					} catch (e) {
+						threadName = "Unknown/Private";
+					}
+					return { tid, name: threadName };
+				}));
 
-      // ২. ইমোজি
-      if (msgText === "😘" || msgText === "😽" || msgText === "💋") {
-        const text = "কিরে হালা লুচ্চা! এগুলো কি ইমুজি দেস? চিপায় আয়, বাকিটা দেখাচ্ছি! 🙄👅";
-        return api.sendMessage(makeBox("𝗟𝗨𝗖𝗛𝗔 𝗗𝗘𝗧𝗘𝗖𝗧𝗘𝗗", text), threadID, messageID);
-      }
+				writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
+				return message.reply(
+					(threadIDs.length > 0 ? getLang("removed", threadIDs.length, getNames.map(({ tid, name }) => `├‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙽𝙰𝙼𝙴: ${name}\n╰‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")) : "")
+					+ (notWLTIDs.length > 0 ? getLang("notAdded", notWLTIDs.length, notWLTIDs.map(tid => `╰‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")) : "")
+				);
+			}
 
-      // ৩. হেল্প
-      if (msgText === "help" || msgText === "হেল্প") {
-        const text = "💡 মেইন হেল্প মেনু:\n☞ /𝗵𝗲𝗹𝗽\n☞ 𝗵𝗲𝗹𝗽𝗮𝗹\n☞ 𝗵𝗲𝗹𝗽𝟮";
-        return api.sendMessage(makeBox("𝗛𝗘𝗟𝗣 𝗠𝗘𝗡𝗨", text), threadID, messageID);
-      }
+			case "list":
+			case "-l": {
+				if (config.whiteListModeThread.whiteListThreadIds.length === 0) {
+					return message.reply("⚠️ | Whitelist list-e kono thread add kora nai.");
+				}
+				const getNames = await Promise.all(config.whiteListModeThread.whiteListThreadIds.map(async tid => {
+					let threadName = "Unfetched";
+					try {
+						const info = await threadsData.get(tid);
+						threadName = info.threadName || "Group Thread";
+					} catch (e) {
+						threadName = "Unknown";
+					}
+					return { tid, name: threadName };
+				}));
+				return message.reply(getLang("listWLTs", getNames.map(({ tid, name }) => `├‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙽𝙰𝙼𝙴: ${name}\n├‣ 𝚃𝙷𝚁𝙴𝙰𝙳 𝙸𝙳: ${tid}`).join("\n")));
+			}
 
-      // ৪. ওনার
-      if (["owner", "রায়হান", "ওনার", "rayhan px"].includes(msgText)) {
-        const text = "👑 𝐁𝐎𝐓 𝐂𝐑𝐄𝐀𝐓𝐎𝐑 / 𝐎𝐖𝐍𝐄𝐑:\n\n☞ 𝐑𝐀𝐘𝐇𝐀𝐍 𝐏𝐗™ 👑\n𝗬𝗼𝘂 𝗰𝗮𝗹 𝗵𝗶𝗺 𝗥𝗮𝘆𝗵𝗮𝗻.\n\n🌐 𝗙𝗮𝗰𝗲𝗯𝗼𝗸: https://www.facebook.com/dekhalena.manata.antara.cokhe";
-        return api.sendMessage(makeBox("𝗢𝗪𝗡𝗘𝗥 𝗜𝗡𝗙𝗢", text), threadID, messageID);
-      }
+			case "mode":
+			case "m":
+			case "-m": {
+				if (args[1] === "noti") {
+					if (args[2] === "on") {
+						config.whiteListModeThread.notification = true;
+						writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
+						return message.reply(getLang("turnedOnNoti"));
+					} else if (args[2] === "off") {
+						config.whiteListModeThread.notification = false;
+						writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
+						return message.reply(getLang("turnedOffNoti"));
+					}
+				} else if (args[1] === "on") {
+					config.whiteListModeThread.enable = true;
+					writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
+					return message.reply(getLang("turnedOn"));
+				} else if (args[1] === "off") {
+					config.whiteListModeThread.enable = false;
+					writeFileSync(global.client.dirConfig, JSON.stringify(config, null, 2));
+					return message.reply(getLang("turnedOff"));
+				}
+				return message.reply(getLang("invalidSyntax"));
+			}
 
-      // ৫. সালাম
-      if (["আসালামু আলাইকুম", "assalamu alaikum", "salam", "আসসালামু আলাইকুম"].includes(msgText)) {
-        const text = "ওয়ালাইকুমুস-সালাম ওয়া রাহমাতুল্লাহ! 🖤 বস 𝐑𝐀𝐘𝐇𝐀𝐍 𝐏𝐗™ এর পক্ষ থেকে স্বাগতম। 🥰";
-        return api.sendMessage(makeBox("𝗪𝗔𝗟𝗔𝗜𝗞𝗨𝗠𝗨𝗦 𝗦𝗔𝗟𝗔𝗠", text), threadID, messageID);
-      }
-
-      // ৬. নাম
-      if (["তোমার নাম কি", "name", "নাম কি", "tumar nam ki"].includes(msgText)) {
-        const text = "𝗠𝘆 𝗡𝗮𝗺𝗲 𝗶𝘀 𝐑𝐀𝐘𝐇𝐀𝐍 𝐏𝐗™ 𝐂𝐡𝐚𝐭 𝐁𝐨𝐭! 🤖 আপনাদের 24/7 সেবায় নিয়োজিত।";
-        return api.sendMessage(makeBox("𝗕𝗢𝗧 𝗡𝗔𝗠𝗘", text), threadID, messageID);
-      }
-
-      // ৭. কেমন আছো
-      if (["কেমন আছো", "kmon acho", "how are you", "kmn aso"].includes(msgText)) {
-        const text = "আমি তখনই ভালো থাকি যখন আপনাদের হাসতে দেখি! 🤎☺️ আপনি কেমন আছেন?";
-        return api.sendMessage(makeBox("𝗔𝗦𝗞𝗜𝗡𝗚 𝗦𝗧𝗔𝗧𝗨𝗦", text), threadID, messageID);
-      }
-
-      // ৮. bot / বট
-      if (msgText === "bot" || msgText === "বট" || msgText === "rayhan") {
-        const rand = randomReplies[Math.floor(Math.random() * randomReplies.length)];
-        return api.sendMessage(makeBox("𝗕𝗢𝗧 𝗖𝗛𝗔𝗧", rand), threadID, messageID);
-      }
-
-      // ৯. AI REPLY - বটকে রিপ্লাই দিলে
-      if (type === "message_reply" && messageReply) {
-        const botID = api.getCurrentUserID();
-        if (messageReply.senderID === botID) {
-          try {
-            const simRes = await axios.get(`https://api.simsimi.site/simsimi?text=${encodeURIComponent(body)}&lc=bn`, { timeout: 10000 });
-            const apiReply = simRes.data?.success || simRes.data?.message || "উফ জানু! কি বলবো বুঝতেছি না... আবার বলো তো! 🙈";
-            return api.sendMessage(makeBox("𝗔𝗜 𝗥𝗘𝗣𝗟𝗬", apiReply), threadID, messageID);
-          } catch (error) {
-            console.error("❌ Simsimi API Error:", error.message);
-            return api.sendMessage(makeBox("𝗔𝗜 𝗥𝗘𝗣𝗟𝗬", "জানু একটু পরে বলো, আমার মাথা ঘুরতাছে 🙈💫"), threadID, messageID);
-          }
-        }
-      }
-    } catch (err) {
-      console.log("rayhanpx Error:", err);
-    }
-  }
+			default: {
+				return message.reply(getLang("invalidSyntax"));
+			}
+		}
+	}
 };
