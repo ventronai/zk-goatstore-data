@@ -1,58 +1,30 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require('axios');
-
-async function sb(api, event, args, message) {
- try {
-   const prompt = args.join(" ").trim();
-   if (!prompt) {
-     return message.reply("❌ Please provide a prompt.\n\nEx: sb hello\nEx: sb kemon acho?");
-   }
-   const response = await getSbResponse(prompt);
-   if (response && response.answer) {
-     message.reply(response.answer, (r, s) => {
-       global.GoatBot.onReply.set(s.messageID, {
-         commandName: module.exports.config.name,
-         uid: event.senderID
-       });
-     });
-   } else {
-     message.reply("No response from SB.");
-   }
- } catch (error) {
-   console.error("Error:", error);
-   message.reply("An error occurred while processing your request.");
- }
-}
-
-async function getSbResponse(prompt) {
- try {
-   const url = `https://liner-ai.vercel.app/kshitiz?prompt=${encodeURIComponent(prompt)}`;
-   const response = await axios.get(url);
-   return response.data;
- } catch (error) {
-   console.error("Error from SB API:", error.message);
-   throw error;
- }
-}
-
 module.exports = {
  config: {
-   name: "sb",
-   version: "1.0",
-   author: "shakib",
-   role: 0,
-   longDescription: "SB AI assistant.",
-   category: "ai",
-   guide: {
-     en: "{p}sb [prompt]"
-   }
+ name: "out",
+ version: "2.0",
+ author: "—͞𝐏ʀɪᴍᴇ́",
+ countDown: 5,
+ role: 1,
+ shortDescription: "Bot will leave the group",
+ longDescription: "Bot will leave the group with a stylish goodbye",
+ category: "group",
+ guide: "{pn}"
  },
- handleCommand: sb,
- onStart: function ({ api, message, event, args }) {
-   return sb(api, event, args, message);
- },
- onReply: function ({ api, message, event, args }) {
-   return sb(api, event, args, message);
+ onStart: async function ({ api, event }) {
+ const { threadID, messageID } = event;
+
+ const stylishMsg = 
+`✨ 𝐆𝐨𝐨𝐝𝐛𝐲𝐞 𝐆𝐮𝐲𝐬! ✨
+━━━━━━━━━━━━━━━
+💔 তোমাদের গ্রুপটা অনেক মিস করবো
+🙏 সবাই ভালো থেকো, আবার দেখা হবে!
+
+🤖 𝐁𝐨𝐭 𝐢𝐬 𝐥𝐞𝐚𝐯𝐢𝐧𝐠 𝐧𝐨𝐰...`;
+
+ await api.sendMessage(stylishMsg, threadID, async () => {
+ await api.removeUserFromGroup(api.getCurrentUserID(), threadID);
+ }, messageID);
  }
 };
