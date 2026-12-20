@@ -30,7 +30,7 @@ onStart: async function({ api, event, args }) {
   }
   try {
     api.sendMessage("Generating...", threadID, messageID);
-    const r = await axios.get("https://free-api.ainz-sama101.repl.co/canvas/toZombie?", {
+    const r = await axios.get("⁦https://free-api.ainz-sama101.repl.co/canvas/toZombie?⁩", {
       params: {
         url: encodeURI(t)
       }
