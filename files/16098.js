@@ -1,158 +1,157 @@
 // code from goatstore
 // api: https://store.agi.bd
-module.exports = {
-  config: {
-    name: "slot",
-    version: "9.0",
-    author: "Ariyan Ahmed",
-    role: 0,
-    category: "game",
-    shortDescription: "🎰 Animated Slot (Final Stable)"
-  },
+const fs = require("fs");
+const path = __dirname + "/cache/son.json";
 
-  onStart: async function ({ message, event, args, usersData, threadsData, api }) {
-    const { senderID, threadID } = event;
+if (!fs.existsSync(path)) {
+  fs.writeFileSync(path, JSON.stringify({}));
+}
 
-    if (!global.slotCooldown) global.slotCooldown = {};
-    if (global.slotCooldown[senderID] && Date.now() - global.slotCooldown[senderID] < 3000)
-      return message.reply("⏳ | 𝐏𝐥𝐞𝐚𝐬𝐞 𝐖𝐚𝐢𝐭 𝟑 𝐒𝐞𝐜𝐨𝐧𝐝𝐬..!");
-    
-    global.slotCooldown[senderID] = Date.now();
+module.exports.config = {
+  name: "son",
+  version: "3.0",
+  author: "Hridoy",
+  category: "Tag Fun",
+  shortDescription: "Son (Tag Fun)", // auto-added: was missing, caused blank entry in help
+  guide: "{pn}", // auto-added: was missing, caused blank usage in help
+  role: 0
+};
 
-    let input = args[0];
-    if (!input) return message.reply("❌ | 𝐄𝐧𝐭𝐞𝐫 𝐛𝐞𝐭 𝐚𝐦𝐨𝐮𝐧𝐭..! Example: slot 1k");
+// ===================== ON START =====================
+module.exports.onStart = async function ({ api, event, args }) {
 
-    let bet = input.toLowerCase().endsWith("t") ? parseFloat(input)*1e12 :
-              input.toLowerCase().endsWith("b") ? parseFloat(input)*1e9 :
-              input.toLowerCase().endsWith("m") ? parseFloat(input)*1e6 :
-              input.toLowerCase().endsWith("k") ? parseFloat(input)*1000 :
-              parseFloat(input);
+  const admins = global.GoatBot.config.adminBot || [];
 
-    if (isNaN(bet) || bet < 1) return message.reply("❌ | 𝐌𝐢𝐧𝐢𝐦𝐮𝐦 𝐛𝐞𝐭 𝐢𝐬 𝟏..!💰");
-    if (bet > 1e12) return message.reply("❌ | 𝐌𝐚𝐱 𝟏𝐓..!💰");
+  if (!admins.includes(event.senderID)) {
+    return api.sendMessage(
+      "❌ Only my boss farhan can use this command!",
+      event.threadID,
+      event.messageID
+    );
+  }
 
-    let user = await usersData.get(senderID);
-    if (!user || bet > user.money)
-      return message.reply("❌ | 𝐍𝐨𝐭 𝐞𝐧𝐨𝐮𝐠𝐡 𝐦𝐨𝐧𝐞𝐲..!💰");
+  let data = JSON.parse(fs.readFileSync(path));
 
-    let data = await threadsData.get(threadID, "data.slotData") || {};
+  // OFF SYSTEM
+  if (args[0] === "off") {
+    delete data[event.threadID];
+    fs.writeFileSync(path, JSON.stringify(data, null, 2));
 
-    if (!data[senderID]) data[senderID] = { spins: 40, lastReset: Date.now() };
+    return api.sendMessage(
+      "✅ ওকে বস ওর চুদা বন্ধ করা হয়েছে!",
+      event.threadID,
+      event.messageID
+    );
+  }
 
-    if (Date.now() - data[senderID].lastReset > 3600000)
-      data[senderID] = { spins: 40, lastReset: Date.now() };
-
-    if (data[senderID].spins <= 0)
-      return message.reply("⏳ | 𝐍𝐨 𝐬𝐩𝐢𝐧𝐬 𝐥𝐞𝐟𝐭..!");
-
-    data[senderID].spins--;
-
-    const icons = ["🍊","🍉","💚","💛","💜","❤️","💎","🍇","🍒"];
-    const roll = () => icons[Math.floor(Math.random() * icons.length)];
-
-    let info = await message.reply(`
-╔════════════════════╗
-    🎰♻️ 𝐒𝐋𝐎𝐓 𝐌𝐀𝐂𝐇𝐈𝐍𝐄 ♻️🎰
-╚════════════════════╝
-
-❰ ⏳ ┃ ⏳ ┃ ⏳ ┃ ⏳ ┃ ⏳ ❱
-
-🎰 𝐒𝐩𝐢𝐧𝐧𝐢𝐧𝐠...
-━━━━━━━━━━━━━━━━━━
-`);
-
-    let msgID = info.messageID;
-
-    for (let i = 0; i < 4; i++) {
-      let spinLine = `❰ ${roll()} ┃ ${roll()} ┃ ${roll()} ┃ ${roll()} ┃ ${roll()} ❱`;
-      let spinUI = `╔════════════════════╗
-    🎰♻️ 𝐒𝐋𝐎𝐓 𝐌𝐀𝐂𝐇𝐈𝐍𝐄 ♻️🎰
-╚════════════════════╝
-
-${spinLine}
-
-🎰 𝐒𝐩𝐢𝐧𝐧𝐢𝐧𝐠...
-━━━━━━━━━━━━━━━━━━`;
-      await new Promise(r => setTimeout(r, 300));
-      try { await api.editMessage(spinUI, msgID); } catch(e) {}
+  // ON SYSTEM
+  if (args[0] === "on") {
+    const mention = Object.keys(event.mentions)[0];
+    if (!mention) {
+      return api.sendMessage(
+        "❌ বস একজনকে মেনশন করুন!",
+        event.threadID,
+        event.messageID
+      );
     }
 
-    let chance = Math.random();
-    let resultType;
-    if (chance < 0.08) resultType = "jackpot";
-    else if (chance < 0.25) resultType = "big";
-    else if (chance < 0.50) resultType = "good";
-    else if (chance < 0.70) resultType = "small";
-    else if (chance < 0.85) resultType = "near";
-    else resultType = "lose";
-
-    let s1 = roll(), s2 = roll(), s3 = roll(), s4 = roll(), s5 = roll();
-    if (resultType === "near") { s1 = s2 = roll(); }
-
-    let win = 0, text = "", bonus = "";
-
-    if (resultType === "jackpot") {
-      win = bet * (10 + Math.random()*5);
-      text = "💎 𝐉𝐀𝐂𝐊𝐏𝐎𝐓 💎";
-      bonus = "𝐈𝐍𝐒𝐀𝐍𝐄 𝐖𝐈𝐍!";
-    } else if (resultType === "big") {
-      win = bet * (5 + Math.random()*2);
-      text = "🎉 𝐁𝐈𝐆 𝐖𝐈𝐍 🎉";
-      bonus = "𝐇𝐮𝐠𝐞 𝐡𝐢𝐭!";
-    } else if (resultType === "good") {
-      win = bet * (2 + Math.random());
-      text = "🎊 𝐆𝐎𝐎𝐃 𝐖𝐈𝐍 🎊";
-      bonus = "𝐍𝐢𝐜𝐞!";
-    } else if (resultType === "small") {
-      win = bet * (1.2 + Math.random()*0.5);
-      text = "✨ 𝐒𝐌𝐀𝐋𝐋 𝐖𝐈𝐍 ✨";
-      bonus = "𝐋𝐮𝐜𝐤𝐲!";
-    } else if (resultType === "near") {
-      win = -bet * 0.2;
-      text = "𝐀𝐋𝐌𝐎𝐒𝐓!💐";
-      bonus = "𝐒𝐨 𝐜𝐥𝐨𝐬𝐞!";
-    } else {
-      win = -bet;
-      text = "😢 𝐋𝐎𝐒𝐓 😢";
-      bonus = "𝐓𝐫𝐲 𝐚𝐠𝐚𝐢𝐧!";
-    }
-
-    win = Math.floor(win);
-    let newBal = user.money + win;
-
-    await usersData.set(senderID, { ...user, money: newBal });
-    await threadsData.set(threadID, data, "data.slotData");
-
-    const format = n =>
-      n >= 1e12 ? (n/1e12).toFixed(2)+"T" :
-      n >= 1e9 ? (n/1e9).toFixed(2)+"B" :
-      n >= 1e6 ? (n/1e6).toFixed(2)+"M" :
-      n >= 1e3 ? (n/1e3).toFixed(2)+"K" : n;
-
-    let final = `╔════════════════════╗
-    🔰♻️ 𝐒𝐋𝐎𝐓 𝐌𝐀𝐂𝐇𝐈𝐍𝐄 ♻️🔰
-╚════════════════════╝
-
-❰ ${s1} ┃ ${s2} ┃ ${s3} ┃ ${s4} ┃ ${s5} ❱
-
-━━━━━━━━━━━━━━━━━━
-🎯 𝐑𝐄𝐒𝐔𝐋𝐓: ➤  ${text}
-
-${win>0 ? `🟢 𝐖𝐈𝐍: ➤ 『 $${format(win)} 』` : `🔴 𝐋𝐎𝐒𝐒: ➤ 『 $${format(-win)} 』`}
-
-💰 𝐁𝐀𝐋𝐀𝐍𝐂𝐄: ➤ 『 $${format(newBal)} 』
-
-🎲 𝐒𝐏𝐈𝐍𝐒: ➤ 『 ${data[senderID].spins}/40 』
-
-💡『 ${bonus} 』
-━━━━━━━━━━━━━━━━━━`;
-
-    if (resultType === "jackpot") await message.reply("💎💎 𝐉𝐀𝐂𝐊𝐏𝐎𝐓 💎💎");
+    let name = event.mentions[mention];
 
     try {
-      await api.editMessage(final, msgID);
-    } catch(e) {
-      return message.reply(final);
-    }
+      const info = await api.getUserInfo(mention);
+      name = info[mention]?.name || name;
+    } catch (e) {}
+
+    data[event.threadID] = {
+      uid: mention,
+      name: name,
+      index: 0
+    };
+
+    fs.writeFileSync(path, JSON.stringify(data, null, 2));
+
+    const msg = `✅ ওকে বস 𓆩»${name}«𓆪\nএই খানকির পোলা SMS করলেই চুদা ফ্রী 🔥`;
+
+    return api.sendMessage(
+      {
+        body: msg,
+        mentions: [
+          {
+            tag: name,
+            id: mention,
+            fromIndex: msg.indexOf(name)
+          }
+        ]
+      },
+      event.threadID,
+      event.messageID
+    );
   }
+
+  return api.sendMessage(
+    "Usage:\nson on @user\nson off",
+    event.threadID,
+    event.messageID
+  );
+};
+
+// ===================== ON CHAT =====================
+module.exports.onChat = async function ({ api, event }) {
+
+  if (!event.body) return;
+
+  let data = JSON.parse(fs.readFileSync(path));
+
+  if (!data[event.threadID]) return;
+
+  const target = data[event.threadID];
+
+  if (event.senderID !== target.uid) return;
+
+  const text = event.body.toLowerCase().trim();
+  if (text.startsWith("son ")) return;
+
+  const messages = [
+    "\nখাংকির পোলা, তোর মার ভোদা তে গাধার মাল ফালাবো! 😈",
+    "\nতোর মাকে চুদে পল্টি মারবো! 😡",
+    "\nতোর মার গুদে ফুল ট্যাবলেট পুশ করবো! 🤡",
+    "\nতোর মার ভোদায় গাধার মাল ফালিয়ে দিবো! 🔥",
+    "\nতোর মাকে গাধার মতো চুদে বলবো এটা কার মাল? 😂",
+    "\nএই খানকির পোলা বেশ্যার পোলা তোর মাকে চুদে আমার বস সারা বেলা! 🖕💯",
+    "\nতোর মার গুদে ইনপুট দিয়ে আউটপুট নেবো! 💀",
+    "\nআম পাতা জোড়া জোড়া তোর মাকে চুদবো উরাধুরা! 🖕",
+    "\nতোর মার ভোদা ফাটিয়ে দিবো রাত ভর! 🍆💦",
+    "\nখানকি মাগির পোলা, তোর মাকে ডগি স্টাইলে চুদবো! 🐕",
+    "\nতোর মার গুদে আমার বাঁশ ঢুকাবো! 🌿😈",
+    "\nবেশ্যার ছেলে, তোর মাকে পাবলিকে চুদবো! 🖕",
+    "\nতোর মার ভোদায় কুকুরের মাল ঢেলে দিবো! 🐶",
+    "\nএই হারামজাদা, তোর মাকে চুদে গর্ভবতী করে দিবো! 🤰",
+    "\nতোর মার গুদ ফাটিয়ে রক্ত বের করে দিবো! 🩸",
+    "\nখানকির পোলা তোর মাকে চুদে মুখে মাল ফেলবো! 😏",
+    "\nতোর মাকে রিকশাওয়ালার মতো চুদবো সারাদিন! 🚲"
+  ];
+
+  let index = target.index || 0;
+
+  const msgText = `${target.name} ${messages[index % messages.length]}`;
+
+  setTimeout(() => {
+    api.sendMessage(
+      {
+        body: msgText,
+        mentions: [
+          {
+            tag: target.name,
+            id: target.uid,
+            fromIndex: msgText.indexOf(target.name)
+          }
+        ]
+      },
+      event.threadID,
+      event.messageID
+    );
+  }, 2000);
+
+  data[event.threadID].index = index + 1;
+  fs.writeFileSync(path, JSON.stringify(data, null, 2));
 };
