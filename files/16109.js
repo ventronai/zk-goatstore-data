@@ -1,198 +1,347 @@
 // code from goatstore
 // api: https://store.agi.bd
-const { getStreamsFromAttachment } = global.utils;
+const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+
+const API_JSON_URL =
+  "https://raw.githubusercontent.com/Rahat-Islam10/-Rahat-Boss-/refs/heads/main/api.json";
+
+async function getUIDByFullName(api, threadID, body) {
+  if (!body.includes("@")) return null;
+
+  const match = body.match(/@(.+)/);
+  if (!match) return null;
+
+  const targetName = match[1]
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+
+  const threadInfo = await api.getThreadInfo(threadID);
+  const users = threadInfo.userInfo || [];
+
+  const user = users.find((u) => {
+    if (!u.name) return false;
+
+    const fullName = u.name
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+
+    return fullName === targetName;
+  });
+
+  return user ? user.id : null;
+}
+
+async function getApiList(commandName) {
+  const res = await axios.get(API_JSON_URL, {
+    timeout: 15000
+  });
+
+  const data = res.data || {};
+  const cmdData = data[commandName];
+
+  if (!cmdData || !cmdData.api) {
+    throw new Error(
+      `❌ "${commandName}" API পাওয়া যায়নি`
+    );
+  }
+
+  const apiList = [
+    cmdData.api,
+    ...(cmdData.backupApis || [])
+  ].filter(Boolean);
+
+  if (!apiList.length) {
+    throw new Error(
+      `❌ "${commandName}" API পাওয়া যায়নি`
+    );
+  }
+
+  return apiList;
+}
+
+async function generateFrameWithFallback({
+  senderID,
+  mention,
+  credit,
+  apiList
+}) {
+  let lastError = null;
+
+  for (const baseApi of apiList) {
+    const cleanBase =
+      String(baseApi).replace(/\/+$/, "");
+
+    const apiUrl =
+      `${cleanBase}/api/frame` +
+      `?type=friend4` +
+      `&senderId=${encodeURIComponent(senderID)}` +
+      `&mentionId=${encodeURIComponent(mention)}` +
+      `&credit=${encodeURIComponent(credit)}`;
+
+    try {
+      const response = await axios.get(apiUrl, {
+        timeout: 30000,
+        responseType: "json"
+      });
+
+      const data = response.data;
+
+      if (data && data.image && data.captionTemplate) {
+        const imageBuffer = Buffer.from(
+          data.image,
+          "base64"
+        );
+
+        return {
+          imageBuffer,
+          captionTemplate: data.captionTemplate
+        };
+      }
+
+      throw new Error("❌ API response invalid");
+
+    } catch (error) {
+      lastError = error;
+
+      if (
+        error.response?.status === 401 &&
+        error.response?.data?.error
+      ) {
+        throw new Error(
+          error.response.data.error
+        );
+      }
+    }
+  }
+
+  throw (
+    lastError ||
+    new Error("❌ friend4 API কাজ করছে না")
+  );
+}
 
 module.exports = {
-	config: {
-		name: "notification",
-		aliases: ["notify", "noti", "broadcast"],
-		version: "3.1",
-		author: "NTKhang | NIROB",
-		countDown: 5,
-		role: 2,
-		description: {
-			vi: "Gửi thông báo từ admin đến all box (có hỗ trợ phản hồi)",
-			en: "Send notification from admin to all boxes (with reply support)"
-		},
-		category: "owner",
-		guide: {
-			en: "{pn} <message>\nOr reply to a notification message to send reply to admin"
-		},
-		envConfig: {
-			delayPerGroup: 250
-		}
-	},
+  config: {
+    name: "friend4",
+    version: "2.0",
+    author: "🔰𝐑𝐀𝐇𝐀𝐓 𝐈𝐒𝐋𝐀𝐌🔰",
+    countDown: 5,
+    role: 0,
 
-	langs: {
-		vi: {
-			missingMessage: "✨ 𝐕𝐮𝐢 𝐥𝐨̀𝐧𝐠 𝐧𝐡𝐚̣̂𝐩 𝐭𝐢𝐧 𝐧𝐡𝐚̆́𝐧 𝐛𝐚̣𝐧 𝐦𝐮𝐨̂́𝐧 𝐠𝐮̛̉𝐢",
-			notification: "📢 𝐓𝐡𝐨̂𝐧𝐠 𝐛𝐚́𝐨 𝐭𝐮̛̀ 𝐀𝐝𝐦𝐢𝐧",
-			sendingNotification: "⏳ Đ𝐚𝐧𝐠 𝐠𝐮̛̉𝐢 𝐭𝐡𝐨̂𝐧𝐠 𝐛𝐚́𝐨 đ𝐞̂́𝐧 %1 𝐧𝐡𝐨́𝐦...",
-			sentNotification: "✅ Đ𝐚̃ 𝐠𝐮̛̉𝐢 𝐭𝐡𝐨̂𝐧𝐠 𝐛𝐚́𝐨 𝐭𝐡𝐚̀𝐧𝐡 𝐜𝐨̂𝐧𝐠 đ𝐞̂́𝐧 %1 𝐧𝐡𝐨́𝐦",
-			errorSendingNotification: "❌ 𝐋𝐨̂̃𝐢 𝐤𝐡𝐢 𝐠𝐮̛̉𝐢 đ𝐞̂́𝐧 %1 𝐧𝐡𝐨́𝐦:\n%2",
-			replyToAdmin: "💬 𝐑𝐞𝐩𝐥𝐢𝐞𝐝 𝐛𝐲",
-			replySent: "✅ 𝐘𝐨𝐮𝐫 𝐫𝐞𝐩𝐥𝐲 𝐡𝐚𝐬 𝐛𝐞𝐞𝐧 𝐬𝐞𝐧𝐭 𝐭𝐨 𝐀𝐝𝐦𝐢𝐧",
-			noOriginalMessage: "❌ 𝐂𝐨𝐮𝐥𝐝 𝐧𝐨𝐭 𝐟𝐢𝐧𝐝 𝐭𝐡𝐞 𝐨𝐫𝐢𝐠𝐢𝐧𝐚𝐥 𝐦𝐞𝐬𝐬𝐚𝐠𝐞",
-			adminReply: "📢 𝐀𝐝𝐦𝐢𝐧 𝐫𝐞𝐩𝐥𝐲 𝐭𝐨 𝐲𝐨𝐮𝐫 𝐦𝐞𝐬𝐬𝐚𝐠𝐞:"
-		},
-		en: {
-			missingMessage: "✨ 𝐏𝐥𝐞𝐚𝐬𝐞 𝐞𝐧𝐭𝐞𝐫 𝐭𝐡𝐞 𝐦𝐞𝐬𝐬𝐚𝐠𝐞 𝐲𝐨𝐮 𝐰𝐚𝐧𝐭 𝐭𝐨 𝐬𝐞𝐧𝐝",
-			notification: "📢 𝐍𝐨𝐭𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐟𝐫𝐨𝐦 𝐀𝐝𝐦𝐢𝐧",
-			sendingNotification: "⏳ 𝐒𝐞𝐧𝐝𝐢𝐧𝐠 𝐧𝐨𝐭𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐭𝐨 %1 𝐠𝐫𝐨𝐮𝐩𝐬...",
-			sentNotification: "✅ 𝐒𝐞𝐧𝐭 𝐧𝐨𝐭𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐭𝐨 %1 𝐠𝐫𝐨𝐮𝐩𝐬 𝐬𝐮𝐜𝐜𝐞𝐬𝐬𝐟𝐮𝐥𝐥𝐲",
-			errorSendingNotification: "❌ 𝐄𝐫𝐫𝐨𝐫 𝐬𝐞𝐧𝐝𝐢𝐧𝐠 𝐭𝐨 %1 𝐠𝐫𝐨𝐮𝐩𝐬:\n%2",
-			replyToAdmin: "💬 𝐑𝐞𝐩𝐥𝐢𝐞𝐝 𝐛𝐲",
-			replySent: "✅ 𝐘𝐨𝐮𝐫 𝐫𝐞𝐩𝐥𝐲 𝐡𝐚𝐬 𝐛𝐞𝐞𝐧 𝐬𝐞𝐧𝐭 𝐭𝐨 𝐀𝐝𝐦𝐢𝐧",
-			noOriginalMessage: "❌ 𝐂𝐨𝐮𝐥𝐝 𝐧𝐨𝐭 𝐟𝐢𝐧𝐝 𝐭𝐡𝐞 𝐨𝐫𝐢𝐠𝐢𝐧𝐚𝐥 𝐦𝐞𝐬𝐬𝐚𝐠𝐞",
-			adminReply: "📢 𝐀𝐝𝐦𝐢𝐧 𝐫𝐞𝐩𝐥𝐲 𝐭𝐨 𝐲𝐨𝐮𝐫 𝐦𝐞𝐬𝐬𝐚𝐠𝐞:"
-		}
-	},
+    shortDescription: "Friend image generate",
+    longDescription: "Generate friend4 image",
+    category: "image",
 
-	onStart: async function ({ message, api, event, args, commandName, envCommands, threadsData, getLang, usersData }) {
-		const { delayPerGroup } = envCommands[commandName];
-		const { threadID, messageID, senderID, isGroup } = event;
+    guide: {
+      en: "{pn} @mention / reply / uid / profile link"
+    }
+  },
 
-		// Store reply info
-		if (!global.notificationReplies) {
-			global.notificationReplies = new Map();
-		}
+  onStart: async function ({
+    api,
+    event,
+    args
+  }) {
+    let waiting = null;
+    let outPath = null;
 
-		// Handle user reply to notification (user → admin)
-		if (event.messageReply) {
-			const originalMsg = event.messageReply;
-			
-			if (originalMsg.body && originalMsg.body.includes("📢 𝐍𝐨𝐭𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐟𝐫𝐨𝐦 𝐀𝐝𝐦𝐢𝐧")) {
-				try {
-					const adminID = global.GoatBot.config.adminBot[0];
-					
-					// Get user info
-					const userInfo = await usersData.get(senderID);
-					const userName = userInfo.name;
-					
-					// Get group info
-					const threadData = await threadsData.get(threadID);
-					const groupName = threadData.threadName || `Group ${threadID}`;
-					
-					// Store for reply tracking
-					const replyKey = `reply_${Date.now()}`;
-					global.notificationReplies.set(replyKey, {
-						userID: senderID,
-						threadID: threadID,
-						userName: userName,
-						groupName: groupName
-					});
+    try {
+      let mention;
+      let mentionName;
 
-					// Send to admin in this exact format
-					const replyMessage = {
-						body: `💬 𝐑𝐞𝐩𝐥𝐢𝐞𝐝 𝐛𝐲 ${userName}:\n` +
-							  `"${args.join(" ")}"\n\n` +
-							  `𝐅𝐫𝐨𝐦: ${groupName}\n` +
-							  `𝐑𝐞𝐩𝐥𝐲 𝐤𝐞𝐲: ${replyKey}`,
-						attachment: await getStreamsFromAttachment(
-							[...event.attachments].filter(item => ["photo", "png", "animated_image", "video", "audio"].includes(item.type))
-						)
-					};
-					
-					await api.sendMessage(replyMessage, adminID);
-					return message.reply(getLang("replySent"));
-					
-				} catch (error) {
-					console.error("Error forwarding reply:", error);
-					return message.reply(getLang("noOriginalMessage"));
-				}
-			}
-		}
-		
-		// Handle admin reply (admin → user's group)
-		if (args[0] && args[0].startsWith("reply_")) {
-			const replyKey = args[0];
-			const replyText = args.slice(1).join(" ");
-			
-			const replyInfo = global.notificationReplies.get(replyKey);
-			
-			if (!replyInfo) {
-				return message.reply("❌ Reply information not found.");
-			}
-			
-			try {
-				// Send reply directly to that specific group
-				const replyToGroup = {
-					body: `📢 𝐀𝐝𝐦𝐢𝐧 𝐫𝐞𝐩𝐥𝐲 𝐭𝐨 ${replyInfo.userName}:\n` +
-						  `"${replyText}"`,
-					attachment: await getStreamsFromAttachment(
-						[...event.attachments].filter(item => ["photo", "png", "animated_image", "video", "audio"].includes(item.type))
-					)
-				};
-				
-				await api.sendMessage(replyToGroup, replyInfo.threadID);
-				
-				// Clean up
-				global.notificationReplies.delete(replyKey);
-				
-				return message.reply(`✅ Reply sent to ${replyInfo.userName}'s group`);
-				
-			} catch (error) {
-				return message.reply(`❌ Failed: ${error.message}`);
-			}
-		}
+      // Reply
+      if (event.messageReply) {
+        mention = event.messageReply.senderID;
+      }
 
-		// Send notification to all groups
-		if (!args[0])
-			return message.reply(getLang("missingMessage"));
-			
-		const formSend = {
-			body: `${getLang("notification")}\n────────────────\n${args.join(" ")}\n\n💬 Reply to this message to send message to Admin`,
-			attachment: await getStreamsFromAttachment(
-				[
-					...event.attachments,
-					...(event.messageReply?.attachments || [])
-				].filter(item => ["photo", "png", "animated_image", "video", "audio"].includes(item.type))
-			)
-		};
+      // Mention
+      else if (
+        event.mentions &&
+        Object.keys(event.mentions).length > 0
+      ) {
+        mention = Object.keys(event.mentions)[0];
+      }
 
-		const allThreadID = (await threadsData.getAll()).filter(t => t.isGroup && t.members.find(m => m.userID == api.getCurrentUserID())?.inGroup);
-		message.reply(getLang("sendingNotification", allThreadID.length));
+      // UID / Profile Link / @Name
+      else if (args.length > 0) {
+        const input = args.join(" ").trim();
 
-		let sendSucces = 0;
-		const sendError = [];
-		const wattingSend = [];
+        // Facebook profile link
+        if (input.includes(".com/")) {
+          try {
+            mention = await api.getUID(input);
+          } catch (e) {
+            return api.sendMessage(
+              "❌ Profile link থেকে User ID পাওয়া যায়নি।",
+              event.threadID,
+              event.messageID
+            );
+          }
+        }
 
-		for (const thread of allThreadID) {
-			const tid = thread.threadID;
-			try {
-				wattingSend.push({
-					threadID: tid,
-					pending: api.sendMessage(formSend, tid)
-				});
-				await new Promise(resolve => setTimeout(resolve, delayPerGroup));
-			}
-			catch (e) {
-				sendError.push(tid);
-			}
-		}
+        // @Name
+        else if (input.includes("@")) {
+          mention =
+            Object.keys(event.mentions || {})[0];
 
-		for (const sended of wattingSend) {
-			try {
-				await sended.pending;
-				sendSucces++;
-			}
-			catch (e) {
-				const { errorDescription } = e;
-				if (!sendError.some(item => item.errorDescription == errorDescription))
-					sendError.push({
-						threadIDs: [sended.threadID],
-						errorDescription
-					});
-				else
-					sendError.find(item => item.errorDescription == errorDescription).threadIDs.push(sended.threadID);
-			}
-		}
+          if (!mention) {
+            mention = await getUIDByFullName(
+              api,
+              event.threadID,
+              input
+            );
+          }
+        }
 
-		let msg = "";
-		if (sendSucces > 0)
-			msg += getLang("sentNotification", sendSucces) + "\n";
-		if (sendError.length > 0)
-			msg += getLang("errorSendingNotification", sendError.reduce((a, b) => a + b.threadIDs.length, 0), sendError.reduce((a, b) => a + `\n - ${b.errorDescription}\n  + ${b.threadIDs.join("\n  + ")}`, ""));
-		message.reply(msg);
-	}
+        // Direct UID
+        else {
+          mention = input;
+        }
+      }
+
+      // No target
+      else {
+        return api.sendMessage(
+          "❌ 𝗣𝗹𝗲𝗮𝘀𝗲 𝗺𝗲𝗻𝘁𝗶𝗼𝗻 𝗮 𝘂𝘀𝗲𝗿",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      if (!mention) {
+        return api.sendMessage(
+          "❌ 𝗨𝘀𝗲𝗿 𝗻𝗼𝘁 𝗳𝗼𝘂𝗻𝗱 🐸\n" +
+          "𝗣𝗹𝗲𝗮𝘀𝗲 𝗰𝗵𝗲𝗰𝗸 𝗵𝗲𝗿 𝗽𝗿𝗼𝗳𝗶𝗹𝗲",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      // Get target name
+      const userInfo =
+        await api.getUserInfo(mention);
+
+      mentionName =
+        userInfo?.[mention]?.name || "Unknown";
+
+      const senderID = event.senderID;
+      const credit =
+        module.exports.config.author;
+
+      // Loading
+      waiting = await api.sendMessage(
+        "⏳𝗣𝗹𝗲𝗮𝘀𝗲 𝘄𝗮𝗶𝘁....",
+        event.threadID
+      );
+
+      // Get API list
+      const apiConfigList =
+        await getApiList(
+          module.exports.config.name
+        );
+
+      // Generate image
+      const {
+        imageBuffer,
+        captionTemplate
+      } = await generateFrameWithFallback({
+        senderID,
+        mention,
+        credit,
+        apiList: apiConfigList
+      });
+
+      // Replace name
+      const finalCaption =
+        captionTemplate.replace(
+          /{{name}}/g,
+          mentionName
+        );
+
+      // Save image
+      outPath = path.join(
+        __dirname,
+        `friend4_${Date.now()}.png`
+      );
+
+      await fs.writeFile(
+        outPath,
+        imageBuffer
+      );
+
+      // Remove loading
+      try {
+        if (waiting?.messageID) {
+          await api.unsendMessage(
+            waiting.messageID
+          );
+        }
+      } catch (e) {}
+
+      // Send result
+      const messageInfo =
+        await api.sendMessage(
+          {
+            body: finalCaption,
+
+            mentions: [
+              {
+                tag: mentionName,
+                id: mention
+              }
+            ],
+
+            attachment:
+              fs.createReadStream(outPath)
+          },
+          event.threadID,
+          event.messageID
+        );
+
+      // Delete after 2 minutes
+      setTimeout(async () => {
+        try {
+          if (messageInfo?.messageID) {
+            await api.unsendMessage(
+              messageInfo.messageID
+            );
+          }
+        } catch (e) {}
+
+        try {
+          if (
+            outPath &&
+            await fs.pathExists(outPath)
+          ) {
+            await fs.remove(outPath);
+          }
+        } catch (e) {}
+      }, 120000);
+
+    } catch (error) {
+      console.error(
+        "FRIEND4 ERROR:",
+        error
+      );
+
+      // Remove loading on error
+      try {
+        if (waiting?.messageID) {
+          await api.unsendMessage(
+            waiting.messageID
+          );
+        }
+      } catch (e) {}
+
+      return api.sendMessage(
+        `⚠️ ${error.message || "Unknown error"}`,
+        event.threadID,
+        event.messageID
+      );
+    }
+  }
 };
