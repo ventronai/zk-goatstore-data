@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 const fs = require("fs").promises;
 const path = require("path");
 
