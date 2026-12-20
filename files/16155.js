@@ -1,95 +1,88 @@
 // code from goatstore
 // api: https://store.agi.bd
-// commands/cockroach.js
-
-const axios = require("axios");
-const jimp = require("jimp");
-const path = require("path");
 const fs = require("fs-extra");
+const axios = require("axios");
 
-// 🛑 Owner UID
-const OWNER_IDS = ["100089049681823", "100043973389696"];
+module.exports = {
+  config: {
+    name: "mehedi2",
+    version: "3.0",
+    role: 0,
+    author: "MEHEDI HASAN MIRAZ × Modified",
+    description: "18+ Random Hot Video",
+    category: "18+",
+    usages: "hot",
+    cooldowns: 5
+  },
 
-module.exports.config = {
-  name: "cockroach",
-  version: "1.2.1",
-  author: "Kakashi (Modified for Nirob Handler)",
-  cooldowns: 5,
-  role: 0, // 0 = all users
-  shortDescription: "Turns someone into a cockroach!",
-  longDescription: "Turns mentioned/replied user into a cockroach 🪳",
-  category: "fun",
-  guide: {
-    en: "{pn} @mention or reply"
-  }
-};
+  onStart: async function ({ event, api }) {
+    const videos = [
+      "https://files.catbox.moe/2yr7tt.mp4",
+      "https://files.catbox.moe/83ipdo.mp4",
+      "https://files.catbox.moe/wo30ui.mp4",
+      "https://files.catbox.moe/h9wg9k.mp4",
+      "https://files.catbox.moe/m3gd3l.mp4",
+      "https://files.catbox.moe/ke7v7i.mp4",
+      "https://files.catbox.moe/d585sn.mp4",
+      "https://files.catbox.moe/h7nevt.mp4",
+      "https://files.catbox.moe/e5ovjo.mp4",
+      "https://files.catbox.moe/c3dygo.mp4",
+      "https://files.catbox.moe/21uywy.mp4",
+      "https://files.catbox.moe/v6miwy.mp4",
+      "https://files.catbox.moe/7fntxs.mp4",
+      "https://files.catbox.moe/6b2u6t.mp4",
+      "https://files.catbox.moe/7pbsoz.mp4",
+      "https://files.catbox.moe/l43hd9.mp4",
+      "https://files.catbox.moe/1hb473.mp4",
+      "https://files.catbox.moe/5d1elo.mp4",
+      "https://files.catbox.moe/dm08f7.mp4",
+      "https://files.catbox.moe/kmepba.mp4",
+      "https://files.catbox.moe/atihux.mp4",
+      "https://files.catbox.moe/zwlvks.mp4",
+      "https://files.catbox.moe/cpmgx2.mp4",
+      "https://files.catbox.moe/x0edhn.mp4",
+      "https://files.catbox.moe/cllkp1.mp4",
+      "https://files.catbox.moe/xvrzfc.mp4",
+      "https://files.catbox.moe/i8u4kd.mp4",
+      "https://files.catbox.moe/94vtoq.mp4",
+      "https://files.catbox.moe/q6i2rm.mp4",
+      "https://files.catbox.moe/xz0klw.mp4",
+      "https://files.catbox.moe/ptce1i.mp4"
+    ];
 
-module.exports.onStart = async function ({ api, event, message, usersData }) {
-  try {
-    let targetID = Object.keys(event.mentions || {})[0];
-    if (event.type === "message_reply" && event.messageReply) {
-      targetID = event.messageReply.senderID;
+    const randomLink = videos[Math.floor(Math.random() * videos.length)];
+    const path = __dirname + "/cache/mehedi.mp4";  // নতুন ফাইলের নাম
+
+    try {
+      const response = await axios({
+        url: randomLink,
+        method: "GET",
+        responseType: "stream"
+      });
+
+      const writer = fs.createWriteStream(path);
+      response.data.pipe(writer);
+
+      writer.on("finish", () => {
+        api.sendMessage(
+          {
+            body: "💫__𝗧𝘂𝗺𝗶 𝗮𝗺𝗮𝗸𝗲 𝘁𝘂𝗺𝗮𝗿 𝗯𝗲𝗸𝘁𝗶𝗴𝗼𝘁𝗼 𝗳𝘂𝗹𝗹 𝗯𝗮𝗻𝗮𝘂 𝗮𝗺𝗶 𝘀𝗮𝗿𝗮 𝗷𝗶𝗯𝗼𝗻 𝘁𝘂𝗺𝗮𝗸𝗲𝗶 𝘀𝘂𝗯𝗮𝘀𝗵 𝗱𝗶𝗯𝗼__⚡",
+            attachment: fs.createReadStream(path)
+          },
+          event.threadID,
+          () => fs.unlinkSync(path),
+          event.messageID
+        );
+      });
+
+      writer.on("error", (err) => {
+        api.sendMessage("🍂🍓__মাইশা আপু 😔 প্লিজ ভিডিও টা দাও গো__🍂🍓", event.threadID);
+        console.error(err);
+      });
+
+    } catch (error) {
+      api.sendMessage("Error হয়েছে, আবার চেষ্টা কর ভাই!", event.threadID);
+      console.error(error);
     }
-
-    if (!targetID) {
-      return message.reply("🪳 Please tag or reply to someone to turn them into a cockroach!");
-    }
-
-    // 🛑 Owner Protection
-    if (OWNER_IDS.includes(String(targetID))) {
-      return message.reply("ভাগ ভিখারি!! আসছে আমার boss রে cockroach বানাতে ❌");
-    }
-
-    const base = path.join(__dirname, "..", "resources");
-    const bgPath = path.join(base, "cockroach.png");
-    const avatarPath = path.join(base, `avatar_${targetID}.png`);
-    const outputPath = path.join(base, `cockroach_${targetID}.png`);
-
-    if (!fs.existsSync(base)) fs.mkdirSync(base, { recursive: true });
-
-    // Download cockroach template if not exists
-    if (!fs.existsSync(bgPath)) {
-      const resp = await axios.get(
-        "https://raw.githubusercontent.com/Arafat-Core/Arafat-Temp/main/cockroach.png",
-        { responseType: "arraybuffer" }
-      );
-      fs.writeFileSync(bgPath, resp.data);
-    }
-
-    // Download user avatar
-    const avatarResp = await axios.get(
-      `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`,
-      { responseType: "arraybuffer" }
-    );
-    fs.writeFileSync(avatarPath, avatarResp.data);
-
-    // Process image with jimp
-    const bg = await jimp.read(bgPath);
-    const avatar = await jimp.read(avatarPath);
-    avatar.resize(130, 130).circle();
-
-    // Composite avatar on cockroach head
-    const x = 460;
-    const y = 350;
-    bg.composite(avatar, x, y);
-
-    await bg.writeAsync(outputPath);
-
-    const userInfo = await usersData.get(targetID);
-    const name = userInfo?.name || "Someone";
-
-    await message.reply({
-      body: `🤣 ${name} হলো একটা আসল তেলাপোকা! 🪳`,
-      mentions: [{ tag: name, id: targetID }],
-      attachment: fs.createReadStream(outputPath)
-    });
-
-    // cleanup
-    fs.unlinkSync(avatarPath);
-    fs.unlinkSync(outputPath);
-
-  } catch (e) {
-    console.error("Cockroach command error:", e);
-    return message.reply("❌ | Something went wrong while generating the image.");
   }
 };
