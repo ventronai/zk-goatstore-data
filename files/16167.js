@@ -1,110 +1,77 @@
 // code from goatstore
 // api: https://store.agi.bd
-const Jimp = require("jimp");
-const fs = require("fs");
-const path = require("path");
-const os = require("os");
 const axios = require("axios");
 
 module.exports = {
   config: {
-    name: "balance2",
-    aliases: ["bal2"],
-    version: "4.8",
-    author: "NIROB",
+    name: "janu",
+    version: "4.0.0",
+    author: "Shaon Ahmed",
+    countDown: 3,
     role: 0,
-    shortDescription: "Aesthetic Balance Card",
-    category: "economy"
+    category: "fun",
+    shortDescription: "Janu SIM SIMI fun reply",
+    longDescription: "Janu লিখে কিছু বললে API থেকে মজার reply দেয়।",
+    guide: "{pn} janu [your query]"
   },
 
-  onStart: async function ({ message, usersData, event, args }) {
-    const targetID = Object.keys(event.mentions).length > 0 
-      ? Object.keys(event.mentions)[0] 
-      : (args.length > 0 ? args[0] : event.senderID);
+  onStart: async function ({ message, args }) {
+    const text = args.join(" ").trim();
 
-    const imgPath = path.join(os.tmpdir(), `bal_${targetID}.png`);
+    if (!text) {
+      return message.reply("হুম জান বলো কি বলবা-!!❤️✌️");
+    }
 
     try {
-      const userData = await usersData.get(targetID) || {};
-      const name = userData.name || "User";
-      const balance = userData.money || 0;
-      const validDate = "01/2029";
+      const url =
+        "https://sim.mohammad-rahad.repl.co/sim?reply=" +
+        encodeURIComponent(text);
 
-      // ১. ব্যাকগ্রাউন্ড লোড
-      const bgURL = "https://files.catbox.moe/wbkbzg.jpg";
-      const bgBuffer = await axios.get(bgURL, { responseType: "arraybuffer" });
-      const card = await Jimp.read(Buffer.from(bgBuffer.data));
-      card.resize(900, 500); 
+      const response = await axios.get(url, {
+        timeout: 15000
+      });
 
-      // ২. প্রোফাইল পিকচার ফিক্স (Graph API & Fallback)
-      const avatarURL = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
-      const fallbackURL = `https://graph.facebook.com/${targetID}/picture?type=large`;
-      
-      let avatar;
-      try {
-        const avtRes = await axios.get(avatarURL, { responseType: "arraybuffer" });
-        avatar = await Jimp.read(Buffer.from(avtRes.data));
-      } catch (e) {
-        try {
-          const fbRes = await axios.get(fallbackURL, { responseType: "arraybuffer" });
-          avatar = await Jimp.read(Buffer.from(fbRes.data));
-        } catch (err) {
-          avatar = new Jimp(220, 220, 0x444444ff);
-        }
+      const reply =
+        response &&
+        response.data &&
+        (response.data.message || response.data.reply);
+
+      if (!reply) {
+        return message.reply("হুম জান বলো কি বলবা-!!❤️✌️");
       }
 
-      avatar.resize(220, 220);
-      const circleMask = new Jimp(220, 220, 0x00000000);
-      const radius = 110;
-      circleMask.scan(0, 0, 220, 220, function(x, y, idx) {
-        const dist = Math.sqrt(Math.pow(x - radius, 2) + Math.pow(y - radius, 2));
-        if (dist <= radius) this.bitmap.data[idx + 3] = 255;
-      });
-      avatar.mask(circleMask, 0, 0);
+      return message.reply(formatFont(String(reply)));
 
-      // ৩. ফন্ট লোড
-      const fontMedium = await Jimp.loadFont(Jimp.FONT_SANS_32_WHITE);
-      const fontLarge = await Jimp.loadFont(Jimp.FONT_SANS_64_WHITE);
+    } catch (error) {
+      console.error("Janu API Error:", error.message);
 
-      // ৪. ডিজাইন (ব্যাকগ্রাউন্ড পরিষ্কার রাখার জন্য overlay অপাসিটি কমানো হয়েছে)
-      // 0x00000066 মানে হালকা কালো শেড, যাতে পেছনের ছবি দেখা যায়
-      const overlay = new Jimp(900, 500, 0x00000066); 
-      card.composite(overlay, 0, 0);
-
-      // ৫. টেক্সট বসানো
-      card.print(fontMedium, 60, 140, `NAME: ${name.toUpperCase()}`); 
-      card.print(fontMedium, 60, 200, `UID: ${targetID}`); 
-      card.print(fontMedium, 60, 260, `VALID: ${validDate}`); 
-      card.print(fontMedium, 60, 330, "AVAILABLE BALANCE");
-      card.print(fontLarge, 60, 370, `$${balance.toLocaleString()}`);
-
-      // নিয়ন বর্ডার ও ছবি বসানো
-      const glow = new Jimp(236, 236, 0x00000000);
-      glow.scan(0, 0, 236, 236, function(x, y, idx) {
-        const dist = Math.sqrt(Math.pow(x - 118, 2) + Math.pow(y - 118, 2));
-        if (dist <= 118 && dist >= 114) {
-          this.bitmap.data[idx] = 0;   this.bitmap.data[idx+1] = 255; 
-          this.bitmap.data[idx+2] = 255; this.bitmap.data[idx+3] = 255;
-        }
-      });
-      card.composite(glow, 597, 127);
-      card.composite(avatar, 605, 135);
-
-      // ৬. সেভ ও সেন্ড
-      await card.writeAsync(imgPath);
-      const msgText = `✨ NAME : ${name}\n🆔 UID : ${targetID}\n🛑 VALID : ${validDate}\n♎ BALANCE : $${balance.toLocaleString()}`;
-      
-      await message.reply({
-        body: msgText,
-        attachment: fs.createReadStream(imgPath)
-      });
-
-      setTimeout(() => { if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath); }, 5000);
-
-    } catch (err) {
-      console.error(err);
-      message.reply("❌ Error: " + err.message);
-      if (fs.existsSync(imgPath)) fs.unlinkSync(imgPath);
+      return message.reply("হুম জান বলো কি বলবা-!!❤️✌️");
     }
   }
 };
+
+function formatFont(text) {
+  const font = {
+    a:"𝐚",b:"𝐛",c:"𝐜",d:"𝐝",e:"𝐞",f:"𝐟",
+    g:"𝐠",h:"𝐡",i:"𝐢",j:"𝐣",k:"𝐤",l:"𝐥",
+    m:"𝐦",n:"𝐧",o:"𝐨",p:"𝐩",q:"𝐪",r:"𝐫",
+    s:"𝐬",t:"𝐭",u:"𝐮",v:"𝐯",w:"𝐰",x:"𝐱",
+    y:"𝐲",z:"𝐳",
+
+    A:"𝐀",B:"𝐁",C:"𝐂",D:"𝐃",E:"𝐄",F:"𝐅",
+    G:"𝐆",H:"𝐇",I:"𝐈",J:"𝐉",K:"𝐊",L:"𝐋",
+    M:"𝐌",N:"𝐍",O:"𝐎",P:"𝐏",Q:"𝐐",R:"𝐑",
+    S:"𝐒",T:"𝐓",U:"𝐔",V:"𝐕",W:"𝐖",X:"𝐗",
+    Y:"𝐘",Z:"𝐙",
+
+    0:"𝟎",1:"𝟏",2:"𝟐",3:"𝟑",4:"𝟒",
+    5:"𝟓",6:"𝟔",7:"𝟕",8:"𝟖",9:"𝟗"
+  };
+
+  return text
+    .split("")
+    .map(function(char) {
+      return font[char] || char;
+    })
+    .join("");
+}
