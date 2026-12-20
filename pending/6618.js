@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 /*
 
 hahaha dont worry about nnn who cares brother who carese
