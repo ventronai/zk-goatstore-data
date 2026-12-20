@@ -4,7 +4,7 @@ const { commands, aliases } = global.GoatBot;
 module.exports = {
         config: {
                 name: "help",
-                version: "5.7",
+                version: "1.7",
                 author: "MahMUD",
                 countDown: 5,
                 role: 0,
@@ -63,7 +63,6 @@ module.exports = {
                                        `Type ${prefix}help <cmd> to see details.`;
 
                         msg += `\n\n⭔ Total Commands: ${totalCommands}\n⭔ ${helpHint}\n`;
-                        msg += `\n╭─✦ ADMIN: MahMUD 彡\n├‣ WHATSAPP\n╰‣ 01836298139`;
 
                         try {
                                 const hh = await message.reply({ body: msg });
