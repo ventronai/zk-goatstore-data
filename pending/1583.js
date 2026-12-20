@@ -1,129 +1,103 @@
 const axios = require("axios");
 
 const baseApiUrl = async () => {
-        const base = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
-        return base.data.mahmud;
+  const base = await axios.get("https://raw.githubusercontent.com/mahmudx7/exe/main/baseApiUrl.json");
+  return base.data.mahmud;
 };
 
+/**
+* @author MahMUD
+* @author: do not delete it
+*/
+
 module.exports = {
-        config: {
-                name: "actor",
-                aliases: ["actorgame"],
-                version: "5.7",
-                author: "MahMUD",
-                countDown: 10,
-                role: 0,
-                description: {
-                        bn: "অভিনেতার ছবি দেখে নাম অনুমান করার খেলা",
-                        en: "Guess the actor name by looking at the picture",
-                        vi: "Đoán tên diễn viên bằng cách nhìn vào bức ảnh"
-                },
-                category: "game",
-                guide: {
-                        bn: '   {pn}: গেমটি শুরু করতে লিখুন',
-                        en: '   {pn}: Type to start the game',
-                        vi: '   {pn}: Nhập để bắt đầu trò chơi'
-                }
+  config: {
+    name: "actor",
+    aliases: ["actorgame"],
+    version: "1.7",
+    author: "MahMUD",
+    countDown: 10,
+    role: 0,
+    category: "game",
+    guide: { en: "{pn}" }
+  },
+
+  onReply: async function ({ api, event, Reply, usersData }) {
+    const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); 
+
+    if (module.exports.config.author !== obfuscatedAuthor) {
+      return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
+    }
+
+    const { actorNames, author } = Reply;
+    const getCoin = 500;
+    const getExp = 121;
+
+    const userData = await usersData.get(event.senderID);
+    if (event.senderID !== author) {
+    return api.sendMessage("❌ This is not your question!", event.threadID, event.messageID);
+    }
+
+    const reply = event.body.toLowerCase();
+    await api.unsendMessage(Reply.messageID);
+    const isCorrect = actorNames.some(name => reply.includes(name.toLowerCase()));
+    if (isCorrect) {
+      userData.money += getCoin;
+      userData.exp += getExp;
+      await usersData.set(event.senderID, userData);
+
+      return api.sendMessage(
+        `✅ Correct answer baby!\nYou earned ${getCoin} coins & ${getExp} exp.`,
+        event.threadID,
+        event.messageID
+      );
+    } else {
+      return api.sendMessage(
+        `🥺 Wrong answer baby!\nCorrect actor: ${actorNames.join(", ")}`,
+        event.threadID,
+        event.messageID
+      );
+    }
+  },
+
+  onStart: async function ({ api, event }) {
+    try {
+      const apiUrl = await baseApiUrl();
+      const response = await axios.get(`${apiUrl}/api/actor`);
+      const { name, imgurLink } = response.data.actor;
+
+      const actorNames = Array.isArray(name) ? name : [name];
+      const imageStream = await axios({
+        url: imgurLink,
+        method: "GET",
+        responseType: "stream",
+        headers: { "User-Agent": "Mozilla/5.0" }
+      });
+
+      api.sendMessage(
+        {
+          body: "A random actor has appeared! Guess the actor name",
+          attachment: imageStream.data
         },
+        event.threadID,
+        (err, info) => {
+          if (err) return api.sendMessage("❌ Failed to send image.", event.threadID);
 
-        langs: {
-                bn: {
-                        start: "একজন অভিনেতার ছবি এসেছে! নামটা বলো তো বেবি?",
-                        correct: "✅ | একদম সঠিক উত্তর বেবি!\n\nতুমি জিতেছো %1 কয়েন এবং %2 এক্সপি।",
-                        wrong: "🥺 | উত্তরটি ভুল হয়েছে বেবি!\n\nসঠিক উত্তর ছিল: %1",
-                        notYour: "× বেবি, এটি তোমার জন্য নয়! নিজের জন্য গেম শুরু করো। >🐸",
-                        error: "× সমস্যা হয়েছে: %1। প্রয়োজনে Contact MahMUD।"
-                },
-                en: {
-                        start: "A random actor has appeared! Guess the name, baby.",
-                        correct: "✅ | Correct answer, baby!\n\nYou have earned %1 coins and %2 exp.",
-                        wrong: "🥺 | Wrong Answer, baby!\n\nThe Correct answer was: %1",
-                        notYour: "× This is not your actor, baby! >🐸",
-                        error: "× API error: %1. Contact MahMUD for help."
-                },
-                vi: {
-                        start: "Một diễn viên đã xuất hiện! Đoán tên đi cưng.",
-                        correct: "✅ | Đáp án chính xác cưng ơi!\n\n✨ Bạn nhận được %1 xu và %2 exp.",
-                        wrong: "🥺 | Sai rồi cưng ơi!\n\nĐáp án đúng là: %1",
-                        notYour: "× Đây không phải phần chơi của bạn cưng à! >🐸",
-                        error: "× Lỗi: %1. Liên hệ MahMUD để được hỗ trợ."
-                }
+          global.GoatBot.onReply.set(info.messageID, {
+            commandName: module.exports.config.name,
+            messageID: info.messageID,
+            author: event.senderID,
+            actorNames
+          });
+
+          setTimeout(() => api.unsendMessage(info.messageID), 40000);
         },
+        event.messageID
+      );
 
-        onReply: async function ({ api, event, Reply, usersData, getLang }) {
-                const authorName = String.fromCharCode(77, 97, 104, 77, 85, 68); 
-                if (module.exports.config.author !== authorName) {
-                        return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
-                }
-
-                const { actorNames, author } = Reply;
-                const getCoin = 500;
-                const getExp = 121;
-                
-                if (event.senderID !== author) {
-                        return api.sendMessage(getLang("notYour"), event.threadID, event.messageID);
-                }
-
-                const reply = event.body.trim().toLowerCase();
-                const userData = await usersData.get(event.senderID);
-                
-                await api.unsendMessage(Reply.messageID);
-
-                const isCorrect = actorNames.some(name => reply.includes(name.toLowerCase()));
-
-                if (isCorrect) {
-                        userData.money += getCoin;
-                        userData.exp += getExp;
-                        await usersData.set(event.senderID, userData);
-
-                        return api.sendMessage(getLang("correct", getCoin, getExp), event.threadID, event.messageID);
-                } else {
-                        return api.sendMessage(getLang("wrong", actorNames.join(", ")), event.threadID, event.messageID);
-                }
-        },
-
-        onStart: async function ({ api, event, getLang }) {
-                try {
-                        const authorName = String.fromCharCode(77, 97, 104, 77, 85, 68); 
-                        if (this.config.author !== authorName) return;
-
-                        const apiUrl = await baseApiUrl();
-                        const response = await axios.get(`${apiUrl}/api/actor`);
-                        const { name, imgurLink } = response.data.actor;
-
-                        const actorNames = Array.isArray(name) ? name : [name];
-
-                        const imageStream = await axios({
-                                method: "GET",
-                                url: imgurLink,
-                                responseType: "stream",
-                                headers: { 'User-Agent': 'Mozilla/5.0' }
-                        });
-
-                        return api.sendMessage({
-                                        body: getLang("start"),
-                                        attachment: imageStream.data
-                                },
-                                event.threadID,
-                                (err, info) => {
-                                        if (err) return api.sendMessage("❌ Failed to send actor image.", event.threadID);
-
-                                        global.GoatBot.onReply.set(info.messageID, {
-                                                commandName: this.config.name,
-                                                messageID: info.messageID,
-                                                author: event.senderID,
-                                                actorNames
-                                        });
-
-                                        setTimeout(() => {
-                                                api.unsendMessage(info.messageID);
-                                        }, 40000); 
-                                },
-                                event.messageID
-                        );
-                } catch (error) {
-                        console.error("ActorGame Error:", error.message);
-                        return api.sendMessage(getLang("error", error.message), event.threadID, event.messageID);
-                }
-        }
+    } catch (err) {
+      console.error("ActorGame Error:", err.message);
+      return api.sendMessage(`🥹error, contact MahMUD`, event.threadID, event.messageID);
+    }
+  }
 };
