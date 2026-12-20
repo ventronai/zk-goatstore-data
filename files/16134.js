@@ -1,118 +1,101 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require('axios');
-const { getStreamFromURL } = global.utils;
-const fs = require('fs');
-const path = require('path');
-const { createCanvas, loadImage } = require('canvas');
-
 module.exports = {
   config: {
-    name: "fluxpro",
-    version: "1.0",
-    author: "Redwan",
-    countDown: 10,
-    longDescription: {
-      en: "Generate fast AI images using the FluxPro engine (Redwan's API)."
-    },
-    category: "Image Generation",
+    name: "statusvideo",
+    aliases: ["sadvideo", "status", "sv"],
+    version: "1.0.0",
+    author: "Converted",
+    countDown: 5,
     role: 0,
+    shortDescription: {
+      en: "Random sad/status video"
+    },
+    longDescription: {
+      en: "Sends a random sad or status video"
+    },
+    category: "media",
     guide: {
-      en: "{pn} <prompt>"
+      en: "{pn}"
     }
   },
 
-  onStart: async function ({ api, event, args, message }) {
-    const prompt = args.join(' ').trim();
-    if (!prompt) return message.reply("Please provide a prompt to generate the image.");
+  onStart: async function ({ api, event }) {
+    const axios = require("axios");
+    const fs = require("fs-extra");
+    const path = require("path");
 
-    api.setMessageReaction("⌛", event.messageID, () => {}, true);
-    message.reply("FluxPro is generating your images. Please wait...", async (err) => {
-      if (err) return console.error(err);
+    const links = [
+      "https://drive.google.com/uc?id=1cGtGK-zE7BLAzFy5kkYRUm-YLJYdai1O",
+      "https://drive.google.com/uc?id=1cgvZJuB9NW3ena0Wr8dESbpk-6dlsFj6",
+      "https://drive.google.com/uc?id=1cTxtHQa6xk97CYMbwH7e7zmaT8ZeR_gJ",
+      "https://drive.google.com/uc?id=1cP0tiKH_ylRc_PuitO3RJMEJlAADENLg",
+      "https://drive.google.com/uc?id=1cL0PGF1W8ul-yGL4N6NdkcWUn25TwhGa",
+      "https://drive.google.com/uc?id=1cXoUCmbUlUsAgGlmRM9B3JURm9BSphsY",
+      "https://drive.google.com/uc?id=1cDdW3_yJqVKycRNIntMmlspGYq3iwT6M",
+      "https://drive.google.com/uc?id=1cCFKlxCRKtvyfIJnFdlR4UiXUs-Kzx79",
+      "https://drive.google.com/uc?id=1cDQI2DQYvYaP1rJx6XxD9dIuFcJVqFOr",
+      "https://drive.google.com/uc?id=1csR4qF02jero5oj_aHU5WRiDOf8UJL80",
+      "https://drive.google.com/uc?id=1cdnqY-zJdlaJ8he0x3HDWaYlLlhEoLla",
+      "https://drive.google.com/uc?id=1cjrX8DNFVe5Ny1due6nHjTrlv_hAZkqy",
+      "https://drive.google.com/uc?id=1dFOeSHeMjObMugJ5w6k6qnx3kj5MZ05R",
+      "https://drive.google.com/uc?id=1dOHNSOWLO_r4FXZbi80q1X8zSEoI8QwB",
+      "https://drive.google.com/uc?id=1d396VqbIbfAzN6DOdcaGuKVmQvEEBvjZ",
+      "https://drive.google.com/uc?id=1clorx5lULo2hMTg5ge39HNAhg9TdRZag",
+      "https://drive.google.com/uc?id=1cqrnjCh8DBYx11HqophcrAOIopwr0kQe",
+      "https://drive.google.com/uc?id=1d9NQw50iUZEbt6ruRf7rXoVOUuWnNjh0",
+      "https://drive.google.com/uc?id=1dBCdqD-_jGkrPY4G_CgFLHsBqE02P1p0",
+      "https://drive.google.com/uc?id=1czRLXfahFvv8k_xJ79hUDfoOCO66OKXS",
+      "https://drive.google.com/uc?id=1dP2PMac3jp_Vp9wxFTcvNu-8QvhR9ws9",
+      "https://drive.google.com/uc?id=1d5TeaasQcyHwRu-399ZOp9kAEaC661FS",
+      "https://drive.google.com/uc?id=1dNySgo8J7XdlLq-ApQVq4UoC2OjfgfS_"
+    ];
 
-      try {
-        const apiUrl = `http://65.109.80.126:20511/api/fluxpro?prompt=${encodeURIComponent(prompt)}`;
-        const response = await axios.get(apiUrl);
-        const { status, images } = response.data;
-
-        if (!status || !images || images.length !== 4) {
-          api.setMessageReaction("❌", event.messageID, () => {}, true);
-          return message.reply("Image generation failed. Please try again.");
-        }
-
-        const imageUrls = images.map(img => img.data[0].url);
-        const imageObjs = await Promise.all(imageUrls.map(url => loadImage(url)));
-
-        const canvas = createCanvas(1024, 1024);
-        const ctx = canvas.getContext('2d');
-
-        ctx.drawImage(imageObjs[0], 0, 0, 512, 512);
-        ctx.drawImage(imageObjs[1], 512, 0, 512, 512);
-        ctx.drawImage(imageObjs[2], 0, 512, 512, 512);
-        ctx.drawImage(imageObjs[3], 512, 512, 512, 512);
-
-        const cacheDir = path.join(__dirname, 'cache');
-        if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
-
-        const outputPath = path.join(cacheDir, `fluxpro_collage_${event.senderID}.png`);
-        const out = fs.createWriteStream(outputPath);
-        const stream = canvas.createPNGStream();
-        stream.pipe(out);
-
-        out.on("finish", async () => {
-          api.setMessageReaction("✅", event.messageID, () => {}, true);
-          const msg = {
-            body: "FluxPro has finished generating your images!\n\n❏ Reply with U1, U2, U3, or U4 to select one.",
-            attachment: fs.createReadStream(outputPath)
-          };
-          message.reply(msg, (err, info) => {
-            if (err) return console.error(err);
-            global.GoatBot.onReply.set(info.messageID, {
-              commandName: this.config.name,
-              messageID: info.messageID,
-              author: event.senderID,
-              images: imageUrls
-            });
-          });
-
-          // Optional: clean up the generated file after some time
-          setTimeout(() => fs.unlink(outputPath, () => {}), 60 * 1000);
-        });
-
-      } catch (error) {
-        api.setMessageReaction("❌", event.messageID, () => {}, true);
-        console.error(error);
-        message.reply("An error occurred while generating the image. Please try again.");
-      }
-    });
-  },
-
-  onReply: async function ({ api, event, Reply, message }) {
-    const { author, images } = Reply;
-    if (event.senderID !== author) {
-      return message.reply("Only the user who initiated the command can select an image.");
-    }
-
-    const input = event.body.trim().toUpperCase();
-    const match = input.match(/^U([1-4])$/);
-
-    if (!match) {
-      return message.reply("Invalid input. Please reply with U1, U2, U3, or U4 to select an image.");
-    }
-
-    const index = parseInt(match[1]) - 1;
-    const selectedImage = images[index];
+    const link = links[Math.floor(Math.random() * links.length)];
+    const cacheDir = path.join(__dirname, "cache");
+    const filePath = path.join(cacheDir, "statusvideo.mp4");
 
     try {
-      const imageStream = await getStreamFromURL(selectedImage, `fluxpro_selected_U${index + 1}.jpg`);
-      message.reply({
-        body: `Here is your selected image (U${index + 1}) from FluxPro.`,
-        attachment: imageStream
+      await fs.ensureDir(cacheDir);
+
+      const response = await axios({
+        url: link,
+        method: "GET",
+        responseType: "stream",
+        timeout: 60000,
+        maxRedirects: 5,
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        }
       });
-    } catch (error) {
-      console.error(error);
-      message.reply("Unable to retrieve the selected image. Please try again.");
+
+      const writer = fs.createWriteStream(filePath);
+      response.data.pipe(writer);
+
+      await new Promise((resolve, reject) => {
+        writer.on("finish", resolve);
+        writer.on("error", reject);
+      });
+
+      await api.sendMessage(
+        {
+          body: "🎬 Status / Sad Video",
+          attachment: fs.createReadStream(filePath)
+        },
+        event.threadID,
+        () => {
+          try {
+            fs.unlinkSync(filePath);
+          } catch (e) {}
+        }
+      );
+    } catch (err) {
+      console.error("statusvideo error:", err.message || err);
+      return api.sendMessage(
+        "❌ ভিডিও লোড করতে সমস্যা হয়েছে, একটু পর আবার চেষ্টা করুন।",
+        event.threadID,
+        event.messageID
+      );
     }
   }
 };
-              
