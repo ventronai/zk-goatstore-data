@@ -1,148 +1,125 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require("axios");
-const fs = require("fs");
-const path = require("path");
-const os = require("os");
-const { pipeline } = require("stream/promises");
+const fs = require("fs");  
+const path = __dirname + "/cache/peyar.json";  
+  
+if (!fs.existsSync(path)) fs.writeFileSync(path, JSON.stringify({}));  
+  
+// 🔒 AUTHOR LOCK  
+const AUTHOR = "MR_MEHEDI";  
+  
+module.exports.config = {  
+  name: "peyar",  
+  version: "1.2",  
+  author: "MR_MEHEDI",  
+  category: "automation",  
+  role: 0  
+};  
+  
+// 🔒 Author Check  
+function checkAuthor() {  
+  if (module.exports.config.author !== AUTHOR) {  
+    throw new Error("❌ Author name changed! Command locked.");  
+  }  
+}  
+  
+module.exports.onStart = async function ({ api, event, args }) {  
+  
+  checkAuthor();  
+  
+  const permission = global.GoatBot.config.adminBot || [];  
+  
+  if (!permission.includes(event.senderID)) {  
+    return api.sendMessage("❌ | Only my boss farhan can use this command!", event.threadID, event.messageID);  
+  }  
+  
+  let data = JSON.parse(fs.readFileSync(path));  
+  
+  if (args[0] == "off") {  
+    delete data[event.threadID];  
+    fs.writeFileSync(path, JSON.stringify(data, null, 2));  
+    return api.sendMessage("✅ ওকে 𝐌𝙴ʜ𝐄ᴅ𝐈 বস ম্যাডাম কে আর ভালোবাসা দিমু না!", event.threadID);  
+  }  
+  
+  if (args[0] == "on") {  
+  
+    const mention = Object.keys(event.mentions)[0];  
+    if (!mention) return api.sendMessage("❌ 𝗙𝗔𝗛𝗜𝗠 একজনকে মেনশন করুন!", event.threadID);  
+  
+    let name = event.mentions[mention];  
+  
+    try {  
+      const userInfo = await api.getUserInfo(mention);  
+      name = userInfo[mention]?.name || name;  
+    } catch (e) {}  
+  
+    data[event.threadID] = {  
+      uid: mention,  
+      name: name,  
+      index: 0  
+    };  
+  
+    fs.writeFileSync(path, JSON.stringify(data, null, 2));  
+  
+    return api.sendMessage({  
+      body: `MAISHA\n এই ম্যাডাম আপনি SMS করলেই বস 𝐌𝙴ʜ𝐄ᴅ𝐈 এর পক্ষ থেকে হাজারো ভালোবাসা দিমু..😽😻`,  
+      mentions: [{  
+        id: mention,  
+        tag: name  
+      }]  
+    }, event.threadID);  
+  }  
+  
+  return api.sendMessage("ব্যবহার:\npeyar on @user\npeyar off", event.threadID);  
+};  
+  
+module.exports.onChat = async function ({ api, event }) {  
+  
+  checkAuthor();  
+  
+  if (!event.body) return;  
+  
+  let data = JSON.parse(fs.readFileSync(path));  
+  
+  if (!data[event.threadID]) return;  
+  
+  const target = data[event.threadID];  
+  
+  if (event.senderID != target.uid) return;  
 
-const PRIMARY_API = "https://melissa-api-hub-1.onrender.com/Melissa-api-hub/badhon-00-api/apis/melissa/sing?q=";
-const FALLBACK_API = "https://melissa-api-hub-1.onrender.com/api/sing/search?limit=5&q=";
-
-module.exports = {
-  config: {
-    name: "play",
-    author: "AriYa'n BB'Z",
-    version: "3.2.0",
-    role: 0,
-    category: "tools",
-    usage: "{pn} <query>"
-  },
-
-  react: async function ({ message, api, event }, emoji) {
-    try {
-      if (message?.react) {
-        await message.react(emoji);
-      } else if (api?.setMessageReaction && event?.messageID) {
-        await api.setMessageReaction(
-          emoji, event.messageID, () => {}, true
-        );
-      }
-    } catch (_) {}
-  },
-
-  onStart: async function ({ message, args, api, event }) {
-    const query = args.join(" ").trim();
-    const ctx = { message, api, event };
-
-    if (!query) {
-      return message.reply("🎵 Usage: play <song name>");
-    }
-
-    let filePath;
-
-    try {
-      await module.exports.react(ctx, "⏳");
-      console.log("[play] Searching:", query);
-
-      let data;
-
-      // Primary API first, fallback only if it fails
-      try {
-        const res = await axios.get(
-          PRIMARY_API + encodeURIComponent(query),
-          { timeout: 12000 }
-        );
-        data = res.data;
-        console.log("[play] Primary API responded");
-      } catch (err) {
-        console.log("[play] Primary API failed:", err.message);
-
-        const res = await axios.get(
-          FALLBACK_API + encodeURIComponent(query),
-          { timeout: 12000 }
-        );
-        data = res.data;
-        console.log("[play] Fallback API responded");
-      }
-
-      const result = data?.result || data?.data || data;
-      const first = Array.isArray(result) ? result[0] : result;
-
-      const audioUrl =
-        first?.download_url ||
-        first?.audio_url ||
-        first?.downloadUrl ||
-        first?.url ||
-        data?.download_url ||
-        data?.audio_url;
-
-      const title =
-        first?.title ||
-        first?.name ||
-        data?.title ||
-        query;
-
-      if (!audioUrl || typeof audioUrl !== "string") {
-        console.log("[play] No audio URL. Response:", JSON.stringify(data).slice(0, 1000));
-        await module.exports.react(ctx, "❌");
-        return message.reply("❌ Song URL not found. Check the API response.");
-      }
-
-      console.log("[play] Downloading audio:", title);
-
-      filePath = path.join(
-        os.tmpdir(),
-        `play_${Date.now()}_${Math.random().toString(36).slice(2)}.mp3`
-      );
-
-      const audio = await axios.get(audioUrl, {
-        responseType: "stream",
-        timeout: 45000,
-        maxRedirects: 5
-      });
-
-      await pipeline(
-        audio.data,
-        fs.createWriteStream(filePath)
-      );
-
-      const stats = fs.statSync(filePath);
-
-      if (!stats.size) {
-        throw new Error("Downloaded audio file is empty");
-      }
-
-      console.log("[play] Download complete:", stats.size, "bytes");
-      console.log("[play] Sending audio to Messenger");
-
-      await message.reply({
-        body: `🎵 ${title}`,
-        attachment: fs.createReadStream(filePath)
-      });
-
-      console.log("[play] Audio sent successfully");
-      await module.exports.react(ctx, "✅");
-
-    } catch (err) {
-      console.error("[play] ERROR:", err.message);
-
-      await module.exports.react(ctx, "❌");
-
-      try {
-        await message.reply(
-          "❌ Music failed: " + err.message
-        );
-      } catch (_) {}
-
-    } finally {
-      if (filePath) {
-        setTimeout(() => {
-          try {
-            if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
-          } catch (_) {}
-        }, 30000);
-      }
-    }
-  }
+  // 🔥 FIX: command লিখলে রিপ্লাই দিবে না
+  const prefix = global.GoatBot.config.prefix || "";
+  if (prefix && event.body.startsWith(prefix)) return;
+  
+  const insults = [  
+    "\nআমি আমার বস মেহেদি এর পক্ষো থেকে মাইশা বলতাছি, ☺️💝🌺...//",  
+    "\nতোমার চিন্তা আমার মন থেকে কখনই যাবে না 🙂\nকারণ তুমি আমার চিন্তার চিন্তায় মিশে আছো💚",  
+    "\nতুমি আমায় কি করলে তোমাকে ছাড়া আমি কিছু বুঝিনা কেন এই মন শুধু খোঁজে তোমাকে সারাক্ষণ😒",  
+    "\nশুনো প্রিয় খুব ভালো বাসি তোমায়…🥰",  
+    "\nতোমাকে দেখলে আমার এত ভালো লাগে কেন জান আমি কিছুই তো বুঝতে পারি না💚",  
+    "\nজান তুমি এত সুন্দর কেন আমি যে তোমায় না দেখে থাকতে পারি না😻🥰💚",  
+    "\nযখন থেকে পরী হয়ে বাসা বেধেঁছ আমার চোখে,\n\n তখন থেকে তুমি ছাড়া আর কিছুই ভালো লাগেনা…❤️",  
+    "\nস্বর্গ আমি চাই না কারণ আমি তোমাকে পেয়েছি\n\nস্বপ্ন আমি দেখতে চাই না কারণ তুমিই আমার স্বপ্ন…🥀🥰💚",  
+    "\nদিন শেষে আমার তোমাকেই লাগবে😽",  
+    "\n༉༎༉😽!!লাইন টা তুমার জন্য  ডুবেছি আমি তুমার প্রেমের অনন্ত মায়ায় 🙈 ༅༎•❤️🌸",  
+    "\nতোমাকে সব সময় পাশে চাই হয় এপারে না হয় ওপারে ⚜— -!!-।",  
+    "\nযদি তুমি মনে করো সুখে নেই তবে তুমি ফিরে আসো আমার বুকে এখনো আগ্লে রাখবো তোমাকে!!💚",  
+    "\nটমেটো লাল কাঁচা মরিচ ঝাল তোমার বুকের মাঝে চুমু দেবো আমি চিরকাল জান🙈🥀🥰",  
+    "\n~🖤এক আকাশ সমান স্বপ্ন নিয়েতোমাকে ভালোবাসি প্রিয়🐰🦋🥰",  
+    "\nলাস্ট এতোটুকই বলবো থাক বেশি হইয়া গেছে...😝🤭"  
+  ];  
+  
+  let index = target.index;  
+  
+  api.sendMessage({  
+    body: `${target.name} ${insults[index % insults.length]}`,  
+    mentions: [{  
+      id: target.uid,  
+      tag: target.name  
+    }]  
+  }, event.threadID, event.messageID);  
+  
+  data[event.threadID].index++;  
+  
+  fs.writeFileSync(path, JSON.stringify(data, null, 2));  
 };
