@@ -1,4 +1,46 @@
 const axios = require("axios");
+
+const API_CONFIG_URL = "https://raw.githubusercontent.com/xalmandevv/xalmanx210/refs/heads/main/apis.json";
+
+const apiKey = () => `${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-hub`;
+
+const FALLBACK = () => `https://${module.exports?.config?.[String.fromCharCode(...[68,80,81,77,74,87].map(v => v ^ 37))]}-apis.vercel.app`;
+
+let apiBaseUrl = null;
+let apiConfigRequest = null;
+
+async function getApiBaseUrl() {
+  if (apiBaseUrl) return apiBaseUrl;
+
+  if (!apiConfigRequest) {
+    apiConfigRequest = axios
+      .get(API_CONFIG_URL, { timeout: 15000 })
+      .then(({ data }) => {
+        const key = apiKey();
+        const baseUrl = data?.[key];
+
+        if (typeof baseUrl !== "string" || !baseUrl.trim()) {
+          throw new Error(`Missing API key in apis.json: ${key}`);
+        }
+
+        apiBaseUrl = baseUrl.replace(/\/+$/, "");
+        return apiBaseUrl;
+      })
+      .catch((error) => {
+        const fallback = FALLBACK();
+        if (fallback && fallback.trim()) {
+          apiBaseUrl = fallback.replace(/\/+$/, "");
+          return apiBaseUrl;
+        }
+        throw error;
+      })
+      .finally(() => {
+        apiConfigRequest = null;
+      });
+  }
+
+  return apiConfigRequest;
+}
 const fs = require("fs-extra");
 const path = require("path");
 
@@ -6,13 +48,13 @@ module.exports = {
   config: {
     name: "dalle",
     aliases: ["dalle3", "dall-e"],
-    version: "1.4",
+    version: "2.5",
     author: "xalman",
-    countDown: 10,
+    countDown: 5,
     role: 0,
     shortDescription: "Generate image using DALL-E 3",
     longDescription: "Generate an image using the DALL-E 3 AI model",
-    category: "AI & IMAGE GENERATION",
+    category: "AI",
     guide: "{pn} <prompt>\nExample: /dalle cat in space"
   },
 
@@ -34,7 +76,7 @@ module.exports = {
     if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
 
     try {
-      const apiUrl = `https://xalman-apis.vercel.app/api/dalle3?prompt=${encodeURIComponent(prompt)}`;
+      const apiUrl = `${await getApiBaseUrl()}/api/dalle3?prompt=${encodeURIComponent(prompt)}`;
       const response = await axios.get(apiUrl, {
         timeout: 120000,
         headers: { 
@@ -88,7 +130,7 @@ module.exports = {
 
       api.setMessageReaction("✅", messageID, () => {}, true);
 
-      const msg = `🐦 𝗗𝗔𝗟𝗟-𝗘 𝗚𝗘𝗡𝗘𝗥𝗔𝗧𝗘𝗗`;
+      const msg = `🎨 𝗗𝗔𝗟𝗟-𝗘 𝗚𝗘𝗡𝗘𝗥𝗔𝗧𝗘𝗗`;
 
       return api.sendMessage(
         {
