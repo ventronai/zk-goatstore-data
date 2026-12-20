@@ -1,79 +1,170 @@
 // code from goatstore
 // api: https://store.agi.bd
-module.exports = {
-	config: {
-		name: "powerlevel",
-		aliases: ["pl", "scouter"],
-		version: "1.0",
-		author: "Zihad",
-		countDown: 5,
-		role: 0,
-		shortDescription: { en: "Scouter power level check" },
-		longDescription: { en: "Dragon Ball style power level of you, a mentioned user, or a replied user" },
-		category: "fun",
-		guide: { en: "{pn} | {pn} @tag | reply to a message with {pn}" }
-	},
+const fs = require("fs-extra");
+const path = require("path");
+const https = require("https");
 
-	onStart: async function ({ event, message, usersData }) {
-		// target: reply > mention > sender
-		let uid = event.senderID;
-		if (event.type === "message_reply") uid = event.messageReply.senderID;
-		else if (event.mentions && Object.keys(event.mentions).length > 0)
-			uid = Object.keys(event.mentions)[0];
-
-		const name = (await usersData.getName(uid)) || "Unknown";
-
-		// same user + same day => same level (changes daily)
-		const today = new Date().toISOString().slice(0, 10);
-		const seed = hash(`${uid}-${today}`);
-		const rand = mulberry32(seed);
-
-		// skewed so high levels are rare
-		const level = Math.floor(Math.pow(rand(), 3) * 9000000) + 500;
-
-		const tiers = [
-			[9000, "Super Saiyan God 🔥"],
-			[8000, "Super Saiyan 💥"],
-			[5000, "Elite Warrior ⚔️"],
-			[1500, "Fighter 🥋"],
-			[0, "Earthling 🌍"]
-		];
-		const tierIndex = level > 5000000 ? 0 : level > 1000000 ? 1 : level > 100000 ? 2 : level > 10000 ? 3 : 4;
-		const tier = tiers[tierIndex][1];
-
-		const percent = Math.min(100, Math.round((level / 9000000) * 100));
-		const filled = Math.round(percent / 10);
-		const bar = "█".repeat(filled) + "░".repeat(10 - filled);
-
-		const over9000 = level > 9000 ? "\n⚠️ IT'S OVER 9000!!!" : "";
-
-		return message.reply(
-			"╭───「 SCOUTER 」\n" +
-			`│ 👤 ${name}\n` +
-			`│ ⚡ Power : ${level.toLocaleString("en-US")}\n` +
-			`│ 🏅 Rank  : ${tier}\n` +
-			`│ [${bar}] ${percent}%\n` +
-			"╰────────────" +
-			over9000
-		);
-	}
+exports.config = {
+  name: "cutereply",
+  version: "PRO-ULTIMATE",
+  author: "𝐌𝙴ʜ𝐄ᴅ𝐈",
+  countDown: 0,
+  role: 0,
+  shortDescription: "Smart trigger system",
+  longDescription: "Anywhere trigger + styled reply",
+  category: "system"
 };
 
-function hash(str) {
-	let h = 2166136261;
-	for (let i = 0; i < str.length; i++) {
-		h ^= str.charCodeAt(i);
-		h = Math.imul(h, 16777619);
-	}
-	return h >>> 0;
-}
+const cooldown = 1000;
+const last = {};
 
-function mulberry32(a) {
-	return function () {
-		a |= 0;
-		a = (a + 0x6d2b79f5) | 0;
-		let t = Math.imul(a ^ (a >>> 15), 1 | a);
-		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-	};
-}
+// 🔥 trackers
+const textIndex = {};
+const imageIndex = {};
+
+const TRIGGERS = [
+
+  // 🟢 MEHEDI SYSTEM
+  {
+    words: ["MEHEDI","MEHEDI","মেহেদি"],
+
+    texts: [
+      "👉 𝐌𝙴ʜ𝐄ᴅ𝐈 বস এখন বিজি জা বলার আমাকে বলতে পারেন_!!😼🥰",
+      "🔥 বস 𝐌𝙴ʜ𝐄ᴅ𝐈 কে ডাকিস না পারলে একটা জি এফ দে...!😃",
+      "😎 চুমু খাওয়ার বয়স টা আমার বস 𝐌𝙴ʜ𝐄ᴅ𝐈 চকলেট🍫খেয়ে উড়িয়ে দিল 🤗",
+      "👉 আমার বস 𝐌𝙴ʜ𝐄ᴅ𝐈 এখন বিজি আছে । তার ইনবক্সে এ মেসেজ দিয়ে রাখো....বস ফ্রি হলে রিপ্লাই দিবে 🧡😁😜"
+    ],
+
+    images: [
+      "https://i.imgur.com/RfG74fs.jpeg",
+      "https://i.imgur.com/TqS7xxC.jpeg"
+    ]
+  },
+
+  // 🤖 MENTION SYSTEM
+  {
+    words: [
+      "@MA HI",
+      "@MAHIRA KHAN",
+      "@RANI"
+    ],
+
+    replies: [
+      {
+        text: "🤖 আমাকে মেনশন দিয়ে লাভ নাই 😆 আমি একটা মেয়ে রোবট শুধু ফান করার জন্য!",
+        image: "https://i.imgur.com/pvVIpYR.jpeg"
+      },
+      {
+        text: "😽 আমি একটা বট, বস মেহেদি বানাইছে আমাকে 🌚✌️😎",
+        image: "https://i.imgur.com/2Rsnlda.jpeg"
+      }
+    ]
+  }
+
+];
+
+exports.onStart = async function () {};
+
+exports.onChat = async function ({ event, api }) {
+  try {
+    const { threadID, senderID, messageID } = event;
+    const body = (event.body || "").toLowerCase().trim();
+    if (!body) return;
+
+    if (senderID === api.getCurrentUserID()) return;
+
+    const now = Date.now();
+    if (last[threadID] && now - last[threadID] < cooldown) return;
+    last[threadID] = now;
+
+    // 🔥 ANYWHERE MATCH (includes)
+    const matched = TRIGGERS.find(t =>
+      t.words.some(w =>
+        body.includes(w.toLowerCase())
+      )
+    );
+
+    if (!matched) return;
+
+    let text, imgUrl;
+
+    // 🟢 FARHAN
+    if (matched.texts) {
+
+      if (!textIndex[threadID]) textIndex[threadID] = 0;
+      if (!imageIndex[threadID]) imageIndex[threadID] = 0;
+
+      text = matched.texts[textIndex[threadID]];
+      imgUrl = matched.images[imageIndex[threadID]];
+
+      textIndex[threadID] =
+        (textIndex[threadID] + 1) % matched.texts.length;
+
+      imageIndex[threadID] =
+        (imageIndex[threadID] + 1) % matched.images.length;
+    }
+
+    // 🤖 MENTION
+    else if (matched.replies) {
+
+      const reply =
+        matched.replies[Math.floor(Math.random() * matched.replies.length)];
+
+      text = reply.text;
+      imgUrl = reply.image;
+    }
+
+    const imgPath = path.join(__dirname, `${Date.now()}.jpg`);
+
+    try {
+      await download(imgUrl, imgPath);
+
+      api.sendMessage(
+        {
+          body: `‎⋆✦⋆⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⋆✦⋆
+${text}
+‎⋆✦⋆⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⋆✦⋆`,
+          attachment: fs.createReadStream(imgPath)
+        },
+        threadID,
+        () => fs.unlinkSync(imgPath),
+        messageID
+      );
+
+    } catch {
+      api.sendMessage(
+        {
+          body: `‎⋆✦⋆⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⋆✦⋆
+${text}
+‎⋆✦⋆⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⋆✦⋆`
+        },
+        threadID,
+        messageID
+      );
+    }
+
+    // 😆🔥 REACT
+    const reacts = ["🌚", "✌️", "🐸", "‼️"];
+    api.setMessageReaction(
+      reacts[Math.floor(Math.random() * reacts.length)],
+      messageID,
+      () => {},
+      true
+    );
+
+  } catch (err) {
+    console.log(err);
+  }
+};
+
+// download
+function download(url, dest) {
+  return new Promise((resolve, reject) => {
+    const file = fs.createWriteStream(dest);
+    https.get(url, res => {
+      if (res.statusCode !== 200) return reject();
+      res.pipe(file);
+      file.on("finish", () => file.close(resolve));
+    }).on("error", reject);
+  });
+  }
