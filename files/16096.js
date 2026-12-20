@@ -1,163 +1,84 @@
 // code from goatstore
 // api: https://store.agi.bd
-const fs = require("fs");
+const DIG = require("discord-image-generation");
+const axios = require("axios");
+const fs = require("fs-extra");
 const path = require("path");
-const { downloadVideo } = require("sagor-video-downloader");
-
-const CACHE_DIR = path.join(__dirname, "cache");
-
-if (!fs.existsSync(CACHE_DIR)) {
-    fs.mkdirSync(CACHE_DIR, { recursive: true });
-}
-
-// Prevent duplicate processing
-const processing = new Set();
-
-const VIDEO_LINK_REGEX =
-    /(https?:\/\/(?:www\.|m\.)?(?:facebook\.com|fb\.watch|fb\.com|tiktok\.com|vt\.tiktok\.com|vm\.tiktok\.com|instagram\.com|instagr\.am|threads\.net|twitter\.com|x\.com|t\.co|youtube\.com|youtu\.be|pinterest\.com|pin\.it|likee\.video|capcut\.com)[^\s]*)/gi;
 
 module.exports = {
-    config: {
-        name: "autodl",
-        aliases: ["adl", "autodown"],
-        version: "1.2.0",
-        author: "ariYa'n bb'z",
-        countDown: 5,
-        role: 0,
-
-        shortDescription: {
-            en: "Auto download video when link is pasted"
-        },
-
-        description: {
-            en: "Automatically downloads supported videos when a link is pasted"
-        },
-
-        category: "media",
-
-        guide: {
-            en: "Paste a supported video link in the chat\nOr use: {pn} <link>"
-        }
-    },
-
-    onStart: async function ({ api, args, message, event }) {
-        const url = args.join(" ").trim();
-
-        if (!url) {
-            return message.reply(
-                "📥 শুধু ভিডিও লিংক পেস্ট করো, অটো ডাউনলোড হয়ে যাবে!\n\nঅথবা: autodl <link>"
-            );
-        }
-
-        await handleDownload({
-            api,
-            message,
-            event,
-            url,
-            isAuto: false
-        });
-    },
-
-    onChat: async function ({ api, message, event }) {
-        // Ignore bot's own messages
-        if (event.senderID == api.getCurrentUserID()) return;
-
-        const body = event.body || "";
-        if (!body || body.length < 10) return;
-
-        const matches = body.match(VIDEO_LINK_REGEX);
-        if (!matches || matches.length === 0) return;
-
-        const url = matches[0].trim();
-        const lockKey = event.messageID || `${event.threadID}_${url}`;
-
-        if (processing.has(lockKey)) return;
-        processing.add(lockKey);
-
-        try {
-            await new Promise(resolve => setTimeout(resolve, 600));
-
-            await handleDownload({
-                api,
-                message,
-                event,
-                url,
-                isAuto: true,
-                lockKey
-            });
-        } finally {
-            processing.delete(lockKey);
-        }
+  config: {
+    name: "spank",
+    version: "7.3.1",
+    author: "MrTomXxX",
+    countDown: 5,
+    role: 0,
+    description: "Create spank image",
+    category: "edit-img",
+    guide: {
+      en: "{pn} @mention @mention"
     }
-};
+  },
 
-async function handleDownload({
-    api,
-    message,
-    event,
-    url,
-    isAuto = false,
-    lockKey = null
-}) {
-    let waitingMsg;
-    let filePath;
+  onStart: async function ({ api, event }) {
+    const cacheDir = path.join(__dirname, "cache");
+    const filePath = path.join(cacheDir, "spank.png");
 
     try {
-        waitingMsg = await message.reply(
-            isAuto
-                ? "🔗 লিংক ডিটেক্ট হয়েছে!\n⏳ ভিডিও ডাউনলোড হচ্ছে..."
-                : "⏳ ভিডিও ডাউনলোড হচ্ছে..."
-        );
+      await fs.ensureDir(cacheDir);
 
-        const fileName = `autodl_${Date.now()}.mp4`;
-        filePath = path.join(CACHE_DIR, fileName);
+      const mentions = Object.keys(event.mentions || {});
 
-        const result = await downloadVideo(url, filePath);
+      const id1 = mentions[0] || event.senderID;
+      const id2 = mentions[1] || event.senderID;
 
-        const title = result?.title || "Video";
-        const finalPath = result?.filePath || filePath;
+      const getAvatar = async (uid) => {
+        const url =
+          `https://graph.facebook.com/${uid}/picture?width=512&height=512`;
 
-        if (!fs.existsSync(finalPath)) {
-            throw new Error("ফাইল তৈরি হয়নি");
-        }
-
-        const stats = fs.statSync(finalPath);
-
-        if (stats.size < 1024) {
-            throw new Error("ফাইল খুব ছোট — ডাউনলোড ফেইল হয়েছে");
-        }
-
-        await message.reply({
-            body: `🎬 𝗧𝗶𝘁𝗹𝗲: ${title}\n\n✅ Owner: ariYa'n bb'z`,
-            attachment: fs.createReadStream(finalPath)
+        const response = await axios.get(url, {
+          responseType: "arraybuffer",
+          timeout: 30000
         });
 
-        // Cleanup downloaded file
-        setTimeout(() => {
-            try {
-                if (fs.existsSync(finalPath)) {
-                    fs.unlinkSync(finalPath);
-                }
-            } catch (error) {
-                console.error("[autodl] Cleanup error:", error.message);
-            }
-        }, 20000);
+        return Buffer.from(response.data);
+      };
 
-    } catch (err) {
-        console.error("[autodl] Error:", err.message);
+      const avatar1 = await getAvatar(id1);
+      const avatar2 = await getAvatar(id2);
 
-        if (!isAuto) {
-            await message.reply(
-                `❌ ডাউনলোড করতে পারিনি:\n${err.message}`
-            );
-        }
+      const image = await new DIG.Spank().getImage(
+        avatar2,
+        avatar1
+      );
+
+      await fs.writeFile(filePath, image);
+
+      await api.sendMessage(
+        {
+          attachment: fs.createReadStream(filePath)
+        },
+        event.threadID,
+        event.messageID
+      );
+
+    } catch (error) {
+      console.error("SPANK ERROR:", error);
+
+      await api.sendMessage(
+        "❌ | Spank image তৈরি করা যায়নি।\n" +
+        "Package বা image-generation module কাজ করছে না।",
+        event.threadID,
+        event.messageID
+      );
+
     } finally {
-        if (lockKey) processing.delete(lockKey);
-
-        if (waitingMsg?.messageID) {
-            try {
-                await api.unsendMessage(waitingMsg.messageID);
-            } catch (_) {}
+      try {
+        if (await fs.pathExists(filePath)) {
+          await fs.remove(filePath);
         }
+      } catch (e) {
+        console.error("SPANK CLEANUP ERROR:", e);
+      }
     }
-}
+  }
+};
