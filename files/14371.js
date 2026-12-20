@@ -1,54 +1,61 @@
-// code from goatstore
-// api: https://store.agi.bd
-const fs = require("fs");
-const path = require("path");
+
+const axios = require("axios");
 
 module.exports = {
   config: {
-    name: "anivoice",
-    aliases: ["aniv"],
-    author: "NIROB",
+    name: "deku",
     version: "1.0",
-    cooldowns: 5,
+    author: "Arafat",
+    countDown: 10,
     role: 0,
-    shortDescription: "Get voice of specific anime character",
-    longDescription: "Send voice of character name given",
-    category: "anime",
-    guide: "{p}anivoice <characterName>\nExample: {p}anivoice kakashi",
+    shortDescription: "deku Video",
+    longDescription: "deku Video",
+    category: "Anime",
+    guide: { en: "{pn} | {pn} <keyword>" }
   },
 
-  onStart: async function ({ api, event, args, message }) {
-    api.setMessageReaction("🕐", event.messageID, () => {}, true);
+  onStart: async function ({ api, event, args }) {
+    const EMOJIS = ["🔥","⚡","🖤","👑","💥"];
+    const EMOJI = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
 
-    const character = args[0]?.toLowerCase();
-    if (!character) return message.reply("Please provide a character name.\nExample: anivoice kakashi");
-
-    // Map character names to local mp3 file paths
-    const voices = {
-      naruto: path.join(__dirname, "anime_voices", "naruto.mp3"),
-      kakashi: path.join(__dirname, "anime_voices", "kakashi.mp3"),
-      sasuke: path.join(__dirname, "anime_voices", "sasuke.mp3"),
-      luffy: path.join(__dirname, "anime_voices", "luffy.mp3"),
-      zoro: path.join(__dirname, "anime_voices", "zoro.mp3"),
+    const TEXT = {
+      title: `${EMOJI}Deku 𝐕𝐢𝐝𝐞𝐨`,
+      notFound: "𝐤𝐨𝐧𝐨 𝐯𝐢𝐝𝐞𝐨 𝐩𝐚𝐰𝐚 𝐣𝐚𝐲 𝐧𝐚𝐢 ❌",
+      error: "𝐀𝐢 𝐭𝐚 𝐤𝐢 𝐤𝐨𝐫𝐥𝐚 😒",
+      blocked: "❌ 𝐘𝐨𝐮𝐫 𝐛𝐨𝐭 𝐢𝐬 𝐭𝐞𝐦𝐩𝐨𝐫𝐚𝐫𝐢𝐥𝐲 𝐮𝐧𝐬𝐞𝐧𝐝 𝐛𝐥𝐨𝐜𝐤"
     };
 
-    if (!voices[character]) {
-      return message.reply(`No voice found for '${character}'. Available: ${Object.keys(voices).join(", ")}`);
-    }
-
-    const filePath = voices[character];
-
-    if (!fs.existsSync(filePath)) {
-      return message.reply(`Voice file missing for '${character}'.`);
-    }
+    let keyword = "deku";
+    if (args.length) keyword = `deku ${args.join(" ")}`;
 
     try {
-      const stream = fs.createReadStream(filePath);
-      message.reply({ attachment: stream });
-      api.setMessageReaction("✅", event.messageID, () => {}, true);
-    } catch (err) {
-      console.error(err);
-      message.reply("Error sending voice.");
+      const res = await axios.get(
+        `https://short-video-api-by-arafat.vercel.app/arafat?keyword=${encodeURIComponent(keyword)}`,
+        { timeout: 15000 }
+      );
+
+      if (!Array.isArray(res.data) || res.data.length === 0)
+        return api.sendMessage(TEXT.notFound, event.threadID, event.messageID);
+
+      const d = res.data[Math.floor(Math.random() * res.data.length)];
+      if (!d.videoUrl)
+        return api.sendMessage(TEXT.error, event.threadID, event.messageID);
+
+      try {
+        await api.sendMessage(
+          {
+            body: `${TEXT.title}
+⏱ 𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧: ${d.duration || "?"}s`,
+            attachment: await global.utils.getStreamFromURL(d.videoUrl)
+          },
+          event.threadID, event.messageID
+        );
+      } catch {
+        api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
+      }
+
+    } catch {
+      api.sendMessage(TEXT.blocked, event.threadID, event.messageID);
     }
-  },
+  }
 };
