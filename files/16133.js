@@ -1,90 +1,47 @@
 // code from goatstore
 // api: https://store.agi.bd
-const axios = require('axios');
-const fs = require('fs');
-const path = require('path');
-const os = require('os');
-
-const { shortenURL } = global.utils;
-
-async function getStreamFromURL(url) {
-  const response = await axios.get(url, { responseType: 'stream' });
-  return response.data;
-}
-
-async function fetchTikTokVideos(query) {
-  try {
-    const response = await axios.get(`https://lyric-search-neon.vercel.app/kshitiz?keyword=${query}`);
-    return response.data;
-  } catch (error) {
-    console.error(error);
-    return null;
-  }
-}
-
-async function checkAuthor(authorName) {
-  try {
-    const response = await axios.get('https://author-check.vercel.app/name');
-    const apiAuthor = response.data.name;
-    return apiAuthor === authorName;
-  } catch (error) {
-    console.error("Error checking author:", error);
-    return false;
-  }
-}
+const axios = require("axios");
+const fs = require("fs");
+const path = require("path");
 
 module.exports = {
   config: {
-    name: "fyp",
-    aliases: [],
-    author: "Vex_Kshitiz",
+    name: "time2",
     version: "1.0",
-    shortDescription: {
-      en: "",
-    },
-    longDescription: {
-      en: "tiktok alternative",
-    },
-    category: "fun",
-    guide: {
-      en: "{p}{n} [keyword]",
-    },
+    author: "Hridoy",
+    role: 0,
+    countDown: 3,
+    shortDescription: "Fetches stylish time card from API",
+    category: "AI",
+    guide: ".time - Get current neon time card"
   },
-  onStart: async function ({ api, event, args }) {
-    const isAuthorValid = await checkAuthor(module.exports.config.author);
-    if (!isAuthorValid) {
-      await api.sendMessage("Author changer alert! this cmd belongs to Vex_Kshitiz.", event.threadID, event.messageID);
-      return;
-    }
 
-    api.setMessageReaction("✨", event.messageID, (err) => {}, true);
-    const query = args.join(' ');
-
-    const videos = await fetchTikTokVideos(query);
-
-    if (!videos || videos.length === 0) {
-      api.sendMessage({ body: `${query} not found.` }, event.threadID, event.messageID);
-      return;
-    }
-
-    const selectedVideo = videos[Math.floor(Math.random() * videos.length)];
-    const videoUrl = selectedVideo.videoUrl;
-
-    if (!videoUrl) {
-      api.sendMessage({ body: 'Error: Video not found.' }, event.threadID, event.messageID);
-      return;
-    }
-
+  onStart: async ({ message }) => {
     try {
-      const shortUrl = await shortenURL(videoUrl);
-      const videoStream = await getStreamFromURL(videoUrl);
-      await api.sendMessage({
-        body: ``,
-        attachment: videoStream,
-      }, event.threadID, event.messageID);
-    } catch (error) {
-      console.error(error);
-      api.sendMessage({ body: 'An error occurred while processing the video.\nPlease try again later.' }, event.threadID, event.messageID);
+      const wait = await message.reply("⚡ Fetching time card...");
+
+      const apiUrl = "https://xsaim8x-xxx-api.onrender.com/api/time";
+      const response = await axios.get(apiUrl, { responseType: "stream" });
+
+      const tmpDir = path.join(__dirname, "cache");
+      if (!fs.existsSync(tmpDir)) fs.mkdirSync(tmpDir);
+
+      const filePath = path.join(tmpDir, `time_card_${Date.now()}.png`);
+      const writer = fs.createWriteStream(filePath);
+
+      response.data.pipe(writer);
+
+      await new Promise((resolve, reject) => {
+        writer.on("finish", resolve);
+        writer.on("error", reject);
+      });
+
+      await message.unsend(wait.messageID);
+      return message.reply({ attachment: fs.createReadStream(filePath) });
+
+    } catch (err) {
+      console.error("Time command error:", err.message);
+      return message.reply("❌ Failed to fetch time card.");
     }
-  },
+  }
 };
