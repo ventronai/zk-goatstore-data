@@ -1,40 +1,64 @@
-// code from goatstore
-// api: https://store.agi.bd
-const axios = require('axios');
- 
+const Canvas = require("canvas");
+const fs = require("fs");
+const path = require("path");
+
+// 🔑 Facebook App Token (stable)
+const FB_TOKEN = "6628568379|c1e620fa708a1d5696fb991c1bde5662";
+
 module.exports = {
   config: {
-    name: 'gemini',
-    version: '1.0',
-    author: 'Arfan',
+    name: "ads",
+    version: "1.0",
+    author: "Arafat",
     role: 0,
-    category: 'Ai-Chat',
-    shortDescription: { en: `gemini ai` },
-    longDescription: { en: `gemini ai` },
-    guide: { en: '{pn}gemini [query]' },
+    category: "fun",
+    guide: "{pn} @mention / reply"
   },
- 
-  onStart: async function ({ api, event, args }) {
+
+  onStart: async function ({ api, event, message }) {
     try {
-      const prompt = args.join(" ");
- 
-      if (prompt) {
-        const processingMessage = await api.sendMessage(`Asking Gemini.please wait moment..⏳`, event.threadID);
-        const response = await axios.get(`https://shuddho-ts-api.hf.space/api/geminiweb?prompt=${encodeURIComponent(prompt)}`);
- 
-        if (response.data && response.data.reply) {
-          await api.sendMessage({ body: response.data.reply }, event.threadID, event.messageID);
-          console.log(`Sent Gemini's response to the user`);
-        } else {
-          throw new Error(`Invalid or missing response from Gemini API`);
-        }
- 
-        await api.unsendMessage(processingMessage.messageID);
-      }
- 
-    } catch (error) {
-      console.error(`❌ | Failed to get Gemini's response: ${error.message}`);
-      api.sendMessage(`❌ | An error occured. You can try typing your query again or resending it. There might be an issue with the server that's causing the problem, and it might resolve on retrying.`, event.threadID);
+      const mention = Object.keys(event.mentions);
+      const replyID = event.messageReply?.senderID;
+
+      // target user
+      const targetID = mention[0] || replyID || event.senderID;
+
+      // Facebook Graph avatar
+      const avatarURL =
+        `https://graph.facebook.com/${targetID}/picture?width=720&height=720&access_token=${FB_TOKEN}`;
+
+      // Canvas setup
+      const canvas = Canvas.createCanvas(550, 474);
+      const ctx = canvas.getContext("2d");
+
+      // Load images
+      const avatar = await Canvas.loadImage(avatarURL);
+      const background = await Canvas.loadImage(
+        "https://raw.githubusercontent.com/Arafat-Core/Arafat-Temp/refs/heads/main/ad.png"
+      );
+
+      // Draw
+      ctx.drawImage(avatar, 150, 75, 230, 230);
+      ctx.drawImage(background, 0, 0, 550, 474);
+
+      // Save
+      const cacheDir = path.join(__dirname, "cache");
+      if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir);
+
+      const imgPath = path.join(cacheDir, `ad_${targetID}.png`);
+      fs.writeFileSync(imgPath, canvas.toBuffer());
+
+      message.reply(
+        {
+          body: "📢 Advertisement generated!",
+          attachment: fs.createReadStream(imgPath)
+        },
+        () => fs.unlinkSync(imgPath)
+      );
+
+    } catch (err) {
+      console.error("AD CMD ERROR:", err);
+      message.reply("❌ Failed to generate ad image.");
     }
-  },
+  }
 };
