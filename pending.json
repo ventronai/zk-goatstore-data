@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 14920,
+  "nextId": 14969,
   "entries": [
     {
       "id": 1229,
@@ -6244,13 +6244,13 @@
       "author": "Chitron Bhattacharjee",
       "version": "1.0",
       "category": "image",
-      "desc": "Apply color overlay to image",
+      "desc": "Applies a color filter to your or mentioned user's profile picture or any image URL",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "fd54cfc57fb09dc55b2328c22c5b04eb787bb9259f1a874c1e536a8612fabd6b",
+      "source": "github:rocky-bot-320/Messenger-goat-bot",
+      "codeHash": "825ced9d8155eb4fd7eb081064d1d8d699333ccba7559b0515fddbbd791983b6",
       "createdAt": "2026-12-19T19:05:41.562Z",
-      "updatedAt": "2026-12-20T01:34:09.298Z"
+      "updatedAt": "2026-12-20T02:25:16.347Z"
     },
     {
       "id": 6535,
