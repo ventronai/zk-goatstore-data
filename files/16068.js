@@ -1,91 +1,213 @@
 // code from goatstore
 // api: https://store.agi.bd
 const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+const { createCanvas, loadImage } = require("canvas");
 
-const MIDDLEWARE_URL = "https://xrahat-dev-undress.vercel.app/undress";
+// ✅ Admin UIDs
+const ADMIN_UIDS = [
+  "61585966465927",
+  "61591419904701"
+];
 
 module.exports = {
   config: {
-    name:             "undress", // ⚠️ Don't Change Name — Cmd Will Not Work✅
-    version:          "1.0",
-    author:           "🔰𝐗ʀᴀʜᴀᴛ-ᴅᴇᴠ🔰", // ⚠️ Don't Change Credit — Cmd Won't Work✅
-    countDown:        10,
-    role:             2,
-    shortDescription: {
-      en: "AI image edit using undress"
-    },
-    description: {
-      en: "Reply to an image with /undress to edit it using AI"
-    },
-    category: "AI",
-    guide: {
-      en: "Reply to a photo with {pn}undress"
-    }
+    name: "avatar",
+    aliases: ["av"],
+    version: "1.0",
+    author: "MOHAMMAD AKASH",
+    countDown: 5,
+    role: 1,
+    description: "Overlay two users' avatars on a template",
+    category: "fun",
   },
 
-  langs: {
-    en: {
-      noReply:      "❌ Please reply to an image with {pn}undress",
-      noImage:      "❌ No image found in the replied message.",
-      noUrl:        "❌ Could not get image URL.",
-      waiting:      "💦Please wait....",
-      error:        "⚠️ %1"
-    }
-  },
-
-  onStart: async function ({ api, args, message, event, getLang }) {
-    const { threadID, messageID, messageReply } = event;
-
-    if (!messageReply) {
-      return message.reply(getLang("noReply"));
-    }
-
-    const attachments = messageReply.attachments || [];
-    const imgAttach   = attachments.find(
-      a => a.type === "photo" || a.type === "image" || a.type === "sticker"
-    );
-
-    if (!imgAttach) {
-      return message.reply(getLang("noImage"));
-    }
-
-    const imageUrl = imgAttach.url || imgAttach.largePreviewUrl || imgAttach.previewUrl;
-
-    if (!imageUrl) {
-      return message.reply(getLang("noUrl"));
-    }
-
-  const waitMsg = await message.reply(getLang("waiting"));
-
+  onStart: async function ({ message, event }) {
     try {
-      const credit = module.exports.config.author;
-const response = await axios.post(
-        MIDDLEWARE_URL,
-        { imageUrl, credit },
-        {
-          headers: { "Content-Type": "application/json" },
-          timeout: 90000,
-        }
-      );
-
-      const data = response.data;
-
-      if (!data.success || !data.resultUrl) {
-        throw new Error(data.error || "API Error");
+      // 🚫 Admin only
+      if (!ADMIN_UIDS.includes(event.senderID)) {
+        return message.reply("⚠️ Only admins can use this command!");
       }
 
-      const { resultUrl, captionTemplate } = data;
-const imgStream = await global.utils.getStreamFromURL(resultUrl);
-api.unsendMessage(waitMsg.messageID);
- await message.reply({
-        body:       captionTemplate,
-        attachment: imgStream,
+      let targetID;
+
+      const mentions = Object.keys(event.mentions || {});
+
+      if (mentions.length > 0) {
+        targetID = mentions[0];
+      } else if (event.messageReply) {
+        targetID = event.messageReply.senderID;
+      } else {
+        return message.reply(
+          "⚠️ Please mention or reply to 1 person!"
+        );
+      }
+
+      const one = event.senderID;
+      const two = targetID;
+
+      const dir = path.join(__dirname, "cache");
+
+      if (!fs.existsSync(dir)) {
+        fs.mkdirSync(dir, { recursive: true });
+      }
+
+      const bgPath = path.join(
+        dir,
+        "avatar_template.jpg"
+      );
+
+      // Put your SAFE template URL here
+      const templateURL = "YOUR_TEMPLATE_URL_HERE";
+
+      if (!fs.existsSync(bgPath)) {
+        const img = await axios.get(templateURL, {
+          responseType: "arraybuffer"
+        });
+
+        fs.writeFileSync(
+          bgPath,
+          Buffer.from(img.data)
+        );
+      }
+
+      const avatar1 = path.join(
+        dir,
+        `${one}.png`
+      );
+
+      const avatar2 = path.join(
+        dir,
+        `${two}.png`
+      );
+
+      // Get avatar
+      const getAvatar = async (id, savePath) => {
+        const avatar = await axios.get(
+          `https://graph.facebook.com/${id}/picture?width=512&height=512`,
+          {
+            responseType: "arraybuffer"
+          }
+        );
+
+        fs.writeFileSync(
+          savePath,
+          Buffer.from(avatar.data)
+        );
+      };
+
+      await getAvatar(one, avatar1);
+      await getAvatar(two, avatar2);
+
+      // Load images
+      const bg = await loadImage(bgPath);
+      const av1 = await loadImage(avatar1);
+      const av2 = await loadImage(avatar2);
+
+      // Canvas
+      const canvas = createCanvas(
+        bg.width,
+        bg.height
+      );
+
+      const ctx = canvas.getContext("2d");
+
+      // Background
+      ctx.drawImage(
+        bg,
+        0,
+        0,
+        bg.width,
+        bg.height
+      );
+
+      // Avatar 1
+      ctx.save();
+
+      ctx.beginPath();
+      ctx.arc(
+        120,
+        450,
+        80,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.clip();
+
+      ctx.drawImage(
+        av1,
+        40,
+        370,
+        160,
+        160
+      );
+
+      ctx.restore();
+
+      // Avatar 2
+      ctx.save();
+
+      ctx.beginPath();
+      ctx.arc(
+        520,
+        200,
+        80,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.clip();
+
+      ctx.drawImage(
+        av2,
+        440,
+        120,
+        160,
+        160
+      );
+
+      ctx.restore();
+
+      // Output
+      const outPath = path.join(
+        dir,
+        `avatar_result_${one}_${two}.png`
+      );
+
+      fs.writeFileSync(
+        outPath,
+        canvas.toBuffer("image/png")
+      );
+
+      // Send image
+      await message.reply({
+        body: "💥 Here you go!",
+        attachment: fs.createReadStream(
+          outPath
+        )
       });
 
-    } catch (error) {
-      api.unsendMessage(waitMsg.messageID);
- const msg = error.response?.data?.error || error.message || "Unknown error";
-      return message.reply(getLang("error", msg));
+      // Cleanup
+      if (fs.existsSync(avatar1)) {
+        fs.unlinkSync(avatar1);
+      }
+
+      if (fs.existsSync(avatar2)) {
+        fs.unlinkSync(avatar2);
+      }
+
+      if (fs.existsSync(outPath)) {
+        fs.unlinkSync(outPath);
+      }
+
+    } catch (err) {
+      console.error(err);
+
+      return message.reply(
+        `❌ Error while generating image: ${err.message}`
+      );
     }
   }
 };
