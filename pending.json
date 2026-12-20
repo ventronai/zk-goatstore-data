@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 15715,
+  "nextId": 15729,
   "entries": [
     {
       "id": 1229,
@@ -411,14 +411,14 @@
       "framework": "goat",
       "author": "NTKhang",
       "version": "1.2",
-      "category": "info",
+      "category": "box chat",
       "desc": "View threadID of your group chat",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "a093e5eb6f44432cd33ca6710e5398a0dfd53d9ecebde8fcc426238a4517cbfd",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "221f88a499ff2296a7e5d8d72d2a53182a1bcd5302b583690c9da4c84b889369",
       "createdAt": "2026-12-19T16:11:09.474Z",
-      "updatedAt": "2026-12-20T02:42:21.604Z"
+      "updatedAt": "2026-12-20T02:47:32.945Z"
     },
     {
       "id": 1556,
@@ -430,12 +430,16 @@
       "version": "1.2",
       "category": "box chat",
       "desc": "Unsend bot's message",
-      "aliases": [],
+      "aliases": [
+        "u",
+        "uns",
+        "r"
+      ],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "0656b36f9e64ee3b8a06e1bfe9e2887b402314cf404afe48421fcaed8b639f25",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "e15344428b068c5157b1e175434f02ab35d92c8fcf2e96804f12f6fcaf51c9a8",
       "createdAt": "2026-12-19T16:11:31.436Z",
-      "updatedAt": "2026-12-20T02:42:27.972Z"
+      "updatedAt": "2026-12-20T02:47:41.248Z"
     },
     {
       "id": 1583,
@@ -1854,10 +1858,10 @@
       "desc": "warn member in group, if they have 3 warns, they will be banned",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "82ffb7152d0674b338dd48187bcc846ecae2c87bac9929862d3e7c4a9913321b",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "5e819780fa12018328458e30b25b6a688a3906f237fd5dba926a27065c09b0d6",
       "createdAt": "2026-12-19T16:15:54.035Z",
-      "updatedAt": "2026-12-20T02:42:41.084Z"
+      "updatedAt": "2026-12-20T02:47:44.966Z"
     },
     {
       "id": 1793,
@@ -2487,14 +2491,14 @@
       "framework": "goat",
       "author": "NTKhang",
       "version": "1.2",
-      "category": "other",
+      "category": "ai",
       "desc": "view the current and next 5 days weather forecast",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntg-11/GoatBot-v2",
-      "codeHash": "3230ba282994c5d98cce09ce7a4d8ce9865ed8fa63bcf4449d2db2ac7b7a5ade",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "113900f9c7ed597ab91f301e8dbb17928424a1f1effe292adc33818f5e42c6e6",
       "createdAt": "2026-12-19T16:33:00.079Z",
-      "updatedAt": "2026-12-20T02:42:42.160Z"
+      "updatedAt": "2026-12-20T02:47:46.004Z"
     },
     {
       "id": 2733,
@@ -3145,15 +3149,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "7.7",
+      "version": "1.7",
       "category": "fun",
-      "desc": "Give someone a toilet effect",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "b7e5870e994d7a0421bde2df3e1079419075f1c30eec709d49932d68fe50b49d",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "2afe0b4ce89d0ee5354dc8bf0cd74edd8dc9affa95695ac02732f59c246c4937",
       "createdAt": "2026-12-19T16:39:38.939Z",
-      "updatedAt": "2026-12-20T02:21:59.371Z"
+      "updatedAt": "2026-12-20T02:47:35.624Z"
     },
     {
       "id": 3066,
@@ -3162,15 +3166,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "MahMUD",
-      "version": "6.7",
+      "version": "1.7",
       "category": "fun",
-      "desc": "Give someone a trash effect",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "745a44c753837aa2b20c63d9cd1b33e4d111801f13ec52debdceb90d36444832",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "0c1e5291bdebc5379bdaa8493853bbe69d16257de83e2f0d3f42daed06dc3c3a",
       "createdAt": "2026-12-19T16:39:42.038Z",
-      "updatedAt": "2026-12-20T02:22:04.644Z"
+      "updatedAt": "2026-12-20T02:47:37.941Z"
     },
     {
       "id": 3080,
@@ -3184,10 +3188,10 @@
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:ntkhang03/Goat-Bot-V2",
-      "codeHash": "28a02359ad2ec5b087eecf11d81560db43a0ef7e1f2b59134c9de45081e74004",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "dbc8d3b8967ec77b7bbd2c1d514fc3f076adef4dcfb175e183f710abca8de258",
       "createdAt": "2026-12-19T16:39:59.336Z",
-      "updatedAt": "2026-12-20T02:08:09.044Z"
+      "updatedAt": "2026-12-20T02:47:55.946Z"
     },
     {
       "id": 3179,
@@ -5567,15 +5571,15 @@
       "author": "EryXenX",
       "version": "1.0.0",
       "category": "fun",
-      "desc": "No description",
+      "desc": "Fake video call screen with you and target",
       "aliases": [
         "vcall"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "dc99030454f9df320852f78498e919e705d096d63b0c02a6acfa5a8aa29d32ad",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "ad87a7250e8a8bfcd44bd076303067cc18ad39dd0b5282dab076533d122ff2ca",
       "createdAt": "2026-12-19T16:51:38.623Z",
-      "updatedAt": "2026-12-20T01:15:37.173Z"
+      "updatedAt": "2026-12-20T02:47:42.392Z"
     },
     {
       "id": 3507,
@@ -5662,10 +5666,10 @@
       "desc": "Calendar up time card",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "594e7168014bea8c11eb7c2bbcf6ea2ea2968fbb8b7d64dfb5d086791f9ae72e",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "6bbf790ffc293480c513a434ec38a61124ba03890e962f1ecb066b02d256e1c9",
       "createdAt": "2026-12-19T16:52:36.504Z",
-      "updatedAt": "2026-12-20T01:16:37.257Z"
+      "updatedAt": "2026-12-20T02:47:34.216Z"
     },
     {
       "id": 3539,
@@ -5909,15 +5913,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "ArYAN",
-      "version": "2.0.0",
+      "version": "1.0.0",
       "category": "utility",
-      "desc": "Show the Instagram user id (and profile link) of a user",
+      "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "2a6959ac1f6b10c5878116a434534e655dd71f2e7f701ff691f7c417df1996e5",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "7da4fda8faef2042c5eebd23f71843b399e1ba1a0a8a0e9d3874870f47210de4",
       "createdAt": "2026-12-19T16:59:39.998Z",
-      "updatedAt": "2026-12-20T01:24:25.442Z"
+      "updatedAt": "2026-12-20T02:47:39.943Z"
     },
     {
       "id": 3806,
@@ -6129,15 +6133,15 @@
       "author": "EryXenX",
       "version": "1.7",
       "category": "owner",
-      "desc": "Manage whitelist mode and allowed users",
+      "desc": "[object Object]",
       "aliases": [
         "wl"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "ec21a1c373af46511839a31c09164a4a2c5d3835524d4f5822a275a1eaf93c9f",
+      "source": "github:nirzon-islam/OmegA-Goatbot",
+      "codeHash": "7b6074e41daa59144976a6faa29800f879bca293e59ee79cc1a3375269bf2752",
       "createdAt": "2026-12-19T17:05:52.665Z",
-      "updatedAt": "2026-12-20T01:31:17.068Z"
+      "updatedAt": "2026-12-20T02:47:50.124Z"
     },
     {
       "id": 4042,
