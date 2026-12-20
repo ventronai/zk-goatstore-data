@@ -22,7 +22,14 @@ module.exports = {
 	},
 
 	langs: {
-	en: {
+		vi: {
+			reply: "Hãy reply tin nhắn này với câu trả lời\n%1",
+			isSong: "Đây là tên bài hát của ca sĩ %1",
+			notPlayer: "⚠️ Bạn không phải là người chơi của câu hỏi này",
+			correct: "🎉 Chúc mừng bạn đã trả lời đúng và nhận được %1$",
+			wrong: "⚠️ Bạn đã trả lời sai"
+		},
+		en: {
 			reply: "Please reply this message with the answer\n%1",
 			isSong: "This is the name of the song of the singer %1",
 			notPlayer: "⚠️ You are not the player of this question",
