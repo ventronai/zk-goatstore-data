@@ -1,74 +1,124 @@
 // code from goatstore
 // api: https://store.agi.bd
 const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
 
-const API = "https://tempmail-api-rose.vercel.app";
-const P = {
-  g: "gmail.com", gmail: "gmail.com",
-  o: "outlook.com", outlook: "outlook.com",
-  h: "hotmail.com", hotmail: "hotmail.com",
-  e: "high.edu.pl", edu: "high.edu.pl", student: "high.edu.pl", s: "high.edu.pl"
-};
+let isEmojiVoiceEnabled = true; // Default: On
 
 module.exports = {
   config: {
-    name: "tempmail",
-    aliases: ["tm", "mail"],
-    version: "4.0",
-    author: "Rafix4x",
+    name: "emojivoice",
+    version: "2.0.4",
+    author: "MOHAMMAD AKASH",
     countDown: 5,
     role: 0,
-    shortDescription: "Auto Temp Mail",
-    longDescription: "Generate a temp email (pick provider) and auto-fetch inbox.",
-    category: "utility",
-    guide: "{pn} [gmail|outlook|hotmail|edu]\n{pn} g / o / h / e"
+    shortDescription: "Sends a cute girl's voice when an emoji is used 😍",
+    longDescription: "One emoji triggers multiple voices, sent randomly 😘 | Use .emojivoice on/off to toggle",
+    category: "System",
+    guide: "{pn} on/off"
   },
 
-  onStart: async function ({ event, message }) {
-    try {
-      const arg = (event.body || "").trim().split(/\s+/)[1]?.toLowerCase();
-      const provider = arg ? P[arg] : null;
-      if (arg && !provider) {
-        return message.reply("❌ Provider: gmail(g) | outlook(o) | hotmail(h) | edu(e)");
+  onStart: async function () {},
+
+  onChat: async function ({ event, message }) {
+    const { body } = event;
+    if (!body) return;
+
+    // === ON / OFF COMMAND ===
+    if (body.toLowerCase().startsWith(".emojivoice")) {
+      const commandArgs = body.slice(11).trim().toLowerCase();
+
+      if (commandArgs === "on") {
+        isEmojiVoiceEnabled = true;
+        return message.reply("✅ Emoji Voice System চালু করা হয়েছে।\nএখন ইমোজি পাঠালে ভয়েস আসবে 😍");
       }
 
-      const genUrl = provider
-        ? `${API}/api/address?providers=${provider}`
-        : `${API}/api/address`;
-      const { data: gen } = await axios.get(genUrl);
-      const email = gen.email;
-      if (!email) return message.reply("❌ Failed to generate email.");
+      if (commandArgs === "off") {
+        isEmojiVoiceEnabled = false;
+        return message.reply("❌ Emoji Voice System বন্ধ করা হয়েছে।\nইমোজি দিয়ে আর ভয়েস আসবে না।");
+      }
 
-      message.reply(
-        `📧 𝐓𝐞𝐦𝐩 𝐌𝐚𝐢𝐥\n━━━━━━━━━━━━━━━━━━\n📬 ${email}\n\n⏳ Waiting for messages...`
-      );
+      return message.reply("📌 ব্যবহার:\n.emojivoice on  → চালু করতে\n.emojivoice off → বন্ধ করতে");
+    }
 
-      const start = Date.now();
-      const timeout = 10 * 60 * 1000;
-      const interval = setInterval(async () => {
-        if (Date.now() - start > timeout) return clearInterval(interval);
-        try {
-          const { data: inbox } = await axios.get(
-            `${API}/api/inbox?email=${encodeURIComponent(email)}`
-          );
-          const list = inbox?.data;
-          if (Array.isArray(list) && list.length > 0) {
-            clearInterval(interval);
-            const m = list[0];
-            const body = (m.body || m.text || "No content.")
-              .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-            message.reply(
-              `📬 𝐍𝐞𝐰 𝐄𝐦𝐚𝐢𝐥\n━━━━━━━━━━━━━━━━━━\n` +
-              `👤 ${m.from || "?"}\n` +
-              `📌 ${m.subject || "(No subject)"}\n` +
-              `📅 ${m.date ? new Date(m.date).toLocaleString() : "?"}\n` +
-              `━━━━━━━━━━━━━━━━━━\n📝 ${body}`
-            );
-          }
-        } catch {}
-      }, 5000);
-    } catch {
-      return message.reply("❎ Error processing request.");
+    // === EMOJI VOICE PART ===
+    if (!isEmojiVoiceEnabled) return;
+    if (body.length > 2) return;
+
+    const emojiAudioMap = {
+      "🥱": ["https://files.catbox.moe/9pou40.mp3", "https://files.catbox.moe/60cwcg.mp3"],
+      "😁": ["https://files.catbox.moe/60cwcg.mp3"],
+      "😌": ["https://files.catbox.moe/epqwbx.mp3"],
+      "🥺": ["https://files.catbox.moe/wc17iq.mp3", "https://files.catbox.moe/dv9why.mp3"],
+      "🤭": ["https://files.catbox.moe/cu0mpy.mp3"],
+      "😅": ["https://files.catbox.moe/jl3pzb.mp3"],
+      "😏": ["https://files.catbox.moe/z9e52r.mp3"],
+      "😞": ["https://files.catbox.moe/tdimtx.mp3"],
+      "🤫": ["https://files.catbox.moe/0uii99.mp3"],
+      "🍼": ["https://files.catbox.moe/p6ht91.mp3"],
+      "🤔": ["https://files.catbox.moe/hy6m6w.mp3"],
+      "🥰": ["https://files.catbox.moe/dv9why.mp3"],
+      "🤦": ["https://files.catbox.moe/ivlvoq.mp3"],
+      "😘": ["https://files.catbox.moe/sbws0w.mp3", "https://files.catbox.moe/37dqpx.mp3"],
+      "😑": ["https://files.catbox.moe/p78xfw.mp3"],
+      "😢": ["https://files.catbox.moe/shxwj1.mp3"],
+      "🙊": ["https://files.catbox.moe/3bejxv.mp3"],
+      "🤨": ["https://files.catbox.moe/4aci0r.mp3"],
+      "😡": ["https://files.catbox.moe/shxwj1.mp3", "https://files.catbox.moe/h9ekli.mp3"],
+      "🤬": ["https://files.catbox.moe/shxwj1.mp3", "https://files.catbox.moe/h9ekli.mp3"],
+      "🙈": ["https://files.catbox.moe/3qc90y.mp3"],
+      "😍": ["https://files.catbox.moe/qjfk1b.mp3"],
+      "😭": ["https://files.catbox.moe/itm4g0.mp3"],
+      "😱": ["https://files.catbox.moe/mu0kka.mp3"],
+      "😻": ["https://files.catbox.moe/y8ul2j.mp3"],
+      "😿": ["https://files.catbox.moe/tqxemm.mp3"],
+      "💔": ["https://files.catbox.moe/6yanv3.mp3"],
+      "🤣": ["https://files.catbox.moe/2sweut.mp3", "https://files.catbox.moe/jl3pzb.mp3"],
+      "🥹": ["https://files.catbox.moe/jf85xe.mp3"],
+      "😩": ["https://files.catbox.moe/b4m5aj.mp3"],
+      "🫣": ["https://files.catbox.moe/ttb6hi.mp3"],
+      "🐸": ["https://files.catbox.moe/utl83s.mp3", "https://files.catbox.moe/sg6ugl.mp3"],
+      "💋": ["https://files.catbox.moe/37dqpx.mp3"],
+      "🫦": ["https://files.catbox.moe/61w3i0.mp3"],
+      "🙏": ["https://files.catbox.moe/2aw07b.mp3"],
+      "😼": ["https://files.catbox.moe/4oz916.mp3"],
+      "🖕": ["https://files.catbox.moe/dtua60.mp3"],
+      "🥵": ["https://files.catbox.moe/l90704.mp3"],
+      "🙂": ["https://files.catbox.moe/flp9ed.mp3"],
+      "😒": ["https://files.catbox.moe/ww8yts.mp3"],
+      "😓": ["https://files.catbox.moe/zh3mdg.mp3"],
+      "🤧": ["https://files.catbox.moe/zh3mdg.mp3"],
+      "🙄": ["https://files.catbox.moe/vgzkeu.mp3"]
+    };
+
+    const emoji = body.trim();
+    const audioList = emojiAudioMap[emoji];
+    if (!audioList) return;
+
+    const audioUrl = audioList[Math.floor(Math.random() * audioList.length)];
+    const cacheDir = path.join(__dirname, "cache");
+    fs.ensureDirSync(cacheDir);
+
+    const filePath = path.join(
+      cacheDir,
+      `\( {encodeURIComponent(emoji)}_ \){Date.now()}_${Math.floor(Math.random() * 1000)}.mp3`
+    );
+
+    try {
+      const response = await axios.get(audioUrl, { responseType: "arraybuffer" });
+      fs.writeFileSync(filePath, Buffer.from(response.data));
+
+      await message.reply({
+        attachment: fs.createReadStream(filePath)
+      });
+
+      fs.unlink(filePath, (err) => {
+        if (err) console.error("Failed to delete cache file:", err);
+      });
+    } catch (error) {
+      console.error(error);
+      message.reply("ইমোজি দিয়ে মন গলবে না 😒\nযাও, আগে নিজের মনটা সামলাও 😘");
     }
   }
 };
