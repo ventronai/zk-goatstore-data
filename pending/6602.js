@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 /*
 quiz game solo coded by Jun Jaam
 contact me: https://m.me/junzjaam
