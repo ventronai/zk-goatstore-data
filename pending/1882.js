@@ -1,7 +1,9 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 module.exports = {
 	config: {
 		name: 'kickall',
-		version: '2.1.0',
+		version: '3.1.0',
 		author: "Cliff", //do not change credits
 		countDown: 5,
 		role: 2,
