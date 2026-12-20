@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const moment = require("moment");
 const fetch = require("node-fetch");
 const axios = require("axios");
