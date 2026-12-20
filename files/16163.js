@@ -1,44 +1,150 @@
 // code from goatstore
 // api: https://store.agi.bd
 const axios = require("axios");
+const fs = require("fs-extra");
+const path = require("path");
+const { createCanvas, loadImage } = require("canvas");
 
 module.exports = {
   config: {
-    name: "call",
-    aliases: [],
-    version: "1.0.0",
-    author: "—͟͟͞͞𝐂𝐘𝐁𝐄𝐑 ☢️_𖣘 -𝐁𝐎𝐓 ⚠️ 𝑻𝑬𝑨𝑴_ ☢️",
+    name: "kola",
+    version: "3.0.0",
+    author: "Hridoy", // change if needed
+    countDown: 5,
     role: 0,
-    shortDescription: {
-      en: "কল বোম্বার, শুধুমাত্র বাংলাদেশি নাম্বারের জন্য"
-    },
-    longDescription: {
-      en: "কল বোম্বিং চালাও বাংলাদেশি নাম্বারে — শুধুমাত্র মজার জন্য"
-    },
-    category: "tool",
+    category: "Tag Fun",
+    usePrefix: true,
+    description: "Create a funny collage. Admins use without prefix.",
     guide: {
-      en: "/call 01xxxxxxxxx"
-    },
-    cooldown: 15
+      en: "kola @mention or reply"
+    }
   },
 
-  onStart: async function ({ message, args }) {
-    const number = args[0];
+  // ================================
+  // 🔥 ADMIN WITHOUT PREFIX SYSTEM
+  // ================================
+  onChat: async function ({ api, event, message, commandName }) {
+    const { body, senderID } = event;
+    if (!body) return;
 
-    if (!number || !/^01[0-9]{9}$/.test(number)) {
-      return message.reply(
-        "অনুগ্রহ করে সঠিক বাংলাদেশি নাম্বার দিন (উদাহরণ: /call 01xxxxxxxxx)\n\n⚠️ দয়া করে কেউ খারাপ কাজে ব্যবহার করবেন না,\nএই টুলটি শুধুমাত্র মজার জন্য তৈরি করা হয়েছে।"
-      );
+    const adminIDs = global.GoatBot.config.adminBot || [];
+    const isBotAdmin = adminIDs.includes(senderID);
+    const args = body.toLowerCase().split(" ");
+
+    if (isBotAdmin && args[0] === "kola") {
+      return this.onStart({ api, event, message, commandName });
+    }
+  },
+
+  // ================================
+  // 🎯 MAIN COMMAND
+  // ================================
+  onStart: async function ({ api, event, message }) {
+    const { threadID, messageID, mentions, messageReply } = event;
+
+    const cacheDir = path.join(process.cwd(), "cache");
+    if (!fs.existsSync(cacheDir)) fs.ensureDirSync(cacheDir);
+
+    let targetID;
+
+    if (Object.keys(mentions).length > 0) {
+      targetID = Object.keys(mentions)[0];
+    } else if (messageReply) {
+      targetID = messageReply.senderID;
+    } else {
+      targetID = event.senderID;
     }
 
-    await message.reply(`কল বোম্বিং শুরু হয়েছে: ${number} নম্বরে...📞💣\n\n⚠️ কাউকে বিরক্ত করার জন্য এই টুল ব্যবহার সম্পূর্ণ নিষিদ্ধ এবং আইনত অপরাধ।`);
+    api.setMessageReaction("⏳", messageID, () => {}, true);
 
     try {
-      await axios.get(`https://tbblab.shop/callbomber.php?mobile=${number}`);
-      await new Promise(r => setTimeout(r, 90000)); // 90 seconds delay
-      return message.reply(`✅ কল বোম্বিং সম্পন্ন হয়েছে ${number} নম্বরে।\n\n—͟͟͞͞𝐂𝐘𝐁𝐄𝐑 ☢️_𖣘 -𝐁𝐎𝐓 ⚠️`);
-    } catch (error) {
-      return message.reply(`❌ ত্রুটি: ${error.message}`);
+      const userInfo = await api.getUserInfo(targetID);
+      const userName = userInfo[targetID]?.name || "User";
+
+      // 🖼 BASE IMAGE
+      const imgLink = "https://i.imgur.com/iNV52mX.jpeg";
+
+      const filePath = path.join(cacheDir, `kola_${Date.now()}.png`);
+
+      // 👤 PROFILE FETCH
+      const accessToken = "6628568379|c1e620fa708a1d5696fb991c1bde5662";
+      const targetPfpUrl = `https://graph.facebook.com/${targetID}/picture?width=512&height=512&access_token=${accessToken}`;
+
+      const [baseImage, targetPfp] = await Promise.all([
+        loadImage(imgLink),
+        loadImage(targetPfpUrl)
+      ]);
+
+      const canvas = createCanvas(baseImage.width, baseImage.height);
+      const ctx = canvas.getContext("2d");
+
+      // 🖌 Draw base
+      ctx.drawImage(baseImage, 0, 0, canvas.width, canvas.height);
+
+      // 📐 Position
+      const pfpWidth = 130;
+      const pfpHeight = 170;
+      const x = (canvas.width / 2) - (pfpWidth / 2) + 25;
+      const y = (canvas.height / 2) - (pfpHeight / 2) - 110;
+
+      // ✂️ Ellipse crop
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(
+        x + pfpWidth / 2,
+        y + pfpHeight / 2,
+        pfpWidth / 2,
+        pfpHeight / 2,
+        0,
+        0,
+        Math.PI * 2
+      );
+      ctx.closePath();
+      ctx.clip();
+
+      ctx.drawImage(targetPfp, x, y, pfpWidth, pfpHeight);
+      ctx.restore();
+
+      // 🔵 Border
+      ctx.beginPath();
+      ctx.ellipse(
+        x + pfpWidth / 2,
+        y + pfpHeight / 2,
+        pfpWidth / 2,
+        pfpHeight / 2,
+        0,
+        0,
+        Math.PI * 2
+      );
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      // 💾 Save
+      const buffer = canvas.toBuffer("image/png");
+      fs.writeFileSync(filePath, buffer);
+
+      api.setMessageReaction("✅", messageID, () => {}, true);
+
+      // 😂 Caption
+      const finalCaption =
+`ঐ দেখ মামা, এরে চিনতে পারস কি না! 😂
+
+🥰 নাম: ${userName} 🎭
+মামা, ইজ্জত যা ছিল সব তো শেষ! 👏💃`;
+
+      return api.sendMessage({
+        body: finalCaption,
+        mentions: [{ tag: userName, id: targetID }],
+        attachment: fs.createReadStream(filePath)
+      }, threadID, () => {
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+      }, messageID);
+
+    } catch (e) {
+      console.error("KOLA ERROR:", e);
+      api.setMessageReaction("❌", messageID, () => {}, true);
+      return message.reply("মামা ঝামেলা হইছে, ওরে কলা খাওয়ানো গেল না! ❌");
     }
   }
 };
