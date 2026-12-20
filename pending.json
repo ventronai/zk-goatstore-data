@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "nextId": 14855,
+  "nextId": 14871,
   "entries": [
     {
       "id": 1229,
@@ -334,17 +334,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.7",
-      "category": "custom",
+      "version": "2.7",
+      "category": "box chat",
       "desc": "Edit content/turn on/off leave message when member leave your group chat",
       "aliases": [
         "setl"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "4e4393fe3b1d8f8b96cd0ca2979ad8c1db30bfd8d61dc121a813cf501454c7f7",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "57eab21a568f2843a1cb50e3a2801af096019334a8dde6349df56adf4c1355d5",
       "createdAt": "2026-12-19T16:10:35.420Z",
-      "updatedAt": "2026-12-20T02:21:26.089Z"
+      "updatedAt": "2026-12-20T02:23:37.809Z"
     },
     {
       "id": 1503,
@@ -353,15 +353,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.5",
+      "version": "3.0",
       "category": "box chat",
       "desc": "Change nickname of all members in chat or members tagged by a format",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "14df91d7faea5c1a50f5ed3c50618878eccda176e026e9a47d9eadf5ccdc057a",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "bf328b8f6f252d0ff852460c6e48191267436dea4cbf82d966e03934546c364d",
       "createdAt": "2026-12-19T16:10:36.273Z",
-      "updatedAt": "2026-12-20T02:21:27.005Z"
+      "updatedAt": "2026-12-20T02:23:38.736Z"
     },
     {
       "id": 1507,
@@ -370,17 +370,17 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.7",
-      "category": "custom",
-      "desc": "Edit welcome message content when new member join your group chat",
+      "version": "2.6",
+      "category": "owner",
+      "desc": "[object Object]",
       "aliases": [
         "setwc"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "6e8cb6378d95baff1bd3ca48dbf94b282ced5fd3d1c8d02a5e75d966352694b7",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "a01e25a95e71ffdeea1ff8b7695751b0a5433c8006bb6548c5cfa862cd79e2b7",
       "createdAt": "2026-12-19T16:10:40.201Z",
-      "updatedAt": "2026-12-20T02:21:30.623Z"
+      "updatedAt": "2026-12-20T02:23:42.731Z"
     },
     {
       "id": 1532,
@@ -410,15 +410,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.2",
-      "category": "info",
+      "version": "2.2",
+      "category": "system",
       "desc": "View threadID of your group chat",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "69bb7f10e0490b4d462ea0d8bced28b42fe8cb92ba00722458a5bd029ae4e52a",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "7e11a58166a037e89531186ab4c263b3b4ca04ed5e82c9996b3a75f4291c6781",
       "createdAt": "2026-12-19T16:11:09.474Z",
-      "updatedAt": "2026-12-20T02:21:51.792Z"
+      "updatedAt": "2026-12-20T02:23:47.362Z"
     },
     {
       "id": 1556,
@@ -1658,7 +1658,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.3",
+      "version": "2.3",
       "category": "owner",
       "desc": "Change bot avatar",
       "aliases": [
@@ -1666,10 +1666,10 @@
         "setavatar"
       ],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "20d7b792e5e056a1fe956ddd0b5c188c01c66f9e90967e24c8930ce26feea8ae",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "74175a495f9db4520cbcfc04c14a6d6374eeb796d1488ab19a1fd08bf2ab9c69",
       "createdAt": "2026-12-19T16:15:04.874Z",
-      "updatedAt": "2026-12-20T02:21:24.252Z"
+      "updatedAt": "2026-12-20T02:23:35.692Z"
     },
     {
       "id": 1750,
@@ -1678,15 +1678,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.5",
+      "version": "2.5",
       "category": "owner",
       "desc": "Set default language of bot for current chat or all chats",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "4a35f5ff0a396ff5f7bc38dd632bc601ba074945d21fe6b83bc7a4846284769b",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "c818a9e2cd46e85f1ad99adb7a999d50ea5c9f39e70ff969323d2bf1a15fe706",
       "createdAt": "2026-12-19T16:15:05.909Z",
-      "updatedAt": "2026-12-20T02:21:25.158Z"
+      "updatedAt": "2026-12-20T02:23:36.864Z"
     },
     {
       "id": 1751,
@@ -1695,15 +1695,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.2",
+      "version": "2.2",
       "category": "owner",
       "desc": "Configure rankup",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "e5ddfffe8105ccc99242ab96204ee281fe43b45effa7bedc62562d9c8b0faf1f",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "157aad372f25dd00f23ba0bd8cd7680a07a4d074cb0f2fcabe7f2a28d0fda897",
       "createdAt": "2026-12-19T16:15:08.822Z",
-      "updatedAt": "2026-12-20T02:21:28.295Z"
+      "updatedAt": "2026-12-20T02:23:39.815Z"
     },
     {
       "id": 1752,
@@ -1854,15 +1854,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "NTKhang",
-      "version": "5.8",
+      "version": "2.8",
       "category": "box chat",
       "desc": "warn member in group, if they have 3 warns, they will be banned",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "4c4e6fcaaf38662d0e272fb721c7a090201138c07b332dc09eaff66fdd238da5",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "c21a8cf86154ba8d1f5dfbccc576da53c0290173efdad3b93e64f5fb60dcef33",
       "createdAt": "2026-12-19T16:15:54.035Z",
-      "updatedAt": "2026-12-20T02:22:20.655Z"
+      "updatedAt": "2026-12-20T02:24:03.749Z"
     },
     {
       "id": 1793,
@@ -1914,10 +1914,10 @@
       "desc": "",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "12ba881c7b1ac2e901abbb609df2da6b26531e90c108fd956c3011abbdccef1b",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "032c4a693f4d7db96b27a2ea561000b1f9fc8d99d89fd1529705dd2ce7ad9921",
       "createdAt": "2026-12-19T16:16:02.266Z",
-      "updatedAt": "2026-12-20T02:22:29.051Z"
+      "updatedAt": "2026-12-20T02:24:09.650Z"
     },
     {
       "id": 1800,
@@ -1931,10 +1931,10 @@
       "desc": "Loop to all event in global.GoatBot.onEvent and run when have new event",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:mahmud-aura-devv/Hinata-Messenger-Bot",
-      "codeHash": "5ad27a702ae851afaa0b1d4fe57f5ac3a12daa9597f3de8914b55a272ba0fa18",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "658bf23d65486285917c0ac90c4f362192ae30fc6d259cb48fa64ac4d6de229c",
       "createdAt": "2026-12-19T16:16:03.357Z",
-      "updatedAt": "2026-12-20T02:22:30.221Z"
+      "updatedAt": "2026-12-20T02:24:10.856Z"
     },
     {
       "id": 1803,
@@ -2166,15 +2166,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "1.4",
+      "version": "2.4",
       "category": "owner",
       "desc": "Edit role of command (commands with role < 2)",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "ae7beaaccd51490088b3aa61abee377369f33c732e3b45801c440e32743849ae",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "2f6010ba1d773792d2051d57856746d5136610070e8bf7cf8b5401a7a64ccad2",
       "createdAt": "2026-12-19T16:18:59.298Z",
-      "updatedAt": "2026-12-20T02:16:18.998Z"
+      "updatedAt": "2026-12-20T02:23:40.805Z"
     },
     {
       "id": 1942,
@@ -2183,15 +2183,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "1.0.4",
+      "version": "2.0.4",
       "category": "system",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "8e752cf2c4eb197ec6d5eb5102175769d0067e10cd888b0ab274dd39e9d9b9a3",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "b4e17c38f33ad3c6d805fddcaedc32d5ab1739b1d5e97fc2ec3ff3640ffe9716",
       "createdAt": "2026-12-19T16:19:00.186Z",
-      "updatedAt": "2026-12-20T02:16:20.554Z"
+      "updatedAt": "2026-12-20T02:23:41.736Z"
     },
     {
       "id": 1967,
@@ -2200,15 +2200,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Sandip",
-      "version": "3.6.0",
+      "version": "4.6.0",
       "category": "rank",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "82b79bdb42502d30008f3b8aeef63429deb0fbf6e2df994e6adecda33d637b51",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "f80cedb0b3776db500e467eda2ad850ff82fcf2e4101e6e86e783b2ab0d06cba",
       "createdAt": "2026-12-19T16:19:27.937Z",
-      "updatedAt": "2026-12-20T02:17:04.773Z"
+      "updatedAt": "2026-12-20T02:23:51.778Z"
     },
     {
       "id": 1976,
@@ -2217,15 +2217,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "ntkhanki",
-      "version": "2.0",
+      "version": "4.0",
       "category": "utility",
       "desc": "[object Object]",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "59ace81a8f078c1ba7cc08f986dbde49e18afa18da9816b89dfcdbca3c1ad979",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "ca889ff4ca6e7997ead8418a216596285965275cbc7187bcaf88884237576d1c",
       "createdAt": "2026-12-19T16:19:36.872Z",
-      "updatedAt": "2026-12-20T02:17:15.936Z"
+      "updatedAt": "2026-12-20T02:23:54.904Z"
     },
     {
       "id": 1983,
@@ -2234,15 +2234,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "Chitron Bhattacharjee",
-      "version": "2.1",
+      "version": "3.1",
       "category": "box chat",
       "desc": "📊 Command usage statistics",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "8f41ac39ebbb51e06d0bb4e923a347ef4989d3795701eaefc17c76d5102cb7d5",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "74bca7c4a051526d7e34ef6374a104c34c5926c16873927cacf05a45bf466452",
       "createdAt": "2026-12-19T16:19:44.354Z",
-      "updatedAt": "2026-12-20T02:17:27.108Z"
+      "updatedAt": "2026-12-20T02:24:01.255Z"
     },
     {
       "id": 1988,
@@ -2251,15 +2251,15 @@
       "kind": "command",
       "framework": "goat",
       "author": "T A N J I L",
-      "version": "1.7",
+      "version": "2.7",
       "category": "utility",
       "desc": "Get current weather info with BD time, sunrise and sunset",
       "aliases": [],
       "uploaderID": "",
-      "source": "github:SAAN-GOATBOT/SAAN7",
-      "codeHash": "7682fdafd2cf0f2adb7e0749f65dd56d9c7835475d7a10b10f85d3a627ba3e1b",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "79d316094e58fa5ab5a6f8453ed04bb928a8ff95cfa95dd348f040554a8e0659",
       "createdAt": "2026-12-19T16:19:50.035Z",
-      "updatedAt": "2026-12-20T02:17:36.009Z"
+      "updatedAt": "2026-12-20T02:24:04.813Z"
     },
     {
       "id": 2129,
@@ -6003,7 +6003,7 @@
       "kind": "command",
       "framework": "goat",
       "author": "xalman",
-      "version": "1.0.0",
+      "version": "2.1.0",
       "category": "tools",
       "desc": "Get TikTok user profile information",
       "aliases": [
@@ -6011,10 +6011,10 @@
         "tikuser"
       ],
       "uploaderID": "",
-      "source": "miraistore:store.cloudrx.cyou",
-      "codeHash": "7ab6ee77f3b44b2e3965392c4308ce726303754eb54ab0f3c118fe1aecdbdfc5",
+      "source": "github:maybe-nx-back/GOAT-BOT-UPDATED",
+      "codeHash": "17dfaf4f301d1a4dc6c6d101668ec53db843a194f083522009f3cd54df4e204d",
       "createdAt": "2026-12-19T17:02:36.515Z",
-      "updatedAt": "2026-12-20T01:27:33.864Z"
+      "updatedAt": "2026-12-20T02:23:48.549Z"
     },
     {
       "id": 3917,
