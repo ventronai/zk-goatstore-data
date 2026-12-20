@@ -1,97 +1,132 @@
-// code from goatstore
-// api: https://store.agi.bd
-const axios = require("axios");
-const fs = require("fs-extra");
-const request = require("request");
-const path = require("path");
+const moment = require("moment-timezone");
 
 module.exports = {
   config: {
-    name: "ig",
-    version: "1.2",
-    author: "MR᭄﹅ MAHABUB﹅ メꪜ  Modify by NIROB ",
-    countDown: 5,
-    role: 0,
-    shortDescription: "Responds to /start or command",
-    longDescription: "Sends a random quote when user sends / or uses the command",
-    category: "fun",
-    guide: "{prefix}ig or /",
-    usePrefix: false
+    name: "accept",
+    aliases: ['acp'],
+    version: "1.0",
+    author: "Arafat",
+    countDown: 8,
+    role: 2,
+    shortDescription: "accept users",
+    longDescription: "accept users",
+    category: "system",
   },
 
-  onStart: async function ({ api, event }) {
-    return sendQuoteWithImage(api, event);
-  },
+  onReply: async function ({ message, Reply, event, api, commandName }) {
+    const { author, listRequest, messageID } = Reply;
+    if (author !== event.senderID) return;
+    const args = event.body.replace(/ +/g, " ").toLowerCase().split(" ");
 
-  onChat: async function ({ api, event }) {
-    const body = event.body?.toLowerCase().trim();
-    if (body === "/" || body === "/") {
-      return sendQuoteWithImage(api, event);
+    clearTimeout(Reply.unsendTimeout); // Clear the timeout if the user responds within the countdown duration
+
+    const form = {
+      av: api.getCurrentUserID(),
+      fb_api_caller_class: "RelayModern",
+      variables: {
+        input: {
+          source: "friends_tab",
+          actor_id: api.getCurrentUserID(),
+          client_mutation_id: Math.round(Math.random() * 19).toString()
+        },
+        scale: 3,
+        refresh_num: 0
+      }
+    };
+
+    const success = [];
+    const failed = [];
+
+    if (args[0] === "add") {
+      form.fb_api_req_friendly_name = "FriendingCometFriendRequestConfirmMutation";
+      form.doc_id = "3147613905362928";
     }
+    else if (args[0] === "del") {
+      form.fb_api_req_friendly_name = "FriendingCometFriendRequestDeleteMutation";
+      form.doc_id = "4108254489275063";
+    }
+    else {
+      return api.sendMessage("Please select <add | del > <target number | or \"all\">", event.threadID, event.messageID);
+    }
+
+    let targetIDs = args.slice(1);
+
+    if (args[1] === "all") {
+      targetIDs = [];
+      const lengthList = listRequest.length;
+      for (let i = 1; i <= lengthList; i++) targetIDs.push(i);
+    }
+
+    const newTargetIDs = [];
+    const promiseFriends = [];
+
+    for (const stt of targetIDs) {
+      const u = listRequest[parseInt(stt) - 1];
+      if (!u) {
+        failed.push(`Can't find stt ${stt} in the list`);
+        continue;
+      }
+      form.variables.input.friend_requester_id = u.node.id;
+      form.variables = JSON.stringify(form.variables);
+      newTargetIDs.push(u);
+      promiseFriends.push(api.httpPost("https://www.facebook.com/api/graphql/", form));
+      form.variables = JSON.parse(form.variables);
+    }
+
+    const lengthTarget = newTargetIDs.length;
+    for (let i = 0; i < lengthTarget; i++) {
+      try {
+        const friendRequest = await promiseFriends[i];
+        if (JSON.parse(friendRequest).errors) {
+          failed.push(newTargetIDs[i].node.name);
+        }
+        else {
+          success.push(newTargetIDs[i].node.name);
+        }
+      }
+      catch (e) {
+        failed.push(newTargetIDs[i].node.name);
+      }
+    }
+
+    if (success.length > 0) {
+      api.sendMessage(`» The ${args[0] === 'add' ? 'friend request' : 'friend request deletion'} has been processed for ${success.length} people:\n\n${success.join("\n")}${failed.length > 0 ? `\n» The following ${failed.length} people encountered errors: ${failed.join("\n")}` : ""}`, event.threadID, event.messageID);
+    } else {
+      api.unsendMessage(messageID); // Unsend the message if the response is incorrect
+      return api.sendMessage("Invalid response. Please provide a valid response.", event.threadID);
+    }
+
+    api.unsendMessage(messageID); // Unsend the message after it has been processed
+  },
+
+  onStart: async function ({ event, api, commandName }) {
+    const form = {
+      av: api.getCurrentUserID(),
+      fb_api_req_friendly_name: "FriendingCometFriendRequestsRootQueryRelayPreloader",
+      fb_api_caller_class: "RelayModern",
+      doc_id: "4499164963466303",
+      variables: JSON.stringify({ input: { scale: 3 } })
+    };
+    const listRequest = JSON.parse(await api.httpPost("https://www.facebook.com/api/graphql/", form)).data.viewer.friending_possibilities.edges;
+    let msg = "";
+    let i = 0;
+    for (const user of listRequest) {
+      i++;
+      msg += (`\n${i}. Name: ${user.node.name}`
+        + `\nID: ${user.node.id}`
+        + `\nUrl: ${user.node.url.replace("www.facebook", "fb")}`
+        + `\nTime: ${moment(user.time * 1009).tz("Asia/Manila").format("DD/MM/YYYY HH:mm:ss")}\n`);
+    }
+    api.sendMessage(`${msg}\nReply to this message with content: <add | del> <comparison | or "all"> to take action`, event.threadID, (e, info) => {
+      global.GoatBot.onReply.set(info.messageID, {
+        commandName,
+        messageID: info.messageID,
+        listRequest,
+        author: event.senderID,
+        unsendTimeout: setTimeout(() => {
+          api.unsendMessage(info.messageID); // Unsend the message after the countdown duration
+        }, this.config.countDown * 1000) // Convert countdown duration to milliseconds
+      });
+    }, event.messageID);
   }
-};
-
-// Function to get random quote
-function getRandomQuote() {
-  const quotes = [
-    "=== 「𝗣𝗿𝗲𝗳𝗶𝘅 𝐄𝐯𝐞𝐧𝐭」 ===\n --❖-- ＮＩＲＯＢ ᶻ 𝗓 𐰁 (✷‿✷) --❖--\n✢━━━━━━━━━━━━━━━✢\n\n- জীবনে এমন বন্ধু থাকা দরকার.!\n\n - যেনো বিপদে আপদে পাশে পাওয়া যায়..!❤️🥀\n\n✢━━━━━━━━━━━━━━━✢\n𝐂𝐫𝐞𝐚𝐭𝐨𝐫 : ＮＩＲＯＢ ᶻ 𝗓 𐰁 ",
-    "=== 「𝗣𝗿𝗲𝗳𝗶𝘅 𝐄𝐯𝐞𝐧𝐭」 ===\n --❖-- ＮＩＲＯＢ ᶻ 𝗓 𐰁 ( (✷‿✷) --❖--\n✢━━━━━━━━━━━━━━━✢\n\n- শখের বয়সে টাকার অভাব থাকে 🙂💔\n\n- তখন পাশে নারী ওহ্ থাকে না 😅\n\n✢━━━━━━━━━━━━━━━✢\n𝐂𝐫𝐞𝐚𝐭𝐨𝐫 : ＮＩＲＯＢ ᶻ 𝗓 𐰁 ",
-    "=== 「𝗣𝗿𝗲𝗳𝗶𝘅 𝐄𝐯𝐞𝐧𝐭」 ===\n --❖-- ＮＩＲＯＢ ᶻ 𝗓 𐰁 ( (✷‿✷) --❖--\n✢━━━━━━━━━━━━━━━✢\n\nপ্রিয় মানুষটার কথা ভাবতে ভাবতে হঠাৎ হেসে ফেলার অনুভূতি টা সুন্দর!'🖤🌸\n\n✢━━━━━━━━━━━━━━━✢\n𝐂𝐫𝐞𝐚𝐭𝐨𝐫 : ＮＩＲＯＢ ᶻ 𝗓 𐰁 ",
-    "=== 「𝗣𝗿𝗲𝗳𝗶𝘅 𝐄𝐯𝐞𝐧𝐭」 ===\n --❖-- ＮＩＲＯＢ ᶻ 𝗓 𐰁 ( (✷‿✷) --❖--\n✢━━━━━━━━━━━━━━━✢\n\n মন থেকে ভালোবাসা পূর্ণতা পাক, 💖 নাটকীয় ভালোবাসা থেকে মানুষ মুক্তি পাক!🙂🌸✨🔐\n\n✢━━━━━━━━━━━━━━━✢\n𝐂𝐫𝐞𝐚𝐭𝐨𝐫 : ＮＩＲＯＢ ᶻ 𝗓 𐰁 ",
-    "=== 「𝗣𝗿𝗲𝗳𝗶𝘅 𝐄𝐯𝐞𝐧𝐭」 ===\n --❖-- ＮＩＲＯＢ ᶻ 𝗓 𐰁 ( (✷‿✷) --❖--\n✢━━━━━━━━━━━━━━━✢\n\n আমি বদলাইনি  শুধু চুপ করে গেছি 🙂🖤 কারণ কথা বলে লাভ হয় না \n\nযখন মানুষ বুঝতে চায় না! 😅😊 \n\n✢━━━━━━━━━━━━━━━✢\n𝐂𝐫𝐞𝐚𝐭𝐨𝐫 : ＮＩＲＯＢ ᶻ 𝗓 𐰁 ",
-    "=== 「𝗣𝗿𝗲𝗳𝗶𝘅 𝐄𝐯𝐞𝐧𝐭」 ===\n --❖-- ＮＩＲＯＢ ᶻ 𝗓 𐰁 ( (✷‿✷) --❖--\n✢━━━━━━━━━━━━━━━✢\n\n অনেক কিছু বলার ছিল, কিন্তু তোমার 'না থাকা' শুনেই থেমে গেছি!💔\n\n✢━━━━━━━━━━━━━━━✢\n𝐂𝐫𝐞𝐚𝐭𝐨𝐫 : ＮＩＲＯＢ ᶻ 𝗓 𐰁 ",
-    "=== 「𝗣𝗿𝗲𝗳𝗶𝘅 𝐄𝐯𝐞𝐧𝐭」 ===\n --❖-- ＮＩＲＯＢ ᶻ 𝗓 𐰁 ( (✷‿✷) --❖--\n✢━━━━━━━━━━━━━━━✢\n\n মিথ্যে হেসে বলি, ‘ভালো আছি 😅 \n\n কারণ কেউই জানতে চায় না—আমি আসলেই কেমন আছি! 😁😌\n\n✢━━━━━━━━━━━━━━━✢\n𝐂𝐫𝐞𝐚𝐭𝐨𝐫 : ＮＩＲＯＢ ᶻ 𝗓 𐰁 "
-  ];
-  return quotes[Math.floor(Math.random() * quotes.length)];
-}
-
-// Function to get random image URL
-function getRandomImageURL() {
-  const images = [
-    "https://i.postimg.cc/RC2WdgM9/received-781573407532865.jpg",
-    "https://i.postimg.cc/vm8TTjv7/received-1163971919108359.jpg",
-
-    "https://i.postimg.cc/YSX9W3X5/received-3664786543817608.jpg",
-
-    "https://i.postimg.cc/FR7KgL87/received-759078849842899.jpg",
-
-"https://i.postimg.cc/26MSH5NT/kakashi.jpg",
-
-"https://i.postimg.cc/L6VzG0N6/received-912842914375425.jpg",
-
-"https://i.postimg.cc/nhcvxYPK/Rin-Nohara-dies.jpg",
-
-"https://i.postimg.cc/cL9fLgpp/received-1264701674653782.jpg",
-
-"https://i.postimg.cc/BvRDxWQN/8b62e6ea-9f65-4352-8937-da11de54db96.jpg",
-
-"https://i.postimg.cc/kGmbpxSb/d2adb93a-a412-4e87-bbbc-e805a8b9ad11.jpg",
-
-"https://i.postimg.cc/prJFbpQ1/received-615057431651453.jpg"
-  ];
-  return images[Math.floor(Math.random() * images.length)];
-}
-
-// Helper to send message with quote + image
-async function sendQuoteWithImage(api, event) {
-  const quote = getRandomQuote();
-  const imageUrl = getRandomImageURL();
-  const imgPath = path.join(__dirname, "cache", `start_img_${Date.now()}.jpg`);
-
-  // Ensure cache dir exists
-  fs.ensureDirSync(path.join(__dirname, "cache"));
-
-  // Download image
-  await new Promise((resolve, reject) => {
-    request(imageUrl)
-      .pipe(fs.createWriteStream(imgPath))
-      .on("finish", resolve)
-      .on("error", reject);
-  });
-
-  // Send message with attachment
-  api.sendMessage({
-    body: quote,
-    attachment: fs.createReadStream(imgPath)
-  }, event.threadID, () => fs.unlinkSync(imgPath));
-}
+        }
