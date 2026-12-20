@@ -1,61 +1,59 @@
 // code from goatstore
 // api: https://store.agi.bd
-const { createCanvas, loadImage } = require("canvas");
-const fs = require("fs-extra");
-const path = require("path");
 const axios = require("axios");
 
 module.exports = {
-  config: { name: "welcome", version: "3.0", category: "events" },
-  onStart: async ({ threadsData, message, event, api }) => {
-    if (event.logMessageType!== "log:subscribe") return;
-    const threadID = event.threadID;
-    const added = event.logMessageData.addedParticipants;
-    const inviterID = event.author;
-    const templatePath = path.join(__dirname, "template.jpg");
+  config: {
+    name: "aotvideo",
+    aliases: ["aotvid", "attackontitanvid", "attackontitanvideo"],
+    version: "1.0",
+    author: "Saimx69x",
+    role: 0,
+    countDown: 5,
+    description: "Sends a random attack on titan video.",
+    category: "Media",
+  },
 
-    async function getImage(url) {
-      try {
-        const res = await axios.get(url, { responseType: "arraybuffer", timeout: 20000, headers: { "User-Agent": "Mozilla/5.0" } });
-        return await loadImage(Buffer.from(res.data));
-      } catch { return null; }
+  onStart: async function ({ api, event }) {
+    try {
+      const processingMessage = await api.sendMessage(
+        "⏳ Please wait few seconds...",
+        event.threadID,
+        event.messageID
+      );
+
+      const GITHUB_RAW = "https://raw.githubusercontent.com/Saim-x69x/sakura/main/ApiUrl.json";
+      const rawRes = await axios.get(GITHUB_RAW);
+      const apiBase = rawRes.data.apiv1;
+
+      const res = await axios.get(`${apiBase}/api/aotvideo`);
+
+      if (!res.data || !res.data.url) {
+        await api.unsendMessage(processingMessage.messageID);
+        return api.sendMessage(
+          "❌ Oops! Something went wrong, please try again later.",
+          event.threadID,
+          event.messageID
+        );
+      }
+
+      const videoUrl = res.data.url;
+
+      const msg = {
+        body: "🎬 Here's a random attack on titan video for you! 😊💖",
+        attachment: await global.utils.getStreamFromURL(videoUrl),
+      };
+      await api.sendMessage(msg, event.threadID, event.messageID);
+
+      await api.unsendMessage(processingMessage.messageID);
+
+    } catch (error) {
+      console.error(error);
+      await api.sendMessage(
+        "❌ Oops! Something went wrong, please try again later.",
+        event.threadID,
+        event.messageID
+      );
     }
-    async function getProfile(id) {
-      try {
-        const info = await api.getUserInfo([id]);
-        const url = info[id]?.thumbSrc;
-        if (url) return await getImage(url);
-      } catch {}
-      return null;
-    }
-    function drawAvatar(ctx, img, x, y, r) {
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.clip();
-      if (img) ctx.drawImage(img, x - r, y - r, r*2, r*2);
-      ctx.restore();
-    }
-
-    for (const user of added) {
-      if (user.userFbId == api.getCurrentUserID()) continue;
-      const template = await loadImage(templatePath);
-      const W = template.width, H = template.height;
-      const canvas = createCanvas(W, H);
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(template, 0, 0, W, H);
-
-      const userImg = await getProfile(user.userFbId);
-      const inviterImg = await getProfile(inviterID);
-
-      const leftX = W * 0.381, rightX = W * 0.619, centerY = H * 0.555, radius = W * 0.075;
-
-      drawAvatar(ctx, userImg, leftX, centerY, radius);
-      drawAvatar(ctx, inviterImg, rightX, centerY, radius);
-
-      const tmp = path.join(__dirname, `welcome_${user.userFbId}.png`);
-      fs.writeFileSync(tmp, canvas.toBuffer("image/png"));
-      message.send({ body: `Welcome ${user.fullName} ✨`, attachment: fs.createReadStream(tmp) }, () => fs.unlinkSync(tmp));
-    }
-  }
+  },
 };
