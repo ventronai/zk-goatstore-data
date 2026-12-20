@@ -1,51 +1,82 @@
 // code from goatstore
 // api: https://store.agi.bd
-const cooldowns = new Map();
+const fs = require("fs-extra");
+const axios = require("axios");
 
 module.exports = {
   config: {
-    name: "coin",
+    name: "mim",
     version: "3.0",
-    author: "NIROB",
-    countDown: 10,
-    shortDescription: { en: "🪙 Flip a coin and test your luck!" },
-    longDescription: { en: "Choose heads or tails and see if luck is on your side 💫" },
-    category: "game"
+    role: 2,
+    author: "MEHEDI HASAN MIRAZ × Modified",
+    description: "18+ Random Hot Video",
+    category: "18+",
+    usages: "Akash",
+    cooldowns: 5
   },
 
-  langs: {
-    en: {
-      invalid: "⚠️ 𝗨𝘀𝗮𝗴𝗲: /𝗰𝗼𝗶𝗻 <𝗮𝗺𝗼𝘂𝗻𝘁> <𝗵𝗲𝗮𝗱/𝘁𝗮𝗶𝗹>",
-      not_money: "💸 𝗬𝗼𝘂 𝗱𝗼𝗻'𝘁 𝗵𝗮𝘃𝗲 𝗲𝗻𝗼𝘂𝗴𝗵 𝗺𝗼𝗻𝗲𝘆 😿",
-      win: "🪙 𝐂𝐨𝐢𝐧 𝐟𝐥𝐢𝐩𝐩𝐞𝐝 → **%1**\n🎉 𝐘𝐨𝐮 𝐰𝐨𝐧 **$%2** 💰",
-      lose: "🪙 𝐂𝐨𝐢𝐧 𝐟𝐥𝐢𝐩𝐩𝐞𝐝 → **%1**\n💔 𝐘𝐨𝐮 𝐥𝐨𝐬𝐭 **$%1** 😿"
+  onStart: async function ({ event, api }) {
+    const videos = [
+      "https://files.catbox.moe/3a63gk.mp4",
+      "https://files.catbox.moe/tfhto7.mp4",
+      "https://files.catbox.moe/djzmwt.mp4",
+      "https://files.catbox.moe/ru1uhw.mp4",
+      "https://files.catbox.moe/illzkh.mp4",
+      "https://files.catbox.moe/o5ac7t.mp4",
+      "https://files.catbox.moe/ii4cer.mp4",
+      "https://files.catbox.moe/cbbvey.mp4",
+      "https://files.catbox.moe/c2rns9.mp4",
+      "https://files.catbox.moe/221936.mp4",
+      "https://files.catbox.moe/fxip2f.mp4",
+      "https://files.catbox.moe/js9r5i.mp4",
+      "https://files.catbox.moe/er2lh0.mp4",
+      "https://files.catbox.moe/wz76q0.mp4",
+      "https://files.catbox.moe/iqhio7.mp4",
+      "https://files.catbox.moe/zftum4.mp4",
+      "https://files.catbox.moe/xym5ez.mp4",
+      "https://files.catbox.moe/4c4hk1.mp4",
+      "https://files.catbox.moe/lgusrd.mp4",
+      "https://files.catbox.moe/b3nrbp.mp4",
+      "https://files.catbox.moe/6m6h45.mp4",
+      "https://files.catbox.moe/tcbdqc.mp4",
+      "https://files.catbox.moe/irff3s.mp4",
+      "https://files.catbox.moe/qpz9ci.mp4",
+      "https://files.catbox.moe/ksg8v2.mp4"
+    ];
+
+    const randomLink = videos[Math.floor(Math.random() * videos.length)];
+    const path = __dirname + "/cache/আকাশ.mp4";
+
+    try {
+      const response = await axios({
+        url: randomLink,
+        method: "GET",
+        responseType: "stream"
+      });
+
+      const writer = fs.createWriteStream(path);
+      response.data.pipe(writer);
+
+      writer.on("finish", () => {
+        api.sendMessage(
+          {
+            body: "💫__𝗧𝘂𝗺𝗶 𝗮𝗺𝗮𝗸𝗲 𝘁𝘂𝗺𝗮𝗿 𝗯𝗲𝗸𝘁𝗶𝗴𝗼𝘁𝗼 𝗳𝘂𝗹𝗹 𝗯𝗮𝗻𝗮𝘂",
+            attachment: fs.createReadStream(path)
+          },
+          event.threadID,
+          () => fs.unlinkSync(path),
+          event.messageID
+        );
+      });
+
+      writer.on("error", (err) => {
+        api.sendMessage("🍂😔 প্লিজ ভিডিও টা দাও গো__🍂🍓", event.threadID);
+        console.error(err);
+      });
+
+    } catch (error) {
+      api.sendMessage("Error হয়েছে, আবার চেষ্টা কর ভাই!", event.threadID);
+      console.error(error);
     }
-  },
-
-  onStart: async function ({ args, message, event, usersData, getLang }) {
-    const { senderID } = event;
-    if (args.length < 2) return message.reply(getLang("invalid"));
-    const amount = parseInt(args[0]);
-    const choice = args[1].toLowerCase();
-    if (!["head", "tail", "heads", "tails"].includes(choice)) return message.reply(getLang("invalid"));
-    if (isNaN(amount) || amount <= 0) return message.reply(getLang("invalid"));
-
-    const userData = await usersData.get(senderID);
-    if (amount > userData.money) return message.reply(getLang("not_money"));
-
-    const side = Math.random() < 0.5 ? "head" : "tail";
-    const won = side.startsWith(choice.slice(0, 1));
-    const winAmount = won ? amount * 2 : -amount;
-    const msg = won ? getLang("win", side, formatMoney(winAmount)) : getLang("lose", side, formatMoney(amount));
-
-    await usersData.set(senderID, { money: userData.money + winAmount, data: userData.data });
-    return message.reply(msg);
   }
 };
-
-function formatMoney(a) {
-  if (a >= 1e9) return (a / 1e9).toFixed(2) + "𝗕";
-  if (a >= 1e6) return (a / 1e6).toFixed(2) + "𝐌";
-  if (a >= 1e3) return (a / 1e3).toFixed(2) + "𝗞";
-  return a.toString();
-  }
