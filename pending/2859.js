@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const fs = require('fs');
 module.exports = {
 	config: {
