@@ -1,9 +1,7 @@
-// code from goatstore
-// api: https://store.agi.bd
 module.exports = {
 	config: {
 		name: "all",
-		version: "1.2",
+		version: "5.2",
 		author: "NTKhang",
 		countDown: 5,
 		role: 1,
