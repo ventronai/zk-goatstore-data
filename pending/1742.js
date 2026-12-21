@@ -1,79 +1,75 @@
 const axios = require("axios");
 
-const baseApiUrl = async () => {
-        const base = await axios.get("https://raw.githubusercontent.com/mahmud-aura-dev/HINATA/main/baseApiUrl.json");
-        return base.data.mahmud;
+const mahmud = async () => {
+  const base = await axios.get("https://raw.githubusercontent.com/mahmudx7/HINATA/main/baseApiUrl.json");
+  return base.data.mahmud;
 };
 
+/**
+* @author MahMUD
+* @author: do not delete it
+*/
+
 module.exports = {
-        config: {
-                name: "remini",
-                aliases: [],
-                version: "7.7",
-                author: "MahMUD",
-                countDown: 10,
-                role: 0,
-                description: {
-                        en: "Enhance or restore image quality using Remini AI",
-                        vi: "Nâng cao chất lượng hình ảnh bằng Remini AI"
-                },
-                category: "tools",
-                guide: {
-                        en: '   {pn} [url]: Remini image via URL' +
-                                '\n   {pn} [reply]: Reply to an image to remini',
-                        vi: '   {pn} [url]: Nâng cấp ảnh qua URL' +
-                                '\n   {pn} [reply]: Phản hồi ảnh để nâng cấp'
-                }
-        },
+  config: {
+    name: "remini",
+    version: "1.7",
+    author: "MahMUD",
+    countDown: 10,
+    role: 0,
+    category: "AI",
+    description: "Enhance or restore image quality using Remini AI.",
+    guide: {
+      en: "{pn} [url] or reply with image"
+    }
+  },
 
-        langs: {
-                en: {
-                        noImage: "• Baby, please reply to an image or provide a link.",
-                        success: "✅ | 𝐇𝐞𝐫𝐞'𝐬 𝐲𝐨𝐮𝐫 𝐫𝐞𝐦𝐢𝐧𝐢 𝐢𝐦𝐚𝐠𝐞 𝐛𝐚𝐛𝐲",
-                        error: "× API error: %1. Contact MahMUD for help.\n•WhatsApp: 01836298139"
-                },
-                vi: {
-                        noImage: "• Cưng ơi, hãy phản hồi một bức ảnh hoặc gửi link.",
-                        success: "✅ | 𝐇𝐞𝐫𝐞'𝐬 𝐲𝐨𝐮'𝐫 𝐫𝐞𝐦𝐢𝐧𝐢 𝐢𝐦𝐚𝐠𝐞 𝐛𝐚𝐛𝐲",
-                        error: "× Lỗi: %1. Liên hệ MahMUD để được hỗ trợ.\n•WhatsApp: 01836298139"
-                }
-        },
+  onStart: async function ({ message, event, args }) {
+    
+    const obfuscatedAuthor = String.fromCharCode(77, 97, 104, 77, 85, 68); 
+    if (module.exports.config.author !== obfuscatedAuthor) {
+      return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
+    }
+    const startTime = Date.now();
+    let imgUrl;
 
-        onStart: async function ({ api, message, args, event, getLang }) {
-                const authorName = String.fromCharCode(77, 97, 104, 77, 85, 68);
-                if (this.config.author !== authorName) {
-                        return api.sendMessage("You are not authorized to change the author name.", event.threadID, event.messageID);
-                }
+    if (event.messageReply?.attachments?.[0]?.type === "photo") {
+      imgUrl = event.messageReply.attachments[0].url;
+    }
 
-                let imgUrl;
-                if (event.messageReply?.attachments?.[0]?.type === "photo") {
-                        imgUrl = event.messageReply.attachments[0].url;
-                } else if (args[0]) {
-                        imgUrl = args.join(" ");
-                }
+    else if (args[0]) {
+      imgUrl = args.join(" ");
+    }
 
-                if (!imgUrl) return api.sendMessage(getLang("noImage"), event.threadID, event.messageID);
+    if (!imgUrl) {
+      return message.reply("Baby, Please reply to an image or provide an image URL");
+    }
+  
+    const waitMsg = await message.reply("Remini images loading...wait baby <😘");
+    message.reaction("😘", event.messageID);
 
-                api.setMessageReaction("😘", event.messageID, () => {}, true);
+    try {
+      
+      const apiUrl = `${await mahmud()}/api/remini?imgUrl=${encodeURIComponent(imgUrl)}`;
 
-                try {
-                        const response = await axios.get(`${await baseApiUrl()}/api/remini?imgUrl=${encodeURIComponent(imgUrl)}`, {
-                                method: "GET",
-                                responseType: "stream",
-                                headers: { 'User-Agent': 'Mozilla/5.0' }
-                        });
+      const res = await axios.get(apiUrl, { responseType: "stream" });
+      if (waitMsg?.messageID) message.unsend(waitMsg.messageID);
 
-                        api.setMessageReaction("🪽", event.messageID, () => {}, true);
+      message.reaction("✅", event.messageID);
 
-                        return api.sendMessage({
-                                body: getLang("success"),
-                                attachment: response.data
-                        }, event.threadID, event.messageID);
+      const processTime = ((Date.now() - startTime) / 1000).toFixed(2);
 
-                } catch (err) {
-                        console.error("error", err);
-                        api.setMessageReaction("❌", event.messageID, () => {}, true);
-                        return api.sendMessage(getLang("error", err.message), event.threadID, event.messageID);
-                }
-        }
+      message.reply({
+        body: `✅ | Here's your Remini image baby`,
+        attachment: res.data
+      });
+
+    } catch (error) {
+  
+      if (waitMsg?.messageID) message.unsend(waitMsg.messageID);
+
+      message.reaction("❎", event.messageID);
+      message.reply(`🥹error baby, contact MahMUD.`);
+    }
+  }
 };
