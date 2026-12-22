@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
@@ -37,7 +35,7 @@ const W = Math.round(DW * SCALE);
 const H = Math.round(DH * SCALE);
 const TAU = Math.PI * 2;
 const FONT = '"Segoe UI", Arial, sans-serif';
-const AVATAR_TOKEN = "6628568379%7Cc1e620fa708a1d5696fb991c1bde5662";
+const AVATAR_TOKEN = process.env.AVATAR_TOKEN || "";
 
 // shadowBlur স্কেলের সাথে বদলায় না, তাই নিজেরা স্কেল করে নিই
 const sb = v => v * SCALE;
