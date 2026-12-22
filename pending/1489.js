@@ -6,7 +6,7 @@ module.exports = {
 		version: "1.1",
 		author: "NTKhang",
 		countDown: 5,
-		role: 4,
+		role: 2,
 		description: {
 			vi: "Khởi động lại bot",
 			en: "Restart bot"
@@ -24,6 +24,18 @@ module.exports = {
 		},
 		en: {
 			restartting: "🔄 | Restarting bot..."
+		},
+		tl: {
+			restartting: "🔄 | Nire-restart ang bot..."
+		},
+		hi: {
+			restartting: "🔄 | Bot restart ho raha hai..."
+		},
+		ar: {
+			restartting: "🔄 | جارٍ إعادة تشغيل البوت..."
+		},
+		bn: {
+			restartting: "🔄 | Bot পুনরায় চালু হচ্ছে..."
 		}
 	},
 
@@ -31,11 +43,8 @@ module.exports = {
 		const pathFile = `${__dirname}/tmp/restart.txt`;
 		if (fs.existsSync(pathFile)) {
 			const [tid, time] = fs.readFileSync(pathFile, "utf-8").split(" ");
+			api.sendMessage(`✅ | Bot restarted\n⏰ | Time: ${(Date.now() - time) / 1000}s`, tid);
 			fs.unlinkSync(pathFile);
-			setTimeout(() => {
-				api.sendMessage(`✅ | Bot restarted\n⏰ | Time: ${(Date.now() - time) / 1000}s`, tid)
-					.catch(err => console.error("[restart] Failed to send restart message:", err.message));
-			}, 5000);
 		}
 	},
 
