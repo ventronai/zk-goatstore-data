@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const { createCanvas, loadImage } = require("canvas");
 const GIFEncoder = require("gifencoder");
 const fs = require("fs-extra");
@@ -77,7 +75,7 @@ function star(ctx, x, y, r, a) {
 
 async function getAvatar(uid) {
 	try {
-		const url = `https://graph.facebook.com/${uid}/picture?width=256&height=256&access_token=6628568379|c1e620fa708a1d5696fb991c1bde5662`;
+		const url = `https://graph.facebook.com/${uid}/picture?width=256&height=256&access_token=${process.env.AVATAR_TOKEN || ""}`;
 		const res = await axios.get(url, { responseType: "arraybuffer", timeout: 10000 });
 		return await loadImage(Buffer.from(res.data));
 	}

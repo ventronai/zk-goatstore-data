@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const { createCanvas, loadImage } = require("canvas");
 const axios = require("axios");
 const fs = require("fs-extra");
@@ -68,7 +66,7 @@ function spaced(ctx, text, cx, y, gap, fill) {
 async function getAvatar(uid, usersData) {
 	const urls = [];
 	try { urls.push(await usersData.getAvatarUrl(uid)); } catch (e) { }
-	urls.push(`https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`);
+	urls.push(`https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=${process.env.AVATAR_TOKEN || ""}`);
 	for (const url of urls) {
 		if (!url) continue;
 		try {

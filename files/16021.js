@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 /**
  * funny.js — GoatBot command
  * অনেকগুলো ফানি ভিডিও-স্টাইল (animated GIF) ইফেক্ট। কোনো API key / extra install লাগে না
@@ -434,7 +432,7 @@ async function makeBase(buf) {
 }
 
 const avatarUrl = (uid) =>
-	`https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+	`https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=${process.env.AVATAR_TOKEN || ""}`;
 
 async function download(url) {
 	const r = await axios.get(url, { responseType: "arraybuffer", timeout: 20000 });

@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 /**
  * uid.js — Animated GIF UID card (canvas) for GoatBot V2
  * Author: Zihad
@@ -524,7 +522,7 @@ module.exports = {
 			};
 			const getAvatar = async () => {
 				try {
-					const url = `https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+					const url = `https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=${process.env.AVATAR_TOKEN || ""}`;
 					const res = await axios.get(url, { responseType: "arraybuffer", timeout: 10000 });
 					return Buffer.from(res.data);
 				}

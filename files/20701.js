@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const axios = require("axios");
 const fs = require("fs-extra");
 const path = require("path");
@@ -504,7 +502,7 @@ module.exports = {
 			// avatar
 			let avatarBuffer = null;
 			try {
-				const url = `https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=6628568379%7Cc1e620fa708a1d5696fb991c1bde5662`;
+				const url = `https://graph.facebook.com/${uid}/picture?width=512&height=512&access_token=${process.env.AVATAR_TOKEN || ""}`;
 				const res = await axios.get(url, { responseType: "arraybuffer", timeout: 15000 });
 				avatarBuffer = Buffer.from(res.data);
 			}
