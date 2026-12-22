@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 const fs = require("fs-extra");
 const path = require("path");
 const axios = require("axios");
@@ -27,7 +25,7 @@ const H = 450;
 const FRAMES = 36;
 const FRAME_DELAY = 60; // ms
 
-const AVATAR_TOKEN = "6628568379%7Cc1e620fa708a1d5696fb991c1bde5662";
+const AVATAR_TOKEN = process.env.AVATAR_TOKEN || "";
 
 // ---------- helpers ----------
 function getDeltaNext() {
