@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const axios = require("axios");
 
 const fs = require("fs-extra");
@@ -16,19 +14,19 @@ const VERSION = "2.2";
 
 const KEYS = {
 
-  gemini: "AQ.Ab8RN6I7H4XmBjcLlqkJwRgroGUOTt8ONs49cgN1rs-3PPHSLA",          // aistudio.google.com (valid key হলে সেরা কোয়ালিটি + ছবি এডিট)
+  gemini: process.env.GEMINI_API_KEY || "",          // aistudio.google.com (valid key হলে সেরা কোয়ালিটি + ছবি এডিট)
 
-  openai: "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",          // platform.openai.com (gpt-image-1)
+  openai: process.env.OPENAI_API_KEY || "",          // platform.openai.com (gpt-image-1)
 
-  cloudflare_id: "ece63855d255eb8eef2142c64da0fbd9",   // Cloudflare Account ID  (ফ্রি, FLUX)
+  cloudflare_id: process.env.CLOUDFLARE_ACCOUNT_ID || "",   // Cloudflare Account ID  (ফ্রি, FLUX)
 
-  cloudflare_token: "cfat_gi47jK1ad5xvL2sAaVjTwNVwFR05PkOyg2Z2YHmxaf3215f0",// Cloudflare Workers AI API token
+  cloudflare_token: process.env.CLOUDFLARE_API_TOKEN || "",// Cloudflare Workers AI API token
 
-  huggingface: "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",     // huggingface.co/settings/tokens (ফ্রি, FLUX)
+  huggingface: process.env.HF_TOKEN || "",     // huggingface.co/settings/tokens (ফ্রি, FLUX)
 
-  openrouter: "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",      // ছবি বোঝা + প্রম্পট উন্নত করা + ছবি বানানো
+  openrouter: process.env.OPENROUTER_API_KEY || "",      // ছবি বোঝা + প্রম্পট উন্নত করা + ছবি বানানো
 
-  groq: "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"             // ছবি বোঝা + প্রম্পট উন্নত করা (ফ্রি)
+  groq: process.env.GROQ_API_KEY || ""             // ছবি বোঝা + প্রম্পট উন্নত করা (ফ্রি)
 
 };
 
