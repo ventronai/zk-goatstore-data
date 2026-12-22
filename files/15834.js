@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.cloudrx.cyou
 const axios = require("axios");
 
 const fs = require("fs-extra");
@@ -145,11 +143,11 @@ async function cropWatermark(buf) {
 
 const KEYS = {
 
-  cloudflare_id: "ece63855d255eb8eef2142c64da0fbd9",     // Cloudflare Account ID (dash.cloudflare.com এর ডানে/URL এ থাকে)
+  cloudflare_id: process.env.CLOUDFLARE_ACCOUNT_ID || "",     // Cloudflare Account ID (dash.cloudflare.com এর ডানে/URL এ থাকে)
 
-  cloudflare_token: "cfat_gi47jK1ad5xvL2sAaVjTwNVwFR05PkOyg2Z2YHmxaf3215f0",  // Workers AI API token
+  cloudflare_token: process.env.CLOUDFLARE_API_TOKEN || "",  // Workers AI API token
 
-  huggingface: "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"        // HuggingFace token (hf_...)
+  huggingface: process.env.HF_TOKEN || ""        // HuggingFace token (hf_...)
 
 };
 
