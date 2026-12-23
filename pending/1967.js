@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.cloudrx.cyou
 const config = {
   name: "topexp",
   version: "4.6.0",
