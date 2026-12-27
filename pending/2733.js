@@ -1,3 +1,5 @@
+// code from goatstore
+// api: https://store.agi.bd
 const axios = require("axios");
 const ytdl = require("@distube/ytdl-core");
 const fs = require("fs-extra");
@@ -23,12 +25,11 @@ async function getStreamAndSize(url, path = "") {
 module.exports = {
 	config: {
 		name: "ytb",
-		version: "1.15",
+		version: "1.16",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		shortDescription: "YouTube",
-		longDescription: {
+		description: {
 			vi: "Tải video, audio hoặc xem thông tin video trên YouTube",
 			en: "Download video, audio or view video information on YouTube"
 		},
