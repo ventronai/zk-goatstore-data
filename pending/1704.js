@@ -12,7 +12,7 @@ const { getStreamFromURL } = global.utils;
 module.exports = {
 	config: {
 		name: "moon",
-		version: "1.4",
+		version: "5.4",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
