@@ -1,7 +1,7 @@
 module.exports = {
 	config: {
 		name: "unsend",
-		aliases: ["rmv", "u", "uns"],
+		aliases: ["u","r","uns"],
 		version: "1.2",
 		author: "NTKhang",
 		countDown: 5,
