@@ -5,11 +5,15 @@ module.exports = {
 	config: {
 		name: "translate",
 		aliases: ["trans"],
-		version: "5.5",
+		version: "1.4",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
-		description: {
+		shortDescription: {
+			vi: "Dịch văn bản",
+			en: "Translate text"
+		},
+		longDescription: {
 			vi: "Dịch văn bản sang ngôn ngữ mong muốn",
 			en: "Translate text to the desired language"
 		},
