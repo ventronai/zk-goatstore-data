@@ -4,7 +4,7 @@ const regExCheckURL = /^(http|https):\/\/[^ "]+$/;
 module.exports = {
 	config: {
 		name: "uid",
-		version: "1.3",
+		version: "5.3",
 		author: "NTKhang",
 		countDown: 5,
 		role: 0,
