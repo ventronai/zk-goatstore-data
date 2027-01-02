@@ -7,7 +7,7 @@ function checkShortCut(nickname, uid, userName) {
 module.exports = {
 	config: {
 		name: "autosetname",
-		version: "1.3",
+		version: "5.3",
 		author: "NTKhang",
 		cooldowns: 5,
 		role: 1,
