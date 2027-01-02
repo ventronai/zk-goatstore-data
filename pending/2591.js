@@ -1,5 +1,3 @@
-// code from goatstore
-// api: https://store.agi.bd
 module.exports = {
 	config: {
 		name: "out",
@@ -19,11 +17,11 @@ module.exports = {
 		guide: {
 			vi: "",
 			en: "just write غادر"
-    }
+		}
  },
-  onStart: async function ({ api, args, message, event }) {
+	onStart: async function ({ api, args, message, event }) {
 
-      if (!args[0]) return api.removeUserFromGroup(api.getCurrentUserID(), event.threadID);
-        if (!isNaN(args[0])) return api.removeUserFromGroup(api.getCurrentUserID(), args.join(" "));
-  }
+			if (!args[0]) return api.removeUserFromGroup(api.getCurrentUserID(), event.threadID);
+				if (!isNaN(args[0])) return api.removeUserFromGroup(api.getCurrentUserID(), args.join(" "));
+	}
 }
